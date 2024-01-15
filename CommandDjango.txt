@@ -5,6 +5,8 @@ Démarrer l'app : python manage.py startapp (nom)
 
 ------------------------------------------------------------------------------------
 
+Commande pour Env
+
 Activer Environnement virtuel (env) : 
     1- Accéder au dossier "Scripts" dans le dossier "env"
     2- faire la commande "cd activate" (en cas d'erreur essayer ".\activate" ou "env\scripts\activate")
@@ -12,3 +14,9 @@ Activer Environnement virtuel (env) :
 Déactiver Environnement virtuel (env) :
     1- Accéder au dossier "Scripts" dans le dossier "env"
     2- faire la commande "deactivate" (en cas d'erreur essayer "deactivate.bat")
+
+------------------------------------------------------------------------------------
+
+Commande Git
+
+git clone https://github.com/Charles1324/infinitApp_v1.git C:\NOMDEVOTREDOSSIER
