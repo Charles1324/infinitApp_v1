@@ -1,0 +1,14 @@
+Commande dans terminal powershell
+
+Démarrer le serveur : python manage.py runserver (dans le dossier institut_infinit)
+Démarrer l'app : python manage.py startapp (nom)
+
+------------------------------------------------------------------------------------
+
+Activer Environnement virtuel (env) : 
+    1- Accéder au dossier "Scripts" dans le dossier "env"
+    2- faire la commande "cd activate" (en cas d'erreur essayer ".\activate" ou "env\scripts\activate")
+
+Déactiver Environnement virtuel (env) :
+    1- Accéder au dossier "Scripts" dans le dossier "env"
+    2- faire la commande "deactivate" (en cas d'erreur essayer "deactivate.bat")
