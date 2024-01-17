@@ -74,6 +74,8 @@ WSGI_APPLICATION = 'institut_infinit.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
+print(os.environ.get("DB_Host"))
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
