@@ -5,6 +5,11 @@ Démarrer l'app : python manage.py startapp (nom)
 
 ------------------------------------------------------------------------------------
 
+Utilisation requirements.txt
+
+Pour créer le fichier faire la commande "pip freeze > requirements.txt" avec votre env d'Activer
+Pour utiliser le fichier faire la commande "pip install -r requirements.txt" avec votre env d'Activer
+
 Commande pour Env
 
 Activer Environnement virtuel (env) : 
