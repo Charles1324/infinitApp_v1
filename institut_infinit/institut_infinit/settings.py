@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -76,11 +77,11 @@ WSGI_APPLICATION = 'institut_infinit.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'institut_infinit',
-        'USER': 'root',
-        'PASSWORD': '',
-        'HOST':'localhost',
-        'PORT':'3306',
+        'NAME': os.environ.get("DB_Name"),
+        'USER': os.environ.get("DB_User"),
+        'PASSWORD': os.environ.get("DB_Password"),
+        'HOST': os.environ.get("DB_Host"),
+        'PORT': os.environ.get("DB_Port"),
     }
 }
 
