@@ -20,3 +20,14 @@ Déactiver Environnement virtuel (env) :
 Commande Git
 
 git clone https://github.com/Charles1324/infinitApp_v1.git C:\NOMDEVOTREDOSSIER
+
+
+------------------------------------------------------------------------------------
+
+Variable d'Environnement
+
+$env:DB_Port = "3306"
+$env:DB_User = "root"
+$env:DB_Name = "institut_infinit"
+$env:DB_Host = "localhost"
+$env:DB_Password = ""
