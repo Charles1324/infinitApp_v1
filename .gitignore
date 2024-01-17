@@ -1,4 +1,5 @@
 .env
+env
 env/pyvenv.cfg
 env/Lib/site-packages/distutils-precedence.pth
 env/Lib/site-packages/Django-5.0.1.dist-info/AUTHORS
