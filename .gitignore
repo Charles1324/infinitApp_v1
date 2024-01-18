@@ -1,4 +1,5 @@
 .env
+venv
 env
 env/pyvenv.cfg
 env/Lib/site-packages/distutils-precedence.pth
