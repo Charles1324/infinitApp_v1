@@ -1,0 +1,80 @@
+{% extends "boutique/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!--==============================
+    Breadcumb
+============================== -->
+<div class="breadcumb-wrapper " data-bg-src="assets/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Shop</h1>
+            <ul class="breadcumb-menu">
+                <li><a href="home-medical-clinic.html">Home</a></li>
+                <li>Shop</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!--==============================
+Product Area
+==============================-->
+<section class="space-top space-extra-bottom">
+    <div class="container">
+        <div class="th-sort-bar">
+            <div class="row justify-content-between align-items-center">
+                <div class="col-md">
+                    <p class="woocommerce-result-count">Showing 1–12 of 16 results</p>
+                </div>
+
+                <div class="col-md-auto">
+                    <form class="woocommerce-ordering" method="get">
+                        <select name="orderby" class="orderby" aria-label="Shop order">
+                            <option value="menu_order" selected="selected">Default Sorting</option>
+                            <option value="popularity">Sort by popularity</option>
+                            <option value="rating">Sort by average rating</option>
+                            <option value="date">Sort by latest</option>
+                            <option value="price">Sort by price: low to high</option>
+                            <option value="price-desc">Sort by price: high to low</option>
+                        </select>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row gy-40">
+
+            <!-- Boucle pour afficher tout les produits -->
+
+
+            <div class="col-xl-3 col-lg-4 col-sm-6 cart-product">
+                <div class="th-product product-grid">
+                    <div class="product-img">
+                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                        
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
+                        <div class="product-tag-price">
+                            <span class="price">$20.00 <del>$30.00</del></span>
+                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <div class="th-pagination text-center pt-50">
+            <ul>
+                <li><a href="blog.html">1</a></li>
+                <li><a href="blog.html">2</a></li>
+                <li><a href="blog.html">3</a></li>
+                <li><a href="blog.html"><i class="far fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
