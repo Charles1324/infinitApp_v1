@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+    <!-- File CSS-->
+    <link rel="stylesheet" href="{% static 'css/admin-dashboard-style.css' %}">
+    
+  </head>
+  <body>
+    <div id="dashboard" class="container-fluid d-flex flex-column">
+
+      <!-- Header -->
+      <div id="header" class="text-white">
+        <img src="{% static 'img/logo.png' %}" alt="Logo">
+        <div id="user-info">
+          <span>Welcome, Tania Lacroix!</span>
+          <a href="#" id="logout" class="text-white">Logout</a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div id="sidebar" class="text-center">
+        <p class="list-title">Sections</p>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a href="">Calendier</a></li>
+          <li class="nav-item"><a href="">Comptes</a></li>
+          <li class="nav-item"><a href="">Employees</a></li>
+          <li class="nav-item"><a href="">Info Compagnie</a></li>
+          <li class="nav-item"><a href="">Factures</a></li>
+          <li class="nav-item"><a href="">Rapports</a></li>
+          <li class="nav-item"><a href="">Produits</a></li>
+          <li class="nav-item"><a href="">Promotions</a></li>
+        </ul>
+        <div id="sidebar-management">
+        <p class="list-title">Management</p>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a href="">Calendier</a></li>
+          <li class="nav-item"><a href="">Comptes</a></li>
+          <li class="nav-item"><a href="">Employees</a></li>
+          <li class="nav-item"><a href="">Info Compagnie</a></li>
+          <li class="nav-item"><a href="">Factures</a></li>
+          <li class="nav-item"><a href="">Rapports</a></li>
+          <li class="nav-item"><a href="">Produits</a></li>
+          <li class="nav-item"><a href="">Promotions</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <!-- Content Container -->
+      <div id="content-container" class="container-fluid d-flex flex-column">
+
+        <!-- Page Content -->
+        <div id="page-content" class="flex-grow-1">
+          {% block content %}
+          {% endblock %}
+        </div>
+
+      </div>
+    </div>
+
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+  </body>
+</html>
