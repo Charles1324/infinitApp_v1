@@ -1,54 +1,119 @@
 {% extends "boutique/base.html" %}
 {% load static %}
 
+{% block title %}Produits{% endblock %}
+
 {% block content %}
 
-<!--==============================
-    Breadcumb
-============================== -->
-<div class="breadcumb-wrapper " data-bg-src="assets/img/bg/breadcumb-bg.jpg">
-    <div class="container">
-        <div class="breadcumb-content">
-            <h1 class="breadcumb-title">Shop</h1>
-            <ul class="breadcumb-menu">
-                <li><a href="home-medical-clinic.html">Home</a></li>
-                <li>Shop</li>
-            </ul>
-        </div>
-    </div>
-</div>
 <!--==============================
 Product Area
 ==============================-->
 <section class="space-top space-extra-bottom">
-    <div class="container">
-        <div class="th-sort-bar">
-            <div class="row justify-content-between align-items-center">
-                <div class="col-md">
-                    <p class="woocommerce-result-count">Showing 1–12 of 16 results</p>
-                </div>
-
-                <div class="col-md-auto">
-                    <form class="woocommerce-ordering" method="get">
-                        <select name="orderby" class="orderby" aria-label="Shop order">
-                            <option value="menu_order" selected="selected">Default Sorting</option>
-                            <option value="popularity">Sort by popularity</option>
-                            <option value="rating">Sort by average rating</option>
-                            <option value="date">Sort by latest</option>
-                            <option value="price">Sort by price: low to high</option>
-                            <option value="price-desc">Sort by price: high to low</option>
-                        </select>
-                    </form>
-                </div>
+    <div>
+        <div class="filter">
+            <button class="btn btn-default" type="button" data-toggle="collapse" data-target="#mobile-filter" aria-expanded="false" aria-controls="mobile-filter">Filters<span class="fa fa-filter pl-1"></span></button>
+        </div>
+        <div id="mobile-filter">
+            <div>
+                <h6 class="p-1 border-bottom">Home Furniture</h6>
+                <ul>
+                    <li><a href="#">Living</a></li>
+                    <li><a href="#">Dining</a></li>
+                    <li><a href="#">Office</a></li>
+                    <li><a href="#">Bedroom</a></li>
+                    <li><a href="#">Kitchen</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="p-1 border-bottom">Filter By</h6>
+                <p class="mb-2">Color</p>
+                <ul class="list-group">
+                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
+                        <span class="fa fa-circle pr-1" id="red"></span>Red
+                    </a></li>
+                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
+                        <span class="fa fa-circle pr-1" id="teal"></span>Teal
+                    </a></li>
+                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
+                        <span class="fa fa-circle pr-1" id="blue"></span>Blue
+                    </a></li>
+                </ul>
+            </div>
+            <div>
+                <h6>Type</h6>
+                <form class="ml-md-2">
+                    <div class="form-inline border rounded p-sm-2 my-2">
+                        <input type="radio" name="type" id="boring">
+                        <label for="boring" class="pl-1 pt-sm-0 pt-1">Boring</label>
+                    </div>
+                    <div class="form-inline border rounded p-sm-2 my-2">
+                        <input type="radio" name="type" id="ugly">
+                        <label for="ugly" class="pl-1 pt-sm-0 pt-1">Ugly</label>
+                    </div>
+                    <div class="form-inline border rounded p-md-2 p-sm-1">
+                        <input type="radio" name="type" id="notugly">
+                        <label for="notugly" class="pl-1 pt-sm-0 pt-1">Not Ugly</label>
+                    </div>
+                </form>
             </div>
         </div>
+        <section id="sidebar">
+            <div>
+                <h6 class="p-1 border-bottom">Home Furniture</h6>
+                <ul>
+                    <li><a href="#">Living</a></li>
+                    <li><a href="#">Dining</a></li>
+                    <li><a href="#">Office</a></li>
+                    <li><a href="#">Bedroom</a></li>
+                    <li><a href="#">Kitchen</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="p-1 border-bottom">Filter By</h6>
+                <p class="mb-2">Color</p>
+                <ul class="list-group">
+                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
+                        <span class="fa fa-circle pr-1" id="red"></span>Red
+                    </a></li>
+                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
+                        <span class="fa fa-circle pr-1" id="teal"></span>Teal
+                    </a></li>
+                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
+                        <span class="fa fa-circle pr-1" id="blue"></span>Blue
+                    </a></li>
+                </ul>
+            </div>
+            <div>
+                <h6>Type</h6>
+                <form class="ml-md-2">
+                    <div class="form-inline border rounded p-sm-2 my-2">
+                        <input type="radio" name="type" id="boring">
+                        <label for="boring" class="pl-1 pt-sm-0 pt-1">Boring</label>
+                    </div>
+                    <div class="form-inline border rounded p-sm-2 my-2">
+                        <input type="radio" name="type" id="ugly">
+                        <label for="ugly" class="pl-1 pt-sm-0 pt-1">Ugly</label>
+                    </div>
+                    <div class="form-inline border rounded p-md-2 p-sm-1">
+                        <input type="radio" name="type" id="notugly">
+                        <label for="notugly" class="pl-1 pt-sm-0 pt-1">Not Ugly</label>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+
+
+
         <div class="row gy-40">
 
             <!-- Boucle pour afficher tout les produits -->
 
 
-            <div class="col-xl-3 col-lg-4 col-sm-6 cart-product">
-                <div class="th-product product-grid">
+            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
+                <div class="th-product product-grid cart-product">
                     <div class="product-img">
                         <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
                         
@@ -57,22 +122,98 @@ Product Area
                         <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
                         <div class="product-tag-price">
                             <span class="price">$20.00 <del>$30.00</del></span>
+                            <!-- Condition pour vérifier si le produit est en stock ou non -->
+                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
+                <div class="th-product product-grid cart-product">
+                    <div class="product-img">
+                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                        
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
+                        <div class="product-tag-price">
+                            <span class="price">$20.00 <del>$30.00</del></span>
+                            <!-- Condition pour vérifier si le produit est en stock ou non -->
+                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
+                <div class="th-product product-grid cart-product">
+                    <div class="product-img">
+                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                        
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
+                        <div class="product-tag-price">
+                            <span class="price">$20.00 <del>$30.00</del></span>
+                            <!-- Condition pour vérifier si le produit est en stock ou non -->
+                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
+                <div class="th-product product-grid cart-product">
+                    <div class="product-img">
+                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                        
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
+                        <div class="product-tag-price">
+                            <span class="price">$20.00 <del>$30.00</del></span>
+                            <!-- Condition pour vérifier si le produit est en stock ou non -->
+                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
+                <div class="th-product product-grid cart-product">
+                    <div class="product-img">
+                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                        
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
+                        <div class="product-tag-price">
+                            <span class="price">$20.00 <del>$30.00</del></span>
+                            <!-- Condition pour vérifier si le produit est en stock ou non -->
+                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
+                <div class="th-product product-grid cart-product">
+                    <div class="product-img">
+                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                        
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
+                        <div class="product-tag-price">
+                            <span class="price">$20.00 <del>$30.00</del></span>
+                            <!-- Condition pour vérifier si le produit est en stock ou non -->
                             <span class="product-tag-OutOfStock">Out of Stock</span>
                         </div>
                     </div>
                 </div>
             </div>
 
+            
 
 
-        </div>
-        <div class="th-pagination text-center pt-50">
-            <ul>
-                <li><a href="blog.html">1</a></li>
-                <li><a href="blog.html">2</a></li>
-                <li><a href="blog.html">3</a></li>
-                <li><a href="blog.html"><i class="far fa-arrow-right"></i></a></li>
-            </ul>
+            <!-- Fin boucle pour afficher tout les produits -->
+
         </div>
     </div>
 </section>

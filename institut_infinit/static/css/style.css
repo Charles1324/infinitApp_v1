@@ -85,6 +85,11 @@ Version: 1.0.0
   height: 100vh;
 }
 
+.cart-size{
+  width: 310px!important;
+  margin-top: 24px!important;
+}
+
 .product-tag-price{
   display: flex;
   justify-content: space-between
@@ -122,6 +127,92 @@ Version: 1.0.0
   background-color: var(--background-cart-product);
   padding: 12px;
   border-radius: 5px;
+  max-width: 285px;
+}
+
+/* Template pour filtre */
+#sidebar{
+  width: 15%;
+  padding: 10px;
+  margin: 0;
+  float: left;
+}
+
+ul{
+  list-style: none;
+  padding: 5px;
+}
+li a{
+  color: darkgray;
+  text-decoration: none;
+}
+li a:hover{
+  text-decoration: none;
+  color: darksalmon;
+}
+.fa-circle{
+  font-size: 20px;
+}
+#red{
+  color: #e94545d7;
+}
+#teal{
+  color: rgb(69, 129, 129);
+}
+#blue{
+  color: #0000ff;
+}
+.filter{
+  display: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media(min-width:991px){
+  .navbar-nav{
+      margin-left: 35%;
+  }
+  .nav-item{
+      padding-left: 20px;
+  }
+  #mobile-filter{
+      display: none;
+  }
+}
+@media(min-width:768px) and (max-width:991px){
+  #mobile-filter{
+      display: none;
+  }
+}
+@media(min-width:568px) and (max-width:767px){
+  .fa-circle{
+      font-size: 15px;
+  }
+  #mobile-filter{
+      display: none;
+  }
+}
+@media(max-width:567px){
+  #sidebar{
+      width: 100%;
+      padding: 10px;
+      margin: 0;
+      float: left;
+  }
+  .offset-1{
+      margin-left: 8%;
+  }
+  .filter{
+      display: block;
+      margin-left: 70%;
+      margin-top: 2%;
+  }
+  #sidebar{
+      display: none;
+  }
+  #mobile-filter{
+      padding: 10px;
+  }
 }
 
 /*------------------- 1.1. Mixin -------------------*/
@@ -9284,7 +9375,8 @@ table.woocommerce-product-attributes {
   --space: 0px;
   background-color: var(--smoke-color);
   overflow: hidden;
-  height: 300px;
+  height: 271px;
+  width: 261px;
   position: relative;
   margin: 0 0 10px 0;
   text-align: center;
