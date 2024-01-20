@@ -1,7 +1,7 @@
 from django.urls import path
-from . import views
+from .views import custom_login, dashboard
 
 urlpatterns = [
-    path('', views.index, name="admin-index"),
-    path('dashboard/', views.dashboard, name="admin-dashboard"),
+    path('login/', custom_login, name='admin-login'),
+    path('dashboard/', dashboard, name='admin-dashboard'),
 ]

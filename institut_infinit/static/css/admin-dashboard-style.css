@@ -1,3 +1,4 @@
+/* General */
 body {
   font-family: 'Arial', sans-serif;
   background-color: #222;
@@ -7,6 +8,7 @@ body {
   height: 100vh;
 }
 
+/* IDS */
 #dashboard {
   display: flex;
   flex-grow: 1;
@@ -74,6 +76,7 @@ body {
   margin-right: 20px;
 }
 
+/* CLASS */
 .list-title{
   margin-top: 20px;
   font-size: 30px;
