@@ -95,6 +95,16 @@ Version: 1.0.0
   max-width: 512px!important;
 }
 
+.feedback-card{
+  background-color: var(--background-cart-product);
+  border-radius: 5px;
+  padding: 30px;
+  margin-left: 15px;
+  margin-bottom: 15px;
+  max-width: 512px!important;
+  color: var(--gold-light);
+}
+
 li.nav-item{
   padding: 0!important;
 }
@@ -112,6 +122,10 @@ li.nav-item{
   color: var(--gold-light);
   margin-top: 24px!important;
   border-radius: 5px;
+}
+
+.bg-header{
+  background-color: var(--background-cart-product);
 }
 
 .cart-size{
@@ -348,8 +362,11 @@ li a:hover{
   --product-in-stock: #1B672C;
   --product-in-stock-light: #00FF3A;
   --background-cart-product: #232323;
+  --light-gray: #CFCFCF;
   --gold-light: #FEED85;
   --gold-dark: #D1B462;
+  --brown-light: #8B5C2A;
+  --brown-dark: #482E12;
   --th-border-color: #D8DDE1;
   --title-font: 'Outfit', sans-serif;
   --body-font: 'DM Sans', sans-serif;
@@ -5550,14 +5567,14 @@ ol.wp-block-rss {
 }
 
 .dropdown-menu a {
-  color: var(--title-color) !important;
+  color: var(--black-color) !important;
 }
 
 .dropdown-menu a:hover {
-  color: var(--theme-color) !important;
+  color: var(--gold-dark) !important;
 }
 
-.dropdown-menu:before {
+/* .dropdown-menu:before {
   content: "";
   position: absolute;
   left: 50%;
@@ -5572,7 +5589,7 @@ ol.wp-block-rss {
           transform: rotate(45deg);
   border-top: 1px solid var(--th-border-color);
   border-left: 1px solid var(--th-border-color);
-}
+} */
 
 /* Header 1 ---------------------------------- */
 .header-layout1 {
