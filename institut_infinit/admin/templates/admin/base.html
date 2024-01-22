@@ -1,70 +1,62 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %}</title>
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
 
-    <!-- File CSS-->
-    <link rel="stylesheet" href="{% static 'css/admin-dashboard-style.css' %}">
-    
-  </head>
-  <body>
-    <div id="dashboard" class="container-fluid d-flex flex-column">
+  <!-- Bootstrap icons-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- File CSS-->
+  <link rel="stylesheet" href="{% static 'css/admin-dashboard-style.css' %}">
+
+</head>
+<body>
+  <div id="dashboard" class="container-fluid d-flex">
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="text-center scrollable-container">
+
+      <!-- Sections Administration rapports, employes, comptes, promos, produits, etc -->
+      <ul class="nav flex-column">
+        <li class="nav-item"><a href="#"><i class="bi bi-credit-card-2-back"></i>Aller a la caisse</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-calendar4-week"></i>Calendrier</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-people"></i>Comptes</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-person-vcard"></i>Employees</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-gear"></i>Gestion des pages</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-info-circle"></i>Info Compagnie</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-currency-exchange"></i>Factures</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-receipt-cutoff"></i>Rapports</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-list-columns-reverse"></i>Produits</a></li>
+        <li class="nav-item"><a href="#"><i class="bi bi-piggy-bank"></i></i>Promotions</a></li>
+      </ul>
+    </div>
+
+    <!-- Content Container -->
+    <div id="content-container" class="container-fluid d-flex flex-column ">
 
       <!-- Header -->
       <div id="header" class="text-white">
-        <img src="{% static 'img/logo.png' %}" alt="Logo">
-        <div id="user-info">
-          <span>Welcome, Tania Lacroix!</span>
-          <a href="#" id="logout" class="text-white">Logout</a>
+        <div id="user-info" class="d-flex align-items-end ms-auto">
+          <h3>Bienvenue, {{ user.first_name }} {{ user.last_name }}!</h3>
+          <a href="../logout/" id="logout" class="text-white ms-5" onclick="return confirmLogout()"><h4>Déconnexion</h4></a>
         </div>
       </div>
-
-      <!-- Sidebar -->
-      <div id="sidebar" class="text-center">
-        <p class="list-title">Sections</p>
-        <ul class="nav flex-column">
-          <li class="nav-item"><a href="">Calendier</a></li>
-          <li class="nav-item"><a href="">Comptes</a></li>
-          <li class="nav-item"><a href="">Employees</a></li>
-          <li class="nav-item"><a href="">Info Compagnie</a></li>
-          <li class="nav-item"><a href="">Factures</a></li>
-          <li class="nav-item"><a href="">Rapports</a></li>
-          <li class="nav-item"><a href="">Produits</a></li>
-          <li class="nav-item"><a href="">Promotions</a></li>
-        </ul>
-        <div id="sidebar-management">
-        <p class="list-title">Management</p>
-        <ul class="nav flex-column">
-          <li class="nav-item"><a href="">Calendier</a></li>
-          <li class="nav-item"><a href="">Comptes</a></li>
-          <li class="nav-item"><a href="">Employees</a></li>
-          <li class="nav-item"><a href="">Info Compagnie</a></li>
-          <li class="nav-item"><a href="">Factures</a></li>
-          <li class="nav-item"><a href="">Rapports</a></li>
-          <li class="nav-item"><a href="">Produits</a></li>
-          <li class="nav-item"><a href="">Promotions</a></li>
-        </ul>
-      </div>
-      </div>
-
-      <!-- Content Container -->
-      <div id="content-container" class="container-fluid d-flex flex-column">
-
-        <!-- Page Content -->
-        <div id="page-content" class="flex-grow-1">
-          {% block content %}
-          {% endblock %}
-        </div>
-
+      
+      <!-- Page Content -->
+      <div id="page-content" class="flex-grow-1">
+        {% block sitemanagement %}
+        {% endblock %}
       </div>
     </div>
+  </div>
 
-    <script src="{% static 'js/bootstrap.min.js' %}"></script>
-  </body>
+  <script src="{% static 'js/admin.js' %}"></script>  
+  <script src="{% static 'js/bootstrap.min.js' %}"></script>
+</body>
 </html>

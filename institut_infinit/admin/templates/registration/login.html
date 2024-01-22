@@ -5,7 +5,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Login Page</title>
+        <title>Connexion</title>
 
         <!-- Bootstrap CSS -->
         <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
@@ -18,7 +18,7 @@
     <body>
         <div id="login-container">
             <h2>Login</h2>
-            <form name="log_form" method="post" action="{% url 'admin-login' %}" onsubmit="return validation()">
+            <form name="log_form" method="post" action="{% url 'admin-login' %}" onsubmit="return validationConnexion()">
                 {% csrf_token %}
                 <input type="text" name="username" placeholder="Username" id="username">
                 <input type="password" name="password" placeholder="Password" id="password">
@@ -34,37 +34,7 @@
         </div>
 
         <script src="{% static 'js/bootstrap.min.js' %}"></script>
+        <script src="{% static 'js/admin.js' %}"></script>  
     </body>
 
 </html>
-
-
-<!-- Scripts -->
-
-<script>
-    function validation() {
-        var id = document.log_form.username.value;
-        var ps = document.log_form.password.value;
-
-        if (id.length == "" && ps.length == "") {
-            alert("Username and Password can't be empty");
-            document.getElementById("username").classList.add("border", "border-danger");
-            document.getElementById("password").classList.add("border", "border-danger");
-            return false;
-        } else {
-            if (id.length == "") {
-                alert("Username can't be empty");
-                document.getElementById("username").classList.add("border", "border-danger");
-                return false;          
-            }
-            if (ps.length == "") {
-                alert("Password can't be empty");
-                document.getElementById("password").classList.add("border", "border-danger");
-                return false;
-            }
-            
-            document.log_form.submit();
-        }
-    }
-</script>
-
