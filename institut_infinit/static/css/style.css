@@ -81,8 +81,18 @@ Version: 1.0.0
    01. Theme Base
 ==================================*/
 
-*{
-  font-family: 'Roboto', sans-serif!important;
+.icone-services{
+  width: auto;
+  max-height: 87px;
+}
+
+.border-services{
+  border: 3px solid var(--gold-dark);
+  border-radius: 5px;
+  padding: 30px;
+  margin-left: 15px;
+  margin-bottom: 15px;
+  max-width: 512px!important;
 }
 
 li.nav-item{
