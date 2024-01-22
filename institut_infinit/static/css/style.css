@@ -81,6 +81,19 @@ Version: 1.0.0
    01. Theme Base
 ==================================*/
 
+li.nav-item{
+  padding: 0!important;
+}
+
+.btn-prob{
+  background-color: var(--gold-light)!important;
+}
+
+.btn-prob:hover{
+  background-color: var(--brown-light)!important;
+  color: var(--white-color)!important;
+}
+
 .icone-services{
   width: auto;
   max-height: 87px;
@@ -105,8 +118,16 @@ Version: 1.0.0
   color: var(--gold-light);
 }
 
-li.nav-item{
-  padding: 0!important;
+.solution-card{
+  background-color: var(--background-cart-product);
+  border-radius: 5px;
+  padding: 30px!important;
+  margin-left: 15px;
+  margin-right: 15px;
+  margin-bottom: 30px;
+  max-width: 450px!important;
+  min-height: 498px;
+  color: var(--gold-light);
 }
 
 .h-100vh {
