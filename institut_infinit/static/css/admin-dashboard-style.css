@@ -87,7 +87,43 @@ body {
   color: #fff; 
 }
 
+#product-list{
+  width: 100%;
+  height: 43vh;
+  max-height: 43vh;
+}
+
+#categorie-list{
+  width: 60%;
+  height: 43vh;
+  max-height: 43vh;
+}
+
+#service-list{
+  width: 100%;
+  height: 43vh;
+  max-height: 43vh;
+}
+
+
 /* CLASS */
+.products-table{
+  height: 20rem;
+  max-height: 20rem;
+  overflow: auto;
+}
+
+.giftcard-table{
+  width: 38%;
+  height: 20rem;
+  max-height: 20rem;
+  overflow: auto;
+}
+
+.adminpage-content{
+  margin-left: 3rem;
+}
+
 .scrollable-container {
   max-height: 100vh;
   overflow: auto;
@@ -110,4 +146,15 @@ body {
 
 .managementcontainer{
   margin-top: auto;
+}
+
+.product-list-desc-style {
+  max-width: 10px; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bottom-white-line{
+  border-bottom: 1px solid white;
 }

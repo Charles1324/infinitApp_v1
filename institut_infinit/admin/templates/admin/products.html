@@ -1,0 +1,177 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Gestion des produits{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Les produits</h1>
+<div class="d-flex adminpage-content row">
+
+
+    <!-- Liste des produits -->
+    <div id="product-list" class="mt-3">
+            <h2>Liste des Produits</h2>
+            <div class="mb-3 col-md-3 form-group">
+                <input type="text" class="form-control" id="productSearchBox" placeholder="Rechercher un nom de produit">
+            </div>
+
+        <div class="products-table">
+            <table class="table table-striped" id="productTable">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 1%;">ID</th>
+                        <th scope="col" style="width: 6%;">Nom</th>
+                        <th scope="col" style="width: 4%;">Categorie</th>
+                        <th scope="col" style="width: 4%;">Fournisseur</th>
+                        <th scope="col" style="width: 20%;">Description</th>
+                        <th scope="col" style="width: 2%;">Prix</th>
+                        <th scope="col" style="width: 1%;">Inventaire</th>
+                        <th scope="col" style="width: 1%;">Visible</th>
+                        <th scope="col" style="width: 1%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr class="product-row">
+                            <th scope="row">{{ product.prod_id }}</th>
+                            <td>{{ product.prod_name }}</td>
+                            <td>{{ product.fk_category.cat_name }}</td>
+                            <td>{{ product.fk_company.sup_companyname }}</td>
+                            <td class="product-list-desc-style">{{ product.prod_description }}</td>
+                            <td>{{ product.prod_price }}</td>
+                            <td>{{ product.prod_stock }}</td>
+                            <td>
+                                {% if product.prod_visible == 1 %}
+                                  vrai
+                                {% elif product.prod_visible == 0 %}
+                                  faux
+                                {% endif %}
+                            </td>
+                            <td class="align-items-center">
+                                <a href="#" title='Éditer' data-toggle='toggletip'><i class="bi bi-pencil text-success"></i></a>
+                                <a href="#" title='Effacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
+                            </td>  
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un produit</button></a>
+    </div>
+
+    <div class="d-flex mt-4">
+
+    <!-- Categories -->
+    <div id="categorie-list">
+        <h2>Catégories</h2>
+        <div class="products-table">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 4%;">ID</th>
+                        <th scope="col" style="width: 10%;">Nom</th>
+                        <th scope="col" style="width: fit-content;">Categorie</th>
+                        <th scope="col" style="width: 10%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <th scope="row">{{ category.category_id }}</th>
+                            <td>{{ category.cat_name }}</td>
+                            <td>{{ category.cat_desc }}</td>
+                            <td class="align-items-center">
+                                <a href="#" title='Éditer' data-toggle='toggletip'><i class="bi bi-pencil text-success"></i></a>
+                                <a href="#" title='Effacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
+                            </td>  
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter une catégorie</button></a>
+    </div>
+
+    <!-- Services -->
+    <div id="service-list" class="ms-5">
+        <h2>Services</h2>
+        <div class="products-table">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 4%;">ID</th>
+                        <th scope="col" style="width: 20%;">Nom</th>
+                        <th scope="col" style="width: auto;">Description</th>
+                        <th scope="col" style="width: 6%;">Prix</th>
+                        <th scope="col" style="width: 30%;">Image</th>
+                        <th scope="col" style="width: 4%;">Visible</th>
+                        <th scope="col" style="width: 8%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services %}
+                        <tr>
+                            <th scope="row">{{ service.serv_id }}</th>
+                            <td>{{ service.serv_name }}</td>
+                            <td>{{ service.serv_desc }}</td>
+                            <td>{{ service.serv_price }}</td>
+                            <td>{{ service.serv_image }}</td>
+                            <td>
+                                {% if service.serv_visible == 1 %}
+                                  vrai
+                                {% elif service.serv_visible == 0 %}
+                                  faux
+                                {% endif %}
+                            </td>
+                            <td class="align-items-center">
+                                <a href="#" title='Éditer' data-toggle='toggletip'><i class="bi bi-pencil text-success"></i></a>
+                                <a href="#" title='Effacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
+                            </td>  
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un service</button></a>
+    </div>
+    
+</div>
+    <!-- Liste des produits -->
+    <div id="giftcard-list" class="mt-3">
+        <h2>Liste des cartes cadeaux</h2>
+        <div class="mb-3 col-md-3 form-group">
+            <input type="text" class="form-control" id="giftcardSearchBox" placeholder="Rechercher une carte cadeau">
+        </div>
+
+
+    <div class="giftcard-table">
+        <table class="table table-striped" id="giftcardTable">
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 15%;">ID</th>
+                    <th scope="col" style="width: 15%;">Numero</th>
+                    <th scope="col" style="width: 15%;">Balance</th>
+                    <th scope="col" style="width: auto;">Date de creation</th>
+                    <th scope="col" style="width: 10%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for giftcard in giftcards %}
+                    <tr class="giftcard-row">
+                        <th scope="row">{{ giftcard.giftcard_id }}</th>
+                        <td>{{ giftcard.gift_code }}</td>
+                        <td>{{ giftcard.gift_balance }}</td>
+                        <td>{{ giftcard.gift_creationdate }}</td>
+                        <td class="align-items-center">
+                            <a href="#" title='Éditer' data-toggle='toggletip'><i class="bi bi-pencil text-success"></i></a>
+                            <a href="#" title='Effacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
+                        </td>  
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un produit</button></a>
+</div>
+</div>
+{% endblock %}
