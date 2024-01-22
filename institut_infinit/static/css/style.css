@@ -331,6 +331,7 @@ li a:hover{
   --product-in-stock-light: #00FF3A;
   --background-cart-product: #232323;
   --gold-light: #FEED85;
+  --gold-dark: #D1B462;
   --th-border-color: #D8DDE1;
   --title-font: 'Outfit', sans-serif;
   --body-font: 'DM Sans', sans-serif;
@@ -953,7 +954,7 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-input[type="checkbox"] {
+/* input[type="checkbox"] {
   visibility: hidden;
   opacity: 0;
   display: inline-block;
@@ -961,7 +962,7 @@ input[type="checkbox"] {
   width: 0;
   height: 0;
   display: none;
-}
+} */
 
 input[type="checkbox"]:checked ~ label:before {
   content: "\f00c";
@@ -970,12 +971,12 @@ input[type="checkbox"]:checked ~ label:before {
   border-color: var(--theme-color);
 }
 
-input[type="checkbox"] ~ label {
+/* input[type="checkbox"] ~ label {
   position: relative;
   padding-left: 30px;
   cursor: pointer;
   display: block;
-}
+} */
 
 input[type="checkbox"] ~ label:before {
   content: "";
@@ -1014,7 +1015,7 @@ input[type="checkbox"].style2:checked ~ label:before {
   color: var(--theme-color);
 }
 
-input[type="radio"] {
+/* input[type="radio"] {
   visibility: hidden;
   opacity: 0;
   display: inline-block;
@@ -1022,9 +1023,9 @@ input[type="radio"] {
   width: 0;
   height: 0;
   display: none;
-}
+} */
 
-input[type="radio"] ~ label {
+/* input[type="radio"] ~ label {
   position: relative;
   padding-left: 30px;
   cursor: pointer;
@@ -1032,7 +1033,7 @@ input[type="radio"] ~ label {
   display: inline-block;
   font-weight: 400;
   margin-bottom: 0;
-}
+} */
 
 input[type="radio"] ~ label::before {
   content: "\f111";
@@ -1046,19 +1047,19 @@ input[type="radio"] ~ label::before {
   font-size: 0.6em;
   line-height: 19px;
   text-align: center;
-  border: 1px solid var(--theme-color);
+  border: 1px solid var(--gold-dark);
   border-radius: 100%;
   font-weight: 700;
-  background: var(--white-color);
+  background: var(--black-color);
   color: transparent;
   -webkit-transition: all 0.2s ease;
   transition: all 0.2s ease;
 }
 
 input[type="radio"]:checked ~ label::before {
-  border-color: var(--theme-color);
-  background-color: var(--theme-color);
-  color: var(--white-color);
+  border-color: var(--gold-dark);
+  background-color: var(--gold-dark);
+  color: var(--black-color);
 }
 
 label {
