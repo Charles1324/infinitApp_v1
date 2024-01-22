@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
 
 def custom_login(request):
     error_message = None
@@ -26,10 +26,10 @@ def custom_logout(request):
     logout(request)
     return redirect('admin-login') 
 
-@login_required
+@staff_member_required
 def dashboard(request):
     return render(request, "admin/dashboard.html")
 
-@login_required
+@staff_member_required
 def sitemanagement(request):
     return render(request, "admin/sitemanagement.html")

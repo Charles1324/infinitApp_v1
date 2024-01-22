@@ -15,18 +15,18 @@ function validationConnexion() {
     var ps = document.log_form.password.value;
 
     if (id.length == "" && ps.length == "") {
-        alert("Username and Password can't be empty");
+        alert("Les champs nom d'utilisateur et mot de passe ne peuvent pas être vides");
         document.getElementById("username").classList.add("border", "border-danger");
         document.getElementById("password").classList.add("border", "border-danger");
         return false;
     } else {
         if (id.length == "") {
-            alert("Username can't be empty");
+            alert("Le champs nom d'utilisateur ne peut pas être vide");
             document.getElementById("username").classList.add("border", "border-danger");
             return false;          
         }
         if (ps.length == "") {
-            alert("Password can't be empty");
+            alert("Le champs mot de passe ne peut pas être vide");
             document.getElementById("password").classList.add("border", "border-danger");
             return false;
         }
