@@ -20,7 +20,7 @@ body {
   background-color: #1a1a1a;
   padding: 1rem;
   margin: 0;
-  height: 100%;
+  min-height: 100%;
   font-size: 18px;
 }
 
@@ -89,29 +89,85 @@ body {
 
 #product-list{
   width: 100%;
-  height: 43vh;
-  max-height: 43vh;
+  height: 34%;
+  max-height: 34%;
 }
 
 #categorie-list{
   width: 60%;
-  height: 43vh;
-  max-height: 43vh;
+  height: 43%;
+  max-height: 43%;
 }
 
 #service-list{
   width: 100%;
-  height: 43vh;
-  max-height: 43vh;
+  height: 43%;
+  max-height: 43%;
+}
+
+#btnprintviewinvoice{
+  background-color: #0dcaf0;
 }
 
 
 /* CLASS */
+
+/* Fenetre modal de confirmation de logout */
+.confirmModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmModal  p{
+  font-size: 28px;
+}
+
+
+.confirmModal .modal-content {
+  background-color: #333; 
+  color: #fff; 
+  padding: 20px;
+  border-radius: 5px;
+  width: 30%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.confirmModal button {
+  background-color: #007bff; 
+  color: #fff; 
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  width: 50%;
+}
+
+.confirmModal button.cancel {
+  background-color: #81817f; 
+  width: 50%;
+}
+
 .products-table{
   height: 20rem;
   max-height: 20rem;
   overflow: auto;
 }
+
+.invoices-table{
+  height: 75vh;
+  max-height: 75vh;
+  overflow: auto;
+}
+
 
 .giftcard-table{
   width: 38%;
@@ -122,6 +178,7 @@ body {
 
 .adminpage-content{
   margin-left: 3rem;
+  font-size: 14px;
 }
 
 .scrollable-container {
@@ -155,6 +212,21 @@ body {
   text-overflow: ellipsis;
 }
 
+.invoice-list-adress-style {
+  max-width: 10px; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .bottom-white-line{
   border-bottom: 1px solid white;
 }
+
+.text-blue{
+  color: blue;
+}
+
+
+
+

@@ -64,9 +64,9 @@
                 </div>
                 <div class="form-group col-md-4">
                     <label for="info_tps">TPS(%):</label>
-                    <input type="text" class="form-control mb-3" name="info_tps" value="{{ infos_instance.info_tps }}" required>
+                    <input type="text" class="form-control mb-3" name="info_tps" value="{{ infos_instance.info_tps|floatformat:3 }}" required>
                     <label for="info_tvq">TVQ(%):</label>
-                    <input type="text" class="form-control mb-3" name="info_tvq" value="{{ infos_instance.info_tvq }}" required>
+                    <input type="text" class="form-control mb-3" name="info_tvq" value="{{ infos_instance.info_tvq|floatformat:3 }}" required>
                 </div>               
             </div>
         </div>

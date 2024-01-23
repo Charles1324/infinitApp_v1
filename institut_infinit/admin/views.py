@@ -24,6 +24,10 @@ def custom_login(request):
 
     return render(request, 'registration/login.html', {'error_message': error_message})
 
+def custom_logout(request):
+    logout(request)
+    return redirect('admin-login')
+
 @staff_member_required
 def edit_infos(request):
     infos_instance = get_object_or_404(Infos, info_id=1)
@@ -38,10 +42,30 @@ def edit_infos(request):
 
     return render(request, 'admin/infos.html', {'infos_instance': infos_instance, 'form': form})
 
+@staff_member_required
+def invoices(request):
+    invoices = Invoices.objects.all()
+    invoicedetails = InvoiceDetails.objects.all()
+    authuser = AuthUser.objects.all()
+    paymentmethod = PaymentMethod.objects.all()
+    promotions = Promotions.objects.all()
+    products = Products.objects.all()
+    return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
 
-def custom_logout(request):
-    logout(request)
-    return redirect('admin-login') 
+@staff_member_required
+def view_invoice(request, invoice_id):
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id)
+
+    return render(
+        request,
+        "admin/view_invoice.html",
+        {
+            'invoice': invoice,
+            'related_products': related_products,
+        }
+    ) 
 
 @staff_member_required
 def sitemanagement(request):
@@ -53,5 +77,5 @@ def products(request):
     productscategories = ProductsCategories.objects.all()
     services = Services.objects.all()
     giftcards = Giftcards.objects.all()
-    
+
     return render(request, "admin/products.html", {'products': products, 'categories' : productscategories, 'services' : services, 'giftcards' : giftcards})
