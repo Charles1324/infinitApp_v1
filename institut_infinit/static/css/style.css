@@ -278,37 +278,36 @@ li.nav-item{
   max-width: 260px;
 }
 
-/* .btn-home-contact{
-  border: none!important;
-  background-color: var(--brown-dark)!important;
-  transition: all 10s ease-in-out;
-}
-
-.btn-home-contact:hover{
-  background-color: #E2BD14!important;
-  color: var(--background-cart-product)!important;
-  transition: all 2s ease-in-out;
-} */
-
 button.btn-home-contact{
   border: none!important;
   background-color: var(--brown-dark)!important;
-  /* background: linear-gradient(to right, var(--brown-dark), #d4b111, var(--brown-dark)); */
-  background: linear-gradient(to right, #d4b111, rgba(72,46,18,0));
+  background: linear-gradient(to left, #d4b111, rgba(72,46,18,0));
   background-size: 100% 200%;
-  transition: all 2s ease-in-out;
+  transition: all 0.5s ease-in-out;
 }
 
-button.btn-home-contact:hover{
-  /* background: linear-gradient(to right, var(--brown-dark), #d4b111, var(--brown-dark)); */
-  background: linear-gradient(to right, #d4b111, rgba(72,46,18,0));
-  background-size: 200% 300%;
-}
-
+  button.btn-home-contact:hover{
+    background-size: 200% 300%;
+  }
 
 .btn{
   color: var(--white-color)!important;
 }
+
+button.btn-home-produit{
+  border: 2px solid #d4b111!important;
+  font-weight: 600;
+  color:  #d4b111!important;
+  transition: all 0.5s ease-in-out;
+}
+
+  button.btn-home-produit:hover{
+    border: 2px solid #d4b111!important;
+    font-weight: 600;
+    color:  var(--background-dark)!important;
+    background-color: #d4b111!important;
+  }
+
 
 /* Template pour filtre */
 #sidebar{
