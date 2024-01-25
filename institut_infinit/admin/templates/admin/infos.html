@@ -6,7 +6,7 @@
 {% block content %}
 <h1 class="ms-5">Informations sur la compagnie</h1>
 <div class="adminpage-content mt-5">
-    <form method="post" action="">
+    <form method="post" action="" onsubmit="return AskUserConfirmation('effectuer les modifications');">
         {% csrf_token %}
         
         <div class="row mt-5">
@@ -67,11 +67,11 @@
                     <input type="text" class="form-control mb-3" name="info_tps" value="{{ infos_instance.info_tps|floatformat:3 }}" required>
                     <label for="info_tvq">TVQ(%):</label>
                     <input type="text" class="form-control mb-3" name="info_tvq" value="{{ infos_instance.info_tvq|floatformat:3 }}" required>
-                </div>               
+                </div>   
+                <button type="submit" id="btnSendModification" class="btn btn-success col-md-12 mt-3">Sauvegarder</button>            
             </div>
-        </div>
-            <button type="submit" class="btn btn-success col-md-1" onclick="confirmUpdateInfos()">Sauvegarder</button>
-            <button type="reset" class="btn btn-primary col-md-1 ms-3" onclick="confirmCancelUpdateInfos()">Annuler</button>
+        </div> 
         </form>
+
 </div>
 {% endblock %}

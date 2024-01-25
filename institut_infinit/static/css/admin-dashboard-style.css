@@ -1,6 +1,6 @@
 /* General */
 body {
-  font-family: 'Arial', sans-serif;
+  font-family: 'Asap', sans-serif;
   background-color: #121212;
   color: #fff;
   display: flex;
@@ -35,7 +35,7 @@ body {
   align-items: center;
   padding: 10px;
   border-radius: 5px;
-  margin-top: 1rem;
+  margin-top: 1%;
   background-color: #1a1a1a; 
   transition: background-color 0.5s ease;
 }
@@ -105,6 +105,12 @@ body {
   max-height: 43%;
 }
 
+#invoices-list{
+  width: 100%;
+  height: 43%;
+  max-height: 43%;
+}
+
 #btnprintviewinvoice{
   background-color: #0dcaf0;
 }
@@ -112,59 +118,24 @@ body {
 
 /* CLASS */
 
-/* Fenetre modal de confirmation de logout */
-.confirmModal {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
-  align-items: center;
-  justify-content: center;
-}
-
-.confirmModal  p{
-  font-size: 28px;
-}
-
-
-.confirmModal .modal-content {
-  background-color: #333; 
-  color: #fff; 
-  padding: 20px;
-  border-radius: 5px;
-  width: 30%;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-
-.confirmModal button {
-  background-color: #007bff; 
-  color: #fff; 
-  padding: 10px 20px;
-  margin: 5px;
-  border: none;
-  border-radius: 3px;
-  cursor: pointer;
-  width: 50%;
-}
-
-.confirmModal button.cancel {
-  background-color: #81817f; 
-  width: 50%;
-}
-
-.products-table{
+.tables-size{
   height: 20rem;
   max-height: 20rem;
   overflow: auto;
+  position: relative;
+}
+
+/* Make the thead sticky when scrolling */
+.thead-static {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #1a1a1a; /* Adjust the background color as needed */
 }
 
 .invoices-table{
-  height: 75vh;
-  max-height: 75vh;
+  height: 70vh;
+  max-height: 70vh;
   overflow: auto;
 }
 
@@ -189,13 +160,14 @@ body {
 .card {
   background-color: #dddddd;
 }
-  .card-link-view{
+  .card-link{
+    position: absolute;
+    bottom: 10px;
     color: black !important;
   }
-  .card-link-modify{
-    color: #0dcaf0 !important;
+  .card-link-view{
+    margin-left: 72%;
   }
-
 .management-size{
   max-width: 30rem;
   height: 13.5rem;
@@ -205,14 +177,7 @@ body {
   margin-top: auto;
 }
 
-.product-list-desc-style {
-  max-width: 10px; 
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.invoice-list-adress-style {
+.table-overflow-field {
   max-width: 10px; 
   white-space: nowrap;
   overflow: hidden;
@@ -227,6 +192,7 @@ body {
   color: blue;
 }
 
-
-
-
+.btn-sm2{
+  height: 1rem;
+  max-height: 1rem;
+}

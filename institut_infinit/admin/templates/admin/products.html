@@ -10,51 +10,51 @@
 
     <!-- Liste des produits -->
     <div id="product-list" class="mt-3">
-            <h2>Liste des Produits ({{ products.count }})</h2>
+            <h3>Liste des Produits ({{ products.count }})</h3>
             <div class="mb-3 col-md-3">
                 <input type="text" class="form-control" id="productSearchBox" placeholder="Rechercher un nom de produit">
             </div>
 
-        <div class="products-table">
-            <table class="table table-striped" id="productTable">
-                <thead>
+        <div class="tables-size">
+            <table class="table table-striped">
+                <thead class="thead-static">
                     <tr>
                         <th scope="col" style="width: 1%;">ID</th>
-                        <th scope="col" style="width: 6%;">Nom</th>
+                        <th scope="col" style="width: 8%;">Nom</th>
                         <th scope="col" style="width: 4%;">Categorie</th>
-                        <th scope="col" style="width: 4%;">Fournisseur</th>
+                        <th scope="col" style="width: 6%;">Fournisseur</th>
                         <th scope="col" style="width: 18%;">Description</th>
                         <th scope="col" style="width: 2%;">Prix</th>
                         <th scope="col" style="width: 1%;">Inventaire</th>
-                        <th scope="col" style="width: 1%;">Visible</th>
                         <th scope="col" style="width: 1%;">Actions</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="product-table-data">
                     {% for product in products %}
-                        <tr class="product-row">
+                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %}  align-middle">
                             <th scope="row">{{ product.prod_id }}</th>
                             <td>{{ product.prod_name }}</td>
                             <td>{{ product.fk_category.cat_name }}</td>
                             <td>{{ product.fk_company.sup_companyname }}</td>
-                            <td title='{{ product.prod_description }}' data-toggle='toggletip' class="product-list-desc-style">{{ product.prod_description }}</td>
-                            <td>{{ product.prod_price }}</td>
+                            <td title='{{ product.prod_description }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_description }}</td>
+                            <td>{{ product.prod_price|floatformat:2 }}$</td>
                             <td>{{ product.prod_stock }}</td>
-                            <td>
-                                {% if product.prod_visible == 1 %}
-                                  vrai
-                                {% elif product.prod_visible == 0 %}
-                                  faux
-                                {% endif %}
-                            </td>
-                            <td class="align-items-center">
-                                <a href="#" title='Éditer' data-toggle='toggletip'><i class="bi bi-pencil text-success"></i></a>
-                                <a href="#" title='Éffacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
-                            </td>  
+                            <td>                         
+                                <form class="d-flex" method="POST" action="{% url 'toggle_product_visibility' product.prod_id %}">
+                                    {% csrf_token %}
+                                    {% if product.prod_visible == 1 %}
+                                        <button type="submit" class="btn" title='Cacher' data-toggle='tooltip'><i class="bi bi-eye-slash text-danger"></i></button>
+                                    {% elif product.prod_visible == 0 %}
+                                        <button type="submit" class="btn" title='Afficher' data-toggle='tooltip'><i class="bi bi-eye text-success"></i></button>
+                                    {% endif %}
+                                    <button type="submit" class="btn" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></button>
+                                </form>                  
+                            </td> 
                         </tr>
                     {% endfor %}
                 </tbody>
             </table>
+            
         </div>
         <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un produit</button></a>
     </div>
@@ -63,26 +63,28 @@
 
         <!-- Categories -->
         <div id="categorie-list">
-            <h2>Catégories ({{ categories.count }})</h2>
-            <div class="products-table">
+            <h3>Catégories ({{ categories.count }})</h3>
+            <div class="tables-size">
                 <table class="table table-striped">
-                    <thead>
+                    <thead class="thead-static">
                         <tr>
                             <th scope="col" style="width: 4%;">ID</th>
                             <th scope="col" style="width: 20%;">Nom</th>
                             <th scope="col" style="width: fit-content;">Categorie</th>
-                            <th scope="col" style="width: 10%;">Actions</th>
+                            <th scope="col" style="width: 13%;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for category in categories %}
-                            <tr>
+                            <tr class="table-success align-middle">
                                 <th scope="row">{{ category.category_id }}</th>
                                 <td>{{ category.cat_name }}</td>
                                 <td>{{ category.cat_desc }}</td>
-                                <td class="align-items-center">
-                                    <a href="#" title='Éditer' data-toggle='toggletip'><i class="bi bi-pencil text-success"></i></a>
-                                    <a href="#" title='Éffacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
+                                <td class="text-center">
+                                    <form class="d-flex" method="POST" action="">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></button>
+                                    </form> 
                                 </td>  
                             </tr>
                         {% endfor %}
@@ -94,38 +96,37 @@
 
         <!-- Services -->
         <div id="service-list" class="ms-5">
-            <h2>Services ({{ services.count }})</h2>
-            <div class="products-table">
+            <h3>Services ({{ services.count }})</h3>
+            <div class="tables-size">
                 <table class="table table-striped">
-                    <thead>
+                    <thead class="thead-static">
                         <tr>
                             <th scope="col" style="width: 4%;">ID</th>
                             <th scope="col" style="width: 20%;">Nom</th>
                             <th scope="col" style="width: auto;">Description</th>
-                            <th scope="col" style="width: 6%;">Prix</th>
                             <th scope="col" style="width: 30%;">Image</th>
-                            <th scope="col" style="width: 4%;">Visible</th>
+                            <th scope="col" style="width: 6%;">Prix</th>
                             <th scope="col" style="width: 8%;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for service in services %}
-                            <tr>
+                            <tr class="{% if service.serv_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
                                 <th scope="row">{{ service.serv_id }}</th>
                                 <td>{{ service.serv_name }}</td>
                                 <td>{{ service.serv_desc }}</td>
-                                <td>{{ service.serv_price }}</td>
                                 <td>{{ service.serv_image }}</td>
+                                <td>{{ service.serv_price }}$</td>
                                 <td>
-                                    {% if service.serv_visible == 1 %}
-                                    vrai
-                                    {% elif service.serv_visible == 0 %}
-                                    faux
-                                    {% endif %}
-                                </td>
-                                <td class="align-items-center">
-                                    <a href="#" title='Éditer' data-toggle='toggletip'><i class="bi bi-pencil text-success"></i></a>
-                                    <a href="#" title='Éffacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
+                                    <form class="d-flex" method="POST" action="{% url 'toggle_service_visibility' service.serv_id %}">
+                                        {% csrf_token %}
+                                        {% if service.serv_visible == 1 %}
+                                            <button type="submit" class="btn" title='Cacher' data-toggle='tooltip'><i class="bi bi-eye-slash text-danger"></i></button>
+                                        {% elif service.serv_visible == 0 %}
+                                            <button type="submit" class="btn" title='Afficher' data-toggle='tooltip'><i class="bi bi-eye text-success"></i></button>
+                                        {% endif %}
+                                        <button type="submit" class="btn" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></button>
+                                    </form>  
                                 </td>  
                             </tr>
                         {% endfor %}
@@ -136,15 +137,15 @@
         </div> 
     </div>
 
-    <!-- Liste des produits -->
+    <!-- Liste des cartes cadeaux -->
     <div id="giftcard-list" class="mb-xl-5 mt-4">
-        <h2>Liste des cartes cadeaux ({{ giftcards.count }})</h2>
+        <h3>Liste des cartes cadeaux ({{ giftcards.count }})</h3>
         <div class="mb-3 col-md-3 form-group">
             <input type="text" class="form-control" id="giftcardSearchBox" placeholder="Rechercher une carte cadeau">
         </div>
         <div class="giftcard-table">
-            <table class="table table-striped" id="giftcardTable">
-                <thead>
+            <table class="table table-striped">
+                <thead class="thead-static">
                     <tr>
                         <th scope="col" style="width: 12%;">ID</th>
                         <th scope="col" style="width: 15%;">Numero</th>
@@ -155,13 +156,17 @@
                 </thead>
                 <tbody>
                     {% for giftcard in giftcards %}
-                        <tr class="giftcard-row">
+                        <tr class="{% if giftcard.gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
                             <th scope="row">{{ giftcard.giftcard_id }}</th>
                             <td>{{ giftcard.gift_code }}</td>
-                            <td>{{ giftcard.gift_balance }}</td>
+                            <td>{{ giftcard.gift_balance|floatformat:2 }}$</td>
                             <td>{{ giftcard.gift_creationdate }}</td>
                             <td class="align-items-center">
-                                <a href="#" title='Éffacer' data-toggle='tooltip' class="ms-3"><i class="bi bi-x-circle text-danger"></i></a>
+                                <form class="d-flex" method="POST" action="">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn" title='Voir details' data-toggle='tooltip'><i class="bi bi-binoculars"></i></button>
+                                    <button type="submit" class="btn" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></button>
+                                </form> 
                             </td>  
                         </tr>
                     {% endfor %}

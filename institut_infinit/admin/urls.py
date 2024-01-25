@@ -2,11 +2,18 @@ from django.urls import path
 from .views import *
 
 urlpatterns = [
+    # login/logout
     path('', custom_login, name='admin-login'),
     path('logout/', custom_logout, name='admin-logout'),
+    # Infos de la compagnie
     path('infos/', edit_infos, name='admin-infos'),
+    # products
     path('products/', products, name='admin-products'),
+    path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
+    path('products/toggle_serv_visibility/<int:service_id>/', toggle_service_visibility, name='toggle_service_visibility'),
+    # invoices
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),
+    #website management
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
 ]

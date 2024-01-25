@@ -1,50 +1,41 @@
-// Ouvre la fenetre modale
-function confirmLogoutPrompt() {
-    openConfirmModal();
-    return false; 
-}
+$(document).ready(function(){
 
-// Ici on affiche la boite de confirmation dans la fenetre
-function openConfirmModal() {
-    document.getElementById('logoutModal').style.display = 'flex';
+// Aller chercher le token CSRF
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
 }
-
-// Fermeture de la fenetre modal
-function closeModal() {
-    document.getElementById('logoutModal').style.display = 'none';
-}
-
-// Ici on redirige l'utilisateur si il confirme vouloir logout
-function confirmLogout() {
-    var logoutUrl = document.getElementById('logout').getAttribute('data-logout-url');
-    window.location.href = logoutUrl;
-}
-
 
 
 
 
 // Ici on confirme si l'admin veut vraiment apporter les modifications
-function confirmUpdateInfos() {
-    var confirmation = confirm("Êtes-vous sûr de vouloir effectuer les modifications?");   
+function AskUserConfirmation(action) {
+    var confirmation = confirm("Êtes-vous sûr de vouloir " + action + "?");   
     if (confirmation) {
-        alert("Les modifications ont été apportées");
-        window.location.href = "../infos/";
+
+        // Logout
+         if (action == "vous déconnecter"){
+            var logoutUrl = document.getElementById('logout').getAttribute('data-logout-url');
+            window.location.href = logoutUrl;
+            return true
+         }
+
+        return true;
+    } else {
+        alert("Annulées");
+        return false;
     }
-
-    return false;
-}
-
-// Ici on confirme si l'admin veut vraiment canceler les moficiations
-function confirmCancelUpdateInfos() {
-    var confirmation = confirm("Êtes-vous sûr de vouloir annuler les modifications?");
-
-    if (confirmation) {
-        alert("Les modifications ont été annulées");
-        window.location.href = "../infos/";
-    }
-
-    return false;
 }
 
 // Ici on valide la connexion
@@ -73,6 +64,26 @@ function validationConnexion() {
     }
 }
 
+
+// Invoices.html
+// Recherche de factures dans la page admin/invoices
+var invoiceSearchBox = document.getElementById('invoiceSearchBox');
+if (invoiceSearchBox) {
+    invoiceSearchBox.addEventListener('input', function () {
+        let searchQuery = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#invoiceTable tbody tr.invoice-row');
+
+        rows.forEach(function (row) {
+            let invoiceId = row.querySelector('th').textContent.toLowerCase();
+            let userName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+            let empName = row.querySelector('td:nth-child(13)').textContent.toLowerCase();
+            let match = invoiceId.includes(searchQuery) || userName.includes(searchQuery) || empName.includes(searchQuery);
+            row.style.display = match ? '' : 'none';
+        });
+    });
+}
+
+// products.php
 // Recherche de produits dans la page admin/products
 var productSearchBox = document.getElementById('productSearchBox');
 if (productSearchBox) {
@@ -101,25 +112,6 @@ if (giftcardSearchBox) {
     });
 }
 
-// Recherche de factures dans la page admin/invoices
-var invoiceSearchBox = document.getElementById('invoiceSearchBox');
-if (invoiceSearchBox) {
-    invoiceSearchBox.addEventListener('input', function () {
-        let searchQuery = this.value.toLowerCase();
-        let rows = document.querySelectorAll('#invoiceTable tbody tr.invoice-row');
-
-        rows.forEach(function (row) {
-            let invoiceId = row.querySelector('th').textContent.toLowerCase();
-            let userName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-            let empName = row.querySelector('td:nth-child(13)').textContent.toLowerCase();
-
-            let match = invoiceId.includes(searchQuery) || userName.includes(searchQuery) || empName.includes(searchQuery);
-
-            row.style.display = match ? '' : 'none';
-        });
-    });
-}
 
 
-
-    
+});
