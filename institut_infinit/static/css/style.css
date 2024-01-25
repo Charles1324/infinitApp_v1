@@ -278,16 +278,33 @@ li.nav-item{
   max-width: 260px;
 }
 
-.btn-home-contact{
-  background-image: linear-gradient(to right, var(--brown-dark), #E2BD14);
-  transition-property: background-image;
-  transition-duration: 2s;
-  transition-timing-function: linear;
+/* .btn-home-contact{
+  border: none!important;
+  background-color: var(--brown-dark)!important;
+  transition: all 10s ease-in-out;
 }
 
 .btn-home-contact:hover{
-  background-image: linear-gradient(to right, #E2BD14, var(--brown-dark));
+  background-color: #E2BD14!important;
+  color: var(--background-cart-product)!important;
+  transition: all 2s ease-in-out;
+} */
+
+button.btn-home-contact{
+  border: none!important;
+  background-color: var(--brown-dark)!important;
+  /* background: linear-gradient(to right, var(--brown-dark), #d4b111, var(--brown-dark)); */
+  background: linear-gradient(to right, #d4b111, rgba(72,46,18,0));
+  background-size: 100% 200%;
+  transition: all 2s ease-in-out;
 }
+
+button.btn-home-contact:hover{
+  /* background: linear-gradient(to right, var(--brown-dark), #d4b111, var(--brown-dark)); */
+  background: linear-gradient(to right, #d4b111, rgba(72,46,18,0));
+  background-size: 200% 300%;
+}
+
 
 .btn{
   color: var(--white-color)!important;
@@ -481,7 +498,8 @@ li a:hover{
   --product-out-of-stock-light: #FF5A6A;
   --product-in-stock: #1B672C;
   --product-in-stock-light: #00FF3A;
-  --background-cart-product: #232323;
+  --background-cart-product: #1f1f1f;
+  --background-dark: #0e0e0e;
   --light-gray: #CFCFCF;
   --gold-light: #FEED85;
   --gold-dark: #D1B462;

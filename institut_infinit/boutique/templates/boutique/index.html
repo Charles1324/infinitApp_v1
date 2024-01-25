@@ -12,34 +12,38 @@
                 <div class="mb-4">
                     <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere rem tempore labore unde mollitia perspiciatis minima, architecto magni ea hic sequi harum, quam nostrum iste suscipit dolorum molestiae molestias aliquid.</span>
                 </div>
-                <a class="btn btn-home-contact btn-xl text-uppercase" style="background-color: var(--brown-light); border: none;" role="button" href="#services">Contacter nous</a>
+                <a href="/contact"><button type="button" class="btn btn-home-contact btn-xl text-uppercase">Contacter nous</button></a>
+                
             </div>
         </div>
     </header>
+
     <section id="services">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2 class="text-uppercase section-heading">Services</h2>
-                    <h3 class="text-muted section-subheading">Lorem ipsum dolor sit amet consectetur</h3>
-                </div>
+
+            <div class="text-center mb-5">
+                <h5 class="mb-0" style="color: var(--brown-light);">NOS SERVICES QUE</h5>
+                <h2 style="font-size: 4rem; color: var(--brown-dark);">Nous Proposons</h2>
             </div>
-            <div class="row text-center">
-                <div class="col-md-4"><span class="fa-stack fa-4x"><i class="fa fa-circle fa-stack-2x text-primary"></i><i class="fa fa-shopping-cart fa-stack-1x fa-inverse"></i></span>
-                    <h4 class="section-heading">E-Commerce</h4>
-                    <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
+ 
+            <div class="row justify-content-center">
+
+                <!-- Boucle for pour afficher les principaux services offert -->
+
+                <div class="col-md-5 d-flex align-items-center mx-2 mb-3 border-services">
+                    <img class="icone-services me-4" src="{% static 'img/la-cire.png' %}" alt="">
+                    <div class="text-start">
+                        <h4 class="section-heading mb-0">E-Commerce</h4>
+                        <p class="text-muted mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
+                    </div>
                 </div>
-                <div class="col-md-4"><span class="fa-stack fa-4x"><i class="fa fa-circle fa-stack-2x text-primary"></i><i class="fa fa-laptop fa-stack-1x fa-inverse"></i></span>
-                    <h4 class="section-heading">Responsive Design</h4>
-                    <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
-                </div>
-                <div class="col-md-4"><span class="fa-stack fa-4x"><i class="fa fa-circle fa-stack-2x text-primary"></i><i class="fa fa-lock fa-stack-1x fa-inverse"></i></span>
-                    <h4 class="section-heading">Web Security</h4>
-                    <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
-                </div>
+
+                <!-- Fin boucle for -->
+
             </div>
         </div>
     </section>
+
     <section class="bg-light" id="portfolio">
         <div class="container">
             <div class="row">
