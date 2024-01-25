@@ -85,14 +85,27 @@ li.nav-item{
   padding: 0!important;
 }
 
+.h-85vh{
+  height: 85vh!important;
+}
+
+.about{
+  padding-top: 113px;
+}
+
+.about-text{
+  max-width: 691px;
+  text-shadow: 2px 2px 4px #000000;
+}
+
 .btn-prob{
   background-color: var(--gold-light)!important;
 }
 
-.btn-prob:hover{
-  background-color: var(--brown-light)!important;
-  color: var(--white-color)!important;
-}
+  .btn-prob:hover{
+    background-color: var(--brown-light)!important;
+    color: var(--white-color)!important;
+  }
 
 .icone-services{
   width: auto;
@@ -118,6 +131,64 @@ li.nav-item{
   color: var(--gold-light);
 }
 
+.employe-card{
+  background-color: var(--background-cart-product);
+  border-radius: 5px;
+  padding: 19px;
+  margin-left: 15px;
+  margin-bottom: 15px;
+  max-width: 350px!important;
+  min-width: 350px;
+  min-height: 399px;
+  color: var(--white-color);
+  position: relative;
+}
+
+.employe-img{
+  width: 312px;
+  height: 290px;
+  border-radius: 5px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-bottom: 19px;
+}
+
+.employe-info{
+  opacity: 0;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s ease-in-out;
+}
+
+.employe{
+  transition: opacity 0.5s ease-in-out;
+}
+
+  .employe-card:hover .employe{
+    opacity: 0;
+  }
+
+  .employe-card:hover .employe-info{
+    opacity: 1;
+    
+  }
+
+.achivement-img{
+  width: 312px;
+  height: 290px;
+  border-radius: 5px;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.achivement-cart{
+  width: 312px!important;
+  padding: 0!important;
+}
+
 .solution-card{
   background-color: var(--background-cart-product);
   border-radius: 5px;
@@ -127,6 +198,15 @@ li.nav-item{
   margin-bottom: 30px;
   max-width: 450px!important;
   min-height: 498px;
+  color: var(--gold-light);
+}
+
+.FAQ-card{
+  background-color: var(--background-cart-product);
+  border-radius: 5px;
+  padding: 28px!important;
+  margin-bottom: 30px;
+  max-width: 75%;
   color: var(--gold-light);
 }
 
@@ -163,6 +243,10 @@ li.nav-item{
   color: var(--white-color);
 }
 
+.text-gray-light{
+  color: var(--light-gray);
+}
+
 .product-tag-OutOfStock {
   font-size: 14px;
   border: 1px solid var(--product-out-of-stock-light);
@@ -192,6 +276,21 @@ li.nav-item{
   padding: 12px;
   border-radius: 5px;
   max-width: 260px;
+}
+
+.btn-home-contact{
+  background-image: linear-gradient(to right, var(--brown-dark), #E2BD14);
+  transition-property: background-image;
+  transition-duration: 2s;
+  transition-timing-function: linear;
+}
+
+.btn-home-contact:hover{
+  background-image: linear-gradient(to right, #E2BD14, var(--brown-dark));
+}
+
+.btn{
+  color: var(--white-color)!important;
 }
 
 /* Template pour filtre */

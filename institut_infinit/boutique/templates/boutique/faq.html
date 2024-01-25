@@ -1,1 +1,35 @@
 {% extends "boutique/base.html" %}
+
+{% block title %}FAQ{% endblock %}
+
+{% block content %}
+
+<section class="space-top space-extra-bottom">
+    <div class="container-fluid mt-5">
+
+        <div class="text-center mb-5">
+            <h2 style="font-size: 3rem; color: var(--brown-dark);">FAQ</h2>
+        </div>
+
+        <div class="row d-flex justify-content-center">
+
+            <!-- Boucle for pour FAQ -->
+
+            <!-- Box FAQ 1 -->
+            <div class="col-md-4 FAQ-card w-75">
+                <div class="text-start">
+
+                    <h4 class="section-heading mb-3">Question #1</h4>
+
+                    <p class="mb-0 text-gray-light">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore illo recusandae consequuntur cum! Exercitationem ex perspiciatis dolorum laboriosam, qui reprehenderit fuga nesciunt delectus blanditiis suscipit? Impedit incidunt mollitia harum ratione?</p>
+
+                </div>
+            </div>
+
+            <!-- Fin boucle for -->
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

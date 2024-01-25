@@ -7,6 +7,9 @@ def index(request):
 def produits(request):
     return render(request, "boutique/produits.html")
 
+def produitInfo(request, productId):
+    return render(request, "boutique/produit-info.html")
+
 def services(request):
     return render(request, "boutique/services.html")
 
