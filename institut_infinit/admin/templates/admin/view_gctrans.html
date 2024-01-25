@@ -1,0 +1,77 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Voir la carte-cadeau #{{ giftcard.giftcard_id }}{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Transacations de la carte-cadeau #{{ giftcard.giftcard_id }}</h1>
+<div class="d-flex adminpage-content row">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <span>Informations de la carte cadeau</span>
+                </div>
+                <div class="card-body giftcard-transinfostyle">
+                    <dl class="d-flex row">
+                        <dt class="col-sm-4">Code de la carte cadeau</dt>
+                        <dt class="col-sm-4">Balance de la carte cadeau</dt>
+                        <dt class="col-sm-4">Date de création</dt>
+                    <div class="d-flex">
+                        <dd class="col-sm-4">{{ giftcard.gift_code }}</dd>
+                        {% if total_gift_balance <= 0 %}  
+                            <dd class="col-sm-4 text-danger ms-2">{{ total_gift_balance|floatformat:2 }}$</dd>
+                         {% else %}
+                            <dd class="col-sm-4 text-success ms-2">{{ total_gift_balance|floatformat:2 }}$</dd>
+                        {% endif %}
+                        <dd class="col-sm-4 ms-2">{{ giftcard.gift_creationdate|date:"d/m/Y H:i" }}</dd>
+                    </div>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="col-md-12 mt-3">
+                <div class="card">
+                    <div class="card-header">
+                        Transactions éffectués ({{ giftcardtransactions.count }})
+                    </div>
+
+                    
+                    <div class="card-body">
+                        <div class="giftcardtrans-table">
+                        <table class="table table-striped">
+                            <thead class="thead-static">
+                            <span>{% if giftcardtransactions.count != 0 %}</span>
+                                <tr>
+                                    <th scope="col" style="width: 1%;"># Facture</th>
+                                    <th scope="col" style="width: 8%;">Date de la transaction</th>
+                                    <th scope="col" style="width: 4%;">Endroit</th>
+                                    <th scope="col" style="width: 6%;">Client</th>
+                                    <th scope="col" style="width: 4%;">Action</th>
+                                    <th scope="col" style="width: 4%;">Total de la facture</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for giftcardtransaction in giftcardtransactions %}
+                                    <tr>
+                                        <th scope="row">{{ giftcardtransaction.fk_invoice.invoice_id }}</th>
+                                        <td>{{ giftcardtransaction.fk_invoice.invoice_date|date:"d/m/Y H:i" }}</td>
+                                        <td>{{ giftcardtransaction.fk_invoice.invoice_location }}</td>
+                                        <td>{{ giftcardtransaction.fk_invoice.fk_user.first_name }} {{ giftcardtransaction.fk_invoice.fk_user.last_name }}</td>
+                                        <td>{{ giftcardtransaction.giftt_event|floatformat:2 }}$</td>
+                                        <td>{{ giftcardtransaction.fk_invoice.invoice_total|floatformat:2 }}$</td>
+                                    </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

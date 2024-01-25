@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import HttpResponse
+from django.db.models import Sum
 from .models import *
 from .forms import InfosForm
 
@@ -94,8 +95,33 @@ def view_invoice(request, invoice_id):
     ) 
 
 
+# SECTION CARTE CADEAU
+@staff_member_required
+def giftcards(request):
+    giftcards = Giftcards.objects.all()
+    return render(request, "admin/giftcards.html", {'giftcards': giftcards})
 
+@staff_member_required
+def view_giftcard(request, giftcard_id):
+    giftcard = get_object_or_404(Giftcards, giftcard_id=giftcard_id)
+    giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard_id)
 
+    giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
+    total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
+
+    invoice_ids = giftcardtransactions.values_list('fk_invoice', flat=True)
+    invoices = Invoices.objects.filter(invoice_id__in=invoice_ids)
+
+    user_ids = invoices.values_list('fk_user', flat=True)
+    users = AuthUser.objects.filter(id__in=user_ids)
+
+    return render(request, "admin/view_gctrans.html", {
+        'giftcard': giftcard,
+        'giftcardtransactions': giftcardtransactions,
+        'invoices': invoices,
+        'users': users,
+        'total_gift_balance': total_gift_balance,
+    })
 
 
 # SECTION PRODUITS
@@ -104,8 +130,7 @@ def products(request):
     products = Products.objects.all()
     productscategories = ProductsCategories.objects.all()
     services = Services.objects.all()
-    giftcards = Giftcards.objects.all()
-    return render(request, "admin/products.html", {'products': products, 'categories' : productscategories, 'services' : services, 'giftcards' : giftcards})
+    return render(request, "admin/products.html", {'products': products, 'categories' : productscategories, 'services' : services})
 
 @staff_member_required
 def toggle_product_visibility(request, product_id):

@@ -1,24 +1,3 @@
-$(document).ready(function(){
-
-// Aller chercher le token CSRF
-function getCookie(name) {
-    var cookieValue = null;
-    if (document.cookie && document.cookie !== '') {
-        var cookies = document.cookie.split(';');
-        for (var i = 0; i < cookies.length; i++) {
-            var cookie = cookies[i].trim();
-            if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                break;
-            }
-        }
-    }
-    return cookieValue;
-}
-
-
-
-
 // Ici on confirme si l'admin veut vraiment apporter les modifications
 function AskUserConfirmation(action) {
     var confirmation = confirm("Êtes-vous sûr de vouloir " + action + "?");   
@@ -89,7 +68,7 @@ var productSearchBox = document.getElementById('productSearchBox');
 if (productSearchBox) {
     productSearchBox.addEventListener('input', function () {
         let searchQuery = this.value.toLowerCase();
-        let rows = document.querySelectorAll('#productTable tbody tr.product-row');
+        let rows = document.querySelectorAll('#product-list tbody tr.product-row');
 
         rows.forEach(function (row) {
             let productName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
@@ -103,7 +82,7 @@ var giftcardSearchBox = document.getElementById('giftcardSearchBox');
 if (giftcardSearchBox) {
     giftcardSearchBox.addEventListener('input', function () {
         let searchQuery = this.value.toLowerCase();
-        let rows = document.querySelectorAll('#giftcardTable tbody tr.giftcard-row');
+        let rows = document.querySelectorAll('#giftcard-list tbody tr.align-middle');
 
         rows.forEach(function (row) {
             let giftcardCode = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
@@ -114,4 +93,13 @@ if (giftcardSearchBox) {
 
 
 
-});
+
+
+
+
+
+
+
+
+
+

@@ -168,7 +168,7 @@ class GiftcardsTransactions(models.Model):
     giftt_id = models.AutoField(primary_key=True)
     fk_giftcard = models.ForeignKey(Giftcards, models.DO_NOTHING, db_column='fk_giftcard')
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice')
-    giftt_event = models.IntegerField()
+    giftt_event = models.FloatField()
 
     class Meta:
         managed = False

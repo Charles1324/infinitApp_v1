@@ -29,9 +29,9 @@
                         <th scope="col" style="width: 1%;">Actions</th>
                     </tr>
                 </thead>
-                <tbody id="product-table-data">
+                <tbody>
                     {% for product in products %}
-                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %}  align-middle">
+                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %} product-row align-middle">
                             <th scope="row">{{ product.prod_id }}</th>
                             <td>{{ product.prod_name }}</td>
                             <td>{{ product.fk_category.cat_name }}</td>
@@ -59,7 +59,7 @@
         <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un produit</button></a>
     </div>
 
-    <div class="d-flex mt-4">
+    <div class="d-flex mt-4 mb-4">
 
         <!-- Categories -->
         <div id="categorie-list">
@@ -135,44 +135,6 @@
             </div>
             <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un service</button></a>
         </div> 
-    </div>
-
-    <!-- Liste des cartes cadeaux -->
-    <div id="giftcard-list" class="mb-xl-5 mt-4">
-        <h3>Liste des cartes cadeaux ({{ giftcards.count }})</h3>
-        <div class="mb-3 col-md-3 form-group">
-            <input type="text" class="form-control" id="giftcardSearchBox" placeholder="Rechercher une carte cadeau">
-        </div>
-        <div class="giftcard-table">
-            <table class="table table-striped">
-                <thead class="thead-static">
-                    <tr>
-                        <th scope="col" style="width: 12%;">ID</th>
-                        <th scope="col" style="width: 15%;">Numero</th>
-                        <th scope="col" style="width: 15%;">Balance</th>
-                        <th scope="col" style="width: auto;">Date de creation</th>
-                        <th scope="col" style="width: 10%;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for giftcard in giftcards %}
-                        <tr class="{% if giftcard.gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
-                            <th scope="row">{{ giftcard.giftcard_id }}</th>
-                            <td>{{ giftcard.gift_code }}</td>
-                            <td>{{ giftcard.gift_balance|floatformat:2 }}$</td>
-                            <td>{{ giftcard.gift_creationdate }}</td>
-                            <td class="align-items-center">
-                                <form class="d-flex" method="POST" action="">
-                                    {% csrf_token %}
-                                    <button type="submit" class="btn" title='Voir details' data-toggle='tooltip'><i class="bi bi-binoculars"></i></button>
-                                    <button type="submit" class="btn" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></button>
-                                </form> 
-                            </td>  
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
     </div>
 
 </div>
