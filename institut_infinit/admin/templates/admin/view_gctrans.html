@@ -4,74 +4,75 @@
 {% block title %}Voir la carte-cadeau #{{ giftcard.giftcard_id }}{% endblock %}
 
 {% block content %}
-<h1 class="ms-5">Transacations de la carte-cadeau #{{ giftcard.giftcard_id }}</h1>
-<div class="d-flex adminpage-content row">
-
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header">
-                    <span>Informations de la carte cadeau</span>
-                </div>
-                <div class="card-body giftcard-transinfostyle">
-                    <dl class="d-flex row">
-                        <dt class="col-sm-4">Code de la carte cadeau</dt>
-                        <dt class="col-sm-4">Balance de la carte cadeau</dt>
-                        <dt class="col-sm-4">Date de création</dt>
-                    <div class="d-flex">
-                        <dd class="col-sm-4">{{ giftcard.gift_code }}</dd>
-                        {% if total_gift_balance <= 0 %}  
-                            <dd class="col-sm-4 text-danger ms-2">{{ total_gift_balance|floatformat:2 }}$</dd>
-                         {% else %}
-                            <dd class="col-sm-4 text-success ms-2">{{ total_gift_balance|floatformat:2 }}$</dd>
-                        {% endif %}
-                        <dd class="col-sm-4 ms-2">{{ giftcard.gift_creationdate|date:"d/m/Y H:i" }}</dd>
+<h1 class="ms-5">Détails de la carte cadeau</h1>
+<div class="col-md-12 ms-5 ">
+    <!-- Information a propos de la carte -->
+    <div class="card col-md-4 mt-3">
+        <div class="card-header ">
+            <span>Informations de la carte cadeau</span>
+        </div>
+        <div class="card-body">
+            <dl>
+                <div class="d-flex col-md-12">
+                    <div class="">
+                        <dd class="col-md-12">Code de la carte cadeau</dd>
+                        <dd class="col-md-12">{{ giftcard.gift_code }}</dd>
                     </div>
-                    </dl>
-                </div>
-            </div>
-
-            <div class="col-md-12 mt-3">
-                <div class="card">
-                    <div class="card-header">
-                        Transactions éffectués ({{ giftcardtransactions.count }})
+                    <div class="ms-5">
+                        <dd class="col-md-12">Date de création</dd>
+                        <dd class="col-md-12">{{ giftcard.gift_creationdate|date:"d/m/Y H:i" }}</dd>
                     </div>
+                </div>
+                <dd class="col-md-12 mt-3">Balance de la carte cadeau</dd>
+                {% if total_gift_balance <= 0 %}  
+                    <dd class="col-md-12 text-danger">{{ total_gift_balance|floatformat:2 }}$</dd>
+                {% else %}
+                    <dd class="col-md-12 text-success">{{ total_gift_balance|floatformat:2 }}$</dd>
+                {% endif %}
+                <div class="d-flex">         
+                </div>
+            </dl>
+        </div>
+    </div>
 
-                    
-                    <div class="card-body">
-                        <div class="giftcardtrans-table">
-                        <table class="table table-striped">
-                            <thead class="thead-static">
-                            <span>{% if giftcardtransactions.count != 0 %}</span>
+<!-- Transactions de la carte -->
+<div class="mt-3 col-md-8">
+    <div class="card">
+        <div class="card-header">
+            Transactions effectuées ({{ giftcardtransactions.count }})
+        </div>
+        <div class="card-body">
+            <div class="giftcardtrans-table">
+                {% if giftcardtransactions.count != 0 %}
+                    <table class="table table-striped">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th># Facture</th>
+                                <th>Date de la transaction</th>
+                                <th>Endroit</th>
+                                <th>Client</th>
+                                <th>Action</th>
+                                <th>Total de la facture</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for giftcardtransaction in giftcardtransactions %}
                                 <tr>
-                                    <th scope="col" style="width: 1%;"># Facture</th>
-                                    <th scope="col" style="width: 8%;">Date de la transaction</th>
-                                    <th scope="col" style="width: 4%;">Endroit</th>
-                                    <th scope="col" style="width: 6%;">Client</th>
-                                    <th scope="col" style="width: 4%;">Action</th>
-                                    <th scope="col" style="width: 4%;">Total de la facture</th>
+                                    <td>{{ giftcardtransaction.fk_invoice.invoice_id }}</td>
+                                    <td>{{ giftcardtransaction.fk_invoice.invoice_date|date:"d/m/Y H:i" }}</td>
+                                    <td>{{ giftcardtransaction.fk_invoice.invoice_location }}</td>
+                                    <td>{{ giftcardtransaction.fk_invoice.fk_user.first_name }} {{ giftcardtransaction.fk_invoice.fk_user.last_name }}</td>
+                                    <td>{{ giftcardtransaction.giftt_event|floatformat:2 }}$</td>
+                                    <td>{{ giftcardtransaction.fk_invoice.invoice_total|floatformat:2 }}$</td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                {% for giftcardtransaction in giftcardtransactions %}
-                                    <tr>
-                                        <th scope="row">{{ giftcardtransaction.fk_invoice.invoice_id }}</th>
-                                        <td>{{ giftcardtransaction.fk_invoice.invoice_date|date:"d/m/Y H:i" }}</td>
-                                        <td>{{ giftcardtransaction.fk_invoice.invoice_location }}</td>
-                                        <td>{{ giftcardtransaction.fk_invoice.fk_user.first_name }} {{ giftcardtransaction.fk_invoice.fk_user.last_name }}</td>
-                                        <td>{{ giftcardtransaction.giftt_event|floatformat:2 }}$</td>
-                                        <td>{{ giftcardtransaction.fk_invoice.invoice_total|floatformat:2 }}$</td>
-                                    </tr>
-                                {% endfor %}
-                                {% endif %}
-                            </tbody>
-                        </table>
-                        </div>
-                    </div>
-                </div>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
             </div>
         </div>
     </div>
 </div>
 
+</div>
 {% endblock %}

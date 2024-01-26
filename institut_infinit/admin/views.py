@@ -1,7 +1,10 @@
+import json
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
+from django.core.serializers import serialize
+from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
 from .forms import InfosForm
@@ -63,7 +66,12 @@ def sitemanagement(request):
 
 
 
-
+# SECTION FOURNISSEURS
+@staff_member_required
+def suppliers(request):
+    suppliers = Suppliers.objects.all()
+    
+    return render(request, "admin/suppliers.html", {'suppliers': suppliers})
 
 
 
@@ -95,6 +103,8 @@ def view_invoice(request, invoice_id):
     ) 
 
 
+
+
 # SECTION CARTE CADEAU
 @staff_member_required
 def giftcards(request):
@@ -124,6 +134,8 @@ def view_giftcard(request, giftcard_id):
     })
 
 
+
+
 # SECTION PRODUITS
 @staff_member_required
 def products(request):
@@ -145,3 +157,18 @@ def toggle_service_visibility(request, service_id):
     service.serv_visible = 1 if service.serv_visible == 0 else 0
     service.save()
     return HttpResponse(status=204) #retourne rien!!! <3
+
+# Ici on produit le json ( FONCTIONNEL )
+def get_products_json(request):
+    try:
+        products_queryset = Products.objects.all()
+        products_data = json.loads(serialize('json', products_queryset, cls=DjangoJSONEncoder))
+
+        for product in products_data:
+            for key, value in product['fields'].items():
+                if isinstance(value, set):
+                    product['fields'][key] = list(value)
+
+        return JsonResponse({'products': products_data})
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)

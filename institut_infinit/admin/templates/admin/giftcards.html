@@ -4,7 +4,7 @@
 {% block title %}Gestion des produits{% endblock %}
 
 {% block content %}
-<h1 class="ms-5">Les carte cadeaux</h1>
+<h1 class="ms-5">Les cartes cadeaux</h1>
 <div class="d-flex adminpage-content row">
 
     <!-- Liste des cartes cadeaux -->
@@ -18,10 +18,10 @@
             <table class="table table-striped">
                 <thead class="thead-static">
                     <tr>
-                        <th scope="col" style="width: 12%;">ID</th>
-                        <th scope="col" style="width: 15%;">Numero</th>
-                        <th scope="col" style="width: 15%;">Balance</th>
-                        <th scope="col" style="width: auto;">Date de creation</th>
+                        <th scope="col" style="width: 10%;">ID</th>
+                        <th scope="col" style="width: 20%;">Numero</th>
+                        <th scope="col" style="width: 20%;">Balance</th>
+                        <th scope="col" style="width: 20%;">Date de creation</th>
                         <th scope="col" style="width: 10%;">Actions</th>
                     </tr>
                 </thead>
@@ -31,10 +31,9 @@
                             <th scope="row">{{ giftcard.giftcard_id }}</th>
                             <td>{{ giftcard.gift_code }}</td>
                             <td>{{ giftcard.gift_balance|floatformat:2 }}$</td>
-                            <td>{{ giftcard.gift_creationdate }}</td>
+                            <td>{{ giftcard.gift_creationdate|date:"d/m/Y" }}</td>
                             <td >
-                                <a href="{% url 'view_giftcard' giftcard_id=giftcard.giftcard_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                <a href="" title='Imprimer' data-toggle='toggletip'><i class="bi bi-pencil text-blue  ms-3"></i></a>
+                                <a href="{% url 'view_giftcard' giftcard_id=giftcard.giftcard_id %}" title='Voir les details' data-toggle='toggletip'><i class="bi bi-binoculars text-black ms-3"></i></a>
                             </td>  
                         </tr>
                     {% endfor %}

@@ -62,7 +62,7 @@ if (invoiceSearchBox) {
     });
 }
 
-// products.php
+// Products.html
 // Recherche de produits dans la page admin/products
 var productSearchBox = document.getElementById('productSearchBox');
 if (productSearchBox) {
@@ -77,7 +77,8 @@ if (productSearchBox) {
     });
 }
 
-// Recherche de giftcards dans la page admin/products
+// Giftcards.html
+// Recherche de giftcards dans la page admin/giftcards
 var giftcardSearchBox = document.getElementById('giftcardSearchBox');
 if (giftcardSearchBox) {
     giftcardSearchBox.addEventListener('input', function () {
@@ -93,13 +94,20 @@ if (giftcardSearchBox) {
 
 
 
+// Toast
+function ShowToast(customHeader, customBody, headerClass, productId, productName) {
+    const header = customHeader;
+    const body = customBody;
 
+    const toastLive = document.getElementById('liveToast');
+    const toastHeader = toastLive.querySelector('.toast-header strong');
+    const toastHeaderContainer = toastLive.querySelector('.toast-header');
+    const toastBody = toastLive.querySelector('.toast-body');
 
+    toastHeader.textContent = header;
+    toastHeaderContainer.className = 'toast-header ' + headerClass; 
+    toastBody.textContent = body;
 
-
-
-
-
-
-
-
+    const toastBootstrap = new bootstrap.Toast(toastLive);
+    toastBootstrap.show();
+}

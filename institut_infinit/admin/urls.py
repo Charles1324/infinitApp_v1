@@ -11,6 +11,7 @@ urlpatterns = [
     path('products/', products, name='admin-products'),
     path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
     path('products/toggle_serv_visibility/<int:service_id>/', toggle_service_visibility, name='toggle_service_visibility'),
+    path('products/get_products_json/', get_products_json, name='get_products_json'),
     # carte cadeau
     path('giftcards/', giftcards, name='admin-giftcards'),
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
@@ -19,4 +20,6 @@ urlpatterns = [
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),
     # website management
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
+    # fournisseurs
+    path('suppliers/', suppliers, name='admin-suppliers'),
 ]

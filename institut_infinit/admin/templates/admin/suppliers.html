@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Gestion des produits{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Les produits</h1>
+<div class="d-flex adminpage-content row">
+
+
+    <!-- Liste des produits -->
+    <div id="supplier-list" class="mt-3">
+        <h3>Liste des Fournisseurs ({{ products.count }})</h3>
+
+        <div class="tables-productsize">
+            <table class="table table-striped">
+                <thead class="thead-static">
+                    <tr>
+                        <th scope="col" style="width: 1%;">ID</th>
+                        <th scope="col" style="width: 8%;">Nom</th>
+                        <th scope="col" style="width: 4%;">Contact</th>
+                        <th scope="col" style="width: 5%;">Siteweb</th>
+                        <th scope="col" style="width: 2%;">Telephone</th>
+                        <th scope="col" style="width: 3%;">Courriel</th>
+                        <th scope="col" style="width: 1%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for supplier in suppliers %}
+                        <tr class="align-middle">
+                            <th scope="row">{{ supplier.sup_id }}</th>
+                            <td title='{{ supplier.sup_companyname }}' data-toggle='toggletip' class="table-overflow-field">{{ supplier.sup_companyname }}</td>
+                            <td>{{ supplier.sup_contactname }}</td>
+                            <td>{{ supplier.sup_website }}</td>
+                            <td title='{{ supplier.sup_phone }}' data-toggle='toggletip' class="table-overflow-field">{{ supplier.sup_phone }}</td>
+                            <td>{{ supplier.sup_email }}$</td>
+                            <td>                         
+                                <a href="#" class="ms-3" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>                
+                            </td> 
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+        </div>
+    <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un produit</button></a>
+    </div>
+</div>
+{% endblock %}

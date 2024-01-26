@@ -88,8 +88,8 @@ body {
 
 #product-list{
   width: 100%;
-  height: 34%;
-  max-height: 34%;
+  height: 61%;
+  max-height: 61%;
 }
 
 #categorie-list{
@@ -111,7 +111,7 @@ body {
 }
 
 #giftcard-list{
-  width: 100%;
+  width: 80%;
   height: 43%;
   max-height: 43%;
 }
@@ -120,7 +120,6 @@ body {
   background-color: #0dcaf0;
 }
 
-
 /* CLASS */
 
 .tables-size{
@@ -128,6 +127,14 @@ body {
   max-height: 20rem;
   overflow: auto;
   position: relative;
+}
+
+.tables-productsize{
+  height: 38rem;
+  max-height: 38rem;
+  overflow: auto;
+  position: relative;
+  font-size: 15px;
 }
 
 .thead-static {
@@ -207,6 +214,12 @@ body {
   max-height: 1rem;
 }
 
-.giftcard-transinfostyle{
-  font-size: 20px;
+.toast {
+  background-color: #1a1a1a; 
+  color: #fff; 
+}
+
+.toast-header {
+  background-color: #0dcaf0; 
+  color: black; 
 }
