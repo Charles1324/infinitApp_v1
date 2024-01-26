@@ -7,7 +7,7 @@
 <h1 class="ms-5">Détails de la facture #{{ invoice.invoice_id }}</h1>
 <div class="d-flex adminpage-content row">
 
-    <div class="row">
+    <div class="row  text-black">
         <div class="col-md-6">
             <div class="card">
                 <div class="card-header">
@@ -15,16 +15,16 @@
                 </div>
                 <div class="card-body">
                     <dl class="row">
-                        <dt class="col-sm-3">Nom du client</dt>
+                        <dd class="col-sm-3">Nom du client</dd>
                         <dd class="col-sm-8">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</dd>
 
-                        <dt class="col-sm-3">Date de la facture</dt>
+                        <dd class="col-sm-3">Date de la facture</dd>
                         <dd class="col-sm-8">{{ invoice.invoice_date }}</dd>
 
-                        <dt class="col-sm-3">Adresse de livraison</dt>
+                        <dd class="col-sm-3">Adresse de livraison</dd>
                         <dd class="col-sm-8">{{ invoice.invoice_delivery_address }}</dd>
 
-                        <dt class="col-sm-3">Vendu par</dt>
+                        <dd class="col-sm-3">Vendu par</dd>
                         <dd class="col-sm-8">{{ invoice.fk_emp.first_name }} {{ invoice.fk_emp.last_name }}</dd>
                     </dl>
                 </div>
@@ -36,16 +36,16 @@
                     </div>
                     <div class="card-body">
                         <dl class="row">
-                            <dt class="col-sm-3">Total </dt>
-                            <dd class="col-sm-8">{{ invoice.invoice_total|floatformat:2  }}</dd>
+                            <dd class="col-sm-3">Total </dd>
+                            <dd class="col-sm-8">{{ invoice.invoice_total|floatformat:2 }}$</dd>
     
-                            <dt class="col-sm-3">TPS</dt>
-                            <dd class="col-sm-8">{{ invoice.invoice_tps|floatformat:2 }}</dd>
+                            <dd class="col-sm-3">TPS</dd>
+                            <dd class="col-sm-8">{{ invoice.invoice_tps|floatformat:2 }}$</dd>
     
-                            <dt class="col-sm-3">TVQ</dt>
-                            <dd class="col-sm-8">{{ invoice.invoice_tvq|floatformat:2 }}</dd>
+                            <dd class="col-sm-3">TVQ</dd>
+                            <dd class="col-sm-8">{{ invoice.invoice_tvq|floatformat:2 }}$</dd>
 
-                            <dt class="col-sm-3">Mode</dt>
+                            <dd class="col-sm-3">Mode</dd>
                             <dd class="col-sm-8">{{ invoice.fk_paymentmethod.paymet_name }}</dd>
                         </dl>
                     </div>
@@ -59,17 +59,17 @@
                     </div>
                     <div class="card-body">
                         <dl class="row">
-                            <dt class="col-sm-3">Achat effectué</dt>
+                            <dd class="col-sm-3">Achat effectué</dd>
                             <dd class="col-sm-8">{{ invoice.invoice_location }}</dd>
 
-                            <dt class="col-sm-3">État</dt>
+                            <dd class="col-sm-3">État</dd>
                             <dd class="col-sm-8">{{ invoice.invoice_status }}</dd>
 
                             {% if invoice.invoice_discount is not null %}
-                                <dt class="col-sm-3">Promotion</dt>
+                                <dd class="col-sm-3">Promotion</dd>
                                 <dd class="col-sm-8">{{ invoice.fk_promo.promo_code }} - {{ invoice.fk_promo.promo_name }}</dd>
                                 
-                                <dt class="col-sm-3">Escompte</dt>
+                                <dd class="col-sm-3">Escompte</dd>
                                 <dd class="col-sm-8">{{ invoice.invoice_discount }}%</dd>
                             {% endif %}
       

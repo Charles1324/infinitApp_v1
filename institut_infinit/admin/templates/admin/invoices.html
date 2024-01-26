@@ -16,8 +16,8 @@
             </div>
 
         <div class="invoices-table">
-            <table class="table table-striped" id="invoiceTable">
-                <thead class="thead-static">
+            <table class="table table-striped table-sm" id="invoiceTable">
+                <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 2%;">#</th>
                         <th scope="col" style="width: 8%;">Nom du client</th>
@@ -37,9 +37,9 @@
                 </thead>
                 <tbody>
                     {% for invoice in invoices %}
-                        <tr class="{% if invoice.invoice_status == 'Completer' %}table-success
+                        <tr class="{% if invoice.invoice_status == 'Completé' %}table-success
                                     {% elif invoice.invoice_status == 'En attente de ramassage'%} table-warning
-                                    {% elif invoice.invoice_status == 'Canceler' %} table-danger
+                                    {% elif invoice.invoice_status == 'Annulé' %} table-danger
                                     {% elif invoice.invoice_status == 'Suspendu' %} table-info
                                     {% endif %} 
                                     align-middle">

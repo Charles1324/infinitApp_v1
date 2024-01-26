@@ -2,12 +2,13 @@
 body {
   font-family: 'Asap', sans-serif;
   background-color: #121212;
-  color: #fff;
   display: flex;
   flex-direction: column;
   height: 100vh;
   margin: 0;
+  color: white;
 }
+
 
 /* IDS */
 #dashboard {
@@ -83,13 +84,18 @@ body {
 #logout {
   margin-left: 20px;
   margin-right: 20px;
-  color: #fff; 
 }
 
 #product-list{
   width: 100%;
   height: 61%;
   max-height: 61%;
+}
+
+#supplier-list{
+  width: 100%;
+  height: 81%;
+  max-height: 81%;
 }
 
 #categorie-list{
@@ -121,12 +127,22 @@ body {
 }
 
 /* CLASS */
+.page-title{
+  color: white !important;
+}
 
 .tables-size{
   height: 20rem;
   max-height: 20rem;
   overflow: auto;
   position: relative;
+}
+.tables-supsizesup{
+  height: 38rem;
+  max-height: 38rem;
+  overflow: auto;
+  position: relative;
+  font-size: 15px;
 }
 
 .tables-productsize{
@@ -151,6 +167,11 @@ body {
   overflow: auto;
 }
 
+.user-table{
+  height: 66vh;
+  max-height: 66vh;
+  overflow: auto;
+}
 
 .giftcard-table{
   height: 66vh;
@@ -180,10 +201,13 @@ body {
   .card-link{
     position: absolute;
     bottom: 10px;
-    color: black !important;
   }
   .card-link-view{
     margin-left: 72%;
+    color: black !important;
+  }
+  .card-link-modify{
+    color: blue !important;
   }
 .management-size{
   max-width: 30rem;

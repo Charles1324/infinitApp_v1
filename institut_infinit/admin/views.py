@@ -102,7 +102,11 @@ def view_invoice(request, invoice_id):
         }
     ) 
 
-
+# SECTION ACCOUNTS
+@staff_member_required
+def accounts(request):
+    users = AuthUser.objects.all()
+    return render(request, "admin/accounts.html", {'users': users})
 
 
 # SECTION CARTE CADEAU

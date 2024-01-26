@@ -5,7 +5,7 @@ urlpatterns = [
     # login/logout
     path('', custom_login, name='admin-login'),
     path('logout/', custom_logout, name='admin-logout'),
-    # Infos de la compagnie
+    # infos de la compagnie
     path('infos/', edit_infos, name='admin-infos'),
     # products
     path('products/', products, name='admin-products'),
@@ -15,6 +15,8 @@ urlpatterns = [
     # carte cadeau
     path('giftcards/', giftcards, name='admin-giftcards'),
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
+    # accounts
+    path('accounts/', accounts, name='admin-accounts'),
     # invoices
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),

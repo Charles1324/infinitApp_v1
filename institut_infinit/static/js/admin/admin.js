@@ -92,6 +92,21 @@ if (giftcardSearchBox) {
     });
 }
 
+// accounts.html
+// Recherche d'utilisateurs dans la page admin/accounts
+var giftcardSearchBox = document.getElementById('giftcardSearchBox');
+if (giftcardSearchBox) {
+    giftcardSearchBox.addEventListener('input', function () {
+        let searchQuery = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#giftcard-list tbody tr.align-middle');
+
+        rows.forEach(function (row) {
+            let giftcardCode = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+            row.style.display = giftcardCode.includes(searchQuery) ? '' : 'none';
+        });
+    });
+}
+
 
 
 // Toast

@@ -53,6 +53,7 @@ class AuthUser(models.Model):
     rappelrdv = models.IntegerField()
     lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
+    deleted_user = models.IntegerField()
 
     class Meta:
         managed = False
