@@ -4,15 +4,14 @@ function AskUserConfirmation(action) {
     if (confirmation) {
 
         // Logout
-         if (action == "vous déconnecter"){
+         if (action == "vous déconnecter?"){
             var logoutUrl = document.getElementById('logout').getAttribute('data-logout-url');
             window.location.href = logoutUrl;
             return true
          }
-
         return true;
     } else {
-        alert("Annulées");
+        
         return false;
     }
 }

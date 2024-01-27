@@ -20,7 +20,7 @@ urlpatterns = [
     # employes
     path('employees/', employees, name='admin-employee'),
     path('employees/<int:id>/view/', view_employee, name='view_employee'),
-    path('employees/<int:id>/edit/', edit_employee, name='edit_employee'),
+    path('employee/<int:id>/edit/', edit_employee, name='edit_employee'),
     # invoices
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),

@@ -7,7 +7,7 @@ from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, UserForm
+from .forms import InfosForm, EmployeeForm
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -38,17 +38,17 @@ def custom_logout(request):
 #SECTION MANAGEMENT INFOS
 @staff_member_required
 def edit_infos(request):
-    infos_instance = get_object_or_404(Infos, info_id=1)
+    infos = get_object_or_404(Infos, info_id=1)
 
     if request.method == 'POST':
-        form = InfosForm(request.POST, instance=infos_instance)
+        form = InfosForm(request.POST, instance=infos)
         if form.is_valid() :
             form.save()
-            return render(request, 'admin/infos.html', {'infos_instance': infos_instance, 'form': form})
+            return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
     else:
-        form = InfosForm(instance=infos_instance)
+        form = InfosForm(instance=infos)
 
-    return render(request, 'admin/infos.html', {'infos_instance': infos_instance, 'form': form})
+    return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
 
 
 
@@ -116,7 +116,6 @@ def view_employee(request, id):
     invoices = Invoices.objects.filter(fk_emp=user, invoicedetails__fk_service__isnull=False).distinct()
     invoicedets = InvoiceDetails.objects.filter(fk_order__in=invoices).select_related('fk_service')
     services = Services.objects.all()
-
     return render(
         request, "admin/view_employee.html", 
         {
@@ -127,11 +126,15 @@ def view_employee(request, id):
         }
     )
 
+
 @staff_member_required
 def edit_employee(request, id):
-    user = AuthUser.objects.get(pk=id)
-    form = UserForm(instance=user)
-
+    user = get_object_or_404(AuthUser, id=id) 
+    form = EmployeeForm(request.POST or None, instance=user)
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            return redirect('view_employee', id=id)
     return render(request, 'admin/edit_employee.html', {'user': user, 'form': form})
 
 
