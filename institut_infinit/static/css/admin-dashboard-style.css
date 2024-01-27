@@ -122,8 +122,19 @@ body {
   max-height: 43%;
 }
 
+#employee-list{
+  width: 80%;
+  height: 43%;
+  max-height: 43%;
+}
+
 #btnprintviewinvoice{
   background-color: #0dcaf0;
+}
+
+#ficheEmploye{
+  height: 19rem;
+  max-height: 19rem;
 }
 
 /* CLASS */
@@ -157,7 +168,12 @@ body {
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: #1a1a1a;
+}
+
+.employee-table{
+  height: 62vh;
+  max-height: 62vh;
+  overflow: auto;
 }
 
 .invoices-table{
@@ -168,8 +184,8 @@ body {
 }
 
 .user-table{
-  height: 66vh;
-  max-height: 66vh;
+  height: 62vh;
+  max-height: 62vh;
   overflow: auto;
 }
 

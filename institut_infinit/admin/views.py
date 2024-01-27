@@ -7,7 +7,7 @@ from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm
+from .forms import InfosForm, UserForm
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -22,10 +22,8 @@ def custom_login(request):
             login(request, user)
             return redirect('admin-sitemanagement')
         elif user is not None and user.is_staff is not True:
-            # Denied
             error_message = "Accès non-autorisé"
         else:
-            # Denied
             error_message = "Nom d'utilisateur ou mot de passe invalide"
 
     return render(request, 'registration/login.html', {'error_message': error_message})
@@ -51,11 +49,6 @@ def edit_infos(request):
         form = InfosForm(instance=infos_instance)
 
     return render(request, 'admin/infos.html', {'infos_instance': infos_instance, 'form': form})
-
-
-
-
-
 
 
 
@@ -102,17 +95,58 @@ def view_invoice(request, invoice_id):
         }
     ) 
 
+
 # SECTION ACCOUNTS
 @staff_member_required
-def accounts(request):
+def users(request):
     users = AuthUser.objects.all()
-    return render(request, "admin/accounts.html", {'users': users})
+    invoices = Invoices.objects.filter(fk_user__in=users)
+    return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
+
+
+# SECTION EMPLOYEES
+@staff_member_required
+def employees(request):
+    users = AuthUser.objects.filter(is_staff=1)
+    return render(request, "admin/employees.html", {'users': users})
+
+@staff_member_required
+def view_employee(request, id):
+    user = AuthUser.objects.get(pk=id)
+    invoices = Invoices.objects.filter(fk_emp=user, invoicedetails__fk_service__isnull=False).distinct()
+    invoicedets = InvoiceDetails.objects.filter(fk_order__in=invoices).select_related('fk_service')
+    services = Services.objects.all()
+
+    return render(
+        request, "admin/view_employee.html", 
+        {
+            'user': user,
+            'invoices': invoices,
+            'invoicedets': invoicedets,
+            'services': services,
+        }
+    )
+
+@staff_member_required
+def edit_employee(request, id):
+    user = AuthUser.objects.get(pk=id)
+    form = UserForm(instance=user)
+
+    return render(request, 'admin/edit_employee.html', {'user': user, 'form': form})
+
 
 
 # SECTION CARTE CADEAU
 @staff_member_required
 def giftcards(request):
     giftcards = Giftcards.objects.all()
+
+    for giftcard in giftcards:
+        giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard.giftcard_id)
+        giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
+        total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
+        giftcard.total_gift_balance = total_gift_balance
+
     return render(request, "admin/giftcards.html", {'giftcards': giftcards})
 
 @staff_member_required
@@ -162,7 +196,13 @@ def toggle_service_visibility(request, service_id):
     service.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
-# Ici on produit le json ( FONCTIONNEL )
+
+
+
+
+
+
+# Ici on produit le json des produits ( FONCTIONNEL )
 def get_products_json(request):
     try:
         products_queryset = Products.objects.all()

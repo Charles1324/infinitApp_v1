@@ -92,25 +92,48 @@ if (giftcardSearchBox) {
     });
 }
 
-// accounts.html
+// users.html
 // Recherche d'utilisateurs dans la page admin/accounts
-var giftcardSearchBox = document.getElementById('giftcardSearchBox');
-if (giftcardSearchBox) {
-    giftcardSearchBox.addEventListener('input', function () {
+var usersSearchBox = document.getElementById('usersSearchBox');
+if (usersSearchBox) {
+    usersSearchBox.addEventListener('input', function () {
         let searchQuery = this.value.toLowerCase();
-        let rows = document.querySelectorAll('#giftcard-list tbody tr.align-middle');
+        let rows = document.querySelectorAll('#user-list tbody tr.align-middle');
 
         rows.forEach(function (row) {
-            let giftcardCode = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-            row.style.display = giftcardCode.includes(searchQuery) ? '' : 'none';
+            let uname = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+            let ucourriel = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+            let uphone = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+            let match = uname.includes(searchQuery) || ucourriel.includes(searchQuery) || uphone.includes(searchQuery);
+            row.style.display = match ? '' : 'none';
+            if(match == ""){
+                switchHideUsers.disabled = true;
+                switchHideUsers.checked = false;
+            }else{
+                switchHideUsers.disabled = false;
+                switchHideUsers.checked = false;
+            };
         });
     });
 }
 
+//Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
+document.addEventListener('DOMContentLoaded', function () {
+    var switchHideUsers = document.getElementById('switchHideUsers');
+    if (switchHideUsers) {
+        switchHideUsers.addEventListener('change', function () {
+            var userRows = document.querySelectorAll('.user-row');
+
+            userRows.forEach(function (row) {
+                row.style.display = switchHideUsers.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+            });
+        });
+    };
+})
 
 
 // Toast
-function ShowToast(customHeader, customBody, headerClass, productId, productName) {
+function ShowToast(customHeader, customBody, headerClass) {
     const header = customHeader;
     const body = customBody;
 

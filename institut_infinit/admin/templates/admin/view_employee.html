@@ -1,0 +1,65 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Voir l'employé #{{ user.id }}{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Détails de l'employé</h1>
+<div class="col-md-7 ms-5 text-black d-flex">
+    <div class="col-md-7">
+        <!-- Information a propos de la carte -->
+        <div class="card mt-3" id="ficheEmploye">
+            <div class="card-header">
+            Fiche de l'employé
+            </div>
+            <div class="card-body">
+                <div class="d-flex col-md-12">
+                    <div>
+                        <dl>
+                            <dt>Nom</dt>
+                            <dd> {{ user.first_name }} {{ user.last_name }}</dd>
+                            <dt>Téléphone</dt>
+                            <dd> {{ user.phone }}</dd>
+                            <dt>Courriel</dt>
+                            <dd> {{ user.email }}</dd>
+                            <dt >Derniere connexion</dt>
+                            <dd> {{ user.last_login }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="{% url 'edit_employee' id=user.id %}"><button class="btn btn-success col-md-12 mt-3">Modifier les informations</button></a>
+    </div>
+    <div class="ms-5 col-md-12">
+        <div class="card mt-3">
+            <div class="card-header">
+                Rendez-vous effectuées ({{ invoicedets.count }})
+            </div>
+            <div class="card-body">
+                <div class="employee-table">
+                    <table class="table table-striped table-sm">
+                        <thead class="thead-static table-light">
+                            <tr>
+                                <th scope="col" style="width: 2%;"># Facture</th>
+                                <th scope="col" style="width: 8%;">Date</th>
+                                <th scope="col" style="width: 8%;">Client</th>
+                                <th scope="col" style="width: 8%;">Service</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for invoicedet in invoicedets %}
+                            <tr>
+                                <td>{{ invoicedet.fk_order.invoice_id }}</td>
+                                <td>{{ invoicedet.fk_order.invoice_date|date:"d/m/Y H:i" }}</td>
+                                <td>{{ invoicedet.fk_order.fk_user.first_name }}</td>
+                                <td>{{ invoicedet.fk_service.serv_name }}</td> 
+                            </tr>
+                            {% endfor %}           
+                        </tbody>
+                    </table> 
+                </div>
+            </div>
+        </div>       
+    </div>
+{% endblock %}

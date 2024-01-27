@@ -1,0 +1,74 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Modifier un employé{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Modifier un employé</h1>
+<div class="adminpage-content mt-5">
+    <form method="post" action="" id="editEmployeeForm" onsubmit="">
+
+        {% csrf_token %}
+        
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="form-group col-md-6">
+                    <h2>Informations personnelles</h2>
+                    <p class="bottom-white-line"></p>
+                </div>
+                <div class="form-group col-md-7">
+                    <label for="username">Nom d'utilisateur:</label>
+                    <input type="text" class="form-control rounded mb-3 bg-dark text-white" name="username" value="{{ user.username }}" required disabled>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="first_name">Prénom:</label>
+                    <input type="text" class="form-control rounded mb-3" name="first_name" value="{{ user.first_name }}" required>
+                    <label for="last_name">Nom de famille:</label>
+                    <input type="text" class="form-control rounded mb-3" name="last_name" value="{{ user.last_name }}" required>
+                </div>
+
+                <div class="form-group col-md-7">
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control rounded mb-3" name="email" value="{{ user.email }}" required>
+                    <label for="phone">Téléphone:</label>
+                    <input type="tel" class="form-control rounded mb-3" name="phone" value="{{ user.phone }}" required>
+                </div>
+            </div>
+
+            <div class="col-md-4 ms-5">
+                <div class="form-group col-md-6">
+                    <h2>Adresse</h2>
+                    <p class="bottom-white-line"></p>
+                </div>
+                <div class="form-group col-md-12">            
+                    <label for="address">Adresse:</label>
+                    <input type="text" class="form-control rounded mb-3" name="address" value="{{ user.address }}" required>
+                    
+                    <label for="city">Ville:</label>
+                    <input type="text" class="form-control rounded mb-3" name="city" value="{{ user.city }}" required>
+                    
+                    <label for="region">Région:</label>
+                    <input type="text" class="form-control rounded mb-3 bg-dark text-white" name="region" value="{{ user.region }}" required disabled>
+                    
+                    <label for="country">Pays:</label>
+                    <input type="text" class="form-control rounded mb-3 bg-dark text-white" name="country" value="{{ user.country }}" required disabled>
+                    
+                    <label for="postal_code">Code postal:</label>
+                    <input type="text" class="form-control rounded mb-3" name="postal_code" value="{{ user.postal_code }}" required>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <h2>Image et autres</h2>
+                    <p class="bottom-white-line"></p>
+                </div>
+                <div class="form-group col-md-12">            
+                    <label for="picture">Image:</label>
+                    <input type="file" class="form-control rounded mb-3" name="picture" id="picture" value="{{ user.picture }}">
+                </div>
+                <button type="submit" id="btnSendModification" class="btn btn-success col-md-12 mt-3">Sauvegarder</button>            
+            </div>
+        </div> 
+    </form>
+</div>
+{% endblock %}

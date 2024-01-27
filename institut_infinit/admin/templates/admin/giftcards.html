@@ -21,16 +21,16 @@
                         <th scope="col" style="width: 10%;">ID</th>
                         <th scope="col" style="width: 20%;">Numero</th>
                         <th scope="col" style="width: 20%;">Balance</th>
-                        <th scope="col" style="width: 20%;">Date de creation</th>
+                        <th scope="col" style="width: 20%;">Date de création</th>
                         <th scope="col" style="width: 10%;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for giftcard in giftcards %}
-                        <tr class="{% if giftcard.gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
+                        <tr class="{% if giftcard.total_gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
                             <th scope="row">{{ giftcard.giftcard_id }}</th>
                             <td>{{ giftcard.gift_code }}</td>
-                            <td>{{ giftcard.gift_balance|floatformat:2 }}$</td>
+                            <td>{{ giftcard.total_gift_balance|floatformat:2 }}$</td>
                             <td>{{ giftcard.gift_creationdate|date:"d/m/Y" }}</td>
                             <td >
                                 <a href="{% url 'view_giftcard' giftcard_id=giftcard.giftcard_id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black ms-3"></i></a>
