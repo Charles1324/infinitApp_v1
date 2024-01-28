@@ -29,3 +29,4 @@ urlpatterns = [
     # suppliers
     path('suppliers/', suppliers, name='admin-suppliers'),
 ]
+

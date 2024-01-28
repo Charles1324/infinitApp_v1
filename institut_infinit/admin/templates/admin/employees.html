@@ -4,11 +4,11 @@
 {% block title %}Gestion des employés{% endblock %}
 
 {% block content %}
-<h1 class="ms-5">Les employés</h1>
-<div class="d-flex adminpage-content row">
+<h1 class="ms-4">Les employés</h1>
+<div class="d-flex adminpage-content row ms-4">
 
-    <!-- Liste des cartes cadeaux -->
-    <div id="employee-list" class="mb-xl-5 mt-4">
+    <!-- Liste des employes -->
+    <div id="employee-list" class="mb-5 mt-4">
         <h3>Liste des employés ({{ users.count|add:"-1" }})</h3>
         
         <div class="employee-table">
@@ -19,7 +19,8 @@
                         <th scope="col" style="width: 15%;">Nom</th>
                         <th scope="col" style="width: 15%;">Courriel/Nom utilisateur</th>
                         <th scope="col" style="width: 10%;">Telephone</th>
-                        <th scope="col" style="width: 15%;">Derniere connexion</th>
+                        <th scope="col" style="width: 12%;">Derniere connexion</th>
+                        <th scope="col" style="width: 5%;">Photo</th>
                         <th scope="col" style="width: 5%;">Actions</th>
                     </tr>
                 </thead>
@@ -32,6 +33,7 @@
                             <td>{{ user.email }}</td>
                             <td>{{ user.phone }}</td>
                             <td>{{ user.last_login }}</td>
+                            <td><img src="{% static 'img/pictures/' %}{{ user.id }}/{{ user.picture }}" class="emp-list-image" alt="..."></td>
                             <td >
                                 <a href="{% url 'view_employee' id=user.id %}" title='Voir les détails' data-toggle='toggletip'>
                                     <i class="bi bi-binoculars text-black ms-3"></i>
@@ -44,6 +46,5 @@
             </table>
         </div>
     </div>
-
 </div>
 {% endblock %}

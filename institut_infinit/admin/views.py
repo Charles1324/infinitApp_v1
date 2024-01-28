@@ -1,4 +1,7 @@
+import datetime
+import os
 import json
+from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required
@@ -20,7 +23,7 @@ def custom_login(request):
 
         if user is not None and user.is_staff:
             login(request, user)
-            return redirect('admin-sitemanagement')
+            return redirect('admin-users')
         elif user is not None and user.is_staff is not True:
             error_message = "Accès non-autorisé"
         else:
@@ -39,7 +42,6 @@ def custom_logout(request):
 @staff_member_required
 def edit_infos(request):
     infos = get_object_or_404(Infos, info_id=1)
-
     if request.method == 'POST':
         form = InfosForm(request.POST, instance=infos)
         if form.is_valid() :
@@ -47,7 +49,6 @@ def edit_infos(request):
             return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
     else:
         form = InfosForm(instance=infos)
-
     return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
 
 
@@ -62,8 +63,7 @@ def sitemanagement(request):
 # SECTION FOURNISSEURS
 @staff_member_required
 def suppliers(request):
-    suppliers = Suppliers.objects.all()
-    
+    suppliers = Suppliers.objects.all()  
     return render(request, "admin/suppliers.html", {'suppliers': suppliers})
 
 
@@ -116,6 +116,12 @@ def view_employee(request, id):
     invoices = Invoices.objects.filter(fk_emp=user, invoicedetails__fk_service__isnull=False).distinct()
     invoicedets = InvoiceDetails.objects.filter(fk_order__in=invoices).select_related('fk_service')
     services = Services.objects.all()
+    images_folder = f'static/img/pictures/{id}/'
+
+      # Si le dossier n'existe pas on va le creer
+    if not os.path.exists(images_folder):
+        os.makedirs(images_folder)
+
     return render(
         request, "admin/view_employee.html", 
         {
@@ -131,11 +137,40 @@ def view_employee(request, id):
 def edit_employee(request, id):
     user = get_object_or_404(AuthUser, id=id) 
     form = EmployeeForm(request.POST or None, instance=user)
+    images_folder = f'static/img/pictures/{id}/'
+    
+    # Si le dossier n'existe pas on va le creer
+    if not os.path.exists(images_folder):
+        os.makedirs(images_folder)
+        
+    user_images = [f for f in os.listdir(images_folder) if os.path.isfile(os.path.join(images_folder, f))] 
     if request.method == 'POST':
         if form.is_valid():
             form.save()
+        #   print("Form valid")                  DEBUG
             return redirect('view_employee', id=id)
-    return render(request, 'admin/edit_employee.html', {'user': user, 'form': form})
+        # else:                                                   DEBUG
+        #     print("Form invalid:", form.errors)    DEBUG
+    
+    return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images})
+
+def upload_image(request):
+    if request.method == 'POST':
+        uploaded_file = request.FILES['picture']
+
+        destination_dir = os.path.join(settings.MEDIA_ROOT, 'img/pictures', str(request.user.id))
+        os.makedirs(destination_dir, exist_ok=True)
+        
+        timestamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S%f')[:-3]  # milliseconds removed
+        file_name = f"{timestamp}_{uploaded_file.name}"
+        file_path = os.path.join(destination_dir, file_name)
+
+        with open(file_path, 'wb') as destination:
+            for chunk in uploaded_file.chunks():
+                destination.write(chunk)
+        return JsonResponse({'message': 'File uploaded successfully', 'file_path': file_path})
+
+    return JsonResponse({'message': 'Invalid request method'})
 
 
 

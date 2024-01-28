@@ -138,8 +138,33 @@ body {
 }
 
 /* CLASS */
+.hidden {
+  display: none;
+}
+.emp-current-image{
+  border: 4px solid green;
+}
+.emp-preview-image{
+  width: 15rem; 
+  max-width: 15rem;
+  height: 15rem; 
+  max-height: 15rem;
+}
+.emp-list-image{
+  width: 5vh; 
+  max-width: 5vh;
+  height: 5vh; 
+  max-height: 5vh;
+}
+.clickable-image{
+  cursor: grab;
+}
 .page-title{
   color: white !important;
+}
+.img-emp{
+  width: 8rem;
+  height: 8rem;
 }
 
 .tables-size{

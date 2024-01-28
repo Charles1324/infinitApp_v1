@@ -7,14 +7,16 @@
 <h1 class="ms-5">Détails de l'employé</h1>
 <div class="col-md-7 ms-5 text-black d-flex">
     <div class="col-md-7">
-        <!-- Information a propos de la carte -->
         <div class="card mt-3" id="ficheEmploye">
             <div class="card-header">
             Fiche de l'employé
             </div>
             <div class="card-body">
                 <div class="d-flex col-md-12">
-                    <div>
+                    <div class="col-md-6">
+                        <img src="{% static 'img/pictures/' %}{{ user.id }}/{{ user.picture }}" class="emp-preview-image" alt="...">
+                    </div>
+                    <div class="ms-3">
                         <dl>
                             <dt>Nom</dt>
                             <dd> {{ user.first_name }} {{ user.last_name }}</dd>
@@ -29,7 +31,8 @@
                 </div>
             </div>
         </div>
-        <a href="{% url 'edit_employee' id=user.id %}"><button class="btn btn-success col-md-12 mt-3">Modifier les informations</button></a>
+        <a href="{% url 'edit_employee' id=user.id %}"><button class="btn btn-success col-md-12 mt-1">Modifier les informations</button></a>
+        <a href="{% url 'admin-employee' %}" class="btn btn-danger col-md-12 mt-1">Retour en arrière</a>
     </div>
     <div class="ms-5 col-md-12">
         <div class="card mt-3">
