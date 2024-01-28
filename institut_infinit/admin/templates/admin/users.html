@@ -15,7 +15,7 @@
             <input type="text" class="form-control" id="usersSearchBox" placeholder="Rechercher un utilisateur">
             <div class="form-check form-switch mt-3">
                 <input class="form-check-input" type="checkbox" role="switch" id="switchHideUsers">
-                <label class="form-check-label" for="switchHideUsers">Cacher les utilisateurs effacés</label>
+                <label class="form-check-label" for="switchHideUsers">Cacher les utilisateurs éffacés</label>
             </div>
         </div>
         
@@ -25,9 +25,9 @@
                     <tr>
                         <th scope="col" style="width: 5%;">ID</th>
                         <th scope="col" style="width: 15%;">Nom</th>
-                        <th scope="col" style="width: 15%;">Courriel/Nom utilisateur</th>
-                        <th scope="col" style="width: 10%;">Telephone</th>
-                        <th scope="col" style="width: 15%;">Derniere connexion</th>
+                        <th scope="col" style="width: 15%;">Courriel/Nom d'utilisateur</th>
+                        <th scope="col" style="width: 10%;">Téléhone</th>
+                        <th scope="col" style="width: 15%;">Dernière connexion</th>
                         <th scope="col" style="width: 10%;">Activé</th>
                         <th scope="col" style="width: 5%;">Actions</th>
                     </tr>
@@ -51,9 +51,9 @@
                                 <td>                           
                                     <a href="#" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black ms-3"></i></a>
                                     {% if user.deleted_user == 1 %}
-                                        <a href="#" title='Activé' data-toggle='toggletip'><i class="bi bi-check2 text-black ms-3"></i></a>   
+                                        <a href="#" title='Activer le compte' data-toggle='toggletip'><i class="bi bi-check2 text-black ms-3"></i></a>   
                                     {% else %}
-                                        <a href="#" title='Désactivé' data-toggle='toggletip'><i class="bi bi-x text-danger ms-3"></i></a>   
+                                        <a href="#" title='Désactiver le compte' data-toggle='toggletip'><i class="bi bi-x text-danger ms-3"></i></a>   
                                     {% endif %}   
                                 </td>  
                             </tr>

@@ -118,27 +118,24 @@ if (usersSearchBox) {
 
 //Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
 document.addEventListener('DOMContentLoaded', function () {
-    var clickableImages = document.querySelectorAll('.clickable-image');
-    var formPicture = document.querySelector('.form-floating input[name="picture"]');
-    var userId = document.getElementById('user-id').dataset.userId;           //Recoit le user.id
+    var switchHideUsers = document.getElementById('switchHideUsers');
+    if (switchHideUsers) {
+        switchHideUsers.addEventListener('change', function () {
+            var userRows = document.querySelectorAll('.user-row');
 
-    clickableImages.forEach(function (image) {
-        image.addEventListener('click', function () {
-            var imageName = this.getAttribute('name');
-            
-            // Trim the image name to remove '/static/img/pictures/{userId}/'
-            imageName = imageName.replace(`/static/img/pictures/${userId}/`, '');
-
-            formPicture.value = imageName;
-            ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-warning");
+            userRows.forEach(function (row) {
+                row.style.display = switchHideUsers.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+            });
         });
-    });
-});
+    };
+})
+
 
 //Lors d'une selection de photo dans le edit-employee on va aller mettre le name de l'image dans le input image
 document.addEventListener('DOMContentLoaded', function () {
     var clickableImages = document.querySelectorAll('.clickable-image');
     var formPicture = document.querySelector('.form-floating input[name="picture"]');
+    var userId = document.getElementById('user-id').dataset.userId;           //Recoit le user.id
 
     clickableImages.forEach(function (image) {
         image.addEventListener('click', function () {
