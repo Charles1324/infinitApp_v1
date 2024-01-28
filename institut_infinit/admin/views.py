@@ -111,7 +111,7 @@ def employees(request):
 @staff_member_required
 def view_employee(request, id):
     # Si le dossier n'existe pas on va le creer
-    user_folder_path = f"media/img/pictures/{id}/"
+    user_folder_path = f"static/media/img/pictures/{id}/"
     os.makedirs(user_folder_path, exist_ok=True)
 
     user = AuthUser.objects.get(pk=id)
@@ -134,12 +134,12 @@ def view_employee(request, id):
 @staff_member_required
 def edit_employee(request, id):
     # Si le dossier n'existe pas on va le creer
-    user_folder_path = f"media/img/pictures/{id}/"
+    user_folder_path = f"static/media/img/pictures/{id}/"
     os.makedirs(user_folder_path, exist_ok=True)
 
     user = get_object_or_404(AuthUser, id=id) 
     form = EmployeeForm(request.POST or None, instance=user)
-    images_folder = f'media/img/pictures/{id}/'
+    images_folder = f"static/media/img/pictures/{id}/"
         
     user_images = [f for f in os.listdir(images_folder) if os.path.isfile(os.path.join(images_folder, f))] 
     if request.method == 'POST':
@@ -247,7 +247,7 @@ def upload_files(request, id):
         if request.method == 'POST':
             form = FileUploadForm(request.POST, request.FILES)
             if form.is_valid():
-                user_folder_path = f"media/img/pictures/{id}/"
+                user_folder_path = f"static/media/img/pictures/{id}/"
                 file = request.FILES['file1']
                 handle_uploaded_file(file, user_folder_path)
 

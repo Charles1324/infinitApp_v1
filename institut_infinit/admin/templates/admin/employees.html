@@ -33,7 +33,7 @@
                             <td>{{ user.email }}</td>
                             <td>{{ user.phone }}</td>
                             <td>{{ user.last_login }}</td>
-                            <td><img src="{% static 'img/pictures/' %}{{ user.id }}/{{ user.picture }}" class="emp-list-image" alt="..."></td>
+                            <td><img src="{{ user.picture }}" class="emp-list-image" alt="..."></td>
                             <td >
                                 <a href="{% url 'view_employee' id=user.id %}" title='Voir les détails' data-toggle='toggletip'>
                                     <i class="bi bi-binoculars text-black ms-3"></i>
