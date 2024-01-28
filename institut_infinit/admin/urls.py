@@ -28,5 +28,8 @@ urlpatterns = [
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
     # suppliers
     path('suppliers/', suppliers, name='admin-suppliers'),
+
+
+    path('upload_files/<int:id>/', upload_files, name='upload_files'),
 ]
 

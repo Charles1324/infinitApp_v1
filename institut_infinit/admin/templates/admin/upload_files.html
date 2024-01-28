@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Nouvelle image{% endblock %}
+
+{% block content %}
+<h1 class="ms-4">Téléverser une nouvelle image</h1>
+<form method="post" enctype="multipart/form-data" class="mt-4 ms-4" action="{% url 'upload_files' id=selected_user.id %}">
+    {% csrf_token %}
+    <input type="file" name="file1" accept="image/*">
+    <button type="submit" class="btn btn-success mt-1">Envoyer</button>
+</form>
+
+{% endblock %}

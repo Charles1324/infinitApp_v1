@@ -22,3 +22,6 @@ class EmployeeForm(forms.ModelForm):
             'postal_code': forms.TextInput(attrs={'class': 'form-control'}),
             'picture': forms.TextInput(attrs={'class': 'form-control'}),
         }
+
+class FileUploadForm(forms.Form):
+    file1 = forms.FileField(label='Image 1', required=False)

@@ -1,16 +1,14 @@
-import datetime
-import os
-import json
+import os, datetime, json
 from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm
+from .forms import InfosForm, EmployeeForm, FileUploadForm  
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -112,15 +110,15 @@ def employees(request):
 
 @staff_member_required
 def view_employee(request, id):
+    # Si le dossier n'existe pas on va le creer
+    user_folder_path = f"media/img/pictures/{id}/"
+    os.makedirs(user_folder_path, exist_ok=True)
+
     user = AuthUser.objects.get(pk=id)
     invoices = Invoices.objects.filter(fk_emp=user, invoicedetails__fk_service__isnull=False).distinct()
     invoicedets = InvoiceDetails.objects.filter(fk_order__in=invoices).select_related('fk_service')
     services = Services.objects.all()
-    images_folder = f'static/img/pictures/{id}/'
 
-      # Si le dossier n'existe pas on va le creer
-    if not os.path.exists(images_folder):
-        os.makedirs(images_folder)
 
     return render(
         request, "admin/view_employee.html", 
@@ -135,43 +133,21 @@ def view_employee(request, id):
 
 @staff_member_required
 def edit_employee(request, id):
+    # Si le dossier n'existe pas on va le creer
+    user_folder_path = f"media/img/pictures/{id}/"
+    os.makedirs(user_folder_path, exist_ok=True)
+
     user = get_object_or_404(AuthUser, id=id) 
     form = EmployeeForm(request.POST or None, instance=user)
-    images_folder = f'static/img/pictures/{id}/'
-    
-    # Si le dossier n'existe pas on va le creer
-    if not os.path.exists(images_folder):
-        os.makedirs(images_folder)
+    images_folder = f'media/img/pictures/{id}/'
         
     user_images = [f for f in os.listdir(images_folder) if os.path.isfile(os.path.join(images_folder, f))] 
     if request.method == 'POST':
         if form.is_valid():
             form.save()
-        #   print("Form valid")                  DEBUG
             return redirect('view_employee', id=id)
-        # else:                                                   DEBUG
-        #     print("Form invalid:", form.errors)    DEBUG
     
     return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images})
-
-def upload_image(request):
-    if request.method == 'POST':
-        uploaded_file = request.FILES['picture']
-
-        destination_dir = os.path.join(settings.MEDIA_ROOT, 'img/pictures', str(request.user.id))
-        os.makedirs(destination_dir, exist_ok=True)
-        
-        timestamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S%f')[:-3]  # milliseconds removed
-        file_name = f"{timestamp}_{uploaded_file.name}"
-        file_path = os.path.join(destination_dir, file_name)
-
-        with open(file_path, 'wb') as destination:
-            for chunk in uploaded_file.chunks():
-                destination.write(chunk)
-        return JsonResponse({'message': 'File uploaded successfully', 'file_path': file_path})
-
-    return JsonResponse({'message': 'Invalid request method'})
-
 
 
 # SECTION CARTE CADEAU
@@ -237,9 +213,6 @@ def toggle_service_visibility(request, service_id):
 
 
 
-
-
-
 # Ici on produit le json des produits ( FONCTIONNEL )
 def get_products_json(request):
     try:
@@ -254,3 +227,35 @@ def get_products_json(request):
         return JsonResponse({'products': products_data})
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
+    
+
+
+
+
+
+def handle_uploaded_file(file, folder_path):
+    os.makedirs(folder_path, exist_ok=True)
+
+    with open(os.path.join(folder_path, file.name), 'wb+') as destination:
+        for chunk in file.chunks():
+            destination.write(chunk)
+
+
+def upload_files(request, id):
+    try:
+        employee = AuthUser.objects.get(id=id)
+        if request.method == 'POST':
+            form = FileUploadForm(request.POST, request.FILES)
+            if form.is_valid():
+                user_folder_path = f"media/img/pictures/{id}/"
+                file = request.FILES['file1']
+                handle_uploaded_file(file, user_folder_path)
+
+                return redirect('edit_employee', id=id)
+        else:
+            form = FileUploadForm()
+    except AuthUser.DoesNotExist:
+        raise Http404("Employee does not exist")
+
+    return render(request, 'admin/upload_files.html', {'form': form, 'selected_user': employee})
+
