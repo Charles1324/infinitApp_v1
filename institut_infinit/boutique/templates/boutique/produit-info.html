@@ -15,22 +15,26 @@
             <div class="col-md-2 product-card-info w-25">
                 <div class="text-start w-100 h-100">
 
-                    <h4 class="section-heading mb-0 me-2 text-white fw-normal">Surgery Hands Gloves</h4>
+                    <h4 class="section-heading mb-0 me-2 text-white fw-normal">{{ product.prod_name }}</h4>
                     <div class="d-flex">
-                        <p class="mb-0 pe-3 info-product">Sku : 123456</p>
-                        <p class="mb-0 pe-3 info-product">Vendor : Compagnie1</p>
-                        <p class="mb-0 info-product">Size : 255 ml</p>
+                        <p class="mb-0 pe-3 info-product">Vendor : {{ product.fk_company.sup_companyname }}</p>
+                        <p class="mb-0 info-product">Size : {{ product.prod_size }}</p>
                     </div>
                     <div class="d-flex align-items-center">
-                        <h4 class="section-heading mb-0 me-2 text-white">99.99 $</h4>
+                        <h4 class="section-heading mb-0 me-2 text-white">{{ product.prod_price }} $</h4>
                         <div>
-                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                            <!-- Condition pour vérifier si le produit est en stock ou non -->
+                            {% if product.prod_stock > 0 %}
+                                <span class="product-tag-InStock">En stock</span>
+                            {% else %}
+                                <span class="product-tag-OutOfStock">En Rupture</span>
+                            {% endif %}
                         </div>
                     </div>
 
                     <div class="mt-3" style="min-height: 178px;">
                         <h5 class="text-white mb-0">Description</h5>
-                        <p class="info-product mb-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores, ipsam temporibus. Voluptatem praesentium repudiandae, magnam facilis mollitia nemo recusandae eius, dolores harum ipsa voluptates omnis. Possimus fuga autem itaque aspernatur? Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis adipisci facere quae sed architecto, excepturi pariatur deleniti, necessitatibus placeat, repellendus assumenda magnam eligendi expedita nobis illum cum officiis obcaecati omnis.</p>
+                        <p class="info-product mb-0">{{ product.prod_description }}</p>
                     </div>
 
                     <div class="d-flex justify-content-between mt-2">
@@ -38,15 +42,15 @@
                         <form action="post">
 
                             <!-- Condition IF si l'usagé n'est pas conecter dois être redirigé vers le form d'inscription -->
-                            <button class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Ajouter au panier <i class="fa-solid fa-cart-shopping"></i></button>
+                            <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Ajouter au panier <i class="fa-solid fa-cart-shopping"></i></button>
                             <!-- Fin IF -->
 
-                            <label for="qty" class="text-white ms-2">Qty : </label>
-                            <input type="number" value="1" class="quantity-input">
+                            <label {{ inStock }} for="qty" class="text-white ms-2">Qty : </label>
+                            <input {{ inStock }} type="number" value="1" max="{{ product.prod_stock }}" min="1" class="quantity-input">
                         </form>
 
                         <!-- Condition IF si l'usagé n'est pas conecter dois être redirigé vers le form d'inscription -->
-                        <button class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Me notifier si ce produit est en promotion</button>
+                        <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Me notifier si ce produit est en promotion</button>
                         <!-- Fin IF -->
 
                     </div>

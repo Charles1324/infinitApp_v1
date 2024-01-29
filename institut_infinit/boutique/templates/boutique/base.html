@@ -42,9 +42,9 @@
                         <ul class="dropdown-menu dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
 
                             <!-- Boucle for pour afficher les problèmatiques -->
-
-                            <li><a class="dropdown-item" href="/problematiques/acne">Acné</a></li>
-
+                            {% for treatment in treatments %}
+                                <li><a class="dropdown-item" href="/problematiques/{{ treatment.treat_id }}">{{ treatment.treat_name }}</a></li>
+                            {% endfor %}
                             <!-- Fin boucle for -->
                             
                         </ul>

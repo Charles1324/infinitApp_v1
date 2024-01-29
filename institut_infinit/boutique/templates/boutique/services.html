@@ -17,15 +17,17 @@
             <div class="row text-center d-flex justify-content-center">
     
                 <!-- Boucle for pour affiches tout les services -->
+                {% for service in services %}
 
                 <div class="col-md-4 d-flex align-items-center border-services">
                     <img class="icone-services me-4" src="{% static 'img/la-cire.png' %}" alt="">
                     <div class="text-start">
-                        <h4 class="section-heading mb-0">E-Commerce</h4>
-                        <p class="text-muted mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
+                        <h4 class="section-heading mb-0">{{ service.serv_name }}</h4>
+                        <p class="text-muted mb-0">{{ service.serv_description }}</p>
                     </div>
                 </div>
 
+                {% endfor %}
                 <!-- Fin boucle for -->
     
             </div>
@@ -45,43 +47,28 @@
             <ul class="glide__slides">
 
                 <!-- Boucle for pour les feedback -->
+                {% for feedback in feedbacks %}
 
-                <li class="glide__slide d-flex justify-content-center">
+                    {% if forloop.counter0|divisibleby:3 %}
+                        <li class="glide__slide d-flex justify-content-center">
+                    {% endif %}
 
-                    <!-- Box feedback 1 -->
-                    <div class="col-md-4 d-flex align-items-center feedback-card">
-                        <div class="text-start">
-                            <div class="d-flex">
-                                <h5 class="section-heading mb-0 me-2">E-Commerce</h5>
-                                <p class="mb-0" style="color: var(--light-gray);">2024-12-12</p>
+                        <!-- Box feedback 1 -->
+                        <div class="col-md-4 d-flex align-items-center feedback-card">
+                            <div class="text-start">
+                                <div class="d-flex">
+                                    <h5 class="section-heading mb-0 me-2">{{ feedback.fk_user.first_name }} {{ feedback.fk_user.last_name }}</h5>
+                                    <p class="mb-0" style="color: var(--light-gray);">2024-12-12</p>
+                                </div>
+                                <p class="mb-0" style="color: var(--light-gray);">{{ feedback.review_message }}</p>
                             </div>
-                            <p class="mb-0" style="color: var(--light-gray);">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
                         </div>
-                    </div>
 
-                    <!-- Box feedback 2 -->
-                    <div class="col-md-4 d-flex align-items-center feedback-card">
-                        <div class="text-start">
-                            <div class="d-flex">
-                                <h5 class="section-heading mb-0 me-2">E-Commerce</h5>
-                                <p class="mb-0" style="color: var(--light-gray);">2024-12-12</p>
-                            </div>
-                            <p class="mb-0" style="color: var(--light-gray);">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
-                        </div>
-                    </div>
+                    {% if forloop.last %}
+                        </li>
+                    {% endif %}
 
-                    <!-- Box feedback 3 -->
-                    <div class="col-md-4 d-flex align-items-center feedback-card">
-                        <div class="text-start">
-                            <div class="d-flex">
-                                <h5 class="section-heading mb-0 me-2">E-Commerce</h5>
-                                <p class="mb-0" style="color: var(--light-gray);">2024-12-12</p>
-                            </div>
-                            <p class="mb-0" style="color: var(--light-gray);">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
-                        </div>
-                    </div>
-                </li>
-
+                {% endfor %}
                 <!-- Fin boucle for -->
 
             </ul>
@@ -95,12 +82,16 @@
         <div class="glide__bullets" data-glide-el="controls[nav]">
 
             <!-- Boucle for pour le nombre de "bullet" **** IMPORTANT : Le prochain bullet dois avoir un "data-glide-dir" = a 1 ensuit 2 ... -->
-            
-            <button class="glide__bullet" data-glide-dir="=0"></button>
+            {% for feedback in feedbacks %}
 
+                {% if forloop.counter0 < nbPage %}
+                    <button class="glide__bullet" data-glide-dir="={{ forloop.counter0 }}"></button>
+                {% endif %}
+
+            {% endfor %}
             <!-- Fin boucle for -->
 
-          </div>
+        </div>
     </div>
 </div>
 

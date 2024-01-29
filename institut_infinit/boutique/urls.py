@@ -13,5 +13,5 @@ urlpatterns = [
     path('inscription/', views.inscription, name="inscription"),
     path('profil/', views.profil, name="profil"),
     path('panier/', views.panier, name="panier"),
-    path('problematiques/<str:prob_name>', views.problematiques, name="panier"),
+    path('problematiques/<int:probId>', views.problematiques, name="panier"),
 ]
