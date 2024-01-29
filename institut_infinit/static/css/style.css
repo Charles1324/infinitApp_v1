@@ -268,10 +268,29 @@ li.nav-item{
 
 .product-card-info{
   min-width: 750px;
-  height: 360px;
+  min-height: 360px;
   background-color: var(--background-cart-product);
   border-radius: 5px;
   padding: 16px;
+}
+
+.btn-info-produit{
+  background-color: var(--white-color)!important;
+  transition: all 0.3s ease-in-out!important;
+}
+
+button.btn-info-produit:hover{
+  background-color: var(--gold-light)!important;
+}
+
+.quantity-input{
+  max-width: 30px;
+  text-align: center;
+  transition: none!important;
+}
+
+.quantity-input:focus{
+  border: 2px solid var(--gold-dark);
 }
 
 .info-product{
