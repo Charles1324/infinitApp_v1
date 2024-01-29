@@ -156,3 +156,5 @@ media
 # <django-project-name>/staticfiles/
 
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Python,Django
+institut_infinit/institut_infinit/__pycache__/settings.cpython-311.pyc
+institut_infinit/institut_infinit/__pycache__/urls.cpython-311.pyc

@@ -1,34 +1,37 @@
 {% extends "boutique/base.html" %}
+{% load static %}
 
 {% block content %}
  
-<section class="space-top space-extra-bottom">
+<section class="space-top space-extra-bottom" style="min-height: 100vh;">
     <div class="container-fluid mt-5">
 
+        <div class="row d-flex justify-content-center align-items-center">
 
+            <img src="{% static 'img/produit.jpg' %}" alt="Produit" class="info-img-product">
 
-        <div class="row d-flex justify-content-center">
+            <div class="col-md-2 product-card-info w-25">
+                <div class="text-start w-100 h-100">
 
+                    <h4 class="section-heading mb-0 me-2 text-white fw-normal">Surgery Hands Gloves</h4>
+                    <div class="d-flex">
+                        <p class="mb-0 pe-3 info-product">Sku : 123456</p>
+                        <p class="mb-0 pe-3 info-product">Vendor : Compagnie1</p>
+                        <p class="mb-0 info-product">Size : 255 ml</p>
+                    </div>
+                    <h4 class="section-heading mb-0 me-2 text-white">99.99 $</h4>
 
+                    <div class="mt-3 mb-4">
+                        <h5 class="text-white">Description</h5>
+                        <p class="info-product">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores, ipsam temporibus. Voluptatem praesentium repudiandae, magnam facilis mollitia nemo recusandae eius, dolores harum ipsa voluptates omnis. Possimus fuga autem itaque aspernatur? Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis adipisci facere quae sed architecto, excepturi pariatur deleniti, necessitatibus placeat, repellendus assumenda magnam eligendi expedita nobis illum cum officiis obcaecati omnis.</p>
+                    </div>
 
-
-            <div class="col-md-4 solution-card w-25">
-                <div class="text-start text-center w-100 h-100">
-
-                    <h4 class="section-heading mb-0 me-2 text-white">Surgery Hands Gloves</h4>
-                    <p>Sku : 123456</p>
-                    <p>Vendor : Compagnie1</p>
-                    <p>Size : 255 ml</p>
-
-                    <div class="border-bottom mt-3 mb-4"></div>
-
-
-
-                    <a  href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">CONTACTER NOUS</button></a>
+                    <div>
+                        <button class="btn">Ajouter au panier</button>
+                        <button class="btn">Me notifier si ce produit est en promotion</button>
+                    </div>
                 </div>
             </div>
-
-
 
         </div>
     </div>
