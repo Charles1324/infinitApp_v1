@@ -81,6 +81,10 @@ Version: 1.0.0
    01. Theme Base
 ==================================*/
 
+a{
+  text-decoration: none!important;
+}
+
 li.nav-item{
   padding: 0!important;
 }
@@ -97,15 +101,6 @@ li.nav-item{
   max-width: 691px;
   text-shadow: 2px 2px 4px #000000;
 }
-
-.btn-prob{
-  background-color: var(--gold-light)!important;
-}
-
-  .btn-prob:hover{
-    background-color: var(--brown-light)!important;
-    color: var(--white-color)!important;
-  }
 
 .icone-services{
   width: auto;
@@ -294,20 +289,17 @@ button.btn-home-contact{
   color: var(--white-color)!important;
 }
 
-button.btn-home-produit{
-  border: 2px solid #d4b111!important;
-  font-weight: 600;
-  color:  #d4b111!important;
+button.btn-gradient{
+  border: none!important;
+  background-color: var(--brown-dark)!important;
+  background: linear-gradient(to left, #d4b111, rgba(72,46,18,0));
+  background-size: 100% 200%;
   transition: all 0.5s ease-in-out;
 }
 
-  button.btn-home-produit:hover{
-    border: 2px solid #d4b111!important;
-    font-weight: 600;
-    color:  var(--background-dark)!important;
-    background-color: #d4b111!important;
+  button.btn-gradient:hover{
+    background-size: 200% 300%;
   }
-
 
 /* Template pour filtre */
 #sidebar{
@@ -9551,19 +9543,24 @@ table.woocommerce-product-attributes {
   transition: all ease 0.4s;
 }
 
+.product-title{
+  -webkit-transition: all ease 0.4s;
+  transition: all ease 0.4s;
+}
+
 .th-product .product-title {
   font-size: 20px;
   margin: 4px 0 6px 0;
   font-weight: 500;
 }
 
-.th-product .product-title a {
+.th-product .product-title {
   color: inherit;
   text-decoration: none;
 }
 
-.th-product .product-title a:hover {
-  color: var(--gold-light);
+.th-product:hover h3.product-title {
+  color: var(--gold-light)!important;
 }
 
 .th-product .product-category {
