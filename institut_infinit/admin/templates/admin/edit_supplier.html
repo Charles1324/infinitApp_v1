@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Modifier le fournisseur #{{ sup.id }}{% endblock %}
+
+{% block content %}
+<h1 class="ms-4">Modifier les informations du fournisseur</h1>
+<form method="post" class="mt-4 ms-4">
+    {% csrf_token %}
+
+    <div class="mb-3 d-flex col-md-12 mt-4">
+        <div class="col-md-4">
+            <h2>Informations du fournisseur</h2>
+            <p class="bottom-white-line col-md-10"></p>
+        </div>
+    </div>
+    <div class="d-flex col-md-12">
+        <div class="row mb-3 col-md-6 ">
+            <div class="d-flex flex-column  text-black">
+                <div class="form-floating mb-1 col-md-8">
+                    {{ form.sup_companyname }}
+                    <label for="id_sup_companyname">Nom de la compagnie</label>
+                </div>
+                <div class="form-floating mb-1 col-md-8">
+                    {{ form.sup_email }}
+                    <label for="id_sup_email">Courriel</label>
+                </div>
+                <div class="form-floating mb-1 col-md-8">
+                    {{ form.sup_phone }}
+                    <label for="id_sup_phone">Téléphone</label>
+                </div>
+                <div class="form-floating mb-1 col-md-8 d-flex align-items-center">
+                    {{ form.sup_website }}
+                    <label for="id_sup_website">Siteweb</label>
+                </div>
+                <div class="form-floating mb-1 col-md-8">
+                    {{ form.sup_contactname }}
+                    <label for="id_sup_contactname">Personne ressource</label>
+                </div>
+                <button type="submit" class="btn btn-success mt-1 col-md-8">Enregistrer</button>
+                <a href="{% url 'admin-suppliers' %}" class="btn btn-primary mt-1 col-md-8">Retour en arrière</a>
+            </div>
+        </div>   
+    </div>
+</form>
+
+{% endblock %}

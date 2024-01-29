@@ -35,7 +35,7 @@
                             <td title='{{ supplier.sup_phone }}' data-toggle='toggletip' class="table-overflow-field">{{ supplier.sup_phone }}</td>
                             <td>{{ supplier.sup_email }}</td>
                             <td>                         
-                                <a href="#" class="ms-3" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>                
+                                <a href="{% url 'edit_supplier' sup_id=supplier.sup_id %}" class="ms-3" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>                
                             </td> 
                         </tr>
                     {% endfor %}
@@ -43,7 +43,9 @@
             </table>
             
         </div>
-    <a href=""><button class="btn btn-success col-md-12 mt-2">Ajouter un fournisseur</button></a>
+        <a href="{% url 'add_supplier' %}">
+            <button class="btn btn-success col-md-12 mt-2">Ajouter un fournisseur</button>
+        </a>
     </div>
 </div>
 {% endblock %}

@@ -13,10 +13,6 @@ SESSION_SAVE_EVERY_REQUEST = True
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_FOLDER_PATH = '/institut_infinit/templates'
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-
-
 
 
 # Quick-start development settings - unsuitable for production

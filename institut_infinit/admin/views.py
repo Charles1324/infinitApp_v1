@@ -2,13 +2,17 @@ import os, json, uuid
 from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
 from django.http import Http404, HttpResponse, JsonResponse
 from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm, FileUploadForm  
+from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm  
+
+def is_superuser(user):
+    return user.is_superuser
+superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -21,7 +25,7 @@ def custom_login(request):
 
         if user is not None and user.is_staff:
             login(request, user)
-            return redirect('admin-users')
+            return redirect('admin-homepage')
         elif user is not None and user.is_staff is not True:
             error_message = "Accès non-autorisé"
         else:
@@ -33,11 +37,13 @@ def custom_logout(request):
     logout(request)
     return redirect('admin-login')
 
-
+@staff_member_required
+def homepage(request):
+    return render(request, "admin/base.html")
 
 
 #SECTION MANAGEMENT INFOS
-@staff_member_required
+@superuser_required
 def edit_infos(request):
     infos = get_object_or_404(Infos, info_id=1)
     if request.method == 'POST':
@@ -52,22 +58,39 @@ def edit_infos(request):
 
 
 #SECTION SITE MANAGEMENT ( MANAGEMENT DES PAGES DU SITEWEB )
-@staff_member_required
+@superuser_required
 def sitemanagement(request):
     return render(request, "admin/sitemanagement.html")
 
 
 
 # SECTION FOURNISSEURS
-@staff_member_required
+@superuser_required
 def suppliers(request):
     suppliers = Suppliers.objects.all()  
     return render(request, "admin/suppliers.html", {'suppliers': suppliers})
 
+@superuser_required
+def edit_supplier(request, sup_id=None):
+    if sup_id is not None:
+        supplier = get_object_or_404(Suppliers, sup_id=sup_id)
+    else:
+        supplier = None
+
+    form = SupplierForm(request.POST or None, instance=supplier)
+
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            return redirect('admin-suppliers')
+
+    return render(request, 'admin/edit_supplier.html', {'supplier': supplier, 'form': form})
+
+
 
 
 # SECTIONS INVOICES
-@staff_member_required
+@superuser_required
 def invoices(request):
     invoices = Invoices.objects.all()
     invoicedetails = InvoiceDetails.objects.all()
@@ -77,7 +100,7 @@ def invoices(request):
     products = Products.objects.all()
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
 
-@staff_member_required
+@superuser_required
 def view_invoice(request, invoice_id):
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id)
@@ -87,34 +110,40 @@ def view_invoice(request, invoice_id):
 
 
 # SECTION ACCOUNTS
-@staff_member_required
+@superuser_required
 def users(request):
     users = AuthUser.objects.all()
     invoices = Invoices.objects.filter(fk_user__in=users)
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
 
-@staff_member_required
+@superuser_required
 def view_user(request, id):
     user = AuthUser.objects.get(pk=id)
     invoices = Invoices.objects.filter(fk_user=user)
     return render(request, "admin/view_user.html", {'user': user, 'invoices': invoices})
 
 
-@staff_member_required
-def toggle_user_visibility(request, id):
+@superuser_required
+def toggle_user_delete(request, id):
     user = get_object_or_404(AuthUser, id=id)
     user.deleted_user = 1 if user.deleted_user is None else None
     user.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
+@superuser_required
+def toggle_user_active(request, id):
+    user = get_object_or_404(AuthUser, id=id)
+    user.is_active = not user.is_active
+    user.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
 
 # SECTION EMPLOYEES
-@staff_member_required
+@superuser_required
 def employees(request):
     users = AuthUser.objects.filter(is_staff=1)
     return render(request, "admin/employees.html", {'users': users})
 
-@staff_member_required
+@superuser_required
 def view_employee(request, id):
     # Si le dossier n'existe pas on va le creer
     user_folder_path = f"static/media/img/pictures/{id}/"
@@ -127,7 +156,7 @@ def view_employee(request, id):
     return render(request, "admin/view_employee.html", {'user': user,'invoices': invoices,'invoicedets': invoicedets,'services': services,})
 
 
-@staff_member_required
+@superuser_required
 def edit_employee(request, id):
     # Si le dossier n'existe pas on va le creer
     user_folder_path = f"static/media/img/pictures/{id}/"
@@ -144,14 +173,14 @@ def edit_employee(request, id):
             return redirect('view_employee', id=id)
     return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images})
 
-@staff_member_required
+@superuser_required
 def add_employee(request, id):
     user = get_object_or_404(AuthUser, id=id)
     user.is_staff = 1 
     user.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
-@staff_member_required
+@superuser_required
 def remove_employee(request, id):
     user = get_object_or_404(AuthUser, id=id)
     user.is_staff = 0 
@@ -160,7 +189,7 @@ def remove_employee(request, id):
 
 
 # SECTION CARTE CADEAU
-@staff_member_required
+@superuser_required
 def giftcards(request):
     giftcards = Giftcards.objects.all()
 
@@ -171,7 +200,7 @@ def giftcards(request):
         giftcard.total_gift_balance = total_gift_balance
     return render(request, "admin/giftcards.html", {'giftcards': giftcards})
 
-@staff_member_required
+@superuser_required
 def view_giftcard(request, giftcard_id):
     giftcard = get_object_or_404(Giftcards, giftcard_id=giftcard_id)
     giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard_id)
@@ -187,21 +216,21 @@ def view_giftcard(request, giftcard_id):
 
 
 # SECTION PRODUITS
-@staff_member_required
+@superuser_required
 def products(request):
     products = Products.objects.all()
     productscategories = ProductsCategories.objects.all()
     services = Services.objects.all()
     return render(request, "admin/products.html", {'products': products, 'categories' : productscategories, 'services' : services})
 
-@staff_member_required
+@superuser_required
 def toggle_product_visibility(request, product_id):
     product = get_object_or_404(Products, prod_id=product_id)
     product.prod_visible = 1 if product.prod_visible == 0 else 0
     product.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
-@staff_member_required
+@superuser_required
 def toggle_service_visibility(request, service_id):
     service = get_object_or_404(Services, serv_id=service_id)
     service.serv_visible = 1 if service.serv_visible == 0 else 0
@@ -233,6 +262,7 @@ def get_products_json(request):
 
 
 # Cest la section qui hangle les uploads
+@superuser_required
 def handle_uploaded_file(file, folder_path):
     os.makedirs(folder_path, exist_ok=True)
     random_filename = str(uuid.uuid4())
@@ -243,7 +273,7 @@ def handle_uploaded_file(file, folder_path):
 
     return random_filename
 
-
+@superuser_required
 def upload_files(request, id):
     try:
         employee = AuthUser.objects.get(id=id)

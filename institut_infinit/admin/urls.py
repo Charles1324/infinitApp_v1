@@ -2,6 +2,8 @@ from django.urls import path
 from .views import *
 
 urlpatterns = [
+    #homepage
+    path('homepage/', homepage, name='admin-homepage'),
     # login/logout
     path('', custom_login, name='admin-login'),
     path('logout/', custom_logout, name='admin-logout'),
@@ -18,7 +20,9 @@ urlpatterns = [
     # users
     path('users/', users, name='admin-users'),
     path('users/<int:id>/view/', view_user, name='view_user'),
-    path('users/toggle_user_visibility/<int:id>/', toggle_user_visibility, name='toggle_user_visibility'),
+    path('users/<int:id>/delete', toggle_user_delete, name='toggle_user_delete'),
+    path('users/<int:id>/active', toggle_user_active, name='toggle_user_active'),
+    
     # employes
     path('employees/', employees, name='admin-employee'),
     path('employees/<int:id>/view/', view_employee, name='view_employee'),
@@ -32,8 +36,10 @@ urlpatterns = [
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
     # suppliers
     path('suppliers/', suppliers, name='admin-suppliers'),
+    path('suppliers/add/', edit_supplier, name='add_supplier'),
+    path('suppliers/<int:sup_id>/edit/', edit_supplier, name='edit_supplier'),
 
-
+    # upload
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
 ]
 

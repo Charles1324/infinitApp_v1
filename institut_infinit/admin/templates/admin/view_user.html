@@ -28,17 +28,19 @@
                 </div>
             </div>
         </div>
-        {% if user.is_active == 0 %}
-            <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} actif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_visibility' user.id %}"
-            data-bgcolor="bg-success" data-description=" est maintenant actif!" class="btn btn-success col-md-12 mt-1">Rendre actif</a>
-        {% else %}
+        {% if user.is_active == 1 %}
             <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} inactif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_visibility' user.id %}"
-            data-bgcolor="bg-danger" data-description=" est maintenant inactif!" class="btn btn-warning col-md-12 mt-1">Rendre inactif</a>
+            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_active' user.id %}"
+            data-bgcolor="bg-danger" data-description=" est maintenant inactif!" class="btn btn-warning col-md-12 mt-1">Rendre le compte inactif</a>
+        {% elif user.is_active == 0 %}
+            <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} actif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_active' user.id %}"
+            data-bgcolor="bg-success" data-description=" est maintenant actif!" class="btn btn-success col-md-12 mt-1">Rendre le compte actif</a>
         {% endif %}
         {% if user.deleted_user is null %}
-            <a href="" class="btn btn-success col-md-12 mt-1">Effacer le compte</a>
+            <a href="#" title="Effacer {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
+            data-bgcolor="bg-danger" data-description=" sera effacé!" class="btn btn-danger col-md-12 mt-1">Effacer le compte</a>
         {% endif %}
         <a href="{% url 'admin-users' %}" class="btn btn-primary col-md-12 mt-1">Retour en arrière</a>
     </div>

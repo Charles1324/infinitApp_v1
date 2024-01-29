@@ -23,5 +23,17 @@ class EmployeeForm(forms.ModelForm):
             'picture': forms.TextInput(attrs={'class': 'form-control'}),
         }
 
+class SupplierForm(forms.ModelForm):
+    class Meta:
+        model = Suppliers
+        fields = ['sup_companyname', 'sup_email', 'sup_phone', 'sup_website', 'sup_contactname']
+        widgets = {
+            'sup_companyname': forms.TextInput(attrs={'class': 'form-control'}),
+            'sup_email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'sup_phone': forms.TextInput(attrs={'class': 'form-control'}),
+            'sup_website': forms.TextInput(attrs={'class': 'form-control'}),
+            'sup_contactname': forms.TextInput(attrs={'class': 'form-control'}),
+        }
+
 class FileUploadForm(forms.Form):
     file1 = forms.FileField(label='Image 1', required=False)

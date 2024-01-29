@@ -29,47 +29,49 @@
   </head>
 
   <body>
-    <div id="dashboard" class="container-fluid d-flex">
+    {% with user=request.user %}
+      <div id="dashboard" class="container-fluid d-flex">
 
-      <!-- Sidebar -->
-      <div id="sidebar" class="text-center scrollable-container">
+        <!-- Sidebar -->
+        <div id="sidebar" class="text-center scrollable-container">
 
-        <!-- Sections Administration rapports, employes, comptes, promos, produits, etc -->
-        <ul class="nav flex-column ">
-          <a href="#"><li class="nav-item"><i class="bi bi-credit-card-2-back"></i>Aller a la caisse</li></a>
-          <a href="#"><li class="nav-item"><i class="bi bi-calendar4-week"></i>Calendrier</li></a>
-          <a href="{% url 'admin-giftcards' %}"><li class="nav-item"><i class="bi bi-gift"></i>Carte-Cadeaux</li></a>
-          <a href="{% url 'admin-users' %}"><li class="nav-item"><i class="bi bi-people"></i>Comptes</li></a>
-          <a href="{% url 'admin-employee' %}"><li class="nav-item"><i class="bi bi-person-vcard"></i>Employés</li></a>
-          <a href="{% url 'admin-sitemanagement' %}"><li class="nav-item"><i class="bi bi-gear"></i>Gestion des pages</li></a>
-          <a href="{% url 'admin-infos' %}"><li class="nav-item"><i class="bi bi-info-circle"></i>Info Compagnie</li></a>
-          <a href="{% url 'admin-invoices' %}"><li class="nav-item"><i class="bi bi-currency-exchange"></i>Factures</li></a>
-          <a href="{% url 'admin-suppliers' %}"><li class="nav-item"><i class="bi bi-boxes"></i>Fournisseurs</li></a>
-          <a href="{% url 'admin-products' %}"><li class="nav-item"><i class="bi bi-list-columns-reverse"></i>Produits & Services</li></a>
-          <a href="#"><li class="nav-item"><i class="bi bi-piggy-bank"></i></i>Promotions</li></a>
-          <a href="#"><li class="nav-item"><i class="bi bi-receipt-cutoff"></i>Rapports</li></a>
-        </ul>
-      </div>
-
-      <!-- Content Container -->
-      <div id="content-container" class="container-fluid d-flex flex-column ">
-
-        <!-- Header -->
-        <div id="header" class="text-white">
-          <div id="user-info" class="d-flex align-items-end ms-auto">
-              <h3>Bienvenue, {{ user.first_name }} {{ user.last_name }}!</h3>
-              <a href="#" id="logout" class="text-white ms-5" data-logout-url="{% url 'admin-logout' %}" onclick="return AskUserConfirmation('vous déconnecter?')"><h4>Déconnexion</h4></a>
-          </div>
-      </div>
-        
-        <!-- Page Content -->
-        <div id="page-content" class="flex-grow-1">
-          {% block content %}
-          {% endblock %}
+          <!-- Sections Administration rapports, employes, comptes, promos, produits, etc -->
+          <ul class="nav flex-column ">
+            <a href="#"><li class="nav-item"><i class="bi bi-credit-card-2-back"></i>Aller a la caisse</li></a>
+            <a href="#"><li class="nav-item"><i class="bi bi-calendar4-week"></i>Calendrier</li></a>
+              {% if user.is_superuser %}
+                <a href="{% url 'admin-giftcards' %}"><li class="nav-item"><i class="bi bi-gift"></i>Carte-Cadeaux</li></a>
+                <a href="{% url 'admin-users' %}"><li class="nav-item"><i class="bi bi-people"></i>Comptes</li></a>
+                <a href="{% url 'admin-employee' %}"><li class="nav-item"><i class="bi bi-person-vcard"></i>Employés</li></a>
+                <a href="{% url 'admin-sitemanagement' %}"><li class="nav-item"><i class="bi bi-gear"></i>Gestion des pages</li></a>
+                <a href="{% url 'admin-infos' %}"><li class="nav-item"><i class="bi bi-info-circle"></i>Info Compagnie</li></a>
+                <a href="{% url 'admin-invoices' %}"><li class="nav-item"><i class="bi bi-currency-exchange"></i>Factures</li></a>
+                <a href="{% url 'admin-suppliers' %}"><li class="nav-item"><i class="bi bi-boxes"></i>Fournisseurs</li></a>
+                <a href="{% url 'admin-products' %}"><li class="nav-item"><i class="bi bi-list-columns-reverse"></i>Produits & Services</li></a>
+                <a href="#"><li class="nav-item"><i class="bi bi-piggy-bank"></i></i>Promotions</li></a>
+                <a href="#"><li class="nav-item"><i class="bi bi-receipt-cutoff"></i>Rapports</li></a>
+              {% endif %}  
+          </ul>
         </div>
 
-      </div>
+        <!-- Content Container -->
+        <div id="content-container" class="container-fluid d-flex flex-column ">
 
+          <!-- Header -->
+          <div id="header" class="text-white">
+            <div id="user-info" class="d-flex align-items-end ms-auto">
+                <h3>Bienvenue, {{ user.first_name }} {{ user.last_name }}!</p></h3>
+                <a href="#" id="logout" class="text-white ms-5" data-logout-url="{% url 'admin-logout' %}" onclick="return AskUserConfirmation('vous déconnecter?')"><h4>Déconnexion</h4></a>
+            </div>
+        </div>
+        {% endwith %}
+          <!-- Page Content -->
+          <div id="page-content" class="flex-grow-1">
+            
+            {% block content %}
+            {% endblock %}
+          </div>
+        </div>
     </div>
 
 
