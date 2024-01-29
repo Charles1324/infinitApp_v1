@@ -17,10 +17,13 @@ urlpatterns = [
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
     # users
     path('users/', users, name='admin-users'),
+    path('users/toggle_user_visibility/<int:id>/', toggle_user_visibility, name='toggle_user_visibility'),
     # employes
     path('employees/', employees, name='admin-employee'),
     path('employees/<int:id>/view/', view_employee, name='view_employee'),
-    path('employee/<int:id>/edit/', edit_employee, name='edit_employee'),
+    path('employees/<int:id>/edit/', edit_employee, name='edit_employee'),
+    path('employees/remove_employee/<int:id>/', remove_employee, name='remove_employee'),
+    path('employees/add_employee/<int:id>/', add_employee, name='add_employee'),
     # invoices
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),

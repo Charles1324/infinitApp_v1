@@ -5,6 +5,10 @@ import os
 import dotenv
 dotenv.load_dotenv()
 
+# Le temps des cookies avant un auto-logout ( nombre de secondes par minutes * 15 minutes par exemple )
+SESSION_COOKIE_AGE = 60 * 60
+SESSION_SAVE_EVERY_REQUEST = True
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_FOLDER_PATH = '/institut_infinit/templates'

@@ -9,7 +9,7 @@
 
     <!-- Liste des comptes -->
     <div id="user-list" class="mb-xl-5 mt-3">
-        <h3>Liste des utilisateurs({{ users.count }})</h3>
+        <h3>Liste des utilisateurs ({{ users.count }})</h3>
         
         <div class="mb-3 col-md-3 form-group">
             <input type="text" class="form-control" id="usersSearchBox" placeholder="Rechercher un utilisateur">
@@ -49,12 +49,51 @@
                                     <td>En attente d'activation</td>
                                 {% endif %}                  
                                 <td>                           
-                                    <a href="#" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black ms-3"></i></a>
-                                    {% if user.deleted_user == 1 %}
-                                        <a href="#" title='Activer le compte' data-toggle='toggletip'><i class="bi bi-check2 text-black ms-3"></i></a>   
-                                    {% else %}
-                                        <a href="#" title='Désactiver le compte' data-toggle='toggletip'><i class="bi bi-x text-danger ms-3"></i></a>   
-                                    {% endif %}   
+                                    <a href="#" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                    {% if user.deleted_user is null %}
+                                    <a href="{% url 'toggle_user_visibility' user.id %}" title='cacher' data-toggle='tooltip' 
+                                    onclick='ShowToast(
+                                        "Client éffacé!", 
+                                        "{{ user.first_name }} {{ user.last_name }} est maintenant désactivé", 
+                                        "bg-danger",
+                                        "{{ user.id}}",
+                                        "{{ user.first_name }} {{ user.last_name }}"
+                                        )'>
+                                    <i class="bi bi-trash3 text-danger"></i></a>
+                                {% else %}
+                                    <a href="{% url 'toggle_user_visibility' user.id %}" title='Afficher' data-toggle='tooltip' 
+                                    onclick='ShowToast(
+                                        "Client rajouté!", 
+                                        "{{ user.first_name }} {{ user.last_name }} est maintenant activé",
+                                        "bg-success",
+                                        "{{ user.id}}",
+                                        "{{ user.first_name }} {{ user.last_name }}"
+                                        )'>
+                                    <i class="bi bi-plus-circle text-black"></i></a>
+                                {% endif %}  
+                                {% if user.is_staff == 0 and user.deleted_user is null %}
+                                    <a href="{% url 'add_employee' user.id %}" title='Ajouter comme employé' data-toggle='tooltip' 
+                                    onclick='ShowToast(
+                                        "Employé ajouté!", 
+                                        "{{ user.first_name }} {{ user.last_name }} est maintenant un employé",
+                                        "bg-success",
+                                        "{{ user.id}}",
+                                        "{{ user.first_name }} {{ user.last_name }}"
+                                        )'>
+                                    <i class="bi bi-person-plus text-black"></i></a>   
+                                {% elif user.is_staff == 1 and user.deleted_user is null %}
+                                    <a href="{% url 'remove_employee' user.id %}" title="Supprimer l'employé" data-toggle='tooltip' 
+                                    onclick='ShowToast(
+                                        "Employé éffacé!", 
+                                        "{{ user.first_name }} {{ user.last_name }} est maintenant non utilisable", 
+                                        "bg-danger",
+                                        "{{ user.id}}",
+                                        "{{ user.first_name }} {{ user.last_name }}"
+                                        )'>
+                                    <i class="bi bi-dash-circle text-danger"></i></a>  
+                                {% elif user.deleted_user == 1 %}
+                                    <!-- Si l'utilisateur est "effacer" on ne donne pas la possibiliter de l'ajouter comme employe -->
+                                {% endif %}
                                 </td>  
                             </tr>
                         {% endif %}

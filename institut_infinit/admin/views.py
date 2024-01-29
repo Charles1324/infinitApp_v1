@@ -1,4 +1,4 @@
-import os, datetime, json
+import os, json, uuid
 from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
@@ -66,9 +66,6 @@ def suppliers(request):
 
 
 
-
-
-
 # SECTIONS INVOICES
 @staff_member_required
 def invoices(request):
@@ -86,12 +83,7 @@ def view_invoice(request, invoice_id):
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id)
     return render(
         request,
-        "admin/view_invoice.html",
-        {
-            'invoice': invoice,
-            'related_products': related_products,
-        }
-    ) 
+        "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products,}) 
 
 
 # SECTION ACCOUNTS
@@ -100,6 +92,13 @@ def users(request):
     users = AuthUser.objects.all()
     invoices = Invoices.objects.filter(fk_user__in=users)
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
+
+@staff_member_required
+def toggle_user_visibility(request, id):
+    user = get_object_or_404(AuthUser, id=id)
+    user.deleted_user = 1 if user.deleted_user is None else None
+    user.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
 
 
 # SECTION EMPLOYEES
@@ -118,17 +117,7 @@ def view_employee(request, id):
     invoices = Invoices.objects.filter(fk_emp=user, invoicedetails__fk_service__isnull=False).distinct()
     invoicedets = InvoiceDetails.objects.filter(fk_order__in=invoices).select_related('fk_service')
     services = Services.objects.all()
-
-
-    return render(
-        request, "admin/view_employee.html", 
-        {
-            'user': user,
-            'invoices': invoices,
-            'invoicedets': invoicedets,
-            'services': services,
-        }
-    )
+    return render(request, "admin/view_employee.html", {'user': user,'invoices': invoices,'invoicedets': invoicedets,'services': services,})
 
 
 @staff_member_required
@@ -146,8 +135,21 @@ def edit_employee(request, id):
         if form.is_valid():
             form.save()
             return redirect('view_employee', id=id)
-    
     return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images})
+
+@staff_member_required
+def add_employee(request, id):
+    user = get_object_or_404(AuthUser, id=id)
+    user.is_staff = 1 
+    user.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@staff_member_required
+def remove_employee(request, id):
+    user = get_object_or_404(AuthUser, id=id)
+    user.is_staff = 0 
+    user.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
 
 
 # SECTION CARTE CADEAU
@@ -160,30 +162,19 @@ def giftcards(request):
         giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
         total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
         giftcard.total_gift_balance = total_gift_balance
-
     return render(request, "admin/giftcards.html", {'giftcards': giftcards})
 
 @staff_member_required
 def view_giftcard(request, giftcard_id):
     giftcard = get_object_or_404(Giftcards, giftcard_id=giftcard_id)
     giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard_id)
-
     giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
     total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
-
     invoice_ids = giftcardtransactions.values_list('fk_invoice', flat=True)
     invoices = Invoices.objects.filter(invoice_id__in=invoice_ids)
-
     user_ids = invoices.values_list('fk_user', flat=True)
     users = AuthUser.objects.filter(id__in=user_ids)
-
-    return render(request, "admin/view_gctrans.html", {
-        'giftcard': giftcard,
-        'giftcardtransactions': giftcardtransactions,
-        'invoices': invoices,
-        'users': users,
-        'total_gift_balance': total_gift_balance,
-    })
+    return render(request, "admin/view_gctrans.html", {'giftcard': giftcard,'giftcardtransactions': giftcardtransactions,'invoices': invoices,'users': users,'total_gift_balance': total_gift_balance,})
 
 
 
@@ -233,12 +224,17 @@ def get_products_json(request):
 
 
 
+
+# Cest la section qui hangle les uploads
 def handle_uploaded_file(file, folder_path):
     os.makedirs(folder_path, exist_ok=True)
+    random_filename = str(uuid.uuid4())
 
-    with open(os.path.join(folder_path, file.name), 'wb+') as destination:
+    with open(os.path.join(folder_path, random_filename + file.name), 'wb+') as destination:
         for chunk in file.chunks():
             destination.write(chunk)
+
+    return random_filename
 
 
 def upload_files(request, id):

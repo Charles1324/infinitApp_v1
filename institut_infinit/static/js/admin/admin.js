@@ -116,6 +116,7 @@ if (usersSearchBox) {
     });
 }
 
+
 //Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
 document.addEventListener('DOMContentLoaded', function () {
     var switchHideUsers = document.getElementById('switchHideUsers');
@@ -133,22 +134,45 @@ document.addEventListener('DOMContentLoaded', function () {
 
 //Lors d'une selection de photo dans le edit-employee on va aller mettre le name de l'image dans le input image
 document.addEventListener('DOMContentLoaded', function () {
-    var clickableImages = document.querySelectorAll('.clickable-image');
-    var formPicture = document.querySelector('.form-floating input[name="picture"]');
-    var userId = document.getElementById('user-id').dataset.userId;           //Recoit le user.id
+    var userIdElement = document.getElementById('user-id');
 
-    clickableImages.forEach(function (image) {
-        image.addEventListener('click', function () {
-            var imageName = this.getAttribute('name');
-            
-            // Trim the image name to remove '/static/img/pictures/{userId}/'
-            imageName = imageName.replace(`/static/img/pictures/${userId}/`, '');
+    if (userIdElement) {
+        var userId = userIdElement.dataset.userId; // Receives the user.id
 
-            formPicture.value = imageName;
-            ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-warning");
+        var clickableImages = document.querySelectorAll('.clickable-image');
+        var formPicture = document.querySelector('.form-floating input[name="picture"]');
+
+        clickableImages.forEach(function (image) {
+            image.addEventListener('click', function () {
+                var imageName = this.getAttribute('name');
+                formPicture.value = imageName;
+                ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-warning");
+            });
         });
+    }
+});
+
+// Confirmation delete employee 
+document.addEventListener('DOMContentLoaded', function () {
+    $('#confirmationModal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget);
+        var employeeId = button.data('employee-id');
+        var employeeName = button.data('employee-name');
+        var deleteUrl = button.data('delete-url');
+
+        var modal = $(this);
+        modal.find('.modal-body #employeeNameToDelete').text(employeeName);
+        modal.find('.modal-footer #deleteEmployeeLink').attr('href', deleteUrl);
+    });
+
+    $('#confirmationModal #deleteEmployeeLink').on('click', function () {
+        $('#confirmationModal').removeClass('show');
+        $('.modal-backdrop').remove();
     });
 });
+
+
+
 
 
 // Toast
