@@ -1,13 +1,14 @@
 /* General */
 body {
-  font-family: 'Arial', sans-serif;
+  font-family: 'Asap', sans-serif;
   background-color: #121212;
-  color: #fff;
   display: flex;
   flex-direction: column;
   height: 100vh;
   margin: 0;
+  color: white;
 }
+
 
 /* IDS */
 #dashboard {
@@ -20,10 +21,9 @@ body {
   background-color: #1a1a1a;
   padding: 1rem;
   margin: 0;
-  height: 100%;
-  font-size: 18px;
-}
+  min-height: 100%;
 
+}
 #sidebar ul {
   list-style-type: none;
   padding: 0;
@@ -32,10 +32,9 @@ body {
 
 #sidebar li {
   display: flex; 
-  align-items: center;
   padding: 10px;
   border-radius: 5px;
-  margin-top: 1rem;
+  margin-top: 1%;
   background-color: #1a1a1a; 
   transition: background-color 0.5s ease;
 }
@@ -50,7 +49,7 @@ body {
   text-decoration: none !important;
 }
 #sidebar ul {
-  margin-top: 13rem;
+  margin-top: 8rem;
 }
 
 #sidebar li:hover {
@@ -84,10 +83,153 @@ body {
 #logout {
   margin-left: 20px;
   margin-right: 20px;
-  color: #fff; 
+}
+
+#product-list{
+  width: 100%;
+  height: 61%;
+  max-height: 61%;
+}
+
+#supplier-list{
+  width: 100%;
+  height: 81%;
+  max-height: 81%;
+}
+
+#categorie-list{
+  width: 60%;
+  height: 43%;
+  max-height: 43%;
+}
+
+#service-list{
+  width: 100%;
+  height: 43%;
+  max-height: 43%;
+}
+
+#invoices-list{
+  width: 100%;
+  height: 43%;
+  max-height: 43%;
+}
+
+#giftcard-list{
+  width: 80%;
+  height: 43%;
+  max-height: 43%;
+}
+
+#employee-list{
+  width: 80%;
+  height: 43%;
+  max-height: 43%;
+}
+
+#btnprintviewinvoice{
+  background-color: #0dcaf0;
+}
+
+#ficheEmploye{
+  height: 19rem;
+  max-height: 19rem;
 }
 
 /* CLASS */
+.hidden {
+  display: none;
+}
+.emp-current-image{
+  border: 4px solid green;
+}
+.emp-preview-image{
+  width: 15rem; 
+  max-width: 15rem;
+  height: 15rem; 
+  max-height: 15rem;
+}
+.emp-list-image{
+  width: 5vh; 
+  max-width: 5vh;
+  height: 5vh; 
+  max-height: 5vh;
+}
+.clickable-image{
+  cursor: grab;
+}
+.page-title{
+  color: white !important;
+}
+.img-emp{
+  width: 8rem;
+  height: 8rem;
+}
+
+.tables-size{
+  height: 20rem;
+  max-height: 20rem;
+  overflow: auto;
+  position: relative;
+}
+.tables-supsizesup{
+  height: 38rem;
+  max-height: 38rem;
+  overflow: auto;
+  position: relative;
+  font-size: 15px;
+}
+
+.tables-productsize{
+  height: 38rem;
+  max-height: 38rem;
+  overflow: auto;
+  position: relative;
+  font-size: 15px;
+}
+
+.thead-static {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.employee-table{
+  height: 62vh;
+  max-height: 62vh;
+  overflow: auto;
+}
+
+.invoices-table{
+  font-size: 14px;
+  height: 70vh;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.user-table{
+  height: 62vh;
+  max-height: 62vh;
+  overflow: auto;
+}
+
+.giftcard-table{
+  height: 66vh;
+  max-height: 66vh;
+  overflow: auto;
+}
+
+.giftcardtrans-table{
+  height: 43vh;
+  max-height: 43vh;
+  overflow: auto;
+}
+
+.adminpage-content{
+  margin-left: 3rem;
+  font-size: 16px;
+}
+
 .scrollable-container {
   max-height: 100vh;
   overflow: auto;
@@ -96,13 +238,17 @@ body {
 .card {
   background-color: #dddddd;
 }
+  .card-link{
+    position: absolute;
+    bottom: 10px;
+  }
   .card-link-view{
+    margin-left: 72%;
     color: black !important;
   }
   .card-link-modify{
-    color: #0dcaf0 !important;
+    color: blue !important;
   }
-
 .management-size{
   max-width: 30rem;
   height: 13.5rem;
@@ -110,4 +256,37 @@ body {
 
 .managementcontainer{
   margin-top: auto;
+}
+
+.table-overflow-field {
+  max-width: 10px; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bottom-white-line{
+  border-bottom: 1px solid white;
+}
+
+.text-blue{
+  color: blue;
+}
+
+.btn-sm2{
+  height: 1rem;
+  max-height: 1rem;
+}
+
+.toast {
+  background-color: #1a1a1a; 
+  color: #fff; 
+}
+
+.toast-header {
+  background-color: #0dcaf0; 
+  color: black; 
+}
+.modal-content{
+  background-color: #1a1a1a !important;
 }

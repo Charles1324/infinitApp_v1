@@ -1,0 +1,33 @@
+<!-- Afficher un toast (Universel) -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div id="toastheader" class="toast-header">
+        <strong class="me-auto"></strong>
+        <small>a l'instant</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal confirmation reutilisable -->
+<div class="modal fade text-white" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+             <h5 class="modal-title" id="confirmationModalLabel">Veuillez confirmer l'action</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Corps du modal -->
+          </div>
+          <div class="modal-footer">
+              <!-- le footer, les boutons -->
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+              <a id="confirmLink" class="btn" href="#">Confirmer</a>
+          </div>
+      </div>
+  </div>
+</div>

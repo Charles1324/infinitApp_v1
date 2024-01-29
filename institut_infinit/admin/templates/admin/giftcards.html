@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Gestion des produits{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Les cartes cadeaux</h1>
+<div class="d-flex adminpage-content row">
+
+    <!-- Liste des cartes cadeaux -->
+    <div id="giftcard-list" class="mb-xl-5 mt-4">
+        <h3>Liste des cartes cadeaux ({{ giftcards.count }})</h3>
+        <div class="mb-3 col-md-3 form-group">
+            <input type="text" class="form-control" id="giftcardSearchBox" placeholder="Rechercher une carte cadeau">
+        </div>
+        
+        <div class="giftcard-table">
+            <table class="table table-sm">
+                <thead class="thead-static table-light">
+                    <tr>
+                        <th scope="col" style="width: 10%;" hidden>ID</th>
+                        <th scope="col" style="width: 20%;">Numéro</th>
+                        <th scope="col" style="width: 20%;">Balance</th>
+                        <th scope="col" style="width: 20%;">Date de création</th>
+                        <th scope="col" style="width: 10%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for giftcard in giftcards %}
+                        <tr class="{% if giftcard.total_gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
+                            <th scope="row" hidden>{{ giftcard.giftcard_id }}</th>
+                            <td>{{ giftcard.gift_code }}</td>
+                            <td>{{ giftcard.total_gift_balance|floatformat:2 }}$</td>
+                            <td>{{ giftcard.gift_creationdate|date:"d/m/Y" }}</td>
+                            <td >
+                                <a href="{% url 'view_giftcard' giftcard_id=giftcard.giftcard_id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black ms-3"></i></a>
+                            </td>  
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

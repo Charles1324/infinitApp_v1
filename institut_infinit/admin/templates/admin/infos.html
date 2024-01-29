@@ -1,0 +1,86 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Informations sur la compagnie{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Informations sur la compagnie</h1>
+<div class="adminpage-content mt-5">
+    <form method="post" action="" onsubmit="return AskUserConfirmation('éffectuer les modifications des informations?');">
+        {% csrf_token %}
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="form-group col-md-6">
+                    <h2>Adresse</h2>
+                    <p class="bottom-white-line"></p>
+                </div>
+                <div class="form-group col-md-5">
+                    <label for="info_name">Compagnie:</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_name" value="{{ infos.info_name }}" required>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <label for="info_description">Description:</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_description" value="{{ infos.info_description }}" required>
+                    <label for="info_adress">Adresse :</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_adress" value="{{ infos.info_adress }}" required>
+                </div>
+
+                <div class="form-group col-md-5">
+                    <label for="info_city">Ville:</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_city" value="{{ infos.info_city }}" required>
+                    <label for="info_region">Région:</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_region" value="{{ infos.info_region }}" required readonly>
+                    <label for="info_country">Pays:</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_country" value="{{ infos.info_country }}" required readonly>
+                    <label for="info_postal_code">Code postal:</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_postal_code" value="{{ infos.info_postal_code }}" required>
+                </div>
+
+                <div class="form-group col-md-5">
+                    <label for="info_phone">Téléphone:</label>
+                    <input type="tel" class="form-control rounded mb-3" name="info_phone" value="{{ infos.info_phone }}" required>
+                </div>
+            </div>
+
+            <div class="col-md-4 ms-5">
+                <div class="form-group col-md-6">
+                    <h2>Les images</h2>
+                    <p class="bottom-white-line"></p>
+                </div>
+                <div class="form-group col-md-12">            
+                    <label>Logo:</label>
+                    <div class="input-group mb-3">
+                        <input type="file" class="form-control rounded" name="info_img_menu" id="info_img_menu" value="{{ infos.info_img_menu }}">
+                        <label class="input-group-text" for="info_img_menu">Téléverser</label>
+                    </div>
+
+                    <label>Icone:</label>
+                    <div class="input-group mb-3">
+                        <input type="file" class="form-control rounded" name="info_img_favicon" id="info_img_favicon" value="{{ infos.info_img_favicon }}">
+                        <label class="input-group-text" for="info_img_favicon">Téléverser</label>
+                    </div>
+
+                    <label>Rapport:</label>
+                    <div class="input-group mb-3">                       
+                        <input type="file" class="form-control rounded" name="info_img_rapport" id="info_img_rapport" value="{{ infos.info_img_rapport }}">
+                        <label class="input-group-text" for="info_img_rapport">Téléverser</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6">
+                    <h2>Les taxes</h2>
+                    <p class="bottom-white-line"></p>
+                </div>
+                <div class="form-group col-md-4">
+                    <label for="info_tps">TPS(%):</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_tps" value="{{ infos.info_tps|floatformat:3 }}" required>
+                    <label for="info_tvq">TVQ(%):</label>
+                    <input type="text" class="form-control rounded mb-3" name="info_tvq" value="{{ infos.info_tvq|floatformat:3 }}" required>
+                </div>   
+                <button type="submit" id="btnSendModification" class="btn btn-success col-md-12 mt-3">Sauvegarder</button>            
+            </div>
+        </div> 
+    </form>
+</div>
+{% endblock %}

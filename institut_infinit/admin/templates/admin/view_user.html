@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Voir l'utilisateur #{{ user.id }}{% endblock %}
+
+{% block content %}
+<h1 class="ms-5">Détails de l'utilisateur</h1>
+<div class="col-md-7 ms-5 text-black d-flex">
+    <div class="col-md-7">
+        <div class="card mt-3" id="ficheEmploye">
+            <div class="card-header">
+            Fiche de l'utilisateur
+            </div>
+            <div class="card-body">
+                <div class="d-flex col-md-12">
+                    <div>
+                        <dl>
+                            <dt>Nom</dt>
+                            <dd> {{ user.first_name }} {{ user.last_name }}</dd>
+                            <dt>Téléphone</dt>
+                            <dd> {{ user.phone }}</dd>
+                            <dt>Courriel</dt>
+                            <dd> {{ user.email }}</dd>
+                            <dt >Dernière connexion</dt>
+                            <dd> {{ user.last_login }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if user.is_active == 0 %}
+            <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} actif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_visibility' user.id %}"
+            data-bgcolor="bg-success" data-description=" est maintenant actif!" class="btn btn-success col-md-12 mt-1">Rendre actif</a>
+        {% else %}
+            <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} inactif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_visibility' user.id %}"
+            data-bgcolor="bg-danger" data-description=" est maintenant inactif!" class="btn btn-warning col-md-12 mt-1">Rendre inactif</a>
+        {% endif %}
+        {% if user.deleted_user is null %}
+            <a href="" class="btn btn-success col-md-12 mt-1">Effacer le compte</a>
+        {% endif %}
+        <a href="{% url 'admin-users' %}" class="btn btn-primary col-md-12 mt-1">Retour en arrière</a>
+    </div>
+    <div class="ms-5 col-md-12">
+        <div class="card mt-3">
+            <div class="card-header">
+                Les transactions ({{ invoices.count }})
+            </div>
+            <div class="card-body">
+                <div class="employee-table">
+                    <table class="table table-striped table-sm">
+                        <thead class="thead-static table-light">
+                            <tr>
+                                <th scope="col" style="width: 2%;"># Facture</th>
+                                <th scope="col" style="width: 8%;">Date</th>
+                                <th scope="col" style="width: 8%;">Endroit</th>
+                                <th scope="col" style="width: 8%;">Total</th>
+                                <th scope="col" style="width: 8%;">État</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for invoice in invoices %}
+                            <tr>
+                                <td>{{ invoice.invoice_id }}</td>
+                                <td>{{ invoice.invoice_date|date:"d/m/Y H:i" }}</td>
+                                <td>{{ invoice.invoice_location }}</td> 
+                                <td>{{ invoice.invoice_total }}$</td> 
+                                <td>{{ invoice.invoice_status }}</td> 
+                            </tr>
+                            {% endfor %}           
+                        </tbody>
+                    </table> 
+                </div>
+            </div>
+        </div>       
+    </div>
+{% endblock %}

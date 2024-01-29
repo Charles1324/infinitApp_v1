@@ -1,15 +1,22 @@
 from pathlib import Path
-
-from pathlib import Path
 import os
 
 # Pour importer les variables d'environnement.
 import dotenv
 dotenv.load_dotenv()
 
+# Le temps des cookies avant un auto-logout ( nombre de secondes par minutes * 15 minutes par exemple )
+SESSION_COOKIE_AGE = 60 * 60
+SESSION_SAVE_EVERY_REQUEST = True
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_FOLDER_PATH = '/institut_infinit/templates'
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
 
 
 # Quick-start development settings - unsuitable for production
