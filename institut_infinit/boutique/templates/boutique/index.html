@@ -1,221 +1,86 @@
 {% extends "boutique/base.html" %}
 {% load static %}
 
-{% block title %}Produits{% endblock %}
+{% block title %}Accueil{% endblock %}
 
 {% block content %}
 
-<!--==============================
-Product Area
-==============================-->
-<section class="space-top space-extra-bottom">
-    <div>
-        <div class="filter">
-            <button class="btn btn-default" type="button" data-toggle="collapse" data-target="#mobile-filter" aria-expanded="false" aria-controls="mobile-filter">Filters<span class="fa fa-filter pl-1"></span></button>
-        </div>
-        <div id="mobile-filter">
-            <div>
-                <h6 class="p-1 border-bottom">Home Furniture</h6>
-                <ul>
-                    <li><a href="#">Living</a></li>
-                    <li><a href="#">Dining</a></li>
-                    <li><a href="#">Office</a></li>
-                    <li><a href="#">Bedroom</a></li>
-                    <li><a href="#">Kitchen</a></li>
-                </ul>
-            </div>
-            <div>
-                <h6 class="p-1 border-bottom">Filter By</h6>
-                <p class="mb-2">Color</p>
-                <ul class="list-group">
-                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
-                        <span class="fa fa-circle pr-1" id="red"></span>Red
-                    </a></li>
-                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
-                        <span class="fa fa-circle pr-1" id="teal"></span>Teal
-                    </a></li>
-                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
-                        <span class="fa fa-circle pr-1" id="blue"></span>Blue
-                    </a></li>
-                </ul>
-            </div>
-            <div>
-                <h6>Type</h6>
-                <form class="ml-md-2">
-                    <div class="form-inline border rounded p-sm-2 my-2">
-                        <input type="radio" name="type" id="boring">
-                        <label for="boring" class="pl-1 pt-sm-0 pt-1">Boring</label>
-                    </div>
-                    <div class="form-inline border rounded p-sm-2 my-2">
-                        <input type="radio" name="type" id="ugly">
-                        <label for="ugly" class="pl-1 pt-sm-0 pt-1">Ugly</label>
-                    </div>
-                    <div class="form-inline border rounded p-md-2 p-sm-1">
-                        <input type="radio" name="type" id="notugly">
-                        <label for="notugly" class="pl-1 pt-sm-0 pt-1">Not Ugly</label>
-                    </div>
-                </form>
+    <header class="masthead h-100vh" style="background-image:url('{% static 'img/header-bg.jpg' %}');">
+        <div class="container">
+            <div class="intro-text">
+                <div class="intro-heading text-uppercase mb-2 mt-5"><span>SLOGAN</span></div>
+                <div class="mb-4">
+                    <span style="font-weight: 600;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere rem tempore labore unde mollitia perspiciatis minima, architecto magni ea hic sequi harum, quam nostrum iste suscipit dolorum molestiae molestias aliquid.</span>
+                </div>
+                <a href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">Contacter nous</button></a>
+                
             </div>
         </div>
-        <section id="sidebar">
-            <div>
-                <h6 class="p-1 border-bottom">Home Furniture</h6>
-                <ul>
-                    <li><a href="#">Living</a></li>
-                    <li><a href="#">Dining</a></li>
-                    <li><a href="#">Office</a></li>
-                    <li><a href="#">Bedroom</a></li>
-                    <li><a href="#">Kitchen</a></li>
-                </ul>
+    </header>
+
+    <section id="services">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h5 class="mb-0" style="color: var(--brown-light);">NOS SERVICES QUE</h5>
+                <h2 style="font-size: 4rem; color: var(--brown-dark);">Nous Proposons</h2>
             </div>
-            <div>
-                <h6 class="p-1 border-bottom">Filter By</h6>
-                <p class="mb-2">Color</p>
-                <ul class="list-group">
-                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
-                        <span class="fa fa-circle pr-1" id="red"></span>Red
-                    </a></li>
-                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
-                        <span class="fa fa-circle pr-1" id="teal"></span>Teal
-                    </a></li>
-                    <li class="list-group-item list-group-item-action mb-2 rounded"><a href="#">
-                        <span class="fa fa-circle pr-1" id="blue"></span>Blue
-                    </a></li>
-                </ul>
+ 
+            <div class="row justify-content-center">
+
+                <!-- Boucle for pour afficher les principaux services offert -->
+
+                <div class="col-md-5 d-flex align-items-center mx-2 mb-3 border-services">
+                    <img class="icone-services me-4" src="{% static 'img/la-cire.png' %}" alt="">
+                    <div class="text-start">
+                        <h4 class="section-heading mb-0">E-Commerce</h4>
+                        <p class="text-muted mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
+                    </div>
+                </div>
+
+                <!-- Fin boucle for -->
+
             </div>
-            <div>
-                <h6>Type</h6>
-                <form class="ml-md-2">
-                    <div class="form-inline border rounded p-sm-2 my-2">
-                        <input type="radio" name="type" id="boring">
-                        <label for="boring" class="pl-1 pt-sm-0 pt-1">Boring</label>
-                    </div>
-                    <div class="form-inline border rounded p-sm-2 my-2">
-                        <input type="radio" name="type" id="ugly">
-                        <label for="ugly" class="pl-1 pt-sm-0 pt-1">Ugly</label>
-                    </div>
-                    <div class="form-inline border rounded p-md-2 p-sm-1">
-                        <input type="radio" name="type" id="notugly">
-                        <label for="notugly" class="pl-1 pt-sm-0 pt-1">Not Ugly</label>
-                    </div>
-                </form>
-            </div>
-        </section>
-    </div>
+        </div>
+    </section>
 
-    <div class="container">
+    <section class="pt-1 pb-5" style="background-color: var(--background-dark);">
+        <div class="container mt-5">
+    
+    
+            <div class="row gy-40 justify-content-center">
 
-
-
-        <div class="row gy-40">
-
-            <!-- Boucle pour afficher tout les produits -->
-
-
-            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
-                <div class="th-product product-grid cart-product">
-                    <div class="product-img">
-                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
-                        
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
-                        <div class="product-tag-price">
-                            <span class="price">$20.00 <del>$30.00</del></span>
-                            <!-- Condition pour vérifier si le produit est en stock ou non -->
-                            <span class="product-tag-OutOfStock">Out of Stock</span>
+                <!-- Boucle pour afficher tout les produits -->
+    
+                <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
+                    <div class="th-product product-grid cart-product">
+                        <div class="product-img">
+                            <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                            
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
+                            <div class="product-tag-price">
+                                <span class="price">$20.00 <del>$30.00</del></span>
+                                <!-- Condition pour vérifier si le produit est en stock ou non -->
+                                <span class="product-tag-OutOfStock">Out of Stock</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+    
+                <!-- Fin boucle pour afficher tout les produits -->
+    
             </div>
-            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
-                <div class="th-product product-grid cart-product">
-                    <div class="product-img">
-                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
-                        
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
-                        <div class="product-tag-price">
-                            <span class="price">$20.00 <del>$30.00</del></span>
-                            <!-- Condition pour vérifier si le produit est en stock ou non -->
-                            <span class="product-tag-OutOfStock">Out of Stock</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
-                <div class="th-product product-grid cart-product">
-                    <div class="product-img">
-                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
-                        
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
-                        <div class="product-tag-price">
-                            <span class="price">$20.00 <del>$30.00</del></span>
-                            <!-- Condition pour vérifier si le produit est en stock ou non -->
-                            <span class="product-tag-OutOfStock">Out of Stock</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
-                <div class="th-product product-grid cart-product">
-                    <div class="product-img">
-                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
-                        
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
-                        <div class="product-tag-price">
-                            <span class="price">$20.00 <del>$30.00</del></span>
-                            <!-- Condition pour vérifier si le produit est en stock ou non -->
-                            <span class="product-tag-OutOfStock">Out of Stock</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
-                <div class="th-product product-grid cart-product">
-                    <div class="product-img">
-                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
-                        
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
-                        <div class="product-tag-price">
-                            <span class="price">$20.00 <del>$30.00</del></span>
-                            <!-- Condition pour vérifier si le produit est en stock ou non -->
-                            <span class="product-tag-OutOfStock">Out of Stock</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-sm-6 cart-size">
-                <div class="th-product product-grid cart-product">
-                    <div class="product-img">
-                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
-                        
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title text-white"><a href="shop-details.html">Surgery Hands Gloves</a></h3>
-                        <div class="product-tag-price">
-                            <span class="price">$20.00 <del>$30.00</del></span>
-                            <!-- Condition pour vérifier si le produit est en stock ou non -->
-                            <span class="product-tag-OutOfStock">Out of Stock</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             
+            <div class="d-flex justify-content-center mt-4">
 
-
-            <!-- Fin boucle pour afficher tout les produits -->
+                <a href="/produits">
+                    <button class="btn btn-xl btn-home-produit">Voir plus</button>
+                </a>
+            </div>
 
         </div>
-    </div>
-</section>
+    </section>
 
 {% endblock %}

@@ -1,0 +1,51 @@
+{% extends "boutique/base.html" %}
+
+{% block title %}Problématique{% endblock %}
+
+{% block content %}
+<section class="space-top space-extra-bottom">
+    <div class="container-fluid mt-5">
+
+        <div class="text-center mb-5">
+            <h5 class="mb-0" style="color: var(--brown-light);">SOLUTIONS POUR VOS</h5>
+            <h2 style="font-size: 3rem; color: var(--brown-dark);">Problèmes d'Acné</h2>
+        </div>
+
+        <div class="row d-flex justify-content-center">
+
+            <!-- Boucle for pour chaque plan -->
+
+            <!-- Box solution 1 -->
+            <div class="col-md-4 solution-card w-25">
+                <div class="text-start text-center w-100 h-100">
+
+                    <h4 class="section-heading mb-0 me-2 text-white">Basic Plan</h4>
+                    <h2 class="mb-0" style="font-size: 3rem;">50$</h2>
+
+                    <div class="border-bottom mt-3 mb-4"></div>
+
+                    <div class="d-flex align-items-center justify-content-center" style="min-height: 55%;">
+                        <ul class="p-0">
+    
+                            <!-- Boucle for pour afficher tout les services du plan -->
+    
+                            <li class="d-flex align-items-center mb-2">
+                                <i class="fa-regular fa-circle-check fa-xl me-2"></i>
+                                <p class="mb-0" style="color: var(--light-gray);">Service proposé #1</p>
+                            </li>
+
+                            <!-- Fin boucle for -->
+    
+                        </ul>
+                    </div>
+
+                    <a  href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">CONTACTER NOUS</button></a>
+                </div>
+            </div>
+
+            <!-- Fin boucle for -->
+
+        </div>
+    </div>
+</section>
+{% endblock %}

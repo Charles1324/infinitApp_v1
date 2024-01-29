@@ -1,0 +1,278 @@
+{% extends "boutique/base.html" %}
+{% load static %}
+
+{% block ajoutLink %}
+<link rel="stylesheet" href="{% static 'css/glide.core.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/glide.theme.min.css' %}">
+{% endblock %}
+
+{% block title %}À propos{% endblock %}
+
+{% block content %}
+
+<header class="masthead h-85vh" style="background-image:url('{% static 'img/header-bg.jpg' %}');">
+    <div class="container">
+
+        <div class="masthead h-85vh about d-flex justify-content-center align-items-center" style="min-height: 100%!important;">
+            <div>
+                <img src="{% static 'img/logo.png' %}" alt="">
+            </div>
+            <div class="about-text text-start ms-5">
+                <h5 class="mb-3" style="color: var(--gold-light);">Nom Services</h5>
+                <p style="color: var(--white-color); ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, optio. Quasi eum rerum asperiores necessitatibus, quos qui. Necessitatibus nesciunt explicabo odit illo non, ab earum deleniti quibusdam laboriosam optio enim!</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="pt-3">
+    <div class="container-fluid mt-5">
+        <div class="text-center mb-5">
+            <h5 class="mb-0" style="color: var(--brown-light);">NOS EXPERT EN</h5>
+            <h2 style="font-size: 4rem; color: var(--brown-dark);">Santé Du Corps</h2>
+        </div>
+        <div class="glide">
+            <div class="glide__track" data-glide-el="track">
+    
+                <ul class="glide__slides">
+    
+                    <!-- Boucle for pour les employé -->
+    
+                    <li class="glide__slide d-flex justify-content-center">
+    
+                        <!-- Box employe 1 -->
+                        <div class="col-md-4 employe-card">
+
+                            <div class="employe">
+                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+    
+                                <div class="text-center">
+                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
+                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                </div>
+                            </div>
+                            
+                            <div class="employe-info p-3 h-100">
+                                <div class=" h-100 row align-items-center justify-content-center">
+                                    <div>
+                                        <div class="text-center">
+                                            <h5 class="mb-0">Danielle Bryant</h5>
+                                            <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                        </div>
+        
+                                        <div class="border-bottom mt-2 mb-3"></div>
+        
+                                        <div class="text-center px-3">
+                                            <h5 class="mb-0">Services</h5>
+        
+                                            <p class="mb-0" style="color: var(--light-gray);">
+        
+                                                <!-- Boucle for pour les services de l'employé -->
+        
+                                                Services1, Services2, Services3, Services4
+        
+                                                <!-- Fin boucle for -->
+        
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- Fin employé 1 -->
+
+                        <!-- Box employe 2 -->
+                        <div class="col-md-4 employe-card">
+
+                            <div class="employe">
+                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+    
+                                <div class="text-center">
+                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
+                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                </div>
+                            </div>
+                            
+                            <div class="employe-info p-3 h-100">
+                                <div class=" h-100 row align-items-center justify-content-center">
+                                    <div>
+                                        <div class="text-center">
+                                            <h5 class="mb-0">Danielle Bryant</h5>
+                                            <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                        </div>
+        
+                                        <div class="border-bottom mt-2 mb-3"></div>
+        
+                                        <div class="text-center px-3">
+                                            <h5 class="mb-0">Services</h5>
+        
+                                            <p class="mb-0" style="color: var(--light-gray);">
+        
+                                                <!-- Boucle for pour les services de l'employé -->
+        
+                                                Services1, Services2, Services3, Services4
+        
+                                                <!-- Fin boucle for -->
+        
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- Fin employé 2 -->
+
+                        <!-- Box employe 3 -->
+                        <div class="col-md-4 employe-card">
+
+                            <div class="employe">
+                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+    
+                                <div class="text-center">
+                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
+                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                </div>
+                            </div>
+                            
+                            <div class="employe-info p-3 h-100">
+                                <div class=" h-100 row align-items-center justify-content-center">
+                                    <div>
+                                        <div class="text-center">
+                                            <h5 class="mb-0">Danielle Bryant</h5>
+                                            <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                        </div>
+        
+                                        <div class="border-bottom mt-2 mb-3"></div>
+        
+                                        <div class="text-center px-3">
+                                            <h5 class="mb-0">Services</h5>
+        
+                                            <p class="mb-0" style="color: var(--light-gray);">
+        
+                                                <!-- Boucle for pour les services de l'employé -->
+        
+                                                Services1, Services2, Services3, Services4
+        
+                                                <!-- Fin boucle for -->
+        
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- Fin employé 3 -->
+
+                        <!-- Box employe 4 -->
+                        <div class="col-md-4 employe-card">
+
+                            <div class="employe">
+                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+    
+                                <div class="text-center">
+                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
+                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                </div>
+                            </div>
+                            
+                            <div class="employe-info p-3 h-100">
+                                <div class=" h-100 row align-items-center justify-content-center">
+                                    <div>
+                                        <div class="text-center">
+                                            <h5 class="mb-0">Danielle Bryant</h5>
+                                            <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                        </div>
+        
+                                        <div class="border-bottom mt-2 mb-3"></div>
+        
+                                        <div class="text-center px-3">
+                                            <h5 class="mb-0">Services</h5>
+        
+                                            <p class="mb-0" style="color: var(--light-gray);">
+        
+                                                <!-- Boucle for pour les services de l'employé -->
+        
+                                                Services1, Services2, Services3, Services4
+        
+                                                <!-- Fin boucle for -->
+        
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- Fin employé 4 -->
+    
+                    </li>
+    
+                    <!-- Fin boucle for -->
+    
+                </ul>
+            </div>
+    
+            <div class="glide__arrows" data-glide-el="controls">
+                <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
+                <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
+            </div>
+    
+            <div class="glide__bullets" data-glide-el="controls[nav]">
+    
+                <!-- Boucle for pour le nombre de "bullet" **** IMPORTANT : Le prochain bullet dois avoir un "data-glide-dir" = a 1 ensuit 2 ... -->
+                
+                <button class="glide__bullet" data-glide-dir="=0"></button>
+    
+                <!-- Fin boucle for -->
+    
+              </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Section Achivements -->
+
+<section class="pt-3" style="background-color: var(--background-dark);">
+    <div class="container mt-5">
+
+        <div class="text-center mb-5">
+            <h5 class="mb-0" style="color: var(--gold-light);">NOS</h5>
+            <h2 style="font-size: 4rem; color: var(--white-color);">Réalisations</h2>
+        </div>
+
+        <!-- Boucle for pour afficher les services -->
+
+        <h5 class="mb-3 text-center" style="color: var(--gold-light);">Nom Services</h5>
+
+        <div class="row justify-content-center">
+
+            <!-- Boucle for pour afficher les images des achivements -->
+
+            <div class="col-xl-3 col-lg-4 col-sm-6 mx-3 mb-4 achivement-cart">        
+                <div class="achivement-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+            </div>
+
+            <!-- Fin boucle for -->
+
+        </div>
+
+        <!-- Fin boucle for -->
+
+
+                
+
+
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@glidejs/glide"></script>
+<script>
+    new Glide('.glide').mount()
+</script>
+
+{% endblock %}
