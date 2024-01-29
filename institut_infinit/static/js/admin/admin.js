@@ -152,22 +152,34 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-// Confirmation delete employee 
+// Confirmation modal
 document.addEventListener('DOMContentLoaded', function () {
+    var dataId, dataName, modalDescription, dataBgColor, dataTitle;
     $('#confirmationModal').on('show.bs.modal', function (event) {
         var button = $(event.relatedTarget);
-        var employeeId = button.data('employee-id');
-        var employeeName = button.data('employee-name');
+        dataId = button.data('id');
+        dataName = button.data('name');
+        dataTitle = button.attr('title');
+        dataBgColor = button.data('bgcolor');
+        modalDescription = button.data('description');
         var deleteUrl = button.data('delete-url');
 
         var modal = $(this);
-        modal.find('.modal-body #employeeNameToDelete').text(employeeName);
-        modal.find('.modal-footer #deleteEmployeeLink').attr('href', deleteUrl);
+        modal.find('.modal-body').text('Etes-vous sûr de vouloir ' + dataTitle.toLowerCase());
+        modal.find('.modal-footer #confirmLink').attr('href', deleteUrl);
+        modal.find('#confirmLink').removeClass('bg-success bg-danger bg-info bg-warning bg-primary bg-secondary').addClass(dataBgColor);
     });
 
-    $('#confirmationModal #deleteEmployeeLink').on('click', function () {
+    $('#confirmationModal #confirmLink').on('click', function () {
         $('#confirmationModal').removeClass('show');
         $('.modal-backdrop').remove();
+        ShowToast(
+            "Action effectuer!", 
+            dataName + modalDescription, 
+            dataBgColor,
+            dataId,
+            dataName
+        );
     });
 });
 

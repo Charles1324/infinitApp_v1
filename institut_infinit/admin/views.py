@@ -94,6 +94,13 @@ def users(request):
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
 
 @staff_member_required
+def view_user(request, id):
+    user = AuthUser.objects.get(pk=id)
+    invoices = Invoices.objects.filter(fk_user=user)
+    return render(request, "admin/view_user.html", {'user': user, 'invoices': invoices})
+
+
+@staff_member_required
 def toggle_user_visibility(request, id):
     user = get_object_or_404(AuthUser, id=id)
     user.deleted_user = 1 if user.deleted_user is None else None

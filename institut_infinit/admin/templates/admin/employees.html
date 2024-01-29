@@ -36,10 +36,10 @@
                             <td>{{ user.last_login }}</td>
                             <td>                           
                                 <a href="{% url 'view_employee' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                <a href="#" title="Supprimer l'employé" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal" 
-                                data-employee-id="{{ user.id }}" data-employee-name="{{ user.first_name }} {{ user.last_name }}"
-                                data-delete-url="{% url 'remove_employee' user.id %}">
-                               <i class="bi bi-dash-circle text-danger ms-1"></i></a>
+                                <a href="#" title="Supprimer {{ user.first_name }} {{ user.last_name }} des employés?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'remove_employee' user.id %}"
+                                data-bgcolor="bg-danger" data-description=" n'est plus employé!">
+                                <i class="bi bi-dash-circle text-danger ms-1"></i> 
                             </td> 
                         </tr>
                         {% endif %}

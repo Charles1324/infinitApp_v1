@@ -17,6 +17,7 @@ urlpatterns = [
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
     # users
     path('users/', users, name='admin-users'),
+    path('users/<int:id>/view/', view_user, name='view_user'),
     path('users/toggle_user_visibility/<int:id>/', toggle_user_visibility, name='toggle_user_visibility'),
     # employes
     path('employees/', employees, name='admin-employee'),
