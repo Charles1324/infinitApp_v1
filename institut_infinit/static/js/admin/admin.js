@@ -48,13 +48,13 @@ function validationConnexion() {
 var invoiceSearchBox = document.getElementById('invoiceSearchBox');
 if (invoiceSearchBox) {
     invoiceSearchBox.addEventListener('input', function () {
-        let searchQuery = this.value.toLowerCase();
-        let rows = document.querySelectorAll('#invoiceTable tbody tr.invoice-row');
+        let searchQuery = this.value.trim().toLowerCase();
+        let rows = document.querySelectorAll('#invoiceTable tbody tr');
 
         rows.forEach(function (row) {
-            let invoiceId = row.querySelector('th').textContent.toLowerCase();
-            let userName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-            let empName = row.querySelector('td:nth-child(13)').textContent.toLowerCase();
+            let invoiceId = row.querySelector('th').textContent.trim().toLowerCase();
+            let userName = row.querySelector('td:nth-child(2)').textContent.trim().toLowerCase();
+            let empName = row.querySelector('td:nth-child(13)').textContent.trim().toLowerCase();
             let match = invoiceId.includes(searchQuery) || userName.includes(searchQuery) || empName.includes(searchQuery);
             row.style.display = match ? '' : 'none';
         });

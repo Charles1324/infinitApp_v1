@@ -23,7 +23,7 @@
             <table class="table table-sm">
                 <thead class="thead-static table-light">
                     <tr>
-                        <th scope="col" style="width: 5%;">ID</th>
+                        <th scope="col" style="width: 5%;" hidden>ID</th>
                         <th scope="col" style="width: 15%;">Nom</th>
                         <th scope="col" style="width: 15%;">Courriel/Nom d'utilisateur</th>
                         <th scope="col" style="width: 10%;">Téléhone</th>
@@ -35,8 +35,8 @@
                 <tbody>
                     {% for user in users %}
                             {% if user.id != 13 %} <!-- L'utilisateur caisse ne doit pas etre afficher -->
-                            <tr class="user-row {% if user.deleted_user == 1 %}table-danger{% elif user.is_active == 0%}table-warning{% else %}table-success{% endif %} align-middle">
-                                <th scope="row">{{ user.id }}</th>
+                            <tr class="user-row {% if user.deleted_user == 1 %}table-danger{% elif user.is_active == 0%}table-warning{% elif user.is_staff == 1%}table-info{% else %}table-success{% endif %} align-middle">
+                                <th scope="row" hidden>{{ user.id }}</th>
                                 <td>{{ user.first_name }} {{ user.last_name }}</td>
                                 <td>{{ user.email }}</td>
                                 <td>{{ user.phone }}</td>

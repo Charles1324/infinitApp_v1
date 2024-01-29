@@ -44,9 +44,6 @@
                                     {% endif %} 
                                     align-middle">
                             <!-- 'En attente de ramassage','Canceler','Completer','Suspendu' -->
-
-
-                            
                             <th scope="row">{{ invoice.invoice_id }}</th>
                             <td>{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
                             <td>{{ invoice.invoice_date|date:"d/m/Y" }}</td>

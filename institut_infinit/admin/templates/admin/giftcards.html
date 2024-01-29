@@ -18,7 +18,7 @@
             <table class="table table-sm">
                 <thead class="thead-static table-light">
                     <tr>
-                        <th scope="col" style="width: 10%;">ID</th>
+                        <th scope="col" style="width: 10%;" hidden>ID</th>
                         <th scope="col" style="width: 20%;">Numéro</th>
                         <th scope="col" style="width: 20%;">Balance</th>
                         <th scope="col" style="width: 20%;">Date de création</th>
@@ -28,7 +28,7 @@
                 <tbody>
                     {% for giftcard in giftcards %}
                         <tr class="{% if giftcard.total_gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
-                            <th scope="row">{{ giftcard.giftcard_id }}</th>
+                            <th scope="row" hidden>{{ giftcard.giftcard_id }}</th>
                             <td>{{ giftcard.gift_code }}</td>
                             <td>{{ giftcard.total_gift_balance|floatformat:2 }}$</td>
                             <td>{{ giftcard.gift_creationdate|date:"d/m/Y" }}</td>
