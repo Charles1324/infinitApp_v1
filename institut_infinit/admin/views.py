@@ -8,7 +8,7 @@ from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm  
+from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm, ProductForm  
 
 def is_superuser(user):
     return user.is_superuser
@@ -93,7 +93,12 @@ def permanent_remove_supplier(request, sup_id):
     supplier.delete()
     return redirect('admin-suppliers') 
 
-
+@superuser_required
+def permanent_remove_supplier_with_products(request, sup_id):
+    Products.objects.filter(fk_company=sup_id).update(fk_company=9595, prod_deleted=1, prod_visible=0)
+    supplier = get_object_or_404(Suppliers, sup_id=sup_id)
+    supplier.delete()
+    return redirect('admin-suppliers')
 
 # SECTIONS INVOICES
 @superuser_required
@@ -147,7 +152,6 @@ def employees(request):
     users = AuthUser.objects.filter(is_staff=1)
     return render(request, "admin/employees.html", {'users': users})
 
-@superuser_required
 def view_employee(request, id):
     # Si le dossier n'existe pas on va le creer
     user_folder_path = f"static/media/img/pictures/{id}/"
@@ -200,7 +204,7 @@ def giftcards(request):
     for giftcard in giftcards:
         giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard.giftcard_id)
         giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
-        total_gift_balance = giftcard.gift_balance - giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
+        total_gift_balance = giftcard.gift_initial_value - giftt_event_sum if giftt_event_sum is not None else giftcard.gift_initial_value
         giftcard.total_gift_balance = total_gift_balance
     return render(request, "admin/giftcards.html", {'giftcards': giftcards})
 
@@ -209,7 +213,7 @@ def view_giftcard(request, giftcard_id):
     giftcard = get_object_or_404(Giftcards, giftcard_id=giftcard_id)
     giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard_id)
     giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
-    total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
+    total_gift_balance = giftcard.gift_initial_value - giftt_event_sum if giftt_event_sum is not None else giftcard.gift_initial_value
     invoice_ids = giftcardtransactions.values_list('fk_invoice', flat=True)
     invoices = Invoices.objects.filter(invoice_id__in=invoice_ids)
     user_ids = invoices.values_list('fk_user', flat=True)
@@ -241,6 +245,19 @@ def toggle_service_visibility(request, service_id):
     service.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
+@superuser_required
+def edit_product(request, prod_id=None):
+    if prod_id is not None:
+        product = get_object_or_404(Products, prod_id=prod_id)
+    else:
+        product = None        
+    form = ProductForm(request.POST or None, instance=product)
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            return redirect('admin-products')
+    return render(request, 'admin/edit_product.html', {'product': product, 'form': form})
+
 
 
 
@@ -263,10 +280,7 @@ def get_products_json(request):
 
 
 
-
-
 # Cest la section qui hangle les uploads
-@superuser_required
 def handle_uploaded_file(file, folder_path):
     os.makedirs(folder_path, exist_ok=True)
     random_filename = str(uuid.uuid4())
@@ -276,14 +290,14 @@ def handle_uploaded_file(file, folder_path):
             destination.write(chunk)
 
     return random_filename
-
-@superuser_required
+            
 def upload_files(request, id):
     try:
         employee = AuthUser.objects.get(id=id)
         if request.method == 'POST':
             form = FileUploadForm(request.POST, request.FILES)
             if form.is_valid():
+                user_folder_path = f"media/img/pictures/{id}/"
                 user_folder_path = f"static/media/img/pictures/{id}/"
                 file = request.FILES['file1']
                 handle_uploaded_file(file, user_folder_path)
@@ -293,6 +307,5 @@ def upload_files(request, id):
             form = FileUploadForm()
     except AuthUser.DoesNotExist:
         raise Http404("Employee does not exist")
-
     return render(request, 'admin/upload_files.html', {'form': form, 'selected_user': employee})
 

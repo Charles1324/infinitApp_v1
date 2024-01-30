@@ -23,6 +23,25 @@ class EmployeeForm(forms.ModelForm):
             'picture': forms.TextInput(attrs={'class': 'form-control'}),
         }
 
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Products
+        fields = ['prod_name', 'fk_company', 'fk_category', 'prod_description', 'prod_image', 'prod_price', 'prod_size', 'prod_stock', 'prod_visible', 'prod_creationdate', 'prod_enddate', 'prod_deleted']
+        widgets = {
+            'prod_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'fk_company': forms.Select(attrs={'class': 'form-control'}),
+            'fk_category': forms.Select(attrs={'class': 'form-control'}),
+            'prod_description': forms.Textarea(attrs={'class': 'form-control'}),
+            'prod_image': forms.TextInput(attrs={'class': 'form-control'}),
+            'prod_price': forms.NumberInput(attrs={'class': 'form-control'}),
+            'prod_size': forms.TextInput(attrs={'class': 'form-control'}),
+            'prod_stock': forms.NumberInput(attrs={'class': 'form-control'}),
+            'prod_visible': forms.NumberInput(attrs={'class': 'form-control'}),
+            'prod_creationdate': forms.DateTimeInput(attrs={'class': 'form-control'}),
+            'prod_enddate': forms.DateTimeInput(attrs={'class': 'form-control'}),
+            'prod_deleted': forms.NumberInput(attrs={'class': 'form-control'}),
+        }
+
 class SupplierForm(forms.ModelForm):
     class Meta:
         model = Suppliers

@@ -140,6 +140,9 @@ body {
 .hidden {
   display: none;
 }
+#id_prod_description{
+  height: 7rem;
+}
 .emp-current-image{
   border: 4px solid green;
 }

@@ -11,6 +11,7 @@ urlpatterns = [
     path('infos/', edit_infos, name='admin-infos'),
     # products
     path('products/', products, name='admin-products'),
+    path('products/<int:prod_id>/edit/', edit_product, name='edit_product'),
     path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
     path('products/toggle_serv_visibility/<int:service_id>/', toggle_service_visibility, name='toggle_service_visibility'),
     path('products/get_products_json/', get_products_json, name='get_products_json'),
@@ -39,7 +40,7 @@ urlpatterns = [
     path('suppliers/add/', edit_supplier, name='add_supplier'),
     path('suppliers/<int:sup_id>/edit/', edit_supplier, name='edit_supplier'),
     path('suppliers/<int:sup_id>/perm_remove/', permanent_remove_supplier, name='permanent_remove_supplier'),
-
+    path('suppliers/<int:sup_id>/perm_remove_with_products/', permanent_remove_supplier_with_products, name='permanent_remove_supplier_with_products'),
     # upload
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
 ]

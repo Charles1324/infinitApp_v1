@@ -1,3 +1,10 @@
+# This is an auto-generated Django model module.
+# You'll have to do the following manually to clean this up:
+#   * Rearrange models' order
+#   * Make sure each model has one field with primary_key=True
+#   * Make sure each ForeignKey and OneToOneField has `on_delete` set to the desired behavior
+#   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
+# Feel free to rename the models, but don't rename db_table values or field names.
 from django.db import models
 
 
@@ -53,7 +60,7 @@ class AuthUser(models.Model):
     rappelrdv = models.IntegerField()
     lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
-    deleted_user = models.IntegerField()
+    deleted_user = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -157,7 +164,7 @@ class DjangoSession(models.Model):
 class Giftcards(models.Model):
     giftcard_id = models.AutoField(primary_key=True)
     gift_code = models.CharField(max_length=450)
-    gift_balance = models.FloatField()
+    gift_initial_value = models.FloatField()
     gift_creationdate = models.DateTimeField()
 
     class Meta:
@@ -246,14 +253,14 @@ class Products(models.Model):
     fk_company = models.ForeignKey('Suppliers', models.DO_NOTHING, db_column='fk_company')
     fk_category = models.ForeignKey('ProductsCategories', models.DO_NOTHING, db_column='fk_category')
     prod_description = models.CharField(max_length=2500)
-    prod_image = models.CharField(max_length=1500)
+    prod_image = models.CharField(max_length=1500, blank=True, null=True)
     prod_price = models.FloatField()
-    prod_size = models.CharField(max_length=25)
+    prod_size = models.CharField(max_length=25, blank=True, null=True)
     prod_stock = models.IntegerField()
     prod_visible = models.IntegerField()
     prod_creationdate = models.DateTimeField(blank=True, null=True)
     prod_enddate = models.DateTimeField(blank=True, null=True)
-    prod_deleted = models.IntegerField()
+    prod_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -332,7 +339,7 @@ class Suppliers(models.Model):
     sup_phone = models.CharField(max_length=12, blank=True, null=True)
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
-    sup_deleted = models.IntegerField()
+    sup_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -353,12 +360,23 @@ class Treatments(models.Model):
 
 class TreatmentsOptions(models.Model):
     treatopt_id = models.AutoField(primary_key=True)
-    treatopt_name = models.CharField(max_length=150)
-    treatopt_description = models.CharField(max_length=500, blank=True, null=True)
-    treatopt_efficacity = models.IntegerField(db_comment='efficacitee de 1 a 5')
-    treatopt_price = models.IntegerField()
-    fk_treatment = models.ForeignKey(Treatments, models.DO_NOTHING, db_column='fk_treatment', blank=True, null=True)
+    fk_plan = models.ForeignKey('TreatmentsPlans', models.DO_NOTHING, db_column='fk_plan')
+    treatopt_name = models.CharField(max_length=40)
+    treatopt_description = models.CharField(max_length=75, blank=True, null=True)
 
     class Meta:
         managed = False
         db_table = 'treatments_options'
+
+
+class TreatmentsPlans(models.Model):
+    treatplan_id = models.AutoField(primary_key=True)
+    treatplan_name = models.CharField(max_length=150)
+    treatplan_description = models.CharField(max_length=500, blank=True, null=True)
+    treatplan_efficacity = models.IntegerField(db_comment='efficacitee de 1 a 5')
+    treatplan_price = models.IntegerField()
+    fk_treatment = models.ForeignKey(Treatments, models.DO_NOTHING, db_column='fk_treatment', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'treatments_plans'
