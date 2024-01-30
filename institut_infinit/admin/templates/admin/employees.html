@@ -22,7 +22,7 @@
                         <th scope="col" style="width: 15%;">Courriel/Nom d'utilisateur</th>
                         <th scope="col" style="width: 10%;">Téléphone</th>
                         <th scope="col" style="width: 12%;">Dernière connexion</th>
-                        <th scope="col" style="width: 5%;">Actions</th>
+                        <th scope="col" class="text-center" style="width: 5%;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -36,12 +36,12 @@
                             <td>{{ user.email }}</td>
                             <td>{{ user.phone }}</td>
                             <td>{{ user.last_login }}</td>
-                            <td>                           
+                            <td class="text-center">                           
                                 <a href="{% url 'view_employee' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
                                 <a href="#" title="Supprimer {{ user.first_name }} {{ user.last_name }} des employés?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
                                 data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'remove_employee' user.id %}"
                                 data-bgcolor="bg-danger" data-description=" n'est plus employé!">
-                                <i class="bi bi-dash-circle text-danger ms-1"></i> 
+                                <i class="bi bi-dash-circle text-danger ms-2"></i> 
                             </td> 
                         </tr>
                         {% endif %}

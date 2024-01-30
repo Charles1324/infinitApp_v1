@@ -26,7 +26,7 @@
                         <th scope="col" style="width: 18%;">Description</th>
                         <th scope="col" style="width: 2%;">Prix</th>
                         <th scope="col" style="width: 1%;">Inventaire</th>
-                        <th scope="col" style="width: 1%;">Actions</th>
+                        <th scope="col" style="width: 1%;" class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -39,8 +39,10 @@
                             <td title='{{ product.prod_description }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_description }}</td>
                             <td>{{ product.prod_price|floatformat:2 }}$</td>
                             <td>{{ product.prod_stock }}</td>
-                            <td>                         
-                                {% if product.prod_visible == 1 %}
+                            <td class="text-center">        
+                                <div class="col-action">
+                                    <!-- Button #1 -->
+                                    {% if product.prod_visible == 1 %}
                                     <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='cacher' data-toggle='tooltip' 
                                     onclick='ShowToast(
                                         "Produit retiré!", 
@@ -61,7 +63,14 @@
                                         )'>
                                     <i class="bi bi-eye text-black"></i></a>
                                 {% endif %}
-                                <a href="{% url 'edit_product' prod_id=product.prod_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>               
+                                </div>
+                                <div class="col-action">
+                                    <!-- Button #2 -->
+                                    <a href="{% url 'edit_product' prod_id=product.prod_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>     
+                                </div>
+                                <div class="col-action">
+                                    <!-- Button #3 -->
+                                </div>                               
                             </td> 
                         </tr>
                     {% endfor %}
@@ -81,9 +90,9 @@
                     <thead class="thead-static table-light">
                         <tr>
                             <th scope="col" style="width: 4%;" hidden>ID</th>
-                            <th scope="col" style="width: 20%;">Nom</th>
-                            <th scope="col" style="width: fit-content;">Catégorie</th>
-                            <th scope="col" style="width: 13%;">Actions</th>
+                            <th scope="col" style="width: 5%;">Nom</th>
+                            <th scope="col" style="width: 8%;">Catégorie</th>
+                            <th scope="col" style="width: 1%;" class="text-center">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -94,10 +103,16 @@
                                 <td title='{{ category.cat_name }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_name }}</td>
                                 <td title='{{ category.cat_desc }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_desc }}</td>
                                 <td class="text-center">
-                                    <form class="d-flex" method="POST" action="">
-                                        {% csrf_token %}
+                                    <div class="col-action">
+                                        <!-- Button #1 -->
+                                    </div>
+                                    <div class="col-action">
+                                        <!-- Button #2 -->
                                         <a href="#" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
-                                    </form> 
+                                    </div>
+                                    <div class="col-action">
+                                        <!-- Button #3 -->
+                                    </div>                                        
                                 </td>  
                             </tr>
                             {% endif %}
@@ -116,11 +131,10 @@
                     <thead class="thead-static table-light">
                         <tr>
                             <th scope="col" style="width: 4%;" hidden>ID</th>
-                            <th scope="col" style="width: 20%;">Nom</th>
-                            <th scope="col" style="width: auto;">Description</th>
-                            <th scope="col" style="width: 30%;">Image</th>
-                            <th scope="col" style="width: 6%;">Prix</th>
-                            <th scope="col" style="width: 8%;">Actions</th>
+                            <th scope="col" style="width: 5%;">Nom</th>
+                            <th scope="col" style="width: 20%;">Description</th>
+                            <th scope="col" style="width: 4%;">Prix</th>
+                            <th scope="col" style="width: 1%;" class="text-center">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -129,19 +143,27 @@
                                 <th scope="row" hidden>{{ service.serv_id }}</th>
                                 <td>{{ service.serv_name }}</td>
                                 <td title='{{ service.serv_description }}' data-toggle='toggletip' class="table-overflow-field">{{ service.serv_description }}</td>
-                                <td>{{ service.serv_image }}</td>
                                 <td>{{ service.serv_price }}$</td>
-                                <td>                         
-                                    {% if service.serv_visible == 1 %}
-                                    <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher' data-toggle='tooltip' 
-                                    onclick='ShowToast("Service retiré!", "{{ service.serv_name }} est maintenant non-disponible", "bg-danger")'>
-                                    <i class="bi bi-eye text-danger"></i></a>
-                                    {% elif service.serv_visible == 0 %}
-                                    <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher' data-toggle='tooltip' 
-                                    onclick='ShowToast("Service retiré!", "{{ service.serv_name }} est maintenant disponible", "bg-success")'>
-                                    <i class="bi bi-eye text-danger"></i></a>
-                                    {% endif %}
-                                    <a href="#" class="ms-3" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>                
+                                <td class="text-center">                                            
+                                    <div class="col-action">
+                                        <!-- Button #1 -->
+                                        {% if service.serv_visible == 1 %}
+                                            <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher' data-toggle='tooltip' 
+                                            onclick='ShowToast("Service retiré!", "{{ service.serv_name }} est maintenant non-disponible", "bg-danger")'>
+                                            <i class="bi bi-eye text-danger"></i></a>
+                                        {% elif service.serv_visible == 0 %}
+                                            <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher' data-toggle='tooltip' 
+                                            onclick='ShowToast("Service retiré!", "{{ service.serv_name }} est maintenant disponible", "bg-success")'>
+                                            <i class="bi bi-eye text-danger"></i></a>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-action">
+                                        <!-- Button #2 -->
+                                        <a href="#" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>      
+                                    </div>
+                                    <div class="col-action">
+                                        <!-- Button #3 -->
+                                    </div>                     
                                 </td> 
                             </tr>
                         {% endfor %}

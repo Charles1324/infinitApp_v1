@@ -137,6 +137,10 @@ body {
 }
 
 /* CLASS */
+.col-action{
+  width: 33%; 
+  float: left;
+}
 .hidden {
   display: none;
 }

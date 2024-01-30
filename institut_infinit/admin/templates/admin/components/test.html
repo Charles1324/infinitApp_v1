@@ -1,0 +1,59 @@
+
+<h1 class="ms-5">Informations sur la compagnie</h1>
+<div class="adminpage-content mt-5">
+    <div>
+        <form method="post" action="" onsubmit="return AskUserConfirmation('éffectuer les modifications des informations?');" enctype="multipart/form-data">
+            <div class="row mt-5">
+                <div class="col-md-4 text-black">
+                    <div class="form-group col-md-6">
+                        <h2 class="text-white">Adresse</h2>
+                        <p class="bottom-white-line"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex">
+                <div class="col-md-12">
+                    <div class="form-floating mb-1">
+                        {{ form.info_name }}
+                        <label for="id_info_name">Nom de la compagnie</label>
+                    </div>
+                </div>
+                <div class="col-md-4 ms-5">
+                    <div class="form-group col-md-6">
+                        <h2>Les images</h2>
+                        <p class="bottom-white-line"></p>
+                    </div>
+                    <div class="form-group col-md-12">            
+                        <label>Logo: ( .png )</label>
+                        <div class="input-group mb-3">
+                            <input type="file" class="form-control rounded" name="info_img_menu" id="info_img_menu" value="{{ infos.info_img_menu }}">       
+                        </div>
+
+                        <label>Icone: ( .ico )</label>
+                        <div class="input-group mb-3">
+                            <input type="file" class="form-control rounded" name="info_img_favicon" id="info_img_favicon" value="{{ infos.info_img_favicon }}">
+                        </div>
+
+                        <label>Rapport: ( .png )</label>
+                        <div class="input-group mb-3">                       
+                            <input type="file" class="form-control rounded" name="info_img_rapport" id="info_img_rapport" value="{{ infos.info_img_rapport }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group col-md-6">
+                        <h2>Les taxes</h2>
+                        <p class="bottom-white-line"></p>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="info_tps">TPS(%):</label>
+                        <input type="text" class="form-control rounded mb-3" name="info_tps" value="{{ infos.info_tps|floatformat:3 }}" required>
+                        <label for="info_tvq">TVQ(%):</label>
+                        <input type="text" class="form-control rounded mb-3" name="info_tvq" value="{{ infos.info_tvq|floatformat:3 }}" required>
+                    </div>   
+                    <button type="submit" id="btnSendModification" class="btn btn-success col-md-12 mt-3">Sauvegarder</button>            
+                </div>
+            </div>
+        </form>
+    </div>
+</div>    
+

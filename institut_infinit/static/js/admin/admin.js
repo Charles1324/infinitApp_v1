@@ -186,7 +186,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-
 // Toast
 function ShowToast(customHeader, customBody, headerClass) {
     const header = customHeader;

@@ -43,17 +43,30 @@ def homepage(request):
 
 
 #SECTION MANAGEMENT INFOS
-@superuser_required
 def edit_infos(request):
     infos = get_object_or_404(Infos, info_id=1)
+
     if request.method == 'POST':
-        form = InfosForm(request.POST, instance=infos)
-        if form.is_valid() :
+        form = InfosForm(request.POST, request.FILES, instance=infos)
+
+        if form.is_valid():
+            handle_uploaded_files(request.FILES.get('info_img_menu'), 'img_menu.png', f'static/media/img/infos/')
+            handle_uploaded_files(request.FILES.get('info_img_favicon'), 'img_favicon.ico', f'static/media/img/infos/')
+            handle_uploaded_files(request.FILES.get('info_img_rapport'), 'img_rapport.png', f'static/media/img/infos/')
             form.save()
             return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
     else:
         form = InfosForm(instance=infos)
+
     return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
+
+def handle_uploaded_files(file, filename, path):
+    if file:
+        path = os.path.join(path, filename)
+
+        with open(path, 'wb+') as destination:
+            for chunk in file.chunks():
+                destination.write(chunk)
 
 
 
