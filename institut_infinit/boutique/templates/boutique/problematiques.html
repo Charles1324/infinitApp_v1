@@ -1,6 +1,6 @@
 {% extends "boutique/base.html" %}
 
-{% block title %}Problématique{% endblock %}
+{% block title %}Problématique {{ probName }}{% endblock %}
 
 {% block content %}
 <section class="space-top space-extra-bottom"  style="min-height: 100vh;">
@@ -8,41 +8,53 @@
 
         <div class="text-center mb-5">
             <h5 class="mb-0" style="color: var(--brown-light);">SOLUTIONS POUR VOS</h5>
-            <h2 style="font-size: 3rem; color: var(--brown-dark);">Problèmes d'Acné</h2>
+            <h2 style="font-size: 3rem; color: var(--brown-dark);">Problèmes {{ probName }}</h2>
         </div>
 
         <div class="row d-flex justify-content-center">
 
             <!-- Boucle for pour chaque plan -->
+            {% for treatmentPlan in treatmentsPlans %}
 
-            <!-- Box solution 1 -->
-            <div class="col-md-4 solution-card w-25">
-                <div class="text-start text-center w-100 h-100">
+                {% if treatmentPlan.fk_treatment == selectedTreatment.treat_id %}
 
-                    <h4 class="section-heading mb-0 me-2 text-white">Basic Plan</h4>
-                    <h2 class="mb-0" style="font-size: 3rem;">50$</h2>
+                    <!-- Box solution 1 -->
+                    <div class="col-md-4 solution-card w-25">
+                        <div class="text-start text-center w-100 h-100">
 
-                    <div class="border-bottom mt-3 mb-4"></div>
+                            <h4 class="section-heading mb-0 me-2 text-white">{{ treatmentPlan.treatplan_name }}</h4>
+                            <h2 class="mb-0" style="font-size: 3rem;">{{ treatmentPlan.treatplan_price }} $</h2>
 
-                    <div class="d-flex align-items-center justify-content-center" style="min-height: 55%;">
-                        <ul class="p-0">
-    
-                            <!-- Boucle for pour afficher tout les services du plan -->
-    
-                            <li class="d-flex align-items-center mb-2">
-                                <i class="fa-regular fa-circle-check fa-xl me-2"></i>
-                                <p class="mb-0" style="color: var(--light-gray);">Service proposé #1</p>
-                            </li>
+                            <div class="border-bottom mt-3 mb-4"></div>
 
-                            <!-- Fin boucle for -->
-    
-                        </ul>
+                            <div class="d-flex align-items-center justify-content-center" style="min-height: 55%;">
+                                <ul class="p-0">
+            
+                                    <!-- Boucle for pour afficher tout les services du plan -->
+                                    {% for treatmentOption in treatmentsOptions %}
+
+                                        {% if treatmentOption.fk_plan.treatplan_id == treatmentPlan.treatplan_id %}
+
+                                            <li class="d-flex align-items-center mb-2" {% if treatmentOption.treatopt_description != null %} title="{{ treatmentOption.treatopt_description }}" data-toggle="toggletip" {% endif %}>
+                                                <i class="fa-regular fa-circle-check fa-xl me-2"></i>
+                                                <p class="mb-0" style="color: var(--light-gray);">{{ treatmentOption.treatopt_name }}</p>
+                                            </li>
+
+                                        {% endif %}
+
+                                    {% endfor %}
+                                    <!-- Fin boucle for -->
+            
+                                </ul>
+                            </div>
+
+                            <a  href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">CONTACTER NOUS</button></a>
+                        </div>
                     </div>
 
-                    <a  href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">CONTACTER NOUS</button></a>
-                </div>
-            </div>
+                {% endif %}
 
+            {% endfor %}
             <!-- Fin boucle for -->
 
         </div>

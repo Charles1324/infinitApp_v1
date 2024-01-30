@@ -13,6 +13,7 @@ class Products(models.Model):
     prod_visible = models.IntegerField()
     prod_creationdate = models.DateTimeField(blank=True, null=True)
     prod_enddate = models.DateTimeField(blank=True, null=True)
+    prod_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -34,6 +35,7 @@ class Suppliers(models.Model):
     sup_phone = models.CharField(max_length=12, blank=True, null=True)
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
+    sup_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -90,7 +92,7 @@ class ServicesReviews(models.Model):
         db_table = 'services_reviews'
 
 class Treatments(models.Model):
-    treat_id = models.AutoField(primary_key=True)
+    treat = models.OneToOneField('TreatmentsPlans', models.DO_NOTHING, primary_key=True)
     treat_name = models.CharField(max_length=150)
     treat_description = models.CharField(max_length=500, blank=True, null=True)
     treat_image = models.CharField(max_length=5000, blank=True, null=True)
@@ -103,13 +105,24 @@ class Treatments(models.Model):
 
 class TreatmentsOptions(models.Model):
     treatopt_id = models.AutoField(primary_key=True)
-    treatopt_name = models.CharField(max_length=150)
-    treatopt_description = models.CharField(max_length=500, blank=True, null=True)
-    treatopt_efficacity = models.IntegerField(db_comment='efficacitee de 1 a 5')
-    treatopt_price = models.IntegerField()
-    fk_treatment = models.ForeignKey(Treatments, models.DO_NOTHING, db_column='fk_treatment', blank=True, null=True)
+    fk_plan = models.ForeignKey('TreatmentsPlans', models.DO_NOTHING, db_column='fk_plan')
+    treatopt_name = models.CharField(max_length=40)
+    treatopt_description = models.CharField(max_length=75, blank=True, null=True)
 
     class Meta:
         managed = False
         db_table = 'treatments_options'
+
+
+class TreatmentsPlans(models.Model):
+    treatplan_id = models.AutoField(primary_key=True)
+    treatplan_name = models.CharField(max_length=150)
+    treatplan_description = models.CharField(max_length=500, blank=True, null=True)
+    treatplan_efficacity = models.IntegerField(db_comment='efficacitee de 1 a 5')
+    treatplan_price = models.IntegerField()
+    fk_treatment = models.IntegerField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'treatments_plans'
 

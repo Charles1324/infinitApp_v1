@@ -82,6 +82,22 @@ def panier(request):
 def problematiques(request, probId):
     treatments = Treatments.objects.all()
     selectedTreatment = Treatments.objects.get(treat_id=probId)
+    treatmentsPlans = TreatmentsPlans.objects.all()
+    treatmentsOptions = TreatmentsOptions.objects.all()
 
-    data = {"treatments" : treatments, "selectedTreatment" : selectedTreatment}
+    probName = selectedTreatment.treat_name.split()
+    letters = ["e", "a", "o", "u", "h", "i"]
+
+    if probName[-1][0].lower() in letters:
+        probName = "d'" + probName[-1].capitalize()
+    else:
+        probName = "de " + probName[-1].capitalize()
+
+    data = {
+        "treatments" : treatments,
+        "selectedTreatment" : selectedTreatment,
+        "treatmentsPlans" : treatmentsPlans,
+        "treatmentsOptions" : treatmentsOptions,
+        "probName" : probName
+        }
     return render(request, "boutique/problematiques.html", data)

@@ -159,31 +159,39 @@ Product Area
             <!-- Boucle pour afficher tout les produits -->
             {% for product in products %}
 
-            <a class="col-xl-3 col-lg-4 col-sm-6 cart-size" href="/produits/{{product.prod_id}}">
-                <div class="th-product product-grid cart-product">
-                    <div class="product-img">
-                        <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
-                        
-                    </div>
-                    <div class="product-content">
-                        <h3 title="{{product.prod_name}}" data-toggle="toggletip" class="product-title text-white text-truncate">{{product.prod_name}}</h3>
-                        <div class="product-tag-price">
+                {% if product.prod_deleted != 1 %}
 
-                            <!-- Exemple pour rabais -->
-                            <!-- <span class="price">$20.00 <del>$30.00</del></span> -->
+                    {% if product.prod_visible != 0 %}
 
-                            <span class="price">{{ product.prod_price}} $</span>
+                        <a class="col-xl-3 col-lg-4 col-sm-6 cart-size" href="/produits/{{product.prod_id}}">
+                            <div class="th-product product-grid cart-product">
+                                <div class="product-img">
+                                    <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                                    
+                                </div>
+                                <div class="product-content">
+                                    <h3 title="{{ product.prod_name }}" data-toggle="toggletip" class="product-title text-white text-truncate">{{ product.prod_name }}</h3>
+                                    <div class="product-tag-price">
 
-                            <!-- Condition pour vérifier si le produit est en stock ou non -->
-                            {% if product.prod_stock > 0 %}
-                                <span class="product-tag-InStock">En stock</span>
-                            {% else %}
-                                <span class="product-tag-OutOfStock">En Rupture</span>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </a>
+                                        <!-- Exemple pour rabais -->
+                                        <!-- <span class="price">$20.00 <del>$30.00</del></span> -->
+
+                                        <span class="price">{{ product.prod_price }} $</span>
+
+                                        <!-- Condition pour vérifier si le produit est en stock ou non -->
+                                        {% if product.prod_stock > 0 %}
+                                            <span class="product-tag-InStock">En stock</span>
+                                        {% else %}
+                                            <span class="product-tag-OutOfStock">En Rupture</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                    {% endif %}
+
+                {% endif %}
 
             {% endfor %}
             <!-- Fin boucle pour afficher tout les produits -->
