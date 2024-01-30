@@ -24,7 +24,8 @@
                 <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 5%;" hidden>ID</th>
-                        <th scope="col" style="width: 15%;">Nom</th>
+                        <th scope="col" style="width: 8%;">Nom</th>
+                        <th scope="col" style="width: 8%;">Prénom</th>
                         <th scope="col" style="width: 15%;">Courriel/Nom d'utilisateur</th>
                         <th scope="col" style="width: 10%;">Téléhone</th>
                         <th scope="col" style="width: 15%;">Dernière connexion</th>
@@ -33,11 +34,12 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for user in users %}
-                            {% if user.id != 13 and user.id != 1  %} <!-- L'utilisateur caisse ne doit pas etre afficher -->
+                    {% for user in users|dictsort:"last_name"  %}
+                            {% if user.id != 13 and user.id != 1  %} <!-- L'utilisateur caisse(13) et utilisateur anonyme(1) ne doit pas etre afficher -->
                             <tr class="user-row {% if user.deleted_user == 1 %}table-danger{% elif user.is_active == 0%}table-warning{% elif user.is_staff == 1%}table-info{% else %}table-success{% endif %} align-middle">
                                 <th scope="row" hidden>{{ user.id }}</th>
-                                <td>{{ user.first_name }} {{ user.last_name }}</td>
+                                <td>{{ user.last_name }}</td>
+                                <td>{{ user.first_name }}</td>
                                 <td>{{ user.email }}</td>
                                 <td>{{ user.phone }}</td>
                                 <td>{{ user.last_login }}</td>

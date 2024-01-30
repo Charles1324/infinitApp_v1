@@ -23,9 +23,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Asap:wght@500&display=swap" rel="stylesheet">
 
-    <!-- JQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-
   </head>
 
   <body>
@@ -55,13 +52,13 @@
         </div>
 
         <!-- Content Container -->
-        <div id="content-container" class="container-fluid d-flex flex-column ">
+        <div id="content-container" class="container-fluid d-flex flex-column">
 
           <!-- Header -->
           <div id="header" class="text-white">
             <div id="user-info" class="d-flex align-items-end ms-auto">
-                <h3>Bienvenue, {{ user.first_name }} {{ user.last_name }}!</p></h3>
-                <a href="#" id="logout" class="text-white ms-5" data-logout-url="{% url 'admin-logout' %}" onclick="return AskUserConfirmation('vous déconnecter?')"><h4>Déconnexion</h4></a>
+                <h3 class="mt-4">Bienvenue, {{ user.first_name }} {{ user.last_name }}!</p></h3>
+                <a href="#" id="logout" class="text-white mb-3 ms-5" data-logout-url="{% url 'admin-logout' %}" onclick="return AskUserConfirmation('vous déconnecter?')"><h4>Déconnexion</h4></a>
             </div>
         </div>
         {% endwith %}
@@ -77,6 +74,7 @@
 
     <script src="{% static 'js/bootstrap.min.js' %}"></script>
     <script src="{% static 'js/admin/admin.js' %}"></script> 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     
     <!-- Ici on rajoute les components -->
     {% include "admin/components/components.html" %}

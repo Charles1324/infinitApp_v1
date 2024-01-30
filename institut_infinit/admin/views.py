@@ -70,22 +70,28 @@ def suppliers(request):
     suppliers = Suppliers.objects.all()  
     return render(request, "admin/suppliers.html", {'suppliers': suppliers})
 
+
 @superuser_required
 def edit_supplier(request, sup_id=None):
     if sup_id is not None:
         supplier = get_object_or_404(Suppliers, sup_id=sup_id)
+        products = supplier.products_set.all()  
     else:
         supplier = None
-
+        products = None
     form = SupplierForm(request.POST or None, instance=supplier)
-
     if request.method == 'POST':
         if form.is_valid():
             form.save()
             return redirect('admin-suppliers')
+    return render(request, 'admin/edit_supplier.html', {'supplier': supplier, 'products': products, 'form': form})
 
-    return render(request, 'admin/edit_supplier.html', {'supplier': supplier, 'form': form})
 
+@superuser_required
+def permanent_remove_supplier(request, sup_id):
+    supplier = get_object_or_404(Suppliers, sup_id=sup_id)
+    supplier.delete()
+    return redirect('admin-suppliers') 
 
 
 
@@ -104,9 +110,7 @@ def invoices(request):
 def view_invoice(request, invoice_id):
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id)
-    return render(
-        request,
-        "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products,}) 
+    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products,}) 
 
 
 # SECTION ACCOUNTS
@@ -196,7 +200,7 @@ def giftcards(request):
     for giftcard in giftcards:
         giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard.giftcard_id)
         giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
-        total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
+        total_gift_balance = giftcard.gift_balance - giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
         giftcard.total_gift_balance = total_gift_balance
     return render(request, "admin/giftcards.html", {'giftcards': giftcards})
 

@@ -88,6 +88,7 @@
                     </thead>
                     <tbody>
                         {% for category in categories %}
+                            {% if category.category_id != 9595 %} <!-- Ici on cache la categories des carte cadeaux -->
                             <tr class="table-success align-middle">
                                 <th scope="row" hidden>{{ category.category_id }}</th>
                                 <td title='{{ category.cat_name }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_name }}</td>
@@ -99,6 +100,7 @@
                                     </form> 
                                 </td>  
                             </tr>
+                            {% endif %}
                         {% endfor %}
                     </tbody>
                 </table>

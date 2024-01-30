@@ -7,13 +7,12 @@
 <h1 class="ms-5">Les factures</h1>
 <div class="d-flex adminpage-content row">
 
-
     <!-- Liste des factures -->
     <div id="invoices-list" class="mt-3">
-            <h3>Liste des Factures ({{ invoices.count }})</h3>
-            <div class="mb-3 col-md-3">
-                <input type="text" class="form-control" id="invoiceSearchBox" placeholder="Rechercher une facture par numéro ou nom">
-            </div>
+        <h3>Liste des Factures ({{ invoices.count }})</h3>
+        <div class="mb-3 col-md-3">
+            <input type="text" class="form-control" id="invoiceSearchBox" placeholder="Rechercher une facture par numéro ou nom">
+        </div>
 
         <div class="invoices-table">
             <table class="table table-sm" id="invoiceTable">
@@ -21,7 +20,7 @@
                     <tr>
                         <th scope="col" style="width: 2%;">#</th>
                         <th scope="col" style="width: 8%;">Nom du client</th>
-                        <th scope="col" style="width: 7%;">Date</th>
+                        <th scope="col" style="width: 8%;">Date</th>
                         <th scope="col" style="width: 11%;">Adresse</th>
                         <th scope="col" style="width: 3%;">Total</th>
                         <th scope="col" style="width: 2%;">TPS</th>
@@ -36,7 +35,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for invoice in invoices %}
+                    {% for invoice in invoices|dictsort:"invoice_id" %}
                         <tr class="{% if invoice.invoice_status == 'Completé' %}table-success
                                     {% elif invoice.invoice_status == 'En attente de ramassage'%} table-warning
                                     {% elif invoice.invoice_status == 'Annulé' %} table-danger
@@ -46,7 +45,7 @@
                             <!-- 'En attente de ramassage','Canceler','Completer','Suspendu' -->
                             <th scope="row">{{ invoice.invoice_id }}</th>
                             <td>{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
-                            <td>{{ invoice.invoice_date|date:"d/m/Y" }}</td>
+                            <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td>
                             <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.invoice_delivery_address }}</td>
                             <td>{{ invoice.invoice_total|floatformat:2 }}</td>
                             <td>{{ invoice.invoice_tps|floatformat:2 }}</td>
@@ -65,17 +64,13 @@
                             <td>{{ invoice.fk_emp.first_name }} {{ invoice.fk_emp.last_name }}</td>
                             <td class="align-items-center">
                                 <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                <a href="#" title='Imprimer' data-toggle='tooltip' class="ms-3"><i class="bi bi-printer text-blue"></i></a>
+                                <a href="#" title='Imprimer' data-toggle='tooltip' class="ms-3"><i class="bi bi-printer text-primary"></i></a>
                             </td>  
                         </tr>
                     {% endfor %}
                 </tbody>
             </table>
-            
         </div>
     </div>
-
-
-
-
 {% endblock %}
+

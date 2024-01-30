@@ -38,6 +38,7 @@ urlpatterns = [
     path('suppliers/', suppliers, name='admin-suppliers'),
     path('suppliers/add/', edit_supplier, name='add_supplier'),
     path('suppliers/<int:sup_id>/edit/', edit_supplier, name='edit_supplier'),
+    path('suppliers/<int:sup_id>/perm_remove/', permanent_remove_supplier, name='permanent_remove_supplier'),
 
     # upload
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
