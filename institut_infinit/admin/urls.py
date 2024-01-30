@@ -1,6 +1,7 @@
 from django.urls import path
 from .views import *
 
+
 urlpatterns = [
     # login/logout
     path('', custom_login, name='admin-login'),
@@ -15,6 +16,8 @@ urlpatterns = [
     # giftcards
     path('giftcards/', giftcards, name='admin-giftcards'),
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
+    path('giftcards/add_giftcard/', add_giftcard, name='add_giftcard'),
+
     # users
     path('users/', users, name='admin-users'),
     path('users/<int:id>/view/', view_user, name='view_user'),

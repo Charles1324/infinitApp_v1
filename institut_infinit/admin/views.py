@@ -8,7 +8,9 @@ from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm, FileUploadForm  
+from .forms import InfosForm, EmployeeForm, FileUploadForm, GiftcardForm  
+from caisse.utils import generate_giftcode
+from datetime import datetime
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -183,8 +185,23 @@ def view_giftcard(request, giftcard_id):
     users = AuthUser.objects.filter(id__in=user_ids)
     return render(request, "admin/view_gctrans.html", {'giftcard': giftcard,'giftcardtransactions': giftcardtransactions,'invoices': invoices,'users': users,'total_gift_balance': total_gift_balance,})
 
+@staff_member_required
+def add_giftcard(request):
+    if request.method == 'POST':
+        form = GiftcardForm(request.POST)
+        if form.is_valid():
+            gift_balance = form.cleaned_data['gift_balance']           
+            generate_giftcode(gift_balance)     
+            giftcard_code, giftcard_balance, creation_date = generate_giftcode(gift_balance)           
+            context = {'giftcard_code': giftcard_code, 'giftcard_balance': giftcard_balance, 'creation_date': creation_date}
+            return render(request, 'caisse/giftcard.html', context)
+    else: 
+        form = GiftcardForm()
+    return render(request, 'admin/add_giftcard.html', {'form': form})
 
 
+    
+    
 
 # SECTION PRODUITS
 @staff_member_required
