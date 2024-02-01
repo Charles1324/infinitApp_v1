@@ -221,11 +221,13 @@ var fileInputImgMenu = document.getElementById('fileinput_info_img_menu');
 var fileInputImgFavicon = document.getElementById('fileinput_info_img_favicon');
 var fileInputImgRapport = document.getElementById('fileinput_info_img_rapport');
 var fileInputImgProduct = document.getElementById('fileinput_prod_image');
+var fileInputImgPromo = document.getElementById('fileinput_promo_picture');
 
 var formInfoImgMenu = document.getElementById('id_info_img_menu');
 var formInfoImgFavicon = document.getElementById('id_info_img_favicon');
 var formInfoImgRapport = document.getElementById('id_info_img_rapport');
 var formImgProduct = document.getElementById('id_prod_image');
+var formImgPromo = document.getElementById('id_promo_picture');
 
 if (fileInputImgMenu) {
     fileInputImgMenu.addEventListener('change', function () {
@@ -248,5 +250,11 @@ if (fileInputImgRapport) {
 if (fileInputImgProduct) {
     fileInputImgProduct.addEventListener('change', function () {
         updateFormFields(fileInputImgProduct, formImgProduct);
+    });
+}
+
+if (fileInputImgPromo) {
+    fileInputImgPromo.addEventListener('change', function () {
+        updateFormFields(fileInputImgPromo, formImgPromo);
     });
 }

@@ -9,9 +9,13 @@ urlpatterns = [
     path('logout/', custom_logout, name='admin-logout'),
     # infos de la compagnie
     path('infos/', edit_infos, name='admin-infos'),
+    # product category
+    path('category/<int:category_id>/edit/', edit_category, name='edit_category'),
+    path('category/add/', edit_category, name='add_category'),
     # products
     path('products/', products, name='admin-products'),
     path('products/<int:prod_id>/edit/', edit_product, name='edit_product'),
+    path('products/add/', edit_product, name='add_product'),
     path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
     path('products/toggle_serv_visibility/<int:service_id>/', toggle_service_visibility, name='toggle_service_visibility'),
     path('products/get_products_json/', get_products_json, name='get_products_json'),
@@ -23,7 +27,6 @@ urlpatterns = [
     path('users/<int:id>/view/', view_user, name='view_user'),
     path('users/<int:id>/delete', toggle_user_delete, name='toggle_user_delete'),
     path('users/<int:id>/active', toggle_user_active, name='toggle_user_active'),
-    
     # employes
     path('employees/', employees, name='admin-employee'),
     path('employees/<int:id>/view/', view_employee, name='view_employee'),
@@ -41,7 +44,12 @@ urlpatterns = [
     path('suppliers/<int:sup_id>/edit/', edit_supplier, name='edit_supplier'),
     path('suppliers/<int:sup_id>/perm_remove/', permanent_remove_supplier, name='permanent_remove_supplier'),
     path('suppliers/<int:sup_id>/perm_remove_with_products/', permanent_remove_supplier_with_products, name='permanent_remove_supplier_with_products'),
-    # upload
+    # promotions
+    path('promotions/', promotions, name='admin-promotions'),
+    path('promotions/<int:promo_id>/edit/', edit_promotion, name='edit_promotion'),
+    path('promotions/add/', edit_promotion, name='add_promotion'),
+    # upload employee - peut etre a changer
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
+
 ]
 

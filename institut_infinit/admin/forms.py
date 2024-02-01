@@ -50,8 +50,6 @@ class ProductForm(forms.ModelForm):
             'prod_price': forms.NumberInput(attrs={'class': 'form-control'}),
             'prod_size': forms.TextInput(attrs={'class': 'form-control'}),
             'prod_stock': forms.NumberInput(attrs={'class': 'form-control'}),
-            #'prod_visible': forms.NumberInput(attrs={'class': 'form-control'}),
-            #'prod_creationdate': forms.DateTimeInput(attrs={'class': 'form-control'}),
             'prod_enddate': forms.DateInput(attrs={'class': 'form-control'}),
             'prod_deleted': forms.NumberInput(attrs={'class': 'form-control'}),
             'prod_image': forms.TextInput(attrs={'class': 'form-control'}),   
@@ -69,6 +67,35 @@ class SupplierForm(forms.ModelForm):
             'sup_website': forms.TextInput(attrs={'class': 'form-control'}),
             'sup_contactname': forms.TextInput(attrs={'class': 'form-control'}),
         }
+
+class ProductCategoryForm(forms.ModelForm):
+    class Meta:
+        model = ProductsCategories
+        fields = ['cat_name', 'cat_desc']
+        widgets = {
+            'cat_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'cat_desc': forms.TextInput(attrs={'class': 'form-control'}),
+        }        
+
+
+class PromotionForm(forms.ModelForm):
+    class Meta:
+        model = Promotions
+        fields = ['promo_name', 'promo_code', 'promo_title', 'promo_description', 'promo_discount', 'fk_company', 'fk_category', 'promo_datestart', 'promo_dateend', 'promo_picture']
+        widgets = {
+            'promo_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'promo_code': forms.NumberInput(attrs={'class': 'form-control'}),
+            'promo_title': forms.TextInput(attrs={'class': 'form-control'}),
+            'promo_description': forms.Textarea(attrs={'class': 'form-control'}),
+            'promo_discount': forms.NumberInput(attrs={'class': 'form-control'}),
+            'fk_company': forms.Select(attrs={'class': 'form-control'}),
+            'fk_category': forms.Select(attrs={'class': 'form-control'}),
+            'promo_datestart': forms.TextInput(attrs={'class': 'form-control'}),       
+            'promo_dateend': forms.TextInput(attrs={'class': 'form-control'}),
+            'promo_picture': forms.TextInput(attrs={'class': 'form-control'}),   
+        }
+
+
 
 class FileUploadForm(forms.Form):
     file1 = forms.FileField(label='Image 1', required=False)

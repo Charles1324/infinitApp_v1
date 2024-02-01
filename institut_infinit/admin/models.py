@@ -8,6 +8,15 @@
 from django.db import models
 
 
+class Achievements(models.Model):
+    fk_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='fk_service')
+    achiev_image = models.CharField(max_length=500)
+
+    class Meta:
+        managed = False
+        db_table = 'achievements'
+
+
 class AuthGroup(models.Model):
     name = models.CharField(unique=True, max_length=150)
 
@@ -108,8 +117,8 @@ class Credits(models.Model):
     credit_id = models.AutoField(primary_key=True)
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    credit_event = models.IntegerField()
-    credit_date = models.DateTimeField()
+    credit_event = models.DateTimeField(auto_now_add=True)
+    credit_date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         managed = False
@@ -161,11 +170,20 @@ class DjangoSession(models.Model):
         db_table = 'django_session'
 
 
+class Faq(models.Model):
+    faq_question = models.CharField(max_length=100)
+    faq_answer = models.CharField(max_length=500)
+
+    class Meta:
+        managed = False
+        db_table = 'faq'
+
+
 class Giftcards(models.Model):
     giftcard_id = models.AutoField(primary_key=True)
     gift_code = models.CharField(max_length=450)
     gift_initial_value = models.FloatField()
-    gift_creationdate = models.DateTimeField()
+    gift_creationdate = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         managed = False
@@ -221,7 +239,7 @@ class InvoiceDetails(models.Model):
 class Invoices(models.Model):
     invoice_id = models.AutoField(primary_key=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    invoice_date = models.DateTimeField()
+    invoice_date = models.DateTimeField(auto_now_add=True)
     invoice_delivery_address = models.CharField(max_length=250, blank=True, null=True)
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()
@@ -258,8 +276,9 @@ class Products(models.Model):
     prod_size = models.CharField(max_length=25, blank=True, null=True)
     prod_stock = models.IntegerField()
     prod_visible = models.IntegerField()
-    prod_creationdate = models.DateTimeField(blank=True, null=True)
+    prod_creationdate = models.DateTimeField(auto_now_add=True)
     prod_enddate = models.DateTimeField(blank=True, null=True)
+    prod_homepage = models.IntegerField(blank=True, null=True)
     prod_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:
@@ -267,12 +286,11 @@ class Products(models.Model):
         db_table = 'products'
 
 
-
 class ProductsCategories(models.Model):
     category_id = models.AutoField(primary_key=True)
     cat_name = models.CharField(max_length=150)
     cat_desc = models.CharField(max_length=1500, blank=True, null=True)
-
+    
     def __str__(self):
         return self.cat_name
 
@@ -317,11 +335,21 @@ class Services(models.Model):
     serv_price = models.FloatField()
     serv_description = models.CharField(max_length=141)
     serv_image = models.CharField(max_length=1500, blank=True, null=True)
+    serv_homepage = models.IntegerField(blank=True, null=True)
     serv_visible = models.IntegerField()
 
     class Meta:
         managed = False
         db_table = 'services'
+
+
+class ServicesByEmp(models.Model):
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    fk_service = models.ForeignKey(Services, models.DO_NOTHING, db_column='fk_service')
+
+    class Meta:
+        managed = False
+        db_table = 'services_by_emp'
 
 
 class ServicesReviews(models.Model):

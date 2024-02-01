@@ -1,0 +1,97 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if promotion.promo_id is not None %}Modifier une promotion{% else %}Ajouter une promotion{% endif %}{% endblock %}
+
+{% block content %}
+<h1 class="ms-4">{% if promotion.promo_id is not None %}Modifier les informations de la promotion{% else %}Ajouter une promotion{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="mt-4 ms-4">
+    {% csrf_token %}
+
+    <div class="mb-3 d-flex col-md-12 mt-4">
+        <div class="d-flex col-md-6">
+            <div class="col-md-12">
+                <h2>Informations de la promotion</h2>
+                <p class="bottom-white-line col-md-6"></p>
+            </div>
+            <div class="col-md-12 ms-4">
+                <h2>Image de la promotion</h2>
+                <p class="bottom-white-line col-md-4"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flow">
+        <div class="d-flex">
+            <div class="col-md-6">
+                <div class="d-flex col-md-12">
+                    <div class="row mb-3 col-md-12">
+                        <div class="d-flex flex-column text-black">
+                            <div class="form-floating mb-1 mt-1">
+                                {{ form.promo_name }}
+                                <label for="id_promo_name">Nom de la promotion</label>
+                            </div>
+                            <div class="form-floating mb-1 mt-1">
+                                {{ form.promo_title }}
+                                <label for="id_promo_title">Titre afficher dans la boutique</label>
+                            </div>
+                            <div class="form-floating mb-1  mt-1">
+                                {{ form.promo_description }}
+                                <label for="id_promo_description">Description</label>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <div class="form-floating mb-1 col-md-6  mt-1">
+                                    {{ form.fk_company }}
+                                    <label for="id_fk_company">Fournisseur</label>
+                                </div>
+                                <div class="form-floating mb-1 col-md-5  mt-1">
+                                    {{ form.fk_category }}
+                                    <label for="id_fk_category">Categorie</label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <div class="form-floating mb-1 col-md-6  mt-1">
+                                    {{ form.promo_discount }}
+                                    <label for="id_promo_discount">Rabais (%)</label>
+                                </div>
+                                <div class="form-floating mb-1 col-md-5  mt-1">
+                                    {{ form.promo_code }}
+                                    <label for="id_promo_code">Code</label>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <div class="form-floating mb-1 col-md-6  mt-1">
+                                    {{ form.promo_datestart }}
+                                    <label for="id_promo_datestart">Depart</label>
+                                </div>
+                                <div class="form-floating mb-1 col-md-5  mt-1">
+                                    {{ form.promo_dateend }}
+                                    <label for="id_promo_dateend">Fin</label>
+                                </div>
+                            </div>
+
+    
+                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_promo_picture" id="fileinput_promo_picture" value="{{ promotion.promo_picture }}" accept="image/png"></input>
+                            <button type="submit" class="btn btn-success mt-1">{% if promotion.promo_id is not None %}Enregistrer les modifications{% else %}Ajouter la promotion{% endif %}</button>
+                            <a href="{% url 'admin-promotions' %}" class="btn btn-primary mt-1">Retour en arrière</a>
+                        </div>
+                    </div>   
+                </div>
+            </div>
+            <div class="d-flex row ms-3">
+                <div>
+                    <div class="input-group d-flex"> 
+                        <div>
+                            <img src="/{{ promotion.promo_picture }}" class="text-white edit-prod-img" alt="Aucune image sélectionnée">      
+                        </div>
+                    </div>                               
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-floating mb-1 text-black hidden">
+        {{ form.promo_picture }}     
+    </div>
+</form>
+
+{% endblock %}

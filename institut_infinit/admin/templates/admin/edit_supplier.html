@@ -1,10 +1,10 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block title %}Modifier le fournisseur #{{ supplier.sup_id }}{% endblock %}
+{% block title %}{% if supplier.sup_id is not None %}Modifier un fournisseur{% else %}Ajouter un fournisseur{% endif %}{% endblock %}
 
 {% block content %}
-<h1 class="ms-4">Modifier les informations du fournisseur</h1>
+<h1 class="ms-4">{% if supplier.sup_id is not None %}Modifier les informations du {% else %}Ajouter un {% endif %}fournisseur</h1>
 <form method="post" class="mt-4 ms-4">
     {% csrf_token %}
 

@@ -38,21 +38,15 @@
                                 <td title='{{ supplier.sup_phone }}' data-toggle='toggletip' class="table-overflow-field">{{ supplier.sup_phone }}</td>
                                 <td>{{ supplier.sup_email }}</td>
                                 <td class="text-center">                         
-                                    <div class="col-action">
-                                        <!-- Button #1 -->
-                                    </div>
-                                    <div class="col-action">
-                                        <!-- Button #2 -->
-                                        <a href="{% url 'edit_supplier' sup_id=supplier.sup_id %}" class="ms-3" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-primary"></i></a>  
-                                    </div>
-                                    <div class="col-action">
-                                        <!-- Button #3 -->
-                                        {% if supplier.products_set.all.count == 0 %}
-                                            <a href="#" title="Éffacer {{ supplier.sup_companyname }} des fournisseurs?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                            data-id="{{ user.id }}" data-name="{{ supplier.sup_companyname }}"data-delete-url="{% url 'permanent_remove_supplier' sup_id=supplier.sup_id %}"
-                                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger ms-2"></i></a>     
-                                        {% endif %}  
-                                    </div> 
+                                    <!-- Button #1 -->
+                                    <!-- Button #2 -->
+                                    <a href="{% url 'edit_supplier' sup_id=supplier.sup_id %}" class="ms-3" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-primary"></i></a>  
+                                    <!-- Button #3 -->
+                                    {% if supplier.products_set.all.count == 0 %}
+                                        <a href="#" title="Éffacer {{ supplier.sup_companyname }} des fournisseurs?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                        data-id="{{ user.id }}" data-name="{{ supplier.sup_companyname }}"data-delete-url="{% url 'permanent_remove_supplier' sup_id=supplier.sup_id %}"
+                                        data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger ms-2"></i></a>     
+                                    {% endif %}  
                                 </td> 
                             </tr>
                         {% endif %}

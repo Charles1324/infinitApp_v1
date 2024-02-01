@@ -135,6 +135,10 @@ body {
   height: 19rem;
   max-height: 19rem;
 }
+#btn-addpromo{
+  height: 2rem;
+  text-align: center;
+}
 
 /* CLASS */
 .edit-prod-img{
@@ -144,14 +148,13 @@ body {
   max-width: 40rem;
   border: 4px solid white;
 }
-.col-action{
-  width: 33%; 
-  float: left;
-}
 .hidden {
   display: none;
 }
 #id_prod_description{
+  height: 7rem;
+}
+#id_promo_description{
   height: 7rem;
 }
 .emp-current-image{
@@ -224,6 +227,12 @@ body {
 .user-table{
   height: 62vh;
   max-height: 62vh;
+  overflow: auto;
+}
+
+.promos-table{
+  height: 14rem;
+  max-height: 14rem;
   overflow: auto;
 }
 

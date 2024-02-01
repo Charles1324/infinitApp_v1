@@ -1,10 +1,10 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block title %}Modifier le produit #{{ product.prod_id }}{% endblock %}
+{% block title %}{% if supplier.sup_id is not None %}Modifier un produit{% else %}Ajouter un produit{% endif %}{% endblock %}
 
 {% block content %}
-<h1 class="ms-4">Modifier les informations du produit</h1>
+<h1 class="ms-4">{% if product.prod_id is not None %}Modifier les informations du produit{% else %}Ajouter un produit{% endif %}</h1>
 <form method="post" enctype="multipart/form-data" class="mt-4 ms-4">
     {% csrf_token %}
 
@@ -61,7 +61,7 @@
                                 </div>
                             </div>
                             <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_prod_image" id="fileinput_prod_image" value="{{ product.prod_image }}" accept="image/png"></input>
-                            <button type="submit" class="btn btn-success mt-1">{% if product.prod_id is not None %}Enregistrer{% else %}Ajouter le fournisseur{% endif %}</button>
+                            <button type="submit" class="btn btn-success mt-1">{% if product.prod_id is not None %}Enregistrer les modifications{% else %}Ajouter le produit{% endif %}</button>
                             <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                         </div>
                     </div>   
@@ -78,7 +78,7 @@
             </div>
         </div>
     </div>
-    <div class="form-floating mb-1 text-black">
+    <div class="form-floating mb-1 text-black hidden">
         {{ form.prod_image }}     
     </div>
 </form>

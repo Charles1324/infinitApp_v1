@@ -1,3 +1,4 @@
+import datetime
 import os, json, uuid
 from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
@@ -8,7 +9,7 @@ from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm, ProductForm  
+from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm, ProductForm, PromotionForm, ProductCategoryForm
 
 def is_superuser(user):
     return user.is_superuser
@@ -43,21 +44,30 @@ def homepage(request):
 
 
 #SECTION MANAGEMENT INFOS
-def edit_infos(request):
-    infos = get_object_or_404(Infos, info_id=1)
-
+def edit_infos(request, info_id=None):
+    info = get_object_or_404(Infos, info_id=1)
     if request.method == 'POST':
-        form = InfosForm(request.POST, request.FILES, instance=infos)
-        if form.is_valid():
-            handle_uploaded_files(request.FILES.get('info_img_menu'), 'img_menu.png', f'static/media/img/infos/')
-            handle_uploaded_files(request.FILES.get('info_img_favicon'), 'img_favicon.ico', f'static/media/img/infos/')
-            handle_uploaded_files(request.FILES.get('info_img_rapport'), 'img_rapport.png', f'static/media/img/infos/')
-            form.save()
-            return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
-    else:
-        form = InfosForm(instance=infos)
+        form = InfosForm(request.POST or None, request.FILES or None, instance=info)
+        filepath = 'static/media/img/infos/'
+        
+        if request.FILES.get('fileinput_img_menu'): # On verifi si le input field est nul, si oui on fait le changement
+            handle_uploaded_files(request.FILES['fileinput_img_menu'], 'img_menu.png', filepath) 
+        if request.FILES.get('fileinput_img_favicon'):
+            handle_uploaded_files(request.FILES['fileinput_img_favicon'], 'img_favicon.ico', filepath) 
+        if request.FILES.get('fileinput_img_rapport'):     
+            handle_uploaded_files(request.FILES['fileinput_img_rapport'], 'img_rapport.png', filepath)
 
-    return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
+        form.save() 
+        info.info_img_menu = 'img_menu.png'            # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
+        info.info_img_favicon = 'img_favicon.ico'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
+        info.info_img_rapport = 'img_rapport.png'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
+        info.save()        
+        return redirect('admin-infos')
+    else:     
+        form = InfosForm(instance=info)
+
+    return render(request, 'admin/infos.html', {'info': info, 'form': form})
+
 
 
 #SECTION SITE MANAGEMENT ( MANAGEMENT DES PAGES DU SITEWEB )
@@ -224,7 +234,23 @@ def view_giftcard(request, giftcard_id):
     users = AuthUser.objects.filter(id__in=user_ids)
     return render(request, "admin/view_gctrans.html", {'giftcard': giftcard,'giftcardtransactions': giftcardtransactions,'invoices': invoices,'users': users,'total_gift_balance': total_gift_balance,})
 
+# SECTION PRODUITS CATEGORY
+@superuser_required
+def edit_category(request, category_id=None):
+    if category_id is not None:
+        category = get_object_or_404(ProductsCategories, category_id=category_id)
+    else:
+        category = None
 
+    if request.method == 'POST':
+        form = ProductCategoryForm(request.POST or None, instance=category)
+        if form.is_valid():
+            form.save()
+        return redirect('admin-products')
+    else:
+        form = ProductCategoryForm(instance=category)
+
+    return render(request, 'admin/edit_category.html', {'category': category, 'form': form})
 
 
 # SECTION PRODUITS
@@ -254,22 +280,73 @@ def edit_product(request, prod_id=None):
     if prod_id is not None:
         product = get_object_or_404(Products, prod_id=prod_id)
     else:
-        product = None  
-
-    form = ProductForm(request.POST or None, request.FILES or None, instance=product)
+        product = None
 
     if request.method == 'POST':
-        if form.is_valid():
-            instance = form.save(commit=False)
-            random_filename = str(uuid.uuid4())
-            handle_uploaded_files(request.FILES.get('prod_image'), f'{random_filename}.jpg', f'static/media/img/products/')
-            instance.prod_image = f'static/media/img/products/{random_filename}.jpg'
-            form.save()
+        form = ProductForm(request.POST or None, request.FILES or None, instance=product)
+
+        if request.FILES.get('fileinput_prod_image'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_prod_image"].name}'
+            filepath = 'static/media/img/products/'
+
+            if product and product.prod_image:
+                handle_remove_files(product.prod_image)
+
+            handle_uploaded_files(request.FILES['fileinput_prod_image'], filename, filepath)
+            product = form.save(commit=False)
+            product.prod_image = f'{filepath}{filename}'
+            product.save()
 
             return redirect('admin-products')
+        else:
+            form.save()
+            return redirect('admin-products')
+    else:
+        form = ProductForm(instance=product)
 
     return render(request, 'admin/edit_product.html', {'product': product, 'form': form})
 
+
+# SECTION Promotions
+@superuser_required
+def promotions(request):
+    promotions = Promotions.objects.all()
+    now = datetime.date.today()
+    return render(request, "admin/promotions.html", {'promotions': promotions, 'now': now})
+
+@superuser_required
+def edit_promotion(request, promo_id=None):
+    if promo_id is not None:
+        promotion = get_object_or_404(Promotions, promo_id=promo_id)
+    else:
+        promotion = None
+
+    if request.method == 'POST':
+        form = PromotionForm(request.POST or None, request.FILES or None, instance=promotion)
+
+        if request.FILES.get('fileinput_promo_picture'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_promo_picture"].name}'
+            filepath = 'static/media/img/promotions/'
+
+            if promotion and promotion.promo_picture:
+                handle_remove_files(promotion.promo_picture)
+
+            handle_uploaded_files(request.FILES['fileinput_promo_picture'], filename, filepath)
+            promotion = form.save(commit=False)
+            promotion.promo_picture = f'{filepath}{filename}'
+            promotion.save()
+
+            return redirect('admin-promotions')
+        else:
+            if form.is_valid():
+                form.save()
+            return redirect('admin-promotions')
+    else:
+        form = PromotionForm(instance=promotion)
+
+    return render(request, 'admin/edit_promotion.html', {'promotion': promotion, 'form': form})
 
 
 
@@ -292,7 +369,7 @@ def get_products_json(request):
 
 
 
-# Cest la section qui hangle les uploads
+# Cest la section qui handle les uploads
 def handle_uploaded_files(file, filename, path):
     if file:
         path = os.path.join(path, filename)
@@ -302,10 +379,17 @@ def handle_uploaded_files(file, filename, path):
                 destination.write(chunk)
 
 
+# Cest la section qui handle les file remove
+def handle_remove_files(path):
+    try:
+        path = os.remove(path)
+    except Exception as e:
+        print(f"Error removing file {path}: {e}")
 
 
 
-#A CHANGER - MODIFIER - SEULEMENT UTILISER DANS LES PHOTOS EMPLOYEE
+
+# SEULEMENT UTILISER DANS LES PHOTOS EMPLOYEE
 def handle_uploaded_file(file, folder_path):
     os.makedirs(folder_path, exist_ok=True)
     random_filename = str(uuid.uuid4())
