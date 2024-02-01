@@ -74,9 +74,9 @@ Product Area
                 <div class="d-flex align-items-center justify-content-between filter-margin">
                     <h6 class="m-0 me-2">Price</h6>
                     <div>
-                        <input type="text" placeholder="min">
+                        <input id="min_price_filter" type="text" placeholder="min">
                         <span>-</span>
-                        <input type="text" placeholder="max">
+                        <input id="max_price_filter" type="text" placeholder="max">
                     </div>
                 </div>
 
@@ -118,16 +118,18 @@ Product Area
                 
                 <!-- Filtre "Supplier" -->
                 <div class="filter-margin">
-                    <h6 class="m-0 me-2 mb-3">Supplier</h6>
-                    <div>
+                    <h6 class="m-0 me-2 mb-3">Compagnies</h6>
+                    <div id="sup_filter">
 
                         <!-- Boucle for pour afficher tout les Suppliers -->
+                        {% for supplier in suppliers %}
 
-                        <div>
-                            <input class="form-check-input" type="checkbox" id="suppliers" name="suppliers" value="suppliers">
-                            <label class="form-check-label" for="suppliers">Suppliers</label>
-                        </div>
+                            <div>
+                                <input class="form-check-input" type="checkbox" id="{{ supplier.sup_companyname }}" name="{{ supplier.sup_companyname }}" value="{{ supplier.sup_companyname }}">
+                                <label class="form-check-label" for="{{ supplier.sup_companyname }}">{{ supplier.sup_companyname }}</label>
+                            </div>
 
+                        {% endfor %}
                         <!-- Fin boucle for -->
 
                     </div>
@@ -137,16 +139,18 @@ Product Area
                 
                 <!-- Filtre "Categorie" -->
                 <div class="filter-margin">
-                    <h6 class="m-0 me-2 mb-3">Categorie</h6>
-                    <div>
+                    <h6 class="m-0 me-2 mb-3">Categories</h6>
+                    <div id="cat_filter">
 
                         <!-- Boucle for pour afficher tout les Catégories -->
+                        {% for category in categorys %}
 
-                        <div>
-                            <input class="form-check-input" type="checkbox" id="categories" name="categories" value="categories">
-                            <label class="form-check-label" for="categories">Catégories</label>
-                        </div>
+                            <div>
+                                <input class="form-check-input" type="checkbox" id="{{ category.cat_name }}" name="{{ category.cat_name }}" value="{{ category.cat_name }}">
+                                <label class="form-check-label" for="{{ category.cat_name }}">{{ category.cat_name }}</label>
+                            </div>
 
+                        {% endfor %}
                         <!-- Fin boucle for -->
 
                     </div>
@@ -154,7 +158,7 @@ Product Area
             </section>
         </div>
 
-        <div class="row gy-40">
+        <div id="products" class="row gy-40">
 
             <!-- Boucle pour afficher tout les produits -->
             {% for product in products %}
@@ -163,7 +167,7 @@ Product Area
 
                     {% if product.prod_visible != 0 %}
 
-                        <a class="col-xl-3 col-lg-4 col-sm-6 cart-size" href="/produits/{{product.prod_id}}">
+                        <a data-category="{{ product.fk_category.cat_name }}" data-supplier="{{ product.fk_company.sup_companyname }}" class="col-xl-3 col-lg-4 col-sm-6 cart-size" href="/produits/{{ product.prod_id }}">
                             <div class="th-product product-grid cart-product">
                                 <div class="product-img">
                                     <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">

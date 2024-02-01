@@ -14,18 +14,20 @@
         <div class="row d-flex justify-content-center">
 
             <!-- Boucle for pour FAQ -->
+            {% for faq in faqs %}
 
-            <!-- Box FAQ 1 -->
-            <div class="col-md-4 FAQ-card w-75">
-                <div class="text-start">
+                <!-- Box FAQ 1 -->
+                <div class="col-md-4 FAQ-card w-75">
+                    <div class="text-start">
 
-                    <h4 class="section-heading mb-3">Question #1</h4>
+                        <h4 class="section-heading mb-3">{{ faq.faq_question }}</h4>
 
-                    <p class="mb-0 text-gray-light">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Inventore illo recusandae consequuntur cum! Exercitationem ex perspiciatis dolorum laboriosam, qui reprehenderit fuga nesciunt delectus blanditiis suscipit? Impedit incidunt mollitia harum ratione?</p>
+                        <p class="mb-0 text-gray-light">{{ faq.faq_answer }}</p>
 
+                    </div>
                 </div>
-            </div>
 
+            {% endfor %}
             <!-- Fin boucle for -->
 
         </div>

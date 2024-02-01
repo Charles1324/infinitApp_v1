@@ -37,198 +37,100 @@
                 <ul class="glide__slides">
     
                     <!-- Boucle for pour les employé -->
-    
-                    <li class="glide__slide d-flex justify-content-center">
-    
-                        <!-- Box employe 1 -->
-                        <div class="col-md-4 employe-card">
+                    {% for sectionEmployee in sectionEmployees %}
 
-                            <div class="employe">
-                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
-    
-                                <div class="text-center">
-                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
-                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
-                                </div>
-                            </div>
-                            
-                            <div class="employe-info p-3 h-100">
-                                <div class=" h-100 row align-items-center justify-content-center">
-                                    <div>
+                        {% if forloop.counter0|divisibleby:4 %}
+                            <li class="glide__slide d-flex justify-content-center">
+                        {% endif %}
+                        
+                                <!-- Box employe 1 -->
+                                <div class="col-md-4 employe-card">
+
+                                    <div class="employe">
+                                        <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+            
                                         <div class="text-center">
-                                            <h5 class="mb-0">Danielle Bryant</h5>
+                                            <h5 class="section-heading mb-0 me-2">{{ sectionEmployee.employee.first_name }} {{ sectionEmployee.employee.last_name }}</h5>
                                             <p class="mb-0" style="color: var(--gold-light);">Poste</p>
                                         </div>
-        
-                                        <div class="border-bottom mt-2 mb-3"></div>
-        
-                                        <div class="text-center px-3">
-                                            <h5 class="mb-0">Services</h5>
-        
-                                            <p class="mb-0" style="color: var(--light-gray);">
-        
-                                                <!-- Boucle for pour les services de l'employé -->
-        
-                                                Services1, Services2, Services3, Services4
-        
-                                                <!-- Fin boucle for -->
-        
-                                            </p>
+                                    </div>
+                                    
+                                    <div class="employe-info p-3 h-100">
+                                        <div class=" h-100 row align-items-center justify-content-center">
+                                            <div>
+                                                <div class="text-center">
+                                                    <h5 class="mb-0">{{ sectionEmployee.employee.first_name }} {{ sectionEmployee.employee.last_name }}</h5>
+                                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
+                                                </div>
+                
+                                                <div class="border-bottom mt-2 mb-3"></div>
+                
+                                                <div class="text-center px-3">
+                                                    <h5 class="mb-0">Services</h5>
+                
+                                                    <p class="mb-0" style="color: var(--light-gray);">
+                
+                                                        <!-- Boucle for pour les services de l'employé -->
+                                                        {% for service in sectionEmployee.servicesEmp %}
+
+                                                            {% if forloop.last %}
+
+                                                                {{ service.fk_service.serv_name }}
+                                                                
+                                                            {% else %}
+
+                                                                {{ service.fk_service.serv_name }},
+
+                                                            {% endif %}
+
+                                                        {% endfor %}
+                                                        <!-- Fin boucle for -->
+                
+                                                    </p>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
+
                                 </div>
-                            </div>
+                                <!-- Fin employé 1 -->
 
-                        </div>
-                        <!-- Fin employé 1 -->
+                        {% if forloop.last %}
+                            </li>
+                        {% endif %}
 
-                        <!-- Box employe 2 -->
-                        <div class="col-md-4 employe-card">
-
-                            <div class="employe">
-                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
-    
-                                <div class="text-center">
-                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
-                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
-                                </div>
-                            </div>
-                            
-                            <div class="employe-info p-3 h-100">
-                                <div class=" h-100 row align-items-center justify-content-center">
-                                    <div>
-                                        <div class="text-center">
-                                            <h5 class="mb-0">Danielle Bryant</h5>
-                                            <p class="mb-0" style="color: var(--gold-light);">Poste</p>
-                                        </div>
-        
-                                        <div class="border-bottom mt-2 mb-3"></div>
-        
-                                        <div class="text-center px-3">
-                                            <h5 class="mb-0">Services</h5>
-        
-                                            <p class="mb-0" style="color: var(--light-gray);">
-        
-                                                <!-- Boucle for pour les services de l'employé -->
-        
-                                                Services1, Services2, Services3, Services4
-        
-                                                <!-- Fin boucle for -->
-        
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <!-- Fin employé 2 -->
-
-                        <!-- Box employe 3 -->
-                        <div class="col-md-4 employe-card">
-
-                            <div class="employe">
-                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
-    
-                                <div class="text-center">
-                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
-                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
-                                </div>
-                            </div>
-                            
-                            <div class="employe-info p-3 h-100">
-                                <div class=" h-100 row align-items-center justify-content-center">
-                                    <div>
-                                        <div class="text-center">
-                                            <h5 class="mb-0">Danielle Bryant</h5>
-                                            <p class="mb-0" style="color: var(--gold-light);">Poste</p>
-                                        </div>
-        
-                                        <div class="border-bottom mt-2 mb-3"></div>
-        
-                                        <div class="text-center px-3">
-                                            <h5 class="mb-0">Services</h5>
-        
-                                            <p class="mb-0" style="color: var(--light-gray);">
-        
-                                                <!-- Boucle for pour les services de l'employé -->
-        
-                                                Services1, Services2, Services3, Services4
-        
-                                                <!-- Fin boucle for -->
-        
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <!-- Fin employé 3 -->
-
-                        <!-- Box employe 4 -->
-                        <div class="col-md-4 employe-card">
-
-                            <div class="employe">
-                                <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
-    
-                                <div class="text-center">
-                                    <h5 class="section-heading mb-0 me-2">Danielle Bryant</h5>
-                                    <p class="mb-0" style="color: var(--gold-light);">Poste</p>
-                                </div>
-                            </div>
-                            
-                            <div class="employe-info p-3 h-100">
-                                <div class=" h-100 row align-items-center justify-content-center">
-                                    <div>
-                                        <div class="text-center">
-                                            <h5 class="mb-0">Danielle Bryant</h5>
-                                            <p class="mb-0" style="color: var(--gold-light);">Poste</p>
-                                        </div>
-        
-                                        <div class="border-bottom mt-2 mb-3"></div>
-        
-                                        <div class="text-center px-3">
-                                            <h5 class="mb-0">Services</h5>
-        
-                                            <p class="mb-0" style="color: var(--light-gray);">
-        
-                                                <!-- Boucle for pour les services de l'employé -->
-        
-                                                Services1, Services2, Services3, Services4
-        
-                                                <!-- Fin boucle for -->
-        
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <!-- Fin employé 4 -->
-    
-                    </li>
-    
+                    {% endfor %}
                     <!-- Fin boucle for -->
     
                 </ul>
             </div>
     
-            <div class="glide__arrows" data-glide-el="controls">
-                <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
-                <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
-            </div>
+            {% if nbPage > 1.25 %}
+
+                <div class="glide__arrows" data-glide-el="controls">
+                    <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
+                    <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
+                </div>
+
+            
     
-            <div class="glide__bullets" data-glide-el="controls[nav]">
-    
-                <!-- Boucle for pour le nombre de "bullet" **** IMPORTANT : Le prochain bullet dois avoir un "data-glide-dir" = a 1 ensuit 2 ... -->
-                
-                <button class="glide__bullet" data-glide-dir="=0"></button>
-    
-                <!-- Fin boucle for -->
-    
-              </div>
+            
+                <div class="glide__bullets" data-glide-el="controls[nav]">
+        
+                    <!-- Boucle for pour le nombre de "bullet" **** IMPORTANT : Le prochain bullet dois avoir un "data-glide-dir" = a 1 ensuit 2 ... -->
+                    {% for sectionEmployee in sectionEmployees %}
+
+                        {% if forloop.counter0 < nbPage %}
+
+                            <button class="glide__bullet" data-glide-dir="={{ forloop.counter0 }}"></button>
+
+                        {% endif %}
+
+                    {% endfor %}
+                    <!-- Fin boucle for -->
+        
+                </div>
+            {% endif %}
         </div>
     </div>
 </section>
@@ -245,21 +147,25 @@
         </div>
 
         <!-- Boucle for pour afficher les services -->
+        {% for achivement in sectionAchivements %}
 
-        <h5 class="mb-3 text-center" style="color: var(--gold-light);">Nom Services</h5>
+            <h5 class="mb-3 mt-5 text-center" style="color: var(--gold-light);">{{ achivement.service.serv_name }}</h5>
 
-        <div class="row justify-content-center">
+            <div class="row justify-content-center">
 
-            <!-- Boucle for pour afficher les images des achivements -->
+                <!-- Boucle for pour afficher les images des achivements -->
+                {% for image in achivement.images %}
 
-            <div class="col-xl-3 col-lg-4 col-sm-6 mx-3 mb-4 achivement-cart">        
-                <div class="achivement-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mx-3 mb-4 achivement-cart">        
+                        <div class="achivement-img" style="background-image:url('{{ image.achiev_image }}');"></div>
+                    </div>
+
+                {% endfor %}
+                <!-- Fin boucle for -->
+
             </div>
 
-            <!-- Fin boucle for -->
-
-        </div>
-
+        {% endfor %}
         <!-- Fin boucle for -->
 
 

@@ -6,13 +6,14 @@ class Products(models.Model):
     fk_company = models.ForeignKey('Suppliers', models.DO_NOTHING, db_column='fk_company')
     fk_category = models.ForeignKey('ProductsCategories', models.DO_NOTHING, db_column='fk_category')
     prod_description = models.CharField(max_length=2500)
-    prod_image = models.CharField(max_length=1500)
+    prod_image = models.CharField(max_length=1500, blank=True, null=True)
     prod_price = models.FloatField()
-    prod_size = models.FloatField()
+    prod_size = models.CharField(max_length=25, blank=True, null=True)
     prod_stock = models.IntegerField()
     prod_visible = models.IntegerField()
     prod_creationdate = models.DateTimeField(blank=True, null=True)
     prod_enddate = models.DateTimeField(blank=True, null=True)
+    prod_homepage = models.IntegerField(blank=True, null=True)
     prod_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:
@@ -47,49 +48,12 @@ class Services(models.Model):
     serv_price = models.FloatField()
     serv_description = models.CharField(max_length=141)
     serv_image = models.CharField(max_length=1500, blank=True, null=True)
+    serv_homepage = models.IntegerField(blank=True, null=True)
     serv_visible = models.IntegerField()
 
     class Meta:
         managed = False
         db_table = 'services'
-
-class AuthUser(models.Model):
-    password = models.CharField(max_length=128)
-    last_login = models.DateTimeField(blank=True, null=True)
-    is_superuser = models.IntegerField()
-    username = models.CharField(unique=True, max_length=150)
-    first_name = models.CharField(max_length=150)
-    last_name = models.CharField(max_length=150)
-    email = models.CharField(max_length=254, blank=True, null=True)
-    is_staff = models.IntegerField()
-    is_active = models.IntegerField()
-    date_joined = models.DateTimeField()
-    phone = models.CharField(max_length=12, blank=True, null=True)
-    address = models.CharField(max_length=200, blank=True, null=True)
-    region = models.CharField(max_length=6)
-    country = models.CharField(max_length=6)
-    city = models.CharField(max_length=50, blank=True, null=True)
-    postal_code = models.CharField(max_length=7, blank=True, null=True)
-    contactmode = models.CharField(max_length=15)
-    picture = models.CharField(max_length=250, blank=True, null=True)
-    rappelrdv = models.IntegerField()
-    lastminuteoffer = models.IntegerField()
-    newpromo = models.IntegerField()
-
-    class Meta:
-        managed = False
-        db_table = 'auth_user'
-
-class ServicesReviews(models.Model):
-    review_id = models.AutoField(primary_key=True)
-    fk_service = models.ForeignKey(Services, models.DO_NOTHING, db_column='fk_service')
-    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    review_message = models.CharField(max_length=500)
-    review_rating = models.IntegerField()
-
-    class Meta:
-        managed = False
-        db_table = 'services_reviews'
 
 class Treatments(models.Model):
     treat = models.OneToOneField('TreatmentsPlans', models.DO_NOTHING, primary_key=True)
@@ -126,3 +90,65 @@ class TreatmentsPlans(models.Model):
         managed = False
         db_table = 'treatments_plans'
 
+class AuthUser(models.Model):
+    password = models.CharField(max_length=128)
+    last_login = models.DateTimeField(blank=True, null=True)
+    is_superuser = models.IntegerField()
+    username = models.CharField(unique=True, max_length=150)
+    first_name = models.CharField(max_length=150)
+    last_name = models.CharField(max_length=150)
+    email = models.CharField(max_length=254, blank=True, null=True)
+    is_staff = models.IntegerField()
+    is_active = models.IntegerField()
+    date_joined = models.DateTimeField()
+    phone = models.CharField(max_length=12, blank=True, null=True)
+    address = models.CharField(max_length=200, blank=True, null=True)
+    region = models.CharField(max_length=6)
+    country = models.CharField(max_length=6)
+    city = models.CharField(max_length=50, blank=True, null=True)
+    postal_code = models.CharField(max_length=7, blank=True, null=True)
+    contactmode = models.CharField(max_length=15)
+    picture = models.CharField(max_length=250, blank=True, null=True)
+    rappelrdv = models.IntegerField()
+    lastminuteoffer = models.IntegerField()
+    newpromo = models.IntegerField()
+    deleted_user = models.IntegerField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'auth_user'
+
+class ServicesReviews(models.Model):
+    review_id = models.AutoField(primary_key=True)
+    fk_service = models.ForeignKey(Services, models.DO_NOTHING, db_column='fk_service')
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    review_message = models.CharField(max_length=500)
+    review_rating = models.IntegerField()
+
+    class Meta:
+        managed = False
+        db_table = 'services_reviews'
+
+class Faq(models.Model):
+    faq_question = models.CharField(max_length=100)
+    faq_answer = models.CharField(max_length=500)
+
+    class Meta:
+        managed = False
+        db_table = 'faq'
+
+class Achievements(models.Model):
+    fk_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='fk_service')
+    achiev_image = models.CharField(max_length=500)
+
+    class Meta:
+        managed = False
+        db_table = 'achievements'
+
+class ServicesByEmp(models.Model):
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    fk_service = models.ForeignKey(Services, models.DO_NOTHING, db_column='fk_service')
+
+    class Meta:
+        managed = False
+        db_table = 'services_by_emp'

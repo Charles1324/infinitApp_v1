@@ -5,15 +5,21 @@ from .models import *
 
 def index(request):
     treatments = Treatments.objects.all()
+
+    servicesOnHome = Services.objects.filter(serv_homepage=1)
+    productsOnHome = Products.objects.filter(prod_homepage=1)
     
-    data = {"treatments" : treatments}
+    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : productsOnHome}
     return render(request, "boutique/index.html", data)
 
 def produits(request):
     treatments = Treatments.objects.all()
     products = Products.objects.all()
+
+    suppliers = Suppliers.objects.all()
+    categorys = ProductsCategories.objects.all()
     
-    data = {"products" : products, "treatments" : treatments}
+    data = {"products" : products, "treatments" : treatments, "suppliers" : suppliers, "categorys" : categorys}
     return render(request, "boutique/produits.html", data)
 
 def produitInfo(request, productId):
@@ -37,14 +43,32 @@ def services(request):
 
 def faq(request):
     treatments = Treatments.objects.all()
+    faqs = Faq.objects.all()
 
-    data = {"treatments" : treatments}
+    data = {"treatments" : treatments, "faqs" : faqs}
     return render(request, "boutique/faq.html", data)
 
 def apropos(request):
     treatments = Treatments.objects.all()
+    nbPage = len(AuthUser.objects.filter(is_staff=1)) / 4
+    print(nbPage)
+    # Organisation des employé et des services pour la section employé
+    employees = AuthUser.objects.filter(is_staff=1)
+    sectionEmployees = []
+    for employee in employees:
+        servicesEmp = ServicesByEmp.objects.filter(fk_user=employee.id)
+        if servicesEmp:
+            sectionEmployees.append({"employee" : employee, "servicesEmp" : servicesEmp})
 
-    data = {"treatments" : treatments}
+    # Organisation des images et des services pour les Achivements
+    services = Services.objects.all()
+    sectionAchivements = []
+    for service in services:
+        imagesAchivements = Achievements.objects.filter(fk_service=service.serv_id)
+        if imagesAchivements:
+            sectionAchivements.append({"service" : service, "images" : imagesAchivements})
+
+    data = {"treatments" : treatments, "sectionEmployees" : sectionEmployees, "nbPage" : nbPage, "sectionAchivements" : sectionAchivements}
     return render(request, "boutique/apropos.html", data)
 
 def contact(request):
