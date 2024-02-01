@@ -5,45 +5,81 @@
 
 {% block content %}
 <h1 class="ms-4">Modifier les informations du produit</h1>
-<form method="post" class="mt-4 ms-4">
+<form method="post" enctype="multipart/form-data" class="mt-4 ms-4">
     {% csrf_token %}
 
     <div class="mb-3 d-flex col-md-12 mt-4">
-        <div class="col-md-4">
-            <h2>Informations du fournisseur</h2>
-            <p class="bottom-white-line col-md-10"></p>
+        <div class="d-flex col-md-6">
+            <div class="col-md-12">
+                <h2>Informations du produit</h2>
+                <p class="bottom-white-line col-md-6"></p>
+            </div>
+            <div class="col-md-12 ms-4">
+                <h2>Image du produit</h2>
+                <p class="bottom-white-line col-md-4"></p>
+            </div>
         </div>
     </div>
 
-    <div class="d-flex">
-        <div class="col-md-6">
-            <div class="d-flex col-md-12">
-                <div class="row mb-3 col-md-12">
-                    <div class="d-flex flex-column text-black">
-                        <div class="form-floating mb-1">
-                            {{ form.prod_name }}
-                            <label for="id_prod_name">Nom du produit</label>
-                        </div>
-                        <div class="form-floating mb-1">
-                            {{ form.prod_description }}
-                            <label for="id_prod_description">Description du produit</label>
-                        </div>
-                        <div class="d-flex">
-                            <div class="form-floating mb-1 col-md-4">
-                                {{ form.prod_price }}
-                                <label for="id_prod_price">Prix du produit</label>
+    <div class="d-flow">
+        <div class="d-flex">
+            <div class="col-md-6">
+                <div class="d-flex col-md-12">
+                    <div class="row mb-3 col-md-12">
+                        <div class="d-flex flex-column text-black">
+                            <div class="form-floating mb-1 mt-1">
+                                {{ form.prod_name }}
+                                <label for="id_prod_name">Nom du produit</label>
                             </div>
-                            <div class="form-floating mb-1 col-md-4 ms-3">
-                                {{ form.prod_size }}
-                                <label for="id_prod_size">Mesure et unité de mesure</label>
+                            <div class="form-floating mb-1  mt-1">
+                                {{ form.prod_description }}
+                                <label for="id_prod_description">Description du produit</label>
                             </div>
+                            <div class="d-flex justify-content-between">
+                                <div class="form-floating mb-1 col-md-6  mt-1">
+                                    {{ form.fk_company }}
+                                    <label for="id_fk_company">Fournisseur du produit</label>
+                                </div>
+                                <div class="form-floating mb-1 col-md-5  mt-1">
+                                    {{ form.fk_category }}
+                                    <label for="id_fk_category">Categorie du produit</label>
+                                </div>
+                            </div>
+     
+                            <div class="d-flex justify-content-between">
+                                <div class="form-floating mb-1 col-md-3  mt-1">
+                                    {{ form.prod_price }}
+                                    <label for="id_prod_price">Prix du produit ($)</label>
+                                </div>
+                                <div class="form-floating mb-1 col-md-4  mt-1">
+                                    {{ form.prod_size }}
+                                    <label for="id_prod_size">Mesure et unité de mesure</label>
+                                </div>
+                                <div class="form-floating mb-1 col-md-3  mt-1">
+                                    {{ form.prod_stock }}
+                                    <label for="id_prod_stock">Inventaire</label>
+                                </div>
+                            </div>
+                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_prod_image" id="fileinput_prod_image" value="{{ product.prod_image }}" accept="image/png"></input>
+                            <button type="submit" class="btn btn-success mt-1">{% if product.prod_id is not None %}Enregistrer{% else %}Ajouter le fournisseur{% endif %}</button>
+                            <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                         </div>
-                        <button type="submit" class="btn btn-success mt-1">{% if product.prod_id is not None %}Enregistrer{% else %}Ajouter le fournisseur{% endif %}</button>
-                        <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
-                    </div>
-                </div>   
+                    </div>   
+                </div>
+            </div>
+            <div class="d-flex row ms-3">
+                <div>
+                    <div class="input-group d-flex"> 
+                        <div>
+                            <img src="/{{ product.prod_image }}" class="text-white edit-prod-img" alt="Aucune image sélectionnée">      
+                        </div>
+                    </div>                               
+                </div>
             </div>
         </div>
+    </div>
+    <div class="form-floating mb-1 text-black">
+        {{ form.prod_image }}     
     </div>
 </form>
 

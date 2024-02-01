@@ -30,7 +30,7 @@
                         {% if user.id != 13 %} <!-- L'utilisateur caisse ne doit pas etre afficher -->
                         <tr class="align-middle table-light">
                             <th scope="row" hidden>{{ user.id }}</th>
-                            <td><img src="{{ user.picture }}" class="emp-list-image" alt="..."></td>
+                            <td><img src="{{ user.picture }}" class="list-image" alt="..."></td>
                             <td>{{ user.last_name }}</td>
                             <td>{{ user.first_name }}</td>
                             <td>{{ user.email }}</td>

@@ -267,10 +267,14 @@ class Products(models.Model):
         db_table = 'products'
 
 
+
 class ProductsCategories(models.Model):
     category_id = models.AutoField(primary_key=True)
     cat_name = models.CharField(max_length=150)
     cat_desc = models.CharField(max_length=1500, blank=True, null=True)
+
+    def __str__(self):
+        return self.cat_name
 
     class Meta:
         managed = False
@@ -340,6 +344,9 @@ class Suppliers(models.Model):
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
     sup_deleted = models.IntegerField(blank=True, null=True)
+
+    def __str__(self):
+        return self.sup_companyname
 
     class Meta:
         managed = False

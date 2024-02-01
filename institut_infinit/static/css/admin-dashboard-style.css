@@ -137,6 +137,13 @@ body {
 }
 
 /* CLASS */
+.edit-prod-img{
+  height: 40rem;
+  max-height: 40rem;
+  width: 40rem;
+  max-width: 40rem;
+  border: 4px solid white;
+}
 .col-action{
   width: 33%; 
   float: left;
@@ -156,7 +163,7 @@ body {
   height: 15rem; 
   max-height: 15rem;
 }
-.emp-list-image{
+.list-image{
   width: 5vh; 
   max-width: 5vh;
   height: 5vh; 

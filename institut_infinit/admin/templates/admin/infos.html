@@ -8,7 +8,7 @@
 <h1 class="ms-5">Informations sur la compagnie</h1>
 <div class="adminpage-content mt-5">
     <div>
-        <form method="post" action="" onsubmit="return AskUserConfirmation('éffectuer les modifications des informations?');" enctype="multipart/form-data">
+        <form method="post" enctype="multipart/form-data" onsubmit="return AskUserConfirmation('éffectuer les modifications des informations?');">
             {% csrf_token %}
             <div class="row mt-5">
                 <div class="col-md-4 d-flex col-md-12">
@@ -61,20 +61,19 @@
                     <div class="form-group col-md-12">            
                         <label class="text-white">Logo: ( .png )</label>
                         <div class="input-group mb-3">
-                            <input type="file" class="form-control rounded" name="info_img_menu" id="info_img_menu" value="{{ infos.info_img_menu }}">       
+                            <input type="file" class="form-control rounded" name="fileinput_img_menu" id="fileinput_info_img_menu" value="{{ infos.info_img_menu }}" accept="image/png"> 
                         </div>
-
+                        
                         <label class="text-white">Icone: ( .ico )</label>
                         <div class="input-group mb-3">
-                            <input type="file" class="form-control rounded" name="info_img_favicon" id="info_img_favicon" value="{{ infos.info_img_favicon }}">
+                            <input type="file" class="form-control rounded" name="fileinput_img_favicon" id="fileinput_info_img_favicon" value="{{ info_img_favicon }}" accept="image/png">
                         </div>
-
+                        
                         <label class="text-white">Rapport: ( .png )</label>
-                        <div class="input-group">                       
-                            <input type="file" class="form-control rounded" name="info_img_rapport" id="info_img_rapport" value="{{ infos.info_img_rapport }}">
-                        </div>
+                        <div class="input-group">                     
+                            <input type="file" class="form-control rounded" name="fileinput_img_rapport" id="fileinput_info_img_rapport" value="{{ info_img_rapport }}" accept="image/png">
+                        </div>                    
                     </div>
-
                     <div class="form-group col-md-6 mt-5">
                         <h2 class="text-white">Les taxes</h2>
                         <p class="bottom-white-line"></p>
@@ -91,6 +90,15 @@
                     </div>   
                     <button type="submit" id="btnSendModification" class="btn btn-success col-md-12 mt-3">Sauvegarder</button>            
                 </div>
+            </div>
+            <div class="form-floating mb-1 text-black hidden">
+                {{ form.info_img_menu }}     
+            </div>
+            <div class="form-floating mb-1 text-black hidden">
+                {{ form.info_img_favicon }}     
+            </div>
+            <div class="form-floating mb-1 text-black hidden">
+                {{ form.info_img_rapport }}     
             </div>
         </form>
     </div>

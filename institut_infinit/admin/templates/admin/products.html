@@ -20,6 +20,7 @@
                 <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 1%;" hidden>ID</th>
+                        <th scope="col" style="width: 1%;">Photo</th>
                         <th scope="col" style="width: 8%;">Nom</th>
                         <th scope="col" style="width: 4%;">Catégorie</th>
                         <th scope="col" style="width: 6%;">Fournisseur</th>
@@ -33,6 +34,7 @@
                     {% for product in products %}
                         <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle product-row">
                             <th scope="row" hidden>{{ product.prod_id }}</th>
+                            <td><img src="/{{ product.prod_image }}" alt="" class="list-image"></td>
                             <td title='{{ product.prod_name }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_name }}</td>
                             <td>{{ product.fk_category.cat_name }}</td>
                             <td>{{ product.fk_company.sup_companyname }}</td>

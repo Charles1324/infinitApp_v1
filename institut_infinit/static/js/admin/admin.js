@@ -152,6 +152,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+
+
+
+
+
 // Confirmation modal
 document.addEventListener('DOMContentLoaded', function () {
     var dataId, dataName, modalDescription, dataBgColor, dataTitle;
@@ -202,4 +207,46 @@ function ShowToast(customHeader, customBody, headerClass) {
 
     const toastBootstrap = new bootstrap.Toast(toastLive);
     toastBootstrap.show();
+}
+
+
+
+// Ici on transfer le nom du fichier et son extension dans le input cacher, sinon il devient a null par defaut et on perds les anciennes infos
+function updateFormFields(fileInput, formField) {
+    var infoImgValue = fileInput.value.replace(/^.*[\\\/]/, '');
+    formField.value = infoImgValue;
+}
+
+var fileInputImgMenu = document.getElementById('fileinput_info_img_menu');
+var fileInputImgFavicon = document.getElementById('fileinput_info_img_favicon');
+var fileInputImgRapport = document.getElementById('fileinput_info_img_rapport');
+var fileInputImgProduct = document.getElementById('fileinput_prod_image');
+
+var formInfoImgMenu = document.getElementById('id_info_img_menu');
+var formInfoImgFavicon = document.getElementById('id_info_img_favicon');
+var formInfoImgRapport = document.getElementById('id_info_img_rapport');
+var formImgProduct = document.getElementById('id_prod_image');
+
+if (fileInputImgMenu) {
+    fileInputImgMenu.addEventListener('change', function () {
+        updateFormFields(fileInputImgMenu, formInfoImgMenu);
+    });
+}
+
+if (fileInputImgFavicon) {
+    fileInputImgFavicon.addEventListener('change', function () {
+        updateFormFields(fileInputImgFavicon, formInfoImgFavicon);
+    });
+}
+
+if (fileInputImgRapport) {
+    fileInputImgRapport.addEventListener('change', function () {
+        updateFormFields(fileInputImgRapport, formInfoImgRapport);
+    });
+}
+
+if (fileInputImgProduct) {
+    fileInputImgProduct.addEventListener('change', function () {
+        updateFormFields(fileInputImgProduct, formImgProduct);
+    });
 }

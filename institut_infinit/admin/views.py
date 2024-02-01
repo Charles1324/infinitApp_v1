@@ -48,7 +48,6 @@ def edit_infos(request):
 
     if request.method == 'POST':
         form = InfosForm(request.POST, request.FILES, instance=infos)
-
         if form.is_valid():
             handle_uploaded_files(request.FILES.get('info_img_menu'), 'img_menu.png', f'static/media/img/infos/')
             handle_uploaded_files(request.FILES.get('info_img_favicon'), 'img_favicon.ico', f'static/media/img/infos/')
@@ -59,15 +58,6 @@ def edit_infos(request):
         form = InfosForm(instance=infos)
 
     return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
-
-def handle_uploaded_files(file, filename, path):
-    if file:
-        path = os.path.join(path, filename)
-
-        with open(path, 'wb+') as destination:
-            for chunk in file.chunks():
-                destination.write(chunk)
-
 
 
 #SECTION SITE MANAGEMENT ( MANAGEMENT DES PAGES DU SITEWEB )
@@ -165,6 +155,7 @@ def employees(request):
     users = AuthUser.objects.filter(is_staff=1)
     return render(request, "admin/employees.html", {'users': users})
 
+@superuser_required
 def view_employee(request, id):
     # Si le dossier n'existe pas on va le creer
     user_folder_path = f"static/media/img/pictures/{id}/"
@@ -263,12 +254,20 @@ def edit_product(request, prod_id=None):
     if prod_id is not None:
         product = get_object_or_404(Products, prod_id=prod_id)
     else:
-        product = None        
-    form = ProductForm(request.POST or None, instance=product)
+        product = None  
+
+    form = ProductForm(request.POST or None, request.FILES or None, instance=product)
+
     if request.method == 'POST':
         if form.is_valid():
+            instance = form.save(commit=False)
+            random_filename = str(uuid.uuid4())
+            handle_uploaded_files(request.FILES.get('prod_image'), f'{random_filename}.jpg', f'static/media/img/products/')
+            instance.prod_image = f'static/media/img/products/{random_filename}.jpg'
             form.save()
+
             return redirect('admin-products')
+
     return render(request, 'admin/edit_product.html', {'product': product, 'form': form})
 
 
@@ -294,6 +293,19 @@ def get_products_json(request):
 
 
 # Cest la section qui hangle les uploads
+def handle_uploaded_files(file, filename, path):
+    if file:
+        path = os.path.join(path, filename)
+
+        with open(path, 'wb+') as destination:
+            for chunk in file.chunks():
+                destination.write(chunk)
+
+
+
+
+
+#A CHANGER - MODIFIER - SEULEMENT UTILISER DANS LES PHOTOS EMPLOYEE
 def handle_uploaded_file(file, folder_path):
     os.makedirs(folder_path, exist_ok=True)
     random_filename = str(uuid.uuid4())
@@ -321,4 +333,10 @@ def upload_files(request, id):
     except AuthUser.DoesNotExist:
         raise Http404("Employee does not exist")
     return render(request, 'admin/upload_files.html', {'form': form, 'selected_user': employee})
+
+
+
+
+
+
 
