@@ -14,8 +14,8 @@
         <div class="mb-3 col-md-3 form-group">
             <input type="text" class="form-control" id="usersSearchBox" placeholder="Rechercher un utilisateur">
             <div class="form-check form-switch mt-3">
-                <input class="form-check-input" type="checkbox" role="switch" id="switchHideUsers">
-                <label class="form-check-label" for="switchHideUsers">Cacher les utilisateurs éffacés</label>
+                <input class="form-check-input" type="checkbox" role="switch" id="switchHideUsers" checked>
+                <label class="form-check-label" for="switchHideUsers" >Cacher les utilisateurs désactivé</label>
             </div>
         </div>
         
@@ -50,33 +50,41 @@
                                 {% else %}
                                     <td>En attente d'activation</td>
                                 {% endif %}                  
-                                <td class="text-center">                           
-                                    <!-- Button #1 -->
-                                    <a href="{% url 'view_user' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                    <!-- Button #2 -->
-                                    {% if user.deleted_user is null %}
-                                        <a href="#" title="Effacer le compte de {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                        data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
-                                        data-bgcolor="bg-danger" data-description=" est maintenant inactif!">
-                                        <i class="bi bi-trash3 text-danger"></i></a>
-                                {% else %}
-                                        <a href="#" title="Ne plus effacer le compte de {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                        data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
-                                        data-bgcolor="bg-success" data-description=" est maintenant actif!">
-                                        <i class="bi bi-plus-circle text-black"></i></a>
-                                {% endif %} 
-                                    <!-- Button #3 -->
-                                    {% if user.is_staff == 0 and user.deleted_user is null %}
-                                        <a href="#" title="Ajouter {{ user.first_name }} {{ user.last_name }} comme employé?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                        data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'add_employee' user.id %}"
-                                        data-bgcolor="bg-success" data-description=" est maintenant un employé!">
-                                        <i class="bi bi-person-plus text-black"></i></a>   
-                                    {% elif user.is_staff == 1 and user.deleted_user is null %}
-                                        <a href="#" title="Supprimer {{ user.first_name }} {{ user.last_name }} des employés?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                        data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'remove_employee' user.id %}"
-                                        data-bgcolor="bg-danger" data-description=" n'est plus employé!">
-                                        <i class="bi bi-dash-circle text-danger ms-1"></i> 
-                                    {% endif %}
+                                <td class="text-center">  
+                                    <div class="d-flex">
+                                        <div class="col-action">                        
+                                            <!-- Button #1 -->
+                                            <a href="{% url 'view_user' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                        </div>    
+                                        <div class="col-action">                        
+                                            <!-- Button #2 -->
+                                            {% if user.deleted_user is null %}
+                                                <a href="#" title="Effacer le compte de {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
+                                                data-bgcolor="bg-danger" data-description=" est maintenant inactif!">
+                                                <i class="bi bi-trash3 text-danger"></i></a>
+                                            {% else %}
+                                                <a href="#" title="Ne plus effacer le compte de {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
+                                                data-bgcolor="bg-success" data-description=" est maintenant actif!">
+                                                <i class="bi bi-plus-circle text-black"></i></a>
+                                            {% endif %} 
+                                        </div>  
+                                        <div class="col-action">                        
+                                            <!-- Button #3 -->
+                                            {% if user.is_staff == 0 and user.deleted_user is null %}
+                                                <a href="#" title="Ajouter {{ user.first_name }} {{ user.last_name }} comme employé?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'add_employee' user.id %}"
+                                                data-bgcolor="bg-success" data-description=" est maintenant un employé!">
+                                                <i class="bi bi-person-plus text-black"></i></a>   
+                                            {% elif user.is_staff == 1 and user.deleted_user is null %}
+                                                <a href="#" title="Supprimer {{ user.first_name }} {{ user.last_name }} des employés?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'remove_employee' user.id %}"
+                                                data-bgcolor="bg-danger" data-description=" n'est plus employé!">
+                                                <i class="bi bi-dash-circle text-danger ms-1"></i> 
+                                            {% endif %}
+                                        </div>
+                                    </div>                            
                                 </td>  
                             </tr>
                         {% endif %}

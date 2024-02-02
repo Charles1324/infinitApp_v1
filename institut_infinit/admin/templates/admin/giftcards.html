@@ -12,6 +12,10 @@
         <h3>Liste des cartes cadeaux ({{ giftcards.count }})</h3>
         <div class="mb-3 col-md-3 form-group">
             <input type="text" class="form-control" id="giftcardSearchBox" placeholder="Rechercher une carte cadeau">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" role="switch" id="switchHideGiftcards" checked>
+                <label class="form-check-label" for="switchHideGiftcards" >Cacher les cartes cadeaux vide</label>
+            </div>
         </div>
         
         <div class="giftcard-table">
@@ -27,7 +31,7 @@
                 </thead>
                 <tbody>
                     {% for giftcard in giftcards %}
-                        <tr class="{% if giftcard.total_gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
+                        <tr class="{% if giftcard.total_gift_balance == 0 %}table-danger{% else %}table-success{% endif %} align-middle giftcards-row">
                             <th scope="row" hidden>{{ giftcard.giftcard_id }}</th>
                             <td>{{ giftcard.gift_code }}</td>
                             <td>{{ giftcard.total_gift_balance|floatformat:2 }}$</td>

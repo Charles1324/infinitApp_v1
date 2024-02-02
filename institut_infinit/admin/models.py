@@ -290,6 +290,7 @@ class ProductsCategories(models.Model):
     category_id = models.AutoField(primary_key=True)
     cat_name = models.CharField(max_length=150)
     cat_desc = models.CharField(max_length=1500, blank=True, null=True)
+    cat_visible = models.IntegerField(blank=True, null=True, default=1)
     
     def __str__(self):
         return self.cat_name

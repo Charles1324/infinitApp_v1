@@ -70,8 +70,11 @@ if (productSearchBox) {
         let rows = document.querySelectorAll('#product-list tbody tr.product-row');
 
         rows.forEach(function (row) {
-            let productName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-            row.style.display = productName.includes(searchQuery) ? '' : 'none';
+            let productName = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+            let productCategory = row.querySelector('td:nth-child(4)').textContent.trim().toLowerCase();
+            let productSupplier = row.querySelector('td:nth-child(5)').textContent.trim().toLowerCase();
+            let match = productName.includes(searchQuery) || productCategory.includes(searchQuery) || productSupplier.includes(searchQuery);
+            row.style.display = match ? '' : 'none';
         });
     });
 }
@@ -121,15 +124,111 @@ if (usersSearchBox) {
 document.addEventListener('DOMContentLoaded', function () {
     var switchHideUsers = document.getElementById('switchHideUsers');
     if (switchHideUsers) {
-        switchHideUsers.addEventListener('change', function () {
-            var userRows = document.querySelectorAll('.user-row');
+        usersRowVisibility();
+    }
+});
 
-            userRows.forEach(function (row) {
-                row.style.display = switchHideUsers.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
-            });
+function usersRowVisibility() {
+    var switchHideUsers = document.getElementById('switchHideUsers'); 
+    updateRowsVisibility();
+
+    //Si la switch change
+    switchHideUsers.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
+
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var userRows = document.querySelectorAll('.user-row');
+
+        userRows.forEach(function (row) {
+            row.style.display = switchHideUsers.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
         });
-    };
-})
+    }
+}
+
+//Cest la switch qui sert a cacher ou afficher les produits "supprimer"
+document.addEventListener('DOMContentLoaded', function () {
+    var switchHideProducts = document.getElementById('switchHideProducts');
+    if (switchHideProducts) {
+        productsRowVisibility();
+    }
+});
+
+function productsRowVisibility() {
+    var switchHideProducts = document.getElementById('switchHideProducts'); 
+    updateRowsVisibility();
+
+    //Si la switch change
+    switchHideProducts.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
+
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var productRows = document.querySelectorAll('.product-row');
+
+        productRows.forEach(function (row) {
+            row.style.display = switchHideProducts.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+        });
+    }
+}
+
+//Cest la switch qui sert a cacher ou afficher les factures "Annulé"
+document.addEventListener('DOMContentLoaded', function () {
+    var switchHideInvoices = document.getElementById('switchHideInvoices');
+    if (switchHideInvoices) {
+        invoicesRowVisibility();
+    }
+});
+
+function invoicesRowVisibility() {
+    var switchHideInvoices = document.getElementById('switchHideInvoices'); 
+    updateRowsVisibility();
+
+    //Si la switch change
+    switchHideInvoices.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
+
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var invoiceRows = document.querySelectorAll('.invoices-row');
+
+        invoiceRows.forEach(function (row) {
+            row.style.display = switchHideInvoices.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+        });
+    }
+}
+
+//Cest la switch qui sert a cacher les giftcards vide
+document.addEventListener('DOMContentLoaded', function () {
+    var switchHideGiftcards = document.getElementById('switchHideGiftcards');
+    if (switchHideGiftcards) {
+        giftcardsRowVisibility();
+    }
+});
+
+function giftcardsRowVisibility() {
+    var switchHideGiftcards = document.getElementById('switchHideGiftcards'); 
+    updateRowsVisibility();
+
+    //Si la switch change
+    switchHideGiftcards.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
+
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var giftcardRows = document.querySelectorAll('.giftcards-row');
+
+        giftcardRows.forEach(function (row) {
+            row.style.display = switchHideGiftcards.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+        });
+    }
+}
+
+
 
 
 //Lors d'une selection de photo dans le edit-employee on va aller mettre le name de l'image dans le input image
@@ -146,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function () {
             image.addEventListener('click', function () {
                 var imageName = this.getAttribute('name');
                 formPicture.value = imageName;
-                ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-warning");
+                ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-success");
             });
         });
     }

@@ -12,13 +12,17 @@
         <h3>Liste des Factures ({{ invoices.count }})</h3>
         <div class="mb-3 col-md-3">
             <input type="text" class="form-control" id="invoiceSearchBox" placeholder="Rechercher une facture par numéro ou nom">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" role="switch" id="switchHideInvoices" checked>
+                <label class="form-check-label" for="switchHideInvoices" >Cacher les factures annulée</label>
+            </div>
         </div>
 
         <div class="invoices-table">
             <table class="table table-sm" id="invoiceTable">
                 <thead class="thead-static table-light">
                     <tr>
-                        <th scope="col" style="width: 2%;">#</th>
+                        <th scope="col" style="width: 4%;">#</th>
                         <th scope="col" style="width: 8%;">Nom du client</th>
                         <th scope="col" style="width: 8%;">Date</th>
                         <th scope="col" style="width: 11%;">Adresse</th>
@@ -31,7 +35,7 @@
                         <th scope="col" style="width: 6%;">Effectué</th>
                         <th scope="col" style="width: 9%;">Mode de paiement</th>
                         <th scope="col" style="width: 9%;">Nom de l'employé</th>
-                        <th scope="col" style="width: 3%;">Actions</th>
+                        <th scope="col" style="width: 4%;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -41,8 +45,8 @@
                                     {% elif invoice.invoice_status == 'Annulé' %} table-danger
                                     {% elif invoice.invoice_status == 'Suspendu' %} table-info
                                     {% endif %} 
-                                    align-middle">
-                            <!-- 'En attente de ramassage','Canceler','Completer','Suspendu' -->
+                                    align-middle invoices-row">
+                            <!-- 'En attente de ramassage','Annulé','Completé','Suspendu' -->
                             <th scope="row">{{ invoice.invoice_id }}</th>
                             <td>{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
                             <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td>
@@ -62,9 +66,25 @@
                             <td>{{ invoice.invoice_location }}</td>
                             <td>{{ invoice.fk_paymentmethod.paymet_name }}</td>
                             <td>{{ invoice.fk_emp.first_name }} {{ invoice.fk_emp.last_name }}</td>
-                            <td class="align-items-center">
-                                <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                <a href="#" title='Imprimer' data-toggle='tooltip' class="ms-3"><i class="bi bi-printer text-primary"></i></a>
+                            <td class="text-center">
+                                <div class="d-flex">
+                                    <div class="col-action">  
+                                        <!-- Button #1 -->                      
+                                        <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #2 -->
+                                        <a href="#" title='Imprimer' data-toggle='tooltip'><i class="bi bi-printer text-primary"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #3 -->  
+                                        {% if invoice.invoice_status == "Annulé" %}
+                                            <a href="#" title="Éffacer la facture #{{ invoice.invoice_id }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                            data-id="{{ user.id }}" data-name="{{ invoice.invoice_id }}"data-delete-url="{% url 'permanent_remove_invoice' invoice_id=invoice.invoice_id %}"
+                                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-black"></i></a>     
+                                        {% endif %}  
+                                    </div> 
+                                </div>          
                             </td>  
                         </tr>
                     {% endfor %}

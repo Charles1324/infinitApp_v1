@@ -82,14 +82,27 @@
 
         <div class="col-md-6">
             <div class="card">
-                <div class="card-header">
-                    Produits achetés ({{ related_products.count }})
+                <div class="card-header text-center">
+                    <h3>Details</h3>
                 </div>
                 <div class="card-body">
                     <ul class="list-group">
-                        {% for invoicedetail in related_products %}
-                            <li class="list-group-item mb-1 d-flex row"><span class="col-md-5">{{ invoicedetail.fk_product.prod_name }} ({{ invoicedetail.invdet_quantity|floatformat:0 }}) </span><span class="ms-5 col-md-6">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span></li>
-                        {% endfor %}
+                        {% if related_products > 1 %}
+                            <div class="col-md-4">
+                                <h4>Produits</h4>
+                            </div>
+                            {% for invoicedetail in related_products %}
+                                <li class="list-group-item mb-1 d-flex row"><span class="col-md-5">{{ invoicedetail.fk_product.prod_name }} ({{ invoicedetail.invdet_quantity|floatformat:0 }}) </span><span class="ms-5 col-md-6">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span></li>
+                            {% endfor %}
+                        {% endif %}
+                        {% if related_services > 1 %}
+                            <div class="col-md-4 mt-2">
+                                <h4>Services</h4>
+                            </div>
+                            {% for invoicedetail in related_services %}
+                                <li class="list-group-item mb-1 d-flex row"><span class="col-md-5">{{ invoicedetail.fk_service.serv_name }} ({{ invoicedetail.invdet_quantity|floatformat:0 }}) </span><span class="ms-5 col-md-6">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span></li>
+                            {% endfor %}
+                        {% endif %}
                     </ul>
                 </div>
             </div>

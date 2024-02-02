@@ -11,12 +11,15 @@ urlpatterns = [
     path('infos/', edit_infos, name='admin-infos'),
     # product category
     path('category/<int:category_id>/edit/', edit_category, name='edit_category'),
+    path('category/<int:category_id>/perm_remove/', permanent_remove_category, name='permanent_remove_category'),
     path('category/add/', edit_category, name='add_category'),
     # products
     path('products/', products, name='admin-products'),
     path('products/<int:prod_id>/edit/', edit_product, name='edit_product'),
     path('products/add/', edit_product, name='add_product'),
+    path('products/<int:prod_id>/perm_remove/', permanent_remove_product, name='permanent_remove_product'),
     path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
+    path('products/toggle_category_visibility/<int:category_id>/', toggle_category_visibility, name='toggle_category_visibility'),
     path('products/toggle_serv_visibility/<int:service_id>/', toggle_service_visibility, name='toggle_service_visibility'),
     path('products/get_products_json/', get_products_json, name='get_products_json'),
     # giftcards
@@ -36,6 +39,7 @@ urlpatterns = [
     # invoices
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),
+    path('invoices/<int:invoice_id>/perm_remove/', permanent_remove_invoice, name='permanent_remove_invoice'),
     # website management
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
     # services
@@ -51,6 +55,7 @@ urlpatterns = [
     # promotions
     path('promotions/', promotions, name='admin-promotions'),
     path('promotions/<int:promo_id>/edit/', edit_promotion, name='edit_promotion'),
+    path('promotions/<int:promo_id>/perm_remove/', permanent_remove_promo, name='permanent_remove_promo'),
     path('promotions/add/', edit_promotion, name='add_promotion'),
     # upload employee - peut etre a changer
     path('upload_files/<int:id>/', upload_files, name='upload_files'),

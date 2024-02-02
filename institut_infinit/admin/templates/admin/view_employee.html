@@ -56,7 +56,7 @@
                                 <tr>
                                     <td>{{ invoicedet.fk_order.invoice_id }}</td>
                                     <td>{{ invoicedet.fk_order.invoice_date|date:"d/m/Y H:i" }}</td>
-                                    <td>{{ invoicedet.fk_order.fk_user.first_name }}</td>
+                                    <td>{{ invoicedet.fk_order.fk_user.first_name }} {{ invoicedet.fk_order.fk_user.last_name }}</td>
                                     <td>{{ invoicedet.fk_service.serv_name }}</td> 
                                 </tr>
                                 {% endif %}

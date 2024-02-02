@@ -23,10 +23,10 @@
                 <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 1%;" hidden>ID</th>
-                        <th scope="col" style="width: 18%;">Nom</th>
+                        <th scope="col" style="width: 17%;">Nom</th>
                         <th scope="col" style="width: 18%;">Titre</th>
                         <th scope="col" style="width: 6%;">Code</th>
-                        <th scope="col" style="width: 15%;">Compagnie</th>
+                        <th scope="col" style="width: 14%;">Compagnie</th>
                         <th scope="col" style="width: 8%;">Date depart</th>
                         <th scope="col" style="width: 8%;">Date fin</th>
                         <th scope="col" style="width: 1%;" class="text-center">Actions</th>
@@ -43,16 +43,24 @@
                                 <td title='{{ promo.fk_company.sup_companyname }}' data-toggle='toggletip'>{{ promo.fk_company.sup_companyname }}</td>
                                 <td>{{ promo.promo_datestart }}</td>        
                                 <td>{{ promo.promo_dateend }}</td>  
-                                <td class="text-center ">                           
-                                    <!-- Button #1 -->
-                                    <a href="{% url 'edit_promotion' promo_id=promo.promo_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
-                                    <!-- Button #2 -->
-                                    {% if promo.invoices_set.all.count == 0 %}
-                                        <a href="#" title="Éffacer {{ promo.promo_name }} des promotions?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                        data-id="{{ user.id }}" data-name="{{ promo.promo_name }}"
-                                        data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger ms-2"></i></a>      <!-- Ne pas oublier le delete url dans le <a> -->
-                                    {% endif %}  
-                                    <!-- Button #3 -->
+                                <td class="text-center ">   
+                                    <div class="d-flex">
+                                        <div class="col-action">                        
+                                            <!-- Button #1 -->
+                                            <a href="{% url 'edit_promotion' promo_id=promo.promo_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
+                                        </div> 
+                                        <div class="col-action">                        
+                                            <!-- Button #2 -->
+                                        </div> 
+                                        <div class="col-action">                        
+                                            <!-- Button #3 -->  
+                                            {% if promo.invoices_set.all.count == 0 %}
+                                                <a href="#" title="Éffacer {{ promo.promo_name }} des promotions?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                                data-id="{{ user.id }}" data-name="{{ promo.promo_name }}" data-delete-url="{% url 'permanent_remove_promo' promo_id=promo.promo_id %}"
+                                                data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger"></i></a>      
+                                            {% endif %}  
+                                        </div> 
+                                    </div>     
                                 </td>  
                             </tr>
                         {% endif %}
@@ -68,10 +76,10 @@
                 <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 1%;" hidden>ID</th>
-                        <th scope="col" style="width: 18%;">Nom</th>
+                        <th scope="col" style="width: 17%;">Nom</th>
                         <th scope="col" style="width: 18%;">Titre</th>
                         <th scope="col" style="width: 6%;">Code</th>
-                        <th scope="col" style="width: 15%;">Compagnie</th>
+                        <th scope="col" style="width: 14%;">Compagnie</th>
                         <th scope="col" style="width: 8%;">Date depart</th>
                         <th scope="col" style="width: 8%;">Date fin</th>
                         <th scope="col" style="width: 1%;" class="text-center">Actions</th>
@@ -89,15 +97,23 @@
                                 <td>{{ promo.promo_datestart }}</td>        
                                 <td>{{ promo.promo_dateend }}</td>  
                                 <td class="text-center ">                           
-                                    <!-- Button #1 -->
-                                    <a href="{% url 'edit_promotion' promo_id=promo.promo_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
-                                    <!-- Button #2 -->
-                                    {% if promo.invoices_set.count == 0 %}
-                                        <a href="#" title="Éffacer {{ promo.promo_name }} des promotions?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                        data-id="{{ user.id }}" data-name="{{ promo.promo_name }}"
-                                        data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger ms-2"></i></a>      <!-- Ne pas oublier le delete url dans le <a> -->
-                                    {% endif %}  
-                                    <!-- Button #3 -->
+                                    <div class="d-flex">
+                                        <div class="col-action">                        
+                                            <!-- Button #1 -->
+                                            <a href="{% url 'edit_promotion' promo_id=promo.promo_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
+                                        </div> 
+                                        <div class="col-action">                        
+                                            <!-- Button #2 -->
+                                        </div> 
+                                        <div class="col-action">                        
+                                            <!-- Button #3 -->  
+                                            {% if promo.invoices_set.all.count == 0 %}
+                                                <a href="#" title="Éffacer {{ promo.promo_name }} des promotions?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                                data-id="{{ user.id }}" data-name="{{ promo.promo_name }}" data-delete-url="{% url 'permanent_remove_promo' promo_id=promo.promo_id %}"
+                                                data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger"></i></a>    
+                                            {% endif %}  
+                                        </div> 
+                                    </div>  
                                 </td>  
                             </tr>
                         {% endif %}
@@ -113,10 +129,10 @@
                     <thead class="thead-static table-light">
                         <tr>
                             <th scope="col" style="width: 1%;" hidden>ID</th>
-                            <th scope="col" style="width: 18%;">Nom</th>
+                            <th scope="col" style="width: 17%;">Nom</th>
                             <th scope="col" style="width: 18%;">Titre</th>
                             <th scope="col" style="width: 6%;">Code</th>
-                            <th scope="col" style="width: 15%;">Compagnie</th>
+                            <th scope="col" style="width: 14%;">Compagnie</th>
                             <th scope="col" style="width: 8%;">Date depart</th>
                             <th scope="col" style="width: 8%;">Date fin</th>
                             <th scope="col" style="width: 1%;" class="text-center">Actions</th>
@@ -133,16 +149,24 @@
                                     <td title='{{ promo.fk_company.sup_companyname }}' data-toggle='toggletip'>{{ promo.fk_company.sup_companyname }}</td>
                                     <td>{{ promo.promo_datestart }}</td>        
                                     <td>{{ promo.promo_dateend }}</td>  
-                                    <td class="text-center ">                           
-                                        <!-- Button #1 -->
-                                        <a href="#" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                        <!-- Button #2 -->
-                                        {% if promo.invoices_set.count == 0 %}
-                                            <a href="#" title="Éffacer {{ promo.promo_name }} des promotions?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                            data-id="{{ user.id }}" data-name="{{ promo.promo_name }}"
-                                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger ms-2"></i></a>      <!-- Ne pas oublier le delete url dans le <a> -->
-                                        {% endif %}  
-                                        <!-- Button #3 -->
+                                    <td class="text-center ">
+                                        <div class="d-flex">
+                                            <div class="col-action">                        
+                                                <!-- Button #1 -->
+                                                <a href="#" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                            </div> 
+                                            <div class="col-action">                        
+                                                <!-- Button #2 -->
+                                            </div> 
+                                            <div class="col-action">                        
+                                                <!-- Button #3 -->  
+                                                {% if promo.invoices_set.count == 0 %}
+                                                    <a href="#" title="Éffacer {{ promo.promo_name }} des promotions?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                                    data-id="{{ user.id }}" data-name="{{ promo.promo_name }}"
+                                                    data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-danger ms-2"></i></a>      <!-- Ne pas oublier le delete url dans le <a> -->
+                                                {% endif %}  
+                                            </div> 
+                                        </div>                             
                                     </td>  
                                 </tr>
                             {% endif %}

@@ -127,9 +127,15 @@ def invoices(request):
 @superuser_required
 def view_invoice(request, invoice_id):
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
-    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id)
-    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products,}) 
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
+    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services}) 
 
+@superuser_required
+def permanent_remove_invoice(request, invoice_id):
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    invoice.delete()
+    return redirect('admin-invoices') 
 
 # SECTION ACCOUNTS
 @superuser_required
@@ -318,6 +324,13 @@ def toggle_service_visibility(request, service_id):
     return HttpResponse(status=204) #retourne rien!!! <3
 
 @superuser_required
+def toggle_category_visibility(request, category_id):
+    category = get_object_or_404(ProductsCategories, category_id=category_id)
+    category.cat_visible = 1 if category.cat_visible == 0 else 0
+    category.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
 def edit_product(request, prod_id=None):
     if prod_id is not None:
         product = get_object_or_404(Products, prod_id=prod_id)
@@ -348,6 +361,20 @@ def edit_product(request, prod_id=None):
         form = ProductForm(instance=product)
 
     return render(request, 'admin/edit_product.html', {'product': product, 'form': form})
+
+@superuser_required
+def permanent_remove_product(request, prod_id):
+    product = get_object_or_404(Products, prod_id=prod_id)
+    product.delete()
+    if product and product.prod_image:
+        handle_remove_files(product.prod_image)
+    return redirect('admin-products') 
+
+@superuser_required
+def permanent_remove_category(request, category_id):
+    category = get_object_or_404(ProductsCategories, category_id=category_id)
+    category.delete()
+    return redirect('admin-products')
 
 
 # SECTION Promotions
@@ -389,6 +416,12 @@ def edit_promotion(request, promo_id=None):
         form = PromotionForm(instance=promotion)
 
     return render(request, 'admin/edit_promotion.html', {'promotion': promotion, 'form': form})
+
+@superuser_required
+def permanent_remove_promo(request, promo_id):
+    promotion = get_object_or_404(Promotions, promo_id=promo_id)
+    promotion.delete()
+    return redirect('admin-promotions') 
 
 
 
