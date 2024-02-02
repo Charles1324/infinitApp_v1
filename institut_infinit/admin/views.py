@@ -9,7 +9,7 @@ from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm, ProductForm, PromotionForm, ProductCategoryForm
+from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm, ProductForm, PromotionForm, ProductCategoryForm, ServiceForm
 
 def is_superuser(user):
     return user.is_superuser
@@ -252,6 +252,48 @@ def edit_category(request, category_id=None):
 
     return render(request, 'admin/edit_category.html', {'category': category, 'form': form})
 
+# SECTION SERVICES
+@superuser_required
+def edit_service(request, serv_id=None):
+    if serv_id is not None:
+        service = get_object_or_404(Services, serv_id=serv_id)
+    else:
+        service = None
+        
+    if request.method == 'POST':
+        form = ServiceForm(request.POST or None, request.FILES or None, instance=service)
+
+        if request.FILES.get('fileinput_serv_image'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_serv_image"].name}'
+            filepath = 'static/media/img/services/'
+
+            if service and service.serv_image:
+                handle_remove_files(service.serv_image)
+
+            handle_uploaded_files(request.FILES['fileinput_serv_image'], filename, filepath)
+            service = form.save(commit=False)
+            service.serv_image = f'{filepath}{filename}'
+            service.save()
+            
+            return redirect('admin-products')
+        else:
+            print('SA PASSE ICIIII')
+            form.save()       
+            return redirect('admin-products')
+    
+    else:
+        form = ServiceForm(instance=service)
+
+    return render(request, 'admin/edit_service.html', {'service': service, 'form': form})
+
+@superuser_required
+def permanent_remove_service(request, serv_id):
+    service = get_object_or_404(Services, serv_id=serv_id)
+    service.delete()
+    return redirect('admin-products') 
+
+
 
 # SECTION PRODUITS
 @superuser_required
@@ -385,6 +427,29 @@ def handle_remove_files(path):
         path = os.remove(path)
     except Exception as e:
         print(f"Error removing file {path}: {e}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

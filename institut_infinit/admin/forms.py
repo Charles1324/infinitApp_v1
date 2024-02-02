@@ -1,12 +1,13 @@
 from django import forms
 from .models import *
 
+
 class InfosForm(forms.ModelForm):
     class Meta:
         model = Infos
         fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq']
         widgets = {
-            'info_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'info_name': forms.TextInput(attrs={'class': 'form-control' }),
             'info_description': forms.TextInput(attrs={'class': 'form-control'}),
             'info_adress': forms.TextInput(attrs={'class': 'form-control'}),
             'info_city': forms.TextInput(attrs={'class': 'form-control'}),
@@ -90,11 +91,21 @@ class PromotionForm(forms.ModelForm):
             'promo_discount': forms.NumberInput(attrs={'class': 'form-control'}),
             'fk_company': forms.Select(attrs={'class': 'form-control'}),
             'fk_category': forms.Select(attrs={'class': 'form-control'}),
-            'promo_datestart': forms.TextInput(attrs={'class': 'form-control'}),       
-            'promo_dateend': forms.TextInput(attrs={'class': 'form-control'}),
+            'promo_datestart': forms.SelectDateWidget(attrs={'class': 'form-control'}),       
+            'promo_dateend': forms.SelectDateWidget(attrs={'class': 'form-control'}),
             'promo_picture': forms.TextInput(attrs={'class': 'form-control'}),   
         }
 
+class ServiceForm(forms.ModelForm):
+    class Meta:
+        model = Services
+        fields = ['serv_name', 'serv_price', 'serv_description', 'serv_image']
+        widgets = {
+            'serv_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'serv_price': forms.NumberInput(attrs={'class': 'form-control'}),
+            'serv_description': forms.Textarea(attrs={'class': 'form-control'}),
+            'serv_image': forms.TextInput(attrs={'class': 'form-control'}),        
+        }
 
 
 class FileUploadForm(forms.Form):

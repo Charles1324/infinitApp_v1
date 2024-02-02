@@ -38,6 +38,10 @@ urlpatterns = [
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),
     # website management
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
+    # services
+    path('services/add/', edit_service, name='add_service'),
+    path('services/<int:serv_id>/edit/', edit_service, name='edit_service'),
+    path('services/<int:serv_id>/perm_remove/', permanent_remove_service, name='permanent_remove_service'),
     # suppliers
     path('suppliers/', suppliers, name='admin-suppliers'),
     path('suppliers/add/', edit_supplier, name='add_supplier'),

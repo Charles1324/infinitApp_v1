@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if service.serv_id is not None %}Modifier un service{% else %}Ajouter un service{% endif %}{% endblock %}
+
+{% block content %}
+<h1 class="ms-4">{% if service.serv_id is not None %}Modifier les informations du service{% else %}Ajouter un service{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="mt-4 ms-4">
+    {% csrf_token %}
+
+    <div class="mb-3 d-flex col-md-12 mt-4">
+        <div class="col-md-4">
+            <h2>Informations du service</h2>
+            <p class="bottom-white-line col-md-10"></p>
+        </div>
+    </div>
+
+    <div class="d-flex">
+        <div class="col-md-6">
+            <div class="d-flex col-md-12">
+                <div class="row mb-3 col-md-12">
+                    <div class="d-flex flex-column text-black">
+                        <div class="form-floating mb-1">
+                            {{ form.serv_name }}
+                            <label for="id_serv_name">Nom du service {% if form.serv_name.field.required %}(obligatoire){% endif %}</label>
+                        </div>
+                        <div class="form-floating mb-1">
+                            {{ form.serv_description }}
+                            <label for="id_serv_description">Description du service {% if form.serv_description.field.required %}(obligatoire){% endif %}</label>
+                        </div>
+                        <div class="form-floating mb-1">
+                            {{ form.serv_price }}
+                            <label for="id_serv_price">Prix du service ($) {% if form.serv_price.field.required %}(obligatoire){% endif %}</label>
+                        </div>
+                        <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_serv_image" id="fileinput_serv_image" value="{{ service.serv_image }}" accept="image/png"></input>
+                        <button type="submit" class="btn btn-success mt-1">{% if service.serv_id is not None %}Enregistrer{% else %}Ajouter le service{% endif %}</button>
+                        <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
+                    </div>
+                </div>   
+            </div>
+        </div>
+    </div>
+    <div class="form-floating mb-1 hidden">
+        {{ form.serv_image }}
+        <label for="id_serv_image">Image du service</label>
+    </div>
+</form>
+
+{% endblock %}

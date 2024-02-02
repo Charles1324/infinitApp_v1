@@ -222,12 +222,14 @@ var fileInputImgFavicon = document.getElementById('fileinput_info_img_favicon');
 var fileInputImgRapport = document.getElementById('fileinput_info_img_rapport');
 var fileInputImgProduct = document.getElementById('fileinput_prod_image');
 var fileInputImgPromo = document.getElementById('fileinput_promo_picture');
+var fileInputImgService = document.getElementById('fileinput_serv_image');
 
 var formInfoImgMenu = document.getElementById('id_info_img_menu');
 var formInfoImgFavicon = document.getElementById('id_info_img_favicon');
 var formInfoImgRapport = document.getElementById('id_info_img_rapport');
 var formImgProduct = document.getElementById('id_prod_image');
 var formImgPromo = document.getElementById('id_promo_picture');
+var formImgService = document.getElementById('id_serv_image');
 
 if (fileInputImgMenu) {
     fileInputImgMenu.addEventListener('change', function () {
@@ -256,5 +258,11 @@ if (fileInputImgProduct) {
 if (fileInputImgPromo) {
     fileInputImgPromo.addEventListener('change', function () {
         updateFormFields(fileInputImgPromo, formImgPromo);
+    });
+}
+
+if (fileInputImgService) {
+    fileInputImgService.addEventListener('change', function () {
+        updateFormFields(fileInputImgService, formImgService);
     });
 }

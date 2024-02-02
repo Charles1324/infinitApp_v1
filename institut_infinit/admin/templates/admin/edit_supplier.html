@@ -22,7 +22,7 @@
                     <div class="d-flex flex-column text-black">
                         <div class="form-floating mb-1">
                             {{ form.sup_companyname }}
-                            <label for="id_sup_companyname">Nom de la compagnie</label>
+                            <label for="id_sup_companyname">Nom de la compagnie {% if form.sup_companyname.field.required %}(obligatoire){% endif %}</label>
                         </div>
                         <div class="form-floating mb-1">
                             {{ form.sup_email }}

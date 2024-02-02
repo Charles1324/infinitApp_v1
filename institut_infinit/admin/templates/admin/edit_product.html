@@ -29,27 +29,27 @@
                         <div class="d-flex flex-column text-black">
                             <div class="form-floating mb-1 mt-1">
                                 {{ form.prod_name }}
-                                <label for="id_prod_name">Nom du produit</label>
+                                <label for="id_prod_name">Nom du produit {% if form.prod_name.field.required %}(obligatoire){% endif %}</label>
                             </div>
                             <div class="form-floating mb-1  mt-1">
                                 {{ form.prod_description }}
-                                <label for="id_prod_description">Description du produit</label>
+                                <label for="id_prod_description">Description du produit {% if form.prod_description.field.required %}(obligatoire){% endif %}</label>
                             </div>
                             <div class="d-flex justify-content-between">
                                 <div class="form-floating mb-1 col-md-6  mt-1">
                                     {{ form.fk_company }}
-                                    <label for="id_fk_company">Fournisseur du produit</label>
+                                    <label for="id_fk_company">Fournisseur du produit {% if form.fk_company.field.required %}(obligatoire){% endif %}</label>
                                 </div>
                                 <div class="form-floating mb-1 col-md-5  mt-1">
                                     {{ form.fk_category }}
-                                    <label for="id_fk_category">Categorie du produit</label>
+                                    <label for="id_fk_category">Categorie du produit {% if form.fk_category.field.required %}(obligatoire){% endif %}</label>
                                 </div>
                             </div>
      
                             <div class="d-flex justify-content-between">
-                                <div class="form-floating mb-1 col-md-3  mt-1">
+                                <div class="form-floating mb-1 col-md-4  mt-1">
                                     {{ form.prod_price }}
-                                    <label for="id_prod_price">Prix du produit ($)</label>
+                                    <label for="id_prod_price">Prix du produit ($) {% if form.prod_price.field.required %}(obligatoire){% endif %}</label>
                                 </div>
                                 <div class="form-floating mb-1 col-md-4  mt-1">
                                     {{ form.prod_size }}
@@ -71,7 +71,9 @@
                 <div>
                     <div class="input-group d-flex"> 
                         <div>
-                            <img src="/{{ product.prod_image }}" class="text-white edit-prod-img" alt="Aucune image sélectionnée">      
+                            {% if product.prod_image is not None %}
+                                <img src="/{{ product.prod_image }}" class="text-white edit-prod-img" alt="Aucune image sélectionnée">   
+                            {% endif %}                                  
                         </div>
                     </div>                               
                 </div>

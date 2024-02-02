@@ -135,7 +135,7 @@
                                     <td>{{ promo.promo_dateend }}</td>  
                                     <td class="text-center ">                           
                                         <!-- Button #1 -->
-                                        <a href="{% url 'view_user' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                        <a href="#" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
                                         <!-- Button #2 -->
                                         {% if promo.invoices_set.count == 0 %}
                                             <a href="#" title="Éffacer {{ promo.promo_name }} des promotions?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"

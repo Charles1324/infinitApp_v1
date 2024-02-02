@@ -22,7 +22,7 @@
                     <div class="d-flex flex-column text-black">
                         <div class="form-floating mb-1">
                             {{ form.cat_name }}
-                            <label for="id_cat_name">Nom de la categorie</label>
+                            <label for="id_cat_name">Nom de la categorie {% if form.cat_name.field.required %}(obligatoire){% endif %}</label>
                         </div>
                         <div class="form-floating mb-1">
                             {{ form.cat_desc }}

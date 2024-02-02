@@ -157,6 +157,9 @@ body {
 #id_promo_description{
   height: 7rem;
 }
+#id_serv_description{
+  height: 7rem;
+}
 .emp-current-image{
   border: 4px solid green;
 }
