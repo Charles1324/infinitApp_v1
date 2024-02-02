@@ -117,7 +117,7 @@ class Credits(models.Model):
     credit_id = models.AutoField(primary_key=True)
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    credit_event = models.DateTimeField(auto_now_add=True)
+    credit_event = models.IntegerField()
     credit_date = models.DateTimeField(auto_now_add=True)
 
     class Meta:

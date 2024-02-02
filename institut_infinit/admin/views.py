@@ -132,6 +132,18 @@ def view_invoice(request, invoice_id):
     return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services}) 
 
 @superuser_required
+def print_invoice(request, invoice_id):
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    infos = get_object_or_404(Infos, info_id=1)
+    credits = get_object_or_404(Credits, fk_invoice=invoice_id)
+    now = datetime.date.today()
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
+    sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
+    subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
+    return render(request, "admin/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal})
+
+@superuser_required
 def permanent_remove_invoice(request, invoice_id):
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     invoice.delete()
@@ -284,7 +296,6 @@ def edit_service(request, serv_id=None):
             
             return redirect('admin-products')
         else:
-            print('SA PASSE ICIIII')
             form.save()       
             return redirect('admin-products')
     

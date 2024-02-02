@@ -11,7 +11,7 @@
         <div class="col-md-6">
             <div class="card">
                 <div class="card-header">
-                    Informations de la facture
+                    <span>Informations de la facture</span>
                 </div>
                 <div class="card-body">
                     <dl class="row">
@@ -32,7 +32,7 @@
             <div class="mt-3">
                 <div class="card">
                     <div class="card-header">
-                        Montant
+                        <span>Montant</span>
                     </div>
                     <div class="card-body">
                         <dl class="row">
@@ -55,7 +55,7 @@
             <div class="mt-3">
                 <div class="card">
                     <div class="card-header">
-                        Autres
+                        <span>Autres</span>
                     </div>
                     <div class="card-body">
                         <dl class="row">
@@ -82,31 +82,39 @@
 
         <div class="col-md-6">
             <div class="card">
-                <div class="card-header text-center">
-                    <h3>Details</h3>
+                <div class="card-header ">
+                    <span>Détails</span>
                 </div>
                 <div class="card-body">
                     <ul class="list-group">
-                        {% if related_products > 1 %}
+                        {% if related_products.count >= 1 %}
                             <div class="col-md-4">
-                                <h4>Produits</h4>
+                                <h5>Produits</h5>
                             </div>
                             {% for invoicedetail in related_products %}
-                                <li class="list-group-item mb-1 d-flex row"><span class="col-md-5">{{ invoicedetail.fk_product.prod_name }} ({{ invoicedetail.invdet_quantity|floatformat:0 }}) </span><span class="ms-5 col-md-6">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span></li>
+                                <li class="list-group-item mb-1 d-flex row">
+                                    <span class="col-md-4">{{ invoicedetail.fk_product.prod_name }}</span> 
+                                    <span class="col-md-2"></span>Qte:{{ invoicedetail.invdet_quantity|floatformat:0 }}</span> 
+                                    <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span>
+                                </li>
                             {% endfor %}
                         {% endif %}
-                        {% if related_services > 1 %}
+                        {% if related_services.count >= 1 %}
                             <div class="col-md-4 mt-2">
-                                <h4>Services</h4>
+                                <h5>Services</h5>
                             </div>
                             {% for invoicedetail in related_services %}
-                                <li class="list-group-item mb-1 d-flex row"><span class="col-md-5">{{ invoicedetail.fk_service.serv_name }} ({{ invoicedetail.invdet_quantity|floatformat:0 }}) </span><span class="ms-5 col-md-6">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span></li>
+                                <li class="list-group-item mb-1 d-flex row">
+                                    <span class="col-md-4">{{ invoicedetail.fk_service.serv_name }} </span>
+                                    <span class="col-md-2"></span>Qte:{{ invoicedetail.invdet_quantity|floatformat:0 }}</span> 
+                                    <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span>
+                                </li>
                             {% endfor %}
                         {% endif %}
                     </ul>
                 </div>
             </div>
-            <a href=""><button id="btnprintviewinvoice" class="btn col-md-12 mt-2">Imprimer</button></a>
+            <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}"><button id="btnprintviewinvoice" class="btn col-md-12 mt-2">Imprimer</button></a>
         </div>
     </div>
 

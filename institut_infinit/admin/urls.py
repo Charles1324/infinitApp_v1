@@ -59,6 +59,9 @@ urlpatterns = [
     path('promotions/add/', edit_promotion, name='add_promotion'),
     # upload employee - peut etre a changer
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
+    #print section
+    #invoice
+    path('invoices/<int:invoice_id>/print/', print_invoice, name='print_invoice'),
 
 ]
 

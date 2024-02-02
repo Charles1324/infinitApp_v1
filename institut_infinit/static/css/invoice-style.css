@@ -1,0 +1,34 @@
+/* General */
+body {
+    font-family: 'Asap', sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  
+  /* IDS */
+  #footer {
+    padding: 10px;
+    text-align: center;
+    margin-top: auto;
+    height: 20%;
+    width: 100%;
+  }
+  #table-summary{
+    width: 45%;
+  }
+  
+  /* CLASS */
+  .logo-rapport{
+    width: 18rem;
+    height: 10rem;
+  }
+
+  .bottom-black-line{
+    border-bottom: 1px solid black;
+  }
+  .top-black-line{
+    border-top: 1px solid black;
+  }
