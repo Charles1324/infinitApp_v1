@@ -95,7 +95,7 @@
                                 <li class="list-group-item mb-1 d-flex row">
                                     <span class="col-md-4">{{ invoicedetail.fk_product.prod_name }}</span> 
                                     <span class="col-md-2"></span>Qte:{{ invoicedetail.invdet_quantity|floatformat:0 }}</span> 
-                                    <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span>
+                                    <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice|floatformat:2 }}$</span>
                                 </li>
                             {% endfor %}
                         {% endif %}
@@ -107,14 +107,16 @@
                                 <li class="list-group-item mb-1 d-flex row">
                                     <span class="col-md-4">{{ invoicedetail.fk_service.serv_name }} </span>
                                     <span class="col-md-2"></span>Qte:{{ invoicedetail.invdet_quantity|floatformat:0 }}</span> 
-                                    <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice }}$</span>
+                                    <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice|floatformat:2 }}$</span>
                                 </li>
                             {% endfor %}
                         {% endif %}
                     </ul>
                 </div>
             </div>
-            <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}"><button id="btnprintviewinvoice" class="btn col-md-12 mt-2">Imprimer</button></a>
+            {% if related_services.count != 0 or related_products.count != 0 %}
+            <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"><button id="btnprintviewinvoice" class="btn col-md-12 mt-2">Imprimer</button></a>
+            {% endif %}
         </div>
     </div>
 

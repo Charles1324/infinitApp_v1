@@ -61,12 +61,12 @@
                                             {% if user.deleted_user is null %}
                                                 <a href="#" title="Effacer le compte de {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
                                                 data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
-                                                data-bgcolor="bg-danger" data-description=" est maintenant inactif!">
+                                                data-bgcolor="bg-danger" data-description=" est maintenant en attente de suppression!">
                                                 <i class="bi bi-trash3 text-danger"></i></a>
                                             {% else %}
                                                 <a href="#" title="Ne plus effacer le compte de {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
                                                 data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
-                                                data-bgcolor="bg-success" data-description=" est maintenant actif!">
+                                                data-bgcolor="bg-success" data-description=" est maintenant réactivé!">
                                                 <i class="bi bi-plus-circle text-black"></i></a>
                                             {% endif %} 
                                         </div>  

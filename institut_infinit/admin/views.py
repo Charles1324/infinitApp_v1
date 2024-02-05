@@ -435,6 +435,28 @@ def permanent_remove_promo(request, promo_id):
     return redirect('admin-promotions') 
 
 
+# SECTION ACCOUNTS
+@superuser_required
+def reports(request):
+    return render(request, "admin/reports.html")
+
+@superuser_required
+def print_reports(request):
+    error_message = None
+    datestart = request.GET.get('start_date')
+    dateend = request.GET.get('end_date')
+
+    if datestart and dateend:
+        invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend])
+        infos = get_object_or_404(Infos, info_id=1)
+        total = invoices.aggregate(Sum('invoice_total'))['invoice_total__sum']
+        totaltps = invoices.aggregate(Sum('invoice_tps'))['invoice_tps__sum']
+        totaltvq = invoices.aggregate(Sum('invoice_tvq'))['invoice_tvq__sum']
+        return render(request, "admin/print_report.html", {'invoices': invoices, 'infos': infos, 'total': total, 'totaltps' : totaltps, 'totaltvq' : totaltvq})
+
+    return render(request, "admin/print_report.html", {'error_message': error_message})
+
+
 
 # Ici on produit le json des produits ( FONCTIONNEL )
 def get_products_json(request):
@@ -450,8 +472,6 @@ def get_products_json(request):
         return JsonResponse({'products': products_data})
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
-    
-
 
 
 

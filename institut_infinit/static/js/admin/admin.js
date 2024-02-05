@@ -1,6 +1,89 @@
+//ON LOAD
+// Confirmation modal
+document.addEventListener('DOMContentLoaded', function () {
+    var dataId, dataName, modalDescription, dataBgColor, dataTitle;
+    $('#confirmationModal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget);
+        dataId = button.data('id');
+        dataName = button.data('name');
+        dataTitle = button.attr('title');
+        dataBgColor = button.data('bgcolor');
+        modalDescription = button.data('description');
+        var deleteUrl = button.data('delete-url');
+
+        var modal = $(this);
+        modal.find('.modal-body').text('Etes-vous sûr de vouloir ' + dataTitle.toLowerCase());
+        modal.find('.modal-footer #confirmLink').attr('href', deleteUrl);
+        modal.find('#confirmLink').removeClass('bg-success bg-danger bg-info bg-warning bg-primary bg-secondary').addClass(dataBgColor);
+    });
+
+    $('#confirmationModal #confirmLink').on('click', function () {
+        $('#confirmationModal').removeClass('show');
+        $('.modal-backdrop').remove();
+        ShowToast(
+            "Action effectuer!", 
+            dataName + modalDescription, 
+            dataBgColor,
+            dataId,
+            dataName
+        );
+    });
+});
+
+
+//Function de confirmation d'impression de facture
+function showPrintConfirmation() {
+    var confirmPrint = window.confirm("Voulez-vous imprimer cette facture?");
+    if (confirmPrint) {
+        window.addEventListener('afterprint', function() {
+            window.close();  
+        });
+
+        window.print();
+    } else {
+        window.close(); 
+    }
+}
+
+//On met la date par defaut a aujourd'hui
+var reportStartDateInput = document.getElementById('start_date');
+var reportendtDateInput = document.getElementById('end_date');
+
+if (reportStartDateInput && reportendtDateInput) {
+    reportStartDateInput.valueAsDate = new Date();
+    reportendtDateInput.valueAsDate = new Date();
+}
+
+
+//Cest la switch qui sert a cacher ou afficher les factures "Annulé"
+var switchHideInvoices = document.getElementById('switchHideInvoices');
+if (switchHideInvoices) {
+    invoicesRowVisibility();
+}
+
+//Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
+var switchHideUsers = document.getElementById('switchHideUsers');
+if (switchHideUsers) {
+    usersRowVisibility();
+}
+
+//Cest la switch qui sert a cacher les giftcards vide
+var switchHideGiftcards = document.getElementById('switchHideGiftcards');
+if (switchHideGiftcards) {
+    giftcardsRowVisibility();
+}
+
+//Cest la switch qui sert a cacher ou afficher les produits "supprimer"
+var switchHideProducts = document.getElementById('switchHideProducts');
+if (switchHideProducts) {
+    productsRowVisibility();
+}
+
+
+
 // Ici on confirme si l'admin veut vraiment apporter les modifications
 function AskUserConfirmation(action) {
-    var confirmation = confirm("Êtes-vous sûr de vouloir " + action + "?");   
+    var confirmation = confirm("Êtes-vous sûr de vouloir " + action);   
     if (confirmation) {
 
         // Logout
@@ -119,15 +202,7 @@ if (usersSearchBox) {
     });
 }
 
-
-//Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
-document.addEventListener('DOMContentLoaded', function () {
-    var switchHideUsers = document.getElementById('switchHideUsers');
-    if (switchHideUsers) {
-        usersRowVisibility();
-    }
-});
-
+//Functions qui change le style des lignes dans les tables
 function usersRowVisibility() {
     var switchHideUsers = document.getElementById('switchHideUsers'); 
     updateRowsVisibility();
@@ -147,13 +222,6 @@ function usersRowVisibility() {
     }
 }
 
-//Cest la switch qui sert a cacher ou afficher les produits "supprimer"
-document.addEventListener('DOMContentLoaded', function () {
-    var switchHideProducts = document.getElementById('switchHideProducts');
-    if (switchHideProducts) {
-        productsRowVisibility();
-    }
-});
 
 function productsRowVisibility() {
     var switchHideProducts = document.getElementById('switchHideProducts'); 
@@ -174,13 +242,6 @@ function productsRowVisibility() {
     }
 }
 
-//Cest la switch qui sert a cacher ou afficher les factures "Annulé"
-document.addEventListener('DOMContentLoaded', function () {
-    var switchHideInvoices = document.getElementById('switchHideInvoices');
-    if (switchHideInvoices) {
-        invoicesRowVisibility();
-    }
-});
 
 function invoicesRowVisibility() {
     var switchHideInvoices = document.getElementById('switchHideInvoices'); 
@@ -201,13 +262,6 @@ function invoicesRowVisibility() {
     }
 }
 
-//Cest la switch qui sert a cacher les giftcards vide
-document.addEventListener('DOMContentLoaded', function () {
-    var switchHideGiftcards = document.getElementById('switchHideGiftcards');
-    if (switchHideGiftcards) {
-        giftcardsRowVisibility();
-    }
-});
 
 function giftcardsRowVisibility() {
     var switchHideGiftcards = document.getElementById('switchHideGiftcards'); 
@@ -232,60 +286,24 @@ function giftcardsRowVisibility() {
 
 
 //Lors d'une selection de photo dans le edit-employee on va aller mettre le name de l'image dans le input image
-document.addEventListener('DOMContentLoaded', function () {
-    var userIdElement = document.getElementById('user-id');
 
-    if (userIdElement) {
-        var userId = userIdElement.dataset.userId; // Receives the user.id
+var userIdElement = document.getElementById('user-id');
 
-        var clickableImages = document.querySelectorAll('.clickable-image');
-        var formPicture = document.querySelector('.form-floating input[name="picture"]');
+if (userIdElement) {
+    var userId = userIdElement.dataset.userId; // Receives the user.id
 
-        clickableImages.forEach(function (image) {
-            image.addEventListener('click', function () {
-                var imageName = this.getAttribute('name');
-                formPicture.value = imageName;
-                ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-success");
-            });
+    var clickableImages = document.querySelectorAll('.clickable-image');
+    var formPicture = document.querySelector('.form-floating input[name="picture"]');
+
+    clickableImages.forEach(function (image) {
+        image.addEventListener('click', function () {
+            var imageName = this.getAttribute('name');
+            formPicture.value = imageName;
+            ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-success");
         });
-    }
-});
-
-
-
-
-
-
-// Confirmation modal
-document.addEventListener('DOMContentLoaded', function () {
-    var dataId, dataName, modalDescription, dataBgColor, dataTitle;
-    $('#confirmationModal').on('show.bs.modal', function (event) {
-        var button = $(event.relatedTarget);
-        dataId = button.data('id');
-        dataName = button.data('name');
-        dataTitle = button.attr('title');
-        dataBgColor = button.data('bgcolor');
-        modalDescription = button.data('description');
-        var deleteUrl = button.data('delete-url');
-
-        var modal = $(this);
-        modal.find('.modal-body').text('Etes-vous sûr de vouloir ' + dataTitle.toLowerCase());
-        modal.find('.modal-footer #confirmLink').attr('href', deleteUrl);
-        modal.find('#confirmLink').removeClass('bg-success bg-danger bg-info bg-warning bg-primary bg-secondary').addClass(dataBgColor);
     });
+}
 
-    $('#confirmationModal #confirmLink').on('click', function () {
-        $('#confirmationModal').removeClass('show');
-        $('.modal-backdrop').remove();
-        ShowToast(
-            "Action effectuer!", 
-            dataName + modalDescription, 
-            dataBgColor,
-            dataId,
-            dataName
-        );
-    });
-});
 
 
 

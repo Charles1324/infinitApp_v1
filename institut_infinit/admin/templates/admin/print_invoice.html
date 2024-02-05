@@ -24,7 +24,8 @@
         <h5>{{ infos.info_name }}</h5>
         <p>{{ infos.info_adress }}, {{ infos.info_postal_code }}</p>
         <p>{{ infos.info_city }}, {{ infos.info_region }}, {{ infos.info_country }}</p>
-        <p></i>{{ infos.info_email }}</p>
+        <p>{{ infos.info_numerocommerce }}</p>
+        <p>{{ infos.info_email }}</p>
         <p>{{ infos.info_phone }} </p>
     </address>
 
@@ -89,6 +90,8 @@
         </span>
         </div>
     </div>
+    <script src="{% static 'js/admin/admin.js' %}"></script> 
+    <script>showPrintConfirmation()</script>
 </body>
 
 </html>

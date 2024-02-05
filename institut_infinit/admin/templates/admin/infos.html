@@ -55,10 +55,28 @@
                     <div class="form-floating mb-1 col-md-8">
                         {{ form.info_phone }}
                         <label for="id_info_phone">Téléphone</label>
-                    </div>
+                    </div>  
                     <div class="form-floating col-md-8">
                         {{ form.info_invoicemsg }}
                         <label for="id_info_invoicemsg">Message dans le bas de la facture (100 caracteres MAX)</label>
+                    </div>  
+                    <div class="form-group col-md-6 mt-2">
+                        <h2 class="text-white">Les taxes</h2>
+                        <p class="bottom-white-line"></p>
+                    </div>
+                    <div class="form-floating col-md-8 mb-1">
+                        {{ form.info_numerocommerce }}
+                        <label for="id_info_numerocommerce">Numéro de commerce(taxes)</label>
+                    </div> 
+                    <div class="form-group col-md-4 d-flex">
+                        <div class="form-floating mb-1 col-md-8">
+                            {{ form.info_tps }}
+                            <label for="id_info_tps">TPS(%)</label>
+                        </div> 
+                        <div class="form-floating mb-1 col-md-8 ms-3">
+                            {{ form.info_tvq }}
+                            <label for="id_info_tvq">TVQ(%)</label>
+                        </div> 
                     </div>    
                     <button type="submit" id="btnSendModification" class="btn btn-success col-md-8 mt-3">Sauvegarder</button>           
                 </div>
@@ -69,7 +87,7 @@
                             <img src="/static/media/img/infos/img_menu.png" class="infos-preview-image" alt="principal">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">
-                                    <input type="file" class="form-control rounded ms-3" name="fileinput_img_menu" id="fileinput_info_img_menu" value="{{ infos.info_img_menu }}" accept="image/png">
+                                    <input type="file" class="form-control rounded" name="fileinput_img_menu" id="fileinput_info_img_menu" value="{{ infos.info_img_menu }}" accept="image/png">
                                 </div>
                             </div>
                         </div>
@@ -79,34 +97,20 @@
                             <img src="/static/media/img/infos/img_favicon.ico" class="infos-preview-image" alt="favicon">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">
-                                    <input type="file" class="form-control rounded ms-3" name="fileinput_img_favicon" id="fileinput_info_img_favicon" value="{{ info_img_favicon }}" accept="image/x-icon">
+                                    <input type="file" class="form-control rounded" name="fileinput_img_favicon" id="fileinput_info_img_favicon" value="{{ info_img_favicon }}" accept="image/x-icon">
                                 </div>
                             </div>
                         </div>
                         
-                        <label class="text-white">Rapport: ( .png )</label>
+                        <label class="text-white">Rapports/Factures: ( .png )</label>
                         <div class="input-group mb-3">
                             <img src="/static/media/img/infos/img_rapport.png" class="infos-preview-image" alt="rapport">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">                    
-                                    <input type="file" class="form-control rounded ms-3" name="fileinput_img_rapport" id="fileinput_info_img_rapport" value="{{ info_img_rapport }}" accept="image/png">
+                                    <input type="file" class="form-control rounded" name="fileinput_img_rapport" id="fileinput_info_img_rapport" value="{{ info_img_rapport }}" accept="image/png">
                                 </div>
                             </div>
                         </div>
-                        <div class="form-group col-md-6">
-                            <h2 class="text-white">Les taxes</h2>
-                            <p class="bottom-white-line"></p>
-                        </div>
-                        <div class="form-group col-md-4 d-flex">
-                            <div class="form-floating mb-1 col-md-8">
-                                {{ form.info_tps }}
-                                <label for="id_info_tps">TPS(%)</label>
-                            </div> 
-                            <div class="form-floating mb-1 col-md-8 ms-3">
-                                {{ form.info_tvq }}
-                                <label for="id_info_tvq">TVQ(%)</label>
-                            </div> 
-                        </div>   
                     </div>
                 </div>
             </div>

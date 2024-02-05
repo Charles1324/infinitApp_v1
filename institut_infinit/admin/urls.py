@@ -42,6 +42,7 @@ urlpatterns = [
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/<int:invoice_id>/view/', view_invoice, name='view_invoice'),
     path('invoices/<int:invoice_id>/perm_remove/', permanent_remove_invoice, name='permanent_remove_invoice'),
+    path('invoices/<int:invoice_id>/print/', print_invoice, name='print_invoice'),
     # website management
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
     # services
@@ -61,8 +62,8 @@ urlpatterns = [
     path('promotions/add/', edit_promotion, name='add_promotion'),
     # upload employee - peut etre a changer
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
-    #print section
-    #invoice
-    path('invoices/<int:invoice_id>/print/', print_invoice, name='print_invoice'),
+    # rapports
+    path('reports/', reports, name='admin-reports'),
+    path('reports/print/', print_reports, name='print_reports'),
 
 ]

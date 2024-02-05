@@ -218,6 +218,7 @@ class Infos(models.Model):
     info_tps = models.FloatField()
     info_tvq = models.FloatField()
     info_invoicemsg = models.CharField(max_length=100, null=True)
+    info_numerocommerce = models.CharField(max_length=50, null=True)
 
     class Meta:
         managed = False
