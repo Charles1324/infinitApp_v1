@@ -5,7 +5,7 @@ from .models import *
 class InfosForm(forms.ModelForm):
     class Meta:
         model = Infos
-        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq']
+        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq', 'info_invoicemsg']
         widgets = {
             'info_name': forms.TextInput(attrs={'class': 'form-control' }),
             'info_description': forms.TextInput(attrs={'class': 'form-control'}),
@@ -19,7 +19,8 @@ class InfosForm(forms.ModelForm):
             'info_tvq': forms.TextInput(attrs={'class': 'form-control'}), 
             'info_img_menu': forms.TextInput(attrs={'class': 'form-control'}),
             'info_img_favicon': forms.TextInput(attrs={'class': 'form-control'}),
-            'info_img_rapport': forms.TextInput(attrs={'class': 'form-control'}),                
+            'info_img_rapport': forms.TextInput(attrs={'class': 'form-control'}),  
+            'info_invoicemsg': forms.TextInput(attrs={'class': 'form-control'})              
         }
 
 class EmployeeForm(forms.ModelForm):

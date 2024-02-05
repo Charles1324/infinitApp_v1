@@ -217,6 +217,7 @@ class Infos(models.Model):
     info_img_rapport = models.CharField(max_length=5000, blank=True, null=True)
     info_tps = models.FloatField()
     info_tvq = models.FloatField()
+    info_invoicemsg = models.CharField(max_length=100, null=True)
 
     class Meta:
         managed = False
@@ -230,6 +231,9 @@ class InvoiceDetails(models.Model):
     fk_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='fk_service', blank=True, null=True)
     invdet_quantity = models.FloatField()
     invdet_unitprice = models.FloatField()
+
+    def row_total(self):
+        return self.invdet_quantity * self.invdet_unitprice
 
     class Meta:
         managed = False

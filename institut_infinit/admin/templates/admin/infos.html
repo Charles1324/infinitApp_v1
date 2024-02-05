@@ -52,25 +52,15 @@
                         {{ form.info_postal_code }}
                         <label for="id_info_postal_code">Code postal</label>
                     </div>
-                    <div class="form-floating col-md-8">
+                    <div class="form-floating mb-1 col-md-8">
                         {{ form.info_phone }}
                         <label for="id_info_phone">Téléphone</label>
-                    </div>  
-                    <div class="form-group col-md-6">
-                        <h2 class="text-white">Les taxes</h2>
-                        <p class="bottom-white-line"></p>
                     </div>
-                    <div class="form-group col-md-4 d-flex">
-                        <div class="form-floating mb-1 col-md-8">
-                            {{ form.info_tps }}
-                            <label for="id_info_tps">TPS</label>
-                        </div> 
-                        <div class="form-floating mb-1 col-md-8 ms-3">
-                            {{ form.info_tvq }}
-                            <label for="id_info_tvq">TVQ</label>
-                        </div> 
-                    </div>  
-                    <button type="submit" id="btnSendModification" class="btn btn-success col-md-12 mt-3">Sauvegarder</button>           
+                    <div class="form-floating col-md-8">
+                        {{ form.info_invoicemsg }}
+                        <label for="id_info_invoicemsg">Message dans le bas de la facture (100 caracteres MAX)</label>
+                    </div>    
+                    <button type="submit" id="btnSendModification" class="btn btn-success col-md-8 mt-3">Sauvegarder</button>           
                 </div>
                 <div class="col-md-4">
                     <div class="form-group col-md-12">            
@@ -103,7 +93,21 @@
                                 </div>
                             </div>
                         </div>
-                              
+                        <div class="form-group col-md-6">
+                            <h2 class="text-white">Les taxes</h2>
+                            <p class="bottom-white-line"></p>
+                        </div>
+                        <div class="form-group col-md-4 d-flex">
+                            <div class="form-floating mb-1 col-md-8">
+                                {{ form.info_tps }}
+                                <label for="id_info_tps">TPS(%)</label>
+                            </div> 
+                            <div class="form-floating mb-1 col-md-8 ms-3">
+                                {{ form.info_tvq }}
+                                <label for="id_info_tvq">TVQ(%)</label>
+                            </div> 
+                        </div>   
+                    </div>
                 </div>
             </div>
             <div class="form-floating mb-1 text-black hidden">

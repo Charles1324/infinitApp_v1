@@ -1,5 +1,7 @@
 from django.urls import path
 from .views import *
+from django.conf.urls.static import static
+from django.conf import settings
 
 urlpatterns = [
     #homepage
@@ -64,4 +66,3 @@ urlpatterns = [
     path('invoices/<int:invoice_id>/print/', print_invoice, name='print_invoice'),
 
 ]
-

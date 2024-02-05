@@ -1,6 +1,5 @@
 import datetime
 import os, json, uuid
-from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
@@ -9,7 +8,7 @@ from django.core.serializers import serialize
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm, SupplierForm, FileUploadForm, ProductForm, PromotionForm, ProductCategoryForm, ServiceForm
+from .forms import *
 
 def is_superuser(user):
     return user.is_superuser
@@ -44,11 +43,12 @@ def homepage(request):
 
 
 #SECTION MANAGEMENT INFOS
+@superuser_required
 def edit_infos(request, info_id=None):
     info = get_object_or_404(Infos, info_id=1)
     if request.method == 'POST':
         form = InfosForm(request.POST or None, request.FILES or None, instance=info)
-        filepath = 'static/media/img/infos/'
+        filepath = f'static/media/img/infos/'
         
         if request.FILES.get('fileinput_img_menu'): # On verifi si le input field est nul, si oui on fait le changement
             handle_uploaded_files(request.FILES['fileinput_img_menu'], 'img_menu.png', filepath) 
@@ -140,7 +140,7 @@ def print_invoice(request, invoice_id):
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
     sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
-    subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
+    subtotal = invoice.invoice_total - (invoice.invoice_tps * invoice.invoice_tvq)
     return render(request, "admin/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal})
 
 @superuser_required
