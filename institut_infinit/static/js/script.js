@@ -145,6 +145,8 @@ document.addEventListener('DOMContentLoaded', function () {
             .map(function (checkbox) {
                 return checkbox.value;
             });
+
+        console.log(selectCheckbox)
     
         return selectedCheckbox;
     }
