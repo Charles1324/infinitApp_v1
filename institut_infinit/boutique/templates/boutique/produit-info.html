@@ -21,7 +21,7 @@
                         <p class="mb-0 info-product">Size : {{ product.prod_size }}</p>
                     </div>
                     <div class="d-flex align-items-center">
-                        <h4 class="section-heading mb-0 me-2 text-white">{{ product.prod_price }} $</h4>
+                        <h4 class="section-heading mb-0 me-2 text-white">{{ product.prod_price|floatformat:2 }} $</h4>
                         <div>
                             <!-- Condition pour vérifier si le produit est en stock ou non -->
                             {% if product.prod_stock > 0 %}

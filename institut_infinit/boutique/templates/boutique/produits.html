@@ -180,7 +180,7 @@ Product Area
                                         <!-- Exemple pour rabais -->
                                         <!-- <span class="price">$20.00 <del>$30.00</del></span> -->
 
-                                        <span class="price">{{ product.prod_price }} $</span>
+                                        <span class="price">{{ product.prod_price|floatformat:2 }} $</span>
 
                                         <!-- Condition pour vérifier si le produit est en stock ou non -->
                                         {% if product.prod_stock > 0 %}
