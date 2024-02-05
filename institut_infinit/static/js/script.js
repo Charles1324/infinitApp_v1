@@ -1,42 +1,59 @@
 
+//Validation filtre prix entrer
+document.getElementById("price_filter_enter").addEventListener("beforeinput", function(event)
+{
+    if(event.data != null)
+    {
+        if(!event.data.match(/\d/gm))
+        {
+            event.preventDefault();
+        }
+    }
+});
 
 // Filtre pour les catégorie
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function ()
+{
     let categoryCheckboxes = document.querySelectorAll("#cat_filter input[type='checkbox']");
     let supplierCheckboxes = document.querySelectorAll("#sup_filter input[type='checkbox']");
     let avalaibleCheckboxes = document.querySelectorAll("#avlb_filter input[type='checkbox']");
     let priceRadioBtn = document.getElementsByName("sortBy");
 
-    //var minPriceFilter = document.getElementById('min_price_filter');
-    //var maxPriceFilter = document.getElementById('max_price_filter');
+    let minPriceFilter = document.getElementById('min_price_filter');
+    let maxPriceFilter = document.getElementById('max_price_filter');
     
     let products = document.getElementById("products").children;
-    var initialProducts = Array.from(document.getElementById("products").children);
+    let initialProducts = Array.from(document.getElementById("products").children);
 
 
     // Événements de changement pour les catégories
-    categoryCheckboxes.forEach(function (checkbox) {
+    categoryCheckboxes.forEach(function (checkbox)
+    {
         checkbox.addEventListener("change", updateFilters);
     });
 
     // Événements de changement pour les suppliers
-    supplierCheckboxes.forEach(function (checkbox) {
+    supplierCheckboxes.forEach(function (checkbox)
+    {
         checkbox.addEventListener("change", updateFilters);
     });
 
-    priceRadioBtn.forEach(function (radioButton) {
+    priceRadioBtn.forEach(function (radioButton)
+    {
         radioButton.addEventListener("change", updateFilters);
     });
 
-    avalaibleCheckboxes.forEach(function (checkbox) {
+    avalaibleCheckboxes.forEach(function (checkbox)
+    {
         checkbox.addEventListener("change", updateFilters);
     });
+
+    minPriceFilter.addEventListener("change", updateFilters);
+    maxPriceFilter.addEventListener("change", updateFilters);
     
 
-    //minPriceFilter.addEventListener('change', updateFilters);
-    //maxPriceFilter.addEventListener('change', updateFilters);
-
-    function updateFilters() {
+    function updateFilters()
+    {
 
         let productNoFilter = initialProducts;
 
@@ -44,6 +61,17 @@ document.addEventListener('DOMContentLoaded', function () {
         let selectedCategories = selectCheckbox(categoryCheckboxes);
         let selectPriceFilterRadio = selectPriceFilterRadioBtn();
         let selectAvalaible = selectCheckbox(avalaibleCheckboxes);
+
+        let minPriceEnter = parseFloat(minPriceFilter.value);
+        let maxPriceEnter = parseFloat(maxPriceFilter.value);
+
+        if (minPriceEnter > maxPriceEnter)
+        {
+            maxPriceEnter = "";
+            maxPriceFilter.value = "";
+        }
+
+        console.log(maxPriceEnter + minPriceEnter);
 
         // Crée un tableau avec les produits qui doivent être afficher selon le ou les suppliers sélectionner
         let productsSupFilter = filterProducts(productNoFilter, selectedSupplier, "data-supplier");
@@ -56,12 +84,15 @@ document.addEventListener('DOMContentLoaded', function () {
         // Tri les produits par ordre de prix
         let productsPriceRadioFilter = filterProductsByPrice(productsAvalaible, selectPriceFilterRadio);
 
+        let productsPriceRangeFilter = filterProductsByRange(productsPriceRadioFilter, minPriceEnter, maxPriceEnter);
+
 
         // Masque ou affiche les produits selon les filtre sélectionner
-        updateProductStyles(products, productsPriceRadioFilter);
+        updateProductStyles(products, productsPriceRangeFilter);
     }
 
-    function updateDOM(productsArray) {
+    function updateDOM(productsArray)
+    {
         // Sélectionnez le conteneur parent des produits dans le DOM
         let productsContainer = document.getElementById("products");
     
@@ -69,17 +100,21 @@ document.addEventListener('DOMContentLoaded', function () {
         productsContainer.innerHTML = '';
     
         // Ajoutez les produits triés au conteneur
-        productsArray.forEach(function(product) {
+        productsArray.forEach(function(product)
+        {
             productsContainer.appendChild(product);
         });
     }
 
-    function selectPriceFilterRadioBtn() {
+    function selectPriceFilterRadioBtn()
+    {
         var selectPriceFilter = null;
         var priceRadioBtn = document.getElementsByName("sortBy");
     
-        priceRadioBtn.forEach(function (radioButton) {
-            if (radioButton.checked) {
+        priceRadioBtn.forEach(function (radioButton)
+        {
+            if (radioButton.checked)
+            {
                 selectPriceFilter = radioButton.value;
             }
         });
@@ -87,15 +122,18 @@ document.addEventListener('DOMContentLoaded', function () {
         return selectPriceFilter;
     }
     
-    function filterProducts(products, selectedCheckbox, dataAtt) {
+    function filterProducts(products, selectedCheckbox, dataAtt)
+    {
         let filteredProducts = [];
     
-        for (let i = 0; i < products.length; i++) {
+        for (let i = 0; i < products.length; i++)
+        {
             let product = products[i];
             let productDataAtt = product.getAttribute(dataAtt);
             let dataMatch = selectedCheckbox.length === 0 || selectedCheckbox.includes(productDataAtt);
     
-            if (dataMatch) {
+            if (dataMatch)
+            {
                 filteredProducts.push(product);
             }
         }
@@ -103,32 +141,74 @@ document.addEventListener('DOMContentLoaded', function () {
         return filteredProducts;
     }
 
-    function filterProductsByPrice(products, priceFilter) {
+    function filterProductsByPrice(products, priceFilter)
+    {
         let productsOrderByPrice = products;
 
         if(priceFilter === "lowToHigh")
         {
-            productsOrderByPrice.sort(function(a, b) {
-                let priceA = parseFloat(a.getAttribute('data-price'));
-                let priceB = parseFloat(b.getAttribute('data-price'));
+            productsOrderByPrice.sort(function(a, b)
+            {
+                let priceA = parseFloat(a.getAttribute("data-price"));
+                let priceB = parseFloat(b.getAttribute("data-price"));
                 return priceA - priceB;
             });
         }
         else if (priceFilter === "highToLow")
         {
-            productsOrderByPrice.sort(function(a, b) {
-                let priceA = parseFloat(a.getAttribute('data-price'));
-                let priceB = parseFloat(b.getAttribute('data-price'));
+            productsOrderByPrice.sort(function(a, b)
+            {
+                let priceA = parseFloat(a.getAttribute("data-price"));
+                let priceB = parseFloat(b.getAttribute("data-price"));
                 return priceB - priceA;
             });
         }
 
         return productsOrderByPrice;
     }
+
+    function filterProductsByRange(products, minPrice, maxPrice)
+    {
+        let filteredProductsByRange = [];
+
+        for (let i = 0; i < products.length; i++)
+        {
+            let product = products[i];
+            let productPrice = parseFloat(product.getAttribute("data-price"));
+            
+            if (minPrice && maxPrice)
+            {
+                if (productPrice >= minPrice && productPrice <= maxPrice)
+                {
+                    filteredProductsByRange.push(product);
+                }
+            }
+            else if (minPrice || maxPrice)
+            {
+                if (productPrice >= minPrice)
+                {
+                    filteredProductsByRange.push(product)
+                }
+
+                if (productPrice <= maxPrice)
+                {
+                    filteredProductsByRange.push(product)
+                }
+            }
+            else
+            {
+                filteredProductsByRange.push(product)
+            }
+        }
+
+        return filteredProductsByRange;
+    }
     
-    function updateProductStyles(products, visibleProducts) {
+    function updateProductStyles(products, visibleProducts)
+    {
         updateDOM(visibleProducts);
-        for (let i = 0; i < products.length; i++) {
+        for (let i = 0; i < products.length; i++)
+        {
             let product = products[i];
             let visible = visibleProducts.includes(product);
     
@@ -137,12 +217,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }
     
-    function selectCheckbox(checkboxArray) {
+    function selectCheckbox(checkboxArray)
+    {
         let selectedCheckbox = Array.from(checkboxArray)
-            .filter(function (checkbox) {
+            .filter(function (checkbox)
+            {
                 return checkbox.checked;
             })
-            .map(function (checkbox) {
+            .map(function (checkbox)
+            {
                 return checkbox.value;
             });
 
@@ -152,7 +235,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Fonction pour vérifier si le prix est dans la plage spécifiée
-    function isPriceInRange(price, range) {
+    function isPriceInRange(price, range)
+    {
         let ranges = {
             '0-50': { min: 0, max: 50 },
             '51-100': { min: 51, max: 100 },
