@@ -1,0 +1,77 @@
+
+// Validation caractère entrer par l'utilisateur pour nom et prénom
+validationInput("id_last_name")
+validationInput("id_first_name")
+
+function validationInput (elementId){
+    document.getElementById(elementId).addEventListener("beforeinput", function(event)
+    {
+        if(event.data != null)
+        {
+            if(!event.data.match(/^[A-Za-z\s\-]*$/))
+            {
+                event.preventDefault();
+            }
+        }
+    });
+}
+
+// Validation Email & password entrer
+function validationForm(){
+    let lastName = document.getElementById("id_last_name");
+    let firstName = document.getElementById("id_first_name");
+    let email = document.getElementById("id_email");
+    let password = document.getElementById("password");
+    let confirmPassword = document.getElementById("confirm_password");
+
+    
+    if (lastName.value.trim() == "" || firstName.value.trim() == "")
+    {
+        document.getElementById("error").innerHTML = "";
+        document.getElementById("error").insertAdjacentHTML("afterbegin", "<p class='text-danger'>Veuillez saisir un nom complet!</p>");
+        lastName.style.border = "2px solid crimson";
+        firstName.style.border = "2px solid crimson";
+
+        return;
+    }
+    else
+    {
+        document.getElementById("error").innerHTML = "";
+        lastName.style.border = "2px solid green";
+        firstName.style.border = "2px solid green";
+    }
+
+    if (email.value.trim() == "")
+    {
+        document.getElementById("error").innerHTML = "";
+        document.getElementById("error").insertAdjacentHTML("afterbegin", "<p class='text-danger'>Veuillez saisir une adresse courriel valide!</p>");
+        email.style.border = "2px solid crimson";
+
+        return;
+    }
+    else
+    {
+        document.getElementById("error").innerHTML = "";
+        email.style.border = "2px solid green";
+    }
+
+
+    if (password.value.trim() != confirmPassword.value.trim() || password.value.trim() == "" && confirmPassword.value.trim() == "")
+    {
+        password.style.border = "2px solid crimson";
+        confirmPassword.style.border = "2px solid crimson";
+
+        document.getElementById("error").innerHTML = "";
+        document.getElementById("error").insertAdjacentHTML("afterbegin", "<p class='text-danger'>Le mot de passe saisi ne correspond pas!</p>");
+    }
+    else if (password.value.trim() == confirmPassword.value.trim())
+    {
+        password.style.border = "2px solid green";
+        confirmPassword.style.border = "2px solid green";
+
+        document.getElementById("error").innerHTML = "";
+        
+        document.getElementById("id_password").value = password.value;
+    }
+
+}

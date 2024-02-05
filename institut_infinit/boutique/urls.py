@@ -9,9 +9,9 @@ urlpatterns = [
     path('faq/', views.faq, name="faq"),
     path('apropos/', views.apropos, name="apropos"),
     path('contact/', views.contact, name="contact"),
-    path('connexion/', views.connexion, name="connexion"),
-    path('inscription/', views.inscription, name="inscription"),
     path('profil/', views.profil, name="profil"),
     path('panier/', views.panier, name="panier"),
     path('problematiques/<int:probId>', views.problematiques, name="panier"),
+    path('connexion/', views.connexion, name="connexion"),
+    path('inscription/', views.inscription, name="inscription"),
 ]

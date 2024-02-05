@@ -1,4 +1,3 @@
-
 //Validation filtre prix entrer
 document.getElementById("price_filter_enter").addEventListener("beforeinput", function(event)
 {

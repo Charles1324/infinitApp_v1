@@ -1,0 +1,66 @@
+{% extends "boutique/base.html" %}
+{% load static %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block ajoutLink %}
+
+<script defer src="{% static 'js/script_register.js' %}"></script>
+
+{% endblock %}
+
+{% block content %}
+<section class="space-top space-extra-bottom"  style="min-height: 100vh;">
+    <div class="container-fluid mt-5">
+        <div class="d-flex justify-content-center align-items-center">
+            <div class="text-center">
+
+                <h3>Inscription</h3>
+
+                <div id="error">
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+        
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        {{ form.last_name }}
+                        <label for="id_last_name">Nom</label>
+                    </div>
+        
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        {{ form.first_name }}
+                        <label for="id_first_name">Prénom</label>
+                    </div>
+        
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        {{ form.email }}
+                        <label for="id_email">Courriel</label>
+                    </div>
+        
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="password" name="password2" class="form-control" maxlength="150" required="" id="password">
+                        <label for="password">Mot de passe</label>
+                    </div>
+        
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="password" name="confirm_password" class="form-control" maxlength="150" required="" id="confirm_password">
+                        <label for="confirm_password">Confirmer mot de passe</label>
+                    </div>
+        
+                    <button id="inscription" type="submit" class="btn btnRegisterLogin mt-1" onclick="validationForm()">Inscription</button>
+        
+                    <div class="form-floating mb-1 text-black d-none">
+                        {{ form.password }}
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        
+
+
+    </div>
+</section>
+{% endblock %}

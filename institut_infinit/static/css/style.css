@@ -353,6 +353,10 @@ button.btn-gradient{
     background-size: 200% 300%;
   }
 
+.btnRegisterLogin {
+  background-color: var(--background-dark)!important;
+}
+
 /* Template pour filtre */
 #sidebar{
   width: 20%;

@@ -1,6 +1,8 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import *
+from .forms import *
+from django.contrib.auth.hashers import make_password
 
 
 def index(request):
@@ -83,11 +85,33 @@ def connexion(request):
     data = {"treatments" : treatments}
     return render(request, "boutique/connexion.html", data)
 
+
+
 def inscription(request):
     treatments = Treatments.objects.all()
+    userRegister = None
 
-    data = {"treatments" : treatments}
-    return render(request, "boutique/inscription.html", data)
+    if request.method == 'POST':
+        form = UserRegisterForm(request.POST, instance=userRegister)
+        if form.is_valid():
+            userRegister = form.save(commit=False)
+
+            original_variable = request.POST.get("password")
+            encrypted_variable = make_password(original_variable, hasher='pbkdf2_sha256')
+
+            userRegister.password = encrypted_variable
+            
+            userRegister.save()
+            return redirect("connexion")
+        else:
+            print(form.errors)
+    else:
+        form = UserRegisterForm(instance=userRegister)
+
+    data = {"treatments" : treatments, "form" : form}
+    return render(request, "registration/inscription.html", data)
+
+
 
 @login_required
 def profil(request):
