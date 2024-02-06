@@ -18,11 +18,11 @@ function validationInput (elementId){
 
 // Validation Email & password entrer
 function validationForm(){
-    let lastName = document.getElementById("id_last_name");
-    let firstName = document.getElementById("id_first_name");
-    let email = document.getElementById("id_email");
-    let password = document.getElementById("password");
-    let confirmPassword = document.getElementById("confirm_password");
+    let lastName = document.getElementById("lname");
+    let firstName = document.getElementById("fname");
+    let email = document.getElementById("email");
+    let password = document.getElementById("pass1");
+    let confirmPassword = document.getElementById("pass2");
 
     
     if (lastName.value.trim() == "" || firstName.value.trim() == "")
@@ -74,4 +74,10 @@ function validationForm(){
         document.getElementById("id_password").value = password.value;
     }
 
+}
+
+function closeNotifRegister(){
+    let errorDj = document.getElementById("errorRegisterDj");
+
+    errorDj.innerHTML = ""
 }

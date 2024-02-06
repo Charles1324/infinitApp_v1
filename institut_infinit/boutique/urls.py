@@ -14,4 +14,6 @@ urlpatterns = [
     path('problematiques/<int:probId>', views.problematiques, name="panier"),
     path('connexion/', views.connexion, name="connexion"),
     path('inscription/', views.inscription, name="inscription"),
+    path('activate/<str:uidb64>/<str:token>', views.activate, name='activate'),
+    path('logout/', views.custom_logout, name='logout'),
 ]

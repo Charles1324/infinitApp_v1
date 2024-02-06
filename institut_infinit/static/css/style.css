@@ -89,6 +89,12 @@ li.nav-item{
   padding: 0!important;
 }
 
+div.alert-error{
+  color: #721c24!important;
+  background-color: #f8d7da!important;
+  border-color: #f5c6cb!important;
+}
+
 .h-85vh{
   height: 85vh!important;
 }

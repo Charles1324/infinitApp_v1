@@ -59,9 +59,9 @@
 
                     <!-- Vérifie si l'utilisateur est connecter -->
                     {% if request.user.is_authenticated %}
-                        <li class="nav-item"><a class="nav-link" href="/connexion">PROFIL</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/inscription">PANIER</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/inscription">DÉCONNEXION</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/profil">PROFIL</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/panier">PANIER</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/logout">DÉCONNEXION</a></li>
                     {% else %}
                         <li class="nav-item"><a class="nav-link" href="/connexion">CONNEXION</a></li>
                         <li class="nav-item"><a class="nav-link" href="/inscription">INSCRIPTION</a></li>

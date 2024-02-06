@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block content %}
-<section class="space-top space-extra-bottom"  style="min-height: 100vh;">
+<!-- <section class="space-top space-extra-bottom"  style="min-height: 100vh;">
     <div class="container-fluid mt-5">
         <div class="d-flex justify-content-center align-items-center">
             <div class="text-center">
@@ -58,9 +58,62 @@
 
         </div>
 
+    </div>
+</section> -->
+<section class="space-top space-extra-bottom"  style="min-height: 100vh;">
+    <div class="container-fluid mt-5">
+        <div class="d-flex justify-content-center align-items-center">
+            <div class="text-center">
+
+                <h3>Inscription</h3>
+
+                <div id="error">
+                </div>
+
+                <div id="errorRegisterDj">
+                    {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} d-flex align-items-center justify-content-between" role="alert">
+                        <div>
+                            <strong>Message : </strong> {{ message }}
+                        </div>
+                        <button type="button" class="close btn btn-{% if message.tags == 'error' %}danger{% else %}success{% endif %}" onclick="closeNotifRegister()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
         
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="text" class="form-control" id="fname" name="fname" placeholder="First Name" required>
+                        <label for="fname">First Name</label>
+                    </div>
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="text" class="form-control" id="lname" name="lname" placeholder="Last Name" required>
+                        <label for="lname">Last Name</label>
+                    </div>
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Email" required>
+                        <label for="email">Email</label>
+                    </div>
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="password" class="form-control" id="pass1" name="pass1" placeholder="Password" required>
+                        <label for="pass1">Password</label>
+                    </div>
+                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="password" class="form-control" id="pass2" name="pass2" placeholder="Confirm Your Password" required>
+                        <label for="pass2">Confirm Password</label>
+                    </div>
 
+                    <button id="inscription" type="submit" class="btn btnRegisterLogin mt-1" onclick="validationForm()">Inscription</button>
+                    
+                </form>
+            </div>
 
+        </div>
+        
     </div>
 </section>
 {% endblock %}
