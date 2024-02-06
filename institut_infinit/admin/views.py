@@ -146,7 +146,7 @@ def print_invoice(request, invoice_id):
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     infos = get_object_or_404(Infos, info_id=1)
-    credits = get_object_or_404(Credits, fk_invoice=invoice_id)
+    credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
     sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
