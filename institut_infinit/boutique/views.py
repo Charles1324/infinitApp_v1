@@ -98,6 +98,7 @@ def connexion(request):
 
 
 def inscription(request):
+    treatments = Treatments.objects.all()
     if request.method == "POST":
         username = request.POST["email"]
         fname = request.POST["fname"]
@@ -149,7 +150,7 @@ def inscription(request):
         send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
         messages.success(request, "Votre compte a été créer avec succès. Veuillez vérifier vos courriel pour confirmer l'activation.")
         return redirect("connexion")
-    return render(request, "registration/inscription.html")
+    return render(request, "registration/inscription.html", {"treatments" : treatments})
 
 
 def activate(request, uidb64, token):
@@ -171,6 +172,7 @@ def activate(request, uidb64, token):
     
 
 def custom_login(request):
+    treatments = Treatments.objects.all()
     error_message = None
 
     if request.method == 'POST':
@@ -185,7 +187,7 @@ def custom_login(request):
         else:
             error_message = "Nom d'utilisateur ou mot de passe invalide"
 
-    return render(request, 'registration/connexion.html', {'error_message': error_message})
+    return render(request, 'registration/connexion.html', {'error_message': error_message, "treatments" : treatments})
 
 def custom_logout(request):
     logout(request)
