@@ -16,4 +16,5 @@ urlpatterns = [
     path('activate/<str:uidb64>/<str:token>', views.activate, name='activate'),
     path('connexion/', views.custom_login, name="connexion"),
     path('logout/', views.custom_logout, name='logout'),
+    path('politique/', views.politique, name='politique'),
 ]

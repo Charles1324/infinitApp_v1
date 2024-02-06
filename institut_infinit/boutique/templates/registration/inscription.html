@@ -33,7 +33,7 @@
                     {% endfor %}
                 </div>
 
-                <form method="post">
+                <form class="mb-5" method="post">
                     {% csrf_token %}
         
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
@@ -57,9 +57,14 @@
                         <label for="pass2">Confirmer le Mot de Passe</label>
                     </div>
 
-                    <button id="inscription" type="submit" class="btn btnRegisterLogin mt-1" onclick="validationForm()">Inscription</button>
+                    <div class="mb-2">
+                        <button id="inscription" type="submit" class="btn btnRegisterLogin mt-2" onclick="validationForm()">Inscription</button>
+                    </div>
+                    <a style="color: black;" href="/connexion">Se connecter</a>
+
                     
                 </form>
+                <p>En vous inscrivant, vous acceptez de respecter les <a style="color: black;" href="/politique">conditions d'utilisation de notre site.</a></p>
             </div>
 
         </div>

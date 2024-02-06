@@ -231,3 +231,9 @@ def problematiques(request, probId):
         "probName" : probName
         }
     return render(request, "boutique/problematiques.html", data)
+
+def politique(request):
+    treatments = Treatments.objects.all()
+
+    data = {"treatments" : treatments}
+    return render(request, "boutique/politique.html", data)
