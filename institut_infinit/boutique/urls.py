@@ -12,8 +12,8 @@ urlpatterns = [
     path('profil/', views.profil, name="profil"),
     path('panier/', views.panier, name="panier"),
     path('problematiques/<int:probId>', views.problematiques, name="panier"),
-    path('connexion/', views.connexion, name="connexion"),
     path('inscription/', views.inscription, name="inscription"),
     path('activate/<str:uidb64>/<str:token>', views.activate, name='activate'),
+    path('connexion/', views.custom_login, name="connexion"),
     path('logout/', views.custom_logout, name='logout'),
 ]

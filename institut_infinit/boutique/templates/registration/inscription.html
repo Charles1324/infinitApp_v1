@@ -10,56 +10,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- <section class="space-top space-extra-bottom"  style="min-height: 100vh;">
-    <div class="container-fluid mt-5">
-        <div class="d-flex justify-content-center align-items-center">
-            <div class="text-center">
-
-                <h3>Inscription</h3>
-
-                <div id="error">
-                </div>
-
-                <form method="post">
-                    {% csrf_token %}
-        
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        {{ form.last_name }}
-                        <label for="id_last_name">Nom</label>
-                    </div>
-        
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        {{ form.first_name }}
-                        <label for="id_first_name">Prénom</label>
-                    </div>
-        
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        {{ form.email }}
-                        <label for="id_email">Courriel</label>
-                    </div>
-        
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="password" name="password2" class="form-control" maxlength="150" required="" id="password">
-                        <label for="password">Mot de passe</label>
-                    </div>
-        
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="password" name="confirm_password" class="form-control" maxlength="150" required="" id="confirm_password">
-                        <label for="confirm_password">Confirmer mot de passe</label>
-                    </div>
-        
-                    <button id="inscription" type="submit" class="btn btnRegisterLogin mt-1" onclick="validationForm()">Inscription</button>
-        
-                    <div class="form-floating mb-1 text-black d-none">
-                        {{ form.password }}
-                    </div>
-                </form>
-            </div>
-
-        </div>
-
-    </div>
-</section> -->
 <section class="space-top space-extra-bottom"  style="min-height: 100vh;">
     <div class="container-fluid mt-5">
         <div class="d-flex justify-content-center align-items-center">
@@ -87,24 +37,24 @@
                     {% csrf_token %}
         
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="text" class="form-control" id="fname" name="fname" placeholder="First Name" required>
-                        <label for="fname">First Name</label>
+                        <input type="text" class="form-control" id="fname" name="fname" placeholder="Prénom" required>
+                        <label for="fname">Prénom</label>
                     </div>
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="text" class="form-control" id="lname" name="lname" placeholder="Last Name" required>
-                        <label for="lname">Last Name</label>
+                        <input type="text" class="form-control" id="lname" name="lname" placeholder="Nom" required>
+                        <label for="lname">Nom</label>
                     </div>
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="email" class="form-control" id="email" name="email" placeholder="Email" required>
-                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Courriel" required>
+                        <label for="email">Courriel</label>
                     </div>
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="password" class="form-control" id="pass1" name="pass1" placeholder="Password" required>
-                        <label for="pass1">Password</label>
+                        <input type="password" class="form-control" id="pass1" name="pass1" placeholder="Mot de Passe" required>
+                        <label for="pass1">Mot de Passe</label>
                     </div>
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="password" class="form-control" id="pass2" name="pass2" placeholder="Confirm Your Password" required>
-                        <label for="pass2">Confirm Password</label>
+                        <input type="password" class="form-control" id="pass2" name="pass2" placeholder="Confirmer le Mot de Passe" required>
+                        <label for="pass2">Confirmer le Mot de Passe</label>
                     </div>
 
                     <button id="inscription" type="submit" class="btn btnRegisterLogin mt-1" onclick="validationForm()">Inscription</button>
