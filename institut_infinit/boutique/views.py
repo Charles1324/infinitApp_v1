@@ -198,8 +198,9 @@ def custom_logout(request):
 @login_required
 def profil(request):
     treatments = Treatments.objects.all()
+    user = request.user
 
-    data = {"treatments" : treatments}
+    data = {"treatments" : treatments, "user" : user}
     return render(request, "boutique/profil.html", data)
 
 @login_required

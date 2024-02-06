@@ -227,6 +227,17 @@ div.alert-error{
   border-radius: 5px;
 }
 
+.bg-profil {
+  background-color: var(--background-cart-product);
+  color: var(--white-color);
+  margin-top: 24px!important;
+  border-radius: 5px;
+}
+
+.profil-margin{
+  margin: 15px 0;
+}
+
 .bg-header{
   background-color: var(--background-cart-product);
 }
@@ -366,6 +377,13 @@ button.btn-gradient{
 /* Template pour filtre */
 #sidebar{
   width: 20%;
+  padding: 0 10px;
+  margin: 0;
+  float: left;
+}
+
+#sidebar-profil{
+  width: 15%;
   padding: 0 10px;
   margin: 0;
   float: left;
