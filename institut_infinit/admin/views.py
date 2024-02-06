@@ -127,9 +127,11 @@ def invoices(request):
 @superuser_required
 def view_invoice(request, invoice_id):
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    invoicedet = InvoiceDetails.objects.filter(fk_order=invoice.invoice_id)
+    promotions = Promotions.objects.all()
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
-    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services}) 
+    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'invoicedet': invoicedet, 'promotions': promotions}) 
 
 @superuser_required
 def print_invoice(request, invoice_id):
@@ -141,7 +143,7 @@ def print_invoice(request, invoice_id):
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
     sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
     subtotal = invoice.invoice_total - (invoice.invoice_tps * invoice.invoice_tvq)
-    return render(request, "admin/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal})
+    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal})
 
 @superuser_required
 def permanent_remove_invoice(request, invoice_id):
@@ -160,7 +162,8 @@ def users(request):
 def view_user(request, id):
     user = AuthUser.objects.get(pk=id)
     invoices = Invoices.objects.filter(fk_user=user)
-    return render(request, "admin/view_user.html", {'user': user, 'invoices': invoices})
+    sum_credit_events = Credits.objects.filter(fk_user=id).aggregate(Sum('credit_event'))
+    return render(request, "admin/view_user.html", {'user': user, 'invoices': invoices, 'sum_credit_events': sum_credit_events})
 
 
 @superuser_required
@@ -438,23 +441,70 @@ def permanent_remove_promo(request, promo_id):
 # SECTION ACCOUNTS
 @superuser_required
 def reports(request):
-    return render(request, "admin/reports.html")
+    prodcat = ProductsCategories.objects.all()
+    return render(request, "admin/reports.html", {'prodcat': prodcat})
 
 @superuser_required
-def print_reports(request):
+def print_salereports(request):
     error_message = None
-    datestart = request.GET.get('start_date')
-    dateend = request.GET.get('end_date')
+    datestart = request.GET.get('salestart_date')
+    dateend = request.GET.get('saleend_date')
+    location = None
+
+    if 'saleRadioOption' in request.GET:
+        location = request.GET['saleRadioOption']
+    print(location)
 
     if datestart and dateend:
-        invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend])
+        if location != 'all':
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_location=location)
+        else:
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend])
+
         infos = get_object_or_404(Infos, info_id=1)
         total = invoices.aggregate(Sum('invoice_total'))['invoice_total__sum']
         totaltps = invoices.aggregate(Sum('invoice_tps'))['invoice_tps__sum']
         totaltvq = invoices.aggregate(Sum('invoice_tvq'))['invoice_tvq__sum']
-        return render(request, "admin/print_report.html", {'invoices': invoices, 'infos': infos, 'total': total, 'totaltps' : totaltps, 'totaltvq' : totaltvq})
+        payment_method_totals = invoices.values('fk_paymentmethod__paymet_name').annotate(total=Sum('invoice_total'))
+        total_sanscartecadeau = invoices.exclude(fk_paymentmethod__paymet_name='Carte-Cadeau').aggregate(total=Sum('invoice_total'))['total']
 
-    return render(request, "admin/print_report.html", {'error_message': error_message})
+        return render(request, "admin/printform/print_salereport.html", {'invoices': invoices, 'infos': infos, 'total': total, 'totaltps' : totaltps, 'totaltvq' : totaltvq, 'payment_method_totals': payment_method_totals, 'total_sanscartecadeau': total_sanscartecadeau})
+
+    return render(request, "admin/printform/print_salereport.html", {'error_message': error_message})
+
+@superuser_required
+def print_catreports(request):
+    error_message = None
+    catselect = request.GET.get('catreport_select')
+    datestart = request.GET.get('catstart_date')
+    dateend = request.GET.get('catend_date')
+
+    if datestart and dateend and catselect:
+        infos = get_object_or_404(Infos, info_id=1)
+        if catselect == 'all':
+            categories = ProductsCategories.objects.all()
+            categories_sales = []
+            for category in categories:
+                products_category = category.products_set.all()
+                sales_count = 0
+                for product in products_category:
+                    sales_count += InvoiceDetails.objects.filter(fk_product=product,fk_order__invoice_date__range=[datestart, dateend]).count()
+                categories_sales.append({'category': category, 'sales_count': sales_count})
+
+            return render(request, "admin/printform/print_catreport.html", {'categories_sales': categories_sales,'infos': infos,'catselect': catselect})
+        else:
+            categorie = get_object_or_404(ProductsCategories, category_id=catselect)
+            categories_sales = []
+            products_category = categorie.products_set.all()
+            for product in products_category:
+                sales_count = InvoiceDetails.objects.filter(fk_product=product,fk_order__invoice_date__range=[datestart, dateend]).count()
+                categories_sales.append({'product': product, 'sales_count': sales_count})
+
+            return render(request, "admin/printform/print_catreport.html", {'products_sales': categories_sales,'infos': infos,'catselect': catselect})
+
+    return render(request, "admin/printform/print_catreport.html", {'error_message': error_message})
+
+
 
 
 

@@ -29,8 +29,7 @@
                         <th scope="col" style="width: 3%;">Total</th>
                         <th scope="col" style="width: 2%;">TPS</th>
                         <th scope="col" style="width: 2%;">TVQ</th>
-                        <th scope="col" style="width: 2%;">Promotion</th>
-                        <th scope="col" style="width: 2%;">Rabais(%)</th>
+                        <th scope="col" style="width: 2%;">Rabais($)</th>
                         <th scope="col" style="width: 10%;">État</th>
                         <th scope="col" style="width: 6%;">Effectué</th>
                         <th scope="col" style="width: 9%;">Mode de paiement</th>
@@ -39,7 +38,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for invoice in invoices|dictsort:"invoice_id" %}
+                    {% for invoice in invoices|dictsortreversed:"invoice_date" %}
                         <tr class="{% if invoice.invoice_status == 'Completé' %}table-success
                                     {% elif invoice.invoice_status == 'En attente de ramassage'%} table-warning
                                     {% elif invoice.invoice_status == 'Annulé' %} table-danger
@@ -54,10 +53,9 @@
                             <td>{{ invoice.invoice_total|floatformat:2 }}</td>
                             <td>{{ invoice.invoice_tps|floatformat:2 }}</td>
                             <td>{{ invoice.invoice_tvq|floatformat:2 }}</td>                           
-                            <td title='{{ invoice.fk_promo.promo_name }}' data-toggle='toggletip'>{{ invoice.fk_promo.promo_code }}</td>
 
                             {% if invoice.invoice_discount > 1 %}
-                                <td>{{ invoice.invoice_discount }}%</td>
+                                <td>{{ invoice.invoice_discount }}$</td>
                             {% else %}
                                 <td> </td>
                             {% endif %}

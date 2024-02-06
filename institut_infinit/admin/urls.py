@@ -64,6 +64,6 @@ urlpatterns = [
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
     # rapports
     path('reports/', reports, name='admin-reports'),
-    path('reports/print/', print_reports, name='print_reports'),
-
+    path('reports/print/sale', print_salereports, name='print_salereports'),
+    path('reports/print/cat', print_catreports, name='print_catreports'),
 ]

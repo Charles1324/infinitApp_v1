@@ -19,7 +19,7 @@
                         <dd class="col-sm-8">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</dd>
 
                         <dd class="col-sm-3">Date de la facture</dd>
-                        <dd class="col-sm-8">{{ invoice.invoice_date }}</dd>
+                        <dd class="col-sm-8">{{ invoice.invoice_date|date:"d/m/Y h:m" }}</dd>
 
                         <dd class="col-sm-3">Adresse de livraison</dd>
                         <dd class="col-sm-8">{{ invoice.invoice_delivery_address }}</dd>
@@ -45,6 +45,11 @@
                             <dd class="col-sm-3">TVQ</dd>
                             <dd class="col-sm-8">{{ invoice.invoice_tvq|floatformat:2 }}$</dd>
 
+                            {% if invoice.invoice_discount is not Null %}
+                                <dd class="col-sm-3">Credits utilisée</dd>
+                                <dd class="col-sm-8">{{ invoice.invoice_discount|floatformat:2 }}$</dd>
+                            {% endif %}
+
                             <dd class="col-sm-3">Mode</dd>
                             <dd class="col-sm-8">{{ invoice.fk_paymentmethod.paymet_name }}</dd>
                         </dl>
@@ -64,15 +69,6 @@
 
                             <dd class="col-sm-3">État</dd>
                             <dd class="col-sm-8">{{ invoice.invoice_status }}</dd>
-
-                            {% if invoice.invoice_discount is not null %}
-                                <dd class="col-sm-3">Promotion</dd>
-                                <dd class="col-sm-8">{{ invoice.fk_promo.promo_code }} - {{ invoice.fk_promo.promo_name }}</dd>
-                                
-                                <dd class="col-sm-3">Escompte</dd>
-                                <dd class="col-sm-8">{{ invoice.invoice_discount }}%</dd>
-                            {% endif %}
-      
                         </dl>
                     </div>
                 </div>
@@ -96,6 +92,11 @@
                                     <span class="col-md-4">{{ invoicedetail.fk_product.prod_name }}</span> 
                                     <span class="col-md-2"></span>Qte:{{ invoicedetail.invdet_quantity|floatformat:0 }}</span> 
                                     <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice|floatformat:2 }}$</span>
+                                    <div class="text-center">
+                                        {% if invoicedetail.fk_promo %}
+                                            <span>Promotion: {{ invoicedetail.fk_promo.promo_name }} - {{ invoicedetail.fk_promo.promo_discount }}%</span>                                                     
+                                        {% endif %}
+                                    </div>
                                 </li>
                             {% endfor %}
                         {% endif %}
@@ -108,6 +109,11 @@
                                     <span class="col-md-4">{{ invoicedetail.fk_service.serv_name }} </span>
                                     <span class="col-md-2"></span>Qte:{{ invoicedetail.invdet_quantity|floatformat:0 }}</span> 
                                     <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice|floatformat:2 }}$</span>
+                                    <div class="text-center">
+                                        {% if invoicedetail.fk_promo %}
+                                            <span>Promotion: {{ invoicedetail.fk_promo.promo_name }} - {{ invoicedetail.fk_promo.promo_discount }}%</span>                                                     
+                                        {% endif %}
+                                    </div>
                                 </li>
                             {% endfor %}
                         {% endif %}

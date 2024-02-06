@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rapport</title>
+    <title>Rapport par date</title>
        <!-- FAVICON -->
        <link rel="icon" type="image/x-icon" href="{% static 'media/img/infos/img_favicon.ico' %}">
 
@@ -42,17 +42,35 @@
             </thead>
             <tbody>
                 <tr>
-                    <td class="">TPS TOTAL ({{infos.info_tps }}%)</td>
+                    <td>TPS ({{infos.info_tps }}%)</td>
                     <td class="text-center">{{ totaltps|floatformat:2 }}$</td>
                 </tr>
                 <tr>
-                    <td class="">TVQ TOTAL ({{infos.info_tvq }}%)</td>
+                    <td>TVQ ({{infos.info_tvq }}%)</td>
                     <td class="text-center">{{ totaltvq|floatformat:2 }}$</td>
                 </tr>
                 <tr>
-                    <td class="">REVENU TOTAL</td>
-                    <td class="text-center">{{ total|floatformat }}$</td>
+                    <td>Revenu total <span class="text-muted float-end">exclus: paiement avec carte-cadeau</span></td>
+                    <td class="text-center">{{ total_sanscartecadeau|floatformat:2 }}$</td>
                 </tr>
+            </tbody>
+        </table>
+
+        <h4>Revenu par mode de paiement</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col" class="text-center">Mode de paiement</th>
+                    <th scope="col" class="text-center">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment_method_total in payment_method_totals %}
+                <tr>
+                    <td class="">{{ payment_method_total.fk_paymentmethod__paymet_name }}</td>
+                    <td class="text-center">{{ payment_method_total.total|floatformat:2 }}$</td>
+                </tr>
+                {% endfor %}
             </tbody>
         </table>
 

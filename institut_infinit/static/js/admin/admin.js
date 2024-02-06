@@ -45,13 +45,25 @@ function showPrintConfirmation() {
     }
 }
 
-//On met la date par defaut a aujourd'hui
-var reportStartDateInput = document.getElementById('start_date');
-var reportendtDateInput = document.getElementById('end_date');
+//Reports.html
+// Declaration de variable pour date pre-etabli
+var currentDate = new Date();
+var oneMonthAgo = new Date(currentDate)
+oneMonthAgo.setMonth(currentDate.getMonth() - 1)
 
-if (reportStartDateInput && reportendtDateInput) {
-    reportStartDateInput.valueAsDate = new Date();
-    reportendtDateInput.valueAsDate = new Date();
+//On met la date par defaut a aujourd'hui
+var reportSaleStartDateInput = document.getElementById('salestart_date');
+var reportSaleEndtDateInput = document.getElementById('saleend_date');
+var reportCatStartDateInput = document.getElementById('catstart_date');
+var reportCatEndtDateInput = document.getElementById('catend_date');
+
+if (reportSaleStartDateInput && reportSaleEndtDateInput) {
+    reportSaleStartDateInput.valueAsDate = currentDate;
+    reportSaleEndtDateInput.valueAsDate = currentDate;
+}
+if (reportCatStartDateInput && reportCatEndtDateInput) {
+    reportCatStartDateInput.valueAsDate = oneMonthAgo;
+    reportCatEndtDateInput.valueAsDate = currentDate;
 }
 
 
