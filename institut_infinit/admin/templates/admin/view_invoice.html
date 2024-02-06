@@ -120,8 +120,11 @@
                     </ul>
                 </div>
             </div>
-            {% if related_services.count != 0 or related_products.count != 0 %}
-            <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"><button id="btnprintviewinvoice" class="btn col-md-12 mt-2">Imprimer</button></a>
+            <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"><button id="btnprintviewinvoice" class="btn btn-info col-md-12 mt-2">Imprimer</button></a>
+            {% if invoice.invoice_status == "En attente d'expédition" or invoice.invoice_status == "En attente de ramassage" %}
+            <a href="#" title="Completé la commande # {{ invoice.invoice_id }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+            data-id="{{ invoice.invoice_id }}" data-name="commande # {{ invoice.invoice_id }}"data-delete-url="{% url 'complete_invoice' invoice_id=invoice.invoice_id %}"
+            data-bgcolor="bg-success" data-description=" est maintenant completé!"><button id="btnsetcompleted" class="btn btn-success col-md-12 mt-2">Completé la commande</button></a>
             {% endif %}
         </div>
     </div>

@@ -3,9 +3,8 @@ import os, json, uuid
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
-from django.http import Http404, HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse
 from django.core.serializers import serialize
-from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
 from .forms import *
@@ -125,6 +124,15 @@ def invoices(request):
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
 
 @superuser_required
+def complete_invoice(request, invoice_id):
+    now = datetime.date.today()
+    user = get_object_or_404(Invoices, invoice_id=invoice_id)
+    user.invoice_status = 'Completé'
+    user.invoice_expe_date = now;
+    user.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
 def view_invoice(request, invoice_id):
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     invoicedet = InvoiceDetails.objects.filter(fk_order=invoice.invoice_id)
@@ -135,10 +143,10 @@ def view_invoice(request, invoice_id):
 
 @superuser_required
 def print_invoice(request, invoice_id):
+    now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     infos = get_object_or_404(Infos, info_id=1)
     credits = get_object_or_404(Credits, fk_invoice=invoice_id)
-    now = datetime.date.today()
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
     sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
@@ -506,22 +514,20 @@ def print_catreports(request):
 
 
 
+# SECTIONS ONLINE ORDERS
+@superuser_required
+def onlineorders(request):
+    #'En attente de ramassage','Annulé','Completé','Suspendu','En attente d/'expédition'
+    now = datetime.date.today()
+    thirty_days_ago = now - datetime.timedelta(days=30)
+    invoices = Invoices.objects.all()
+    invoice_idle = Invoices.objects.filter(invoice_status='En attente d\'expédition')
+    invoice_sent_past30days = Invoices.objects.filter(invoice_status='Completé', invoice_expe_date__range=[thirty_days_ago, now])
+    invoicedetails = InvoiceDetails.objects.all()
+    authuser = AuthUser.objects.all()
+    paymentmethod = PaymentMethod.objects.all()
+    return render(request, "admin/online_orders.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'invoice_idle': invoice_idle, 'invoice_sent_past30days': invoice_sent_past30days})
 
-
-# Ici on produit le json des produits ( FONCTIONNEL )
-def get_products_json(request):
-    try:
-        products_queryset = Products.objects.all()
-        products_data = json.loads(serialize('json', products_queryset, cls=DjangoJSONEncoder))
-
-        for product in products_data:
-            for key, value in product['fields'].items():
-                if isinstance(value, set):
-                    product['fields'][key] = list(value)
-
-        return JsonResponse({'products': products_data})
-    except Exception as e:
-        return JsonResponse({'error': str(e)}, status=500)
 
 
 

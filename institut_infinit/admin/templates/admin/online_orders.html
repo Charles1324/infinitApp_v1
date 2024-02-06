@@ -1,0 +1,114 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Gestion des commandes en ligne{% endblock %}
+
+{% block content %}
+<div class="d-flex">
+    <h1 class="ms-5">Les commandes en ligne</h1>
+    </a>  
+</div>
+
+<div class="d-flex adminpage-content row">
+
+    <!-- Liste des commandes en ligne -->
+    <div id="user-list" class="mb-xl-5 mt-3">
+            <!-- Table commande en attente d'expedition -->
+            <h3>Liste des commande en ligne en attente d'expédition</h3>
+            <div class="online-orders-table">
+                <table class="table table-sm">
+                    <thead class="thead-static table-light">
+                        <tr>
+                            <th scope="col" style="width: 1%;" hidden>ID</th>
+                            <th scope="col" style="width: 3%;">Date</th>
+                            <th scope="col" style="width: 6%;">État</th>
+                            <th scope="col" style="width: 10%;">Utilisateur</th>
+                            <th scope="col" style="width: 15%;">Adresse de livraison</th>
+                            <th scope="col" style="width: 3%;">Montant total</th>
+                            <th scope="col" style="width: 1%;" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody> 
+                        {% for invoice in invoice_idle %}                        
+                            <tr class="user-row align-middle bg-white table-warning">
+                                <th scope="row" hidden>{{ invoice.invoice_id }}</th>
+                                <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td> 
+                                <td title='{{ invoice.invoice_status }}' data-toggle='toggletip'>{{ invoice.invoice_status }}</td> 
+                                <td title='{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}' data-toggle='toggletip' class="table-overflow-field">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
+                                <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip' class="table-overflow-field">{{ invoice.invoice_delivery_address }}</td> 
+                                <td>{{ invoice.invoice_total|floatformat:2 }}$</td>
+                                <td class="text-center ">
+                                    <div class="d-flex">
+                                        <div class="col-action">                        
+                                            <!-- Button #1 -->
+                                            <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                        </div> 
+                                        <div class="col-action">                        
+                                            <!-- Button #2 -->
+                                            <a href="#" title="Completé la commande # {{ invoice.invoice_id }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                            data-id="{{ invoice.invoice_id }}" data-name="commande # {{ invoice.invoice_id }}"data-delete-url="{% url 'complete_invoice' invoice_id=invoice.invoice_id %}"
+                                            data-bgcolor="bg-success" data-description=" est maintenant completé!"><i class="bi bi-send text-success"></i></a>
+                                        </div> 
+                                        <div class="col-action">                        
+                                            <!-- Button #3 -->  
+                                        </div> 
+                                    </div>                             
+                                </td>  
+                            </tr>
+                        {% endfor %}                                    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Liste des commandes expediee dans les 30 dernier jours -->
+    <div id="user-list" class="mb-xl-5 mt-3">
+        <!-- Table commande expedier -->
+        <h3>Liste des commande en ligne expediée dans les 30 derniers jours</h3>
+        <div class="online-orders-table">
+            <table class="table table-sm">
+                <thead class="thead-static table-light">
+                    <tr>
+                        <th scope="col" style="width: 1%;" hidden>ID</th>
+                        <th scope="col" style="width: 3%;">Date</th>
+                        <th scope="col" style="width: 6%;">État</th>
+                        <th scope="col" style="width: 10%;">Utilisateur</th>
+                        <th scope="col" style="width: 15%;">Adresse de livraison</th>
+                        <th scope="col" style="width: 3%;">Montant total</th>
+                        <th scope="col" style="width: 1%;" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody> 
+                    {% for invoice in invoice_sent_past30days %}                        
+                        <tr class="user-row align-middle bg-white table-success">
+                            <th scope="row" hidden>{{ invoice.invoice_id }}</th>
+                            <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td> 
+                            <td title='{{ invoice.invoice_status }}' data-toggle='toggletip'>{{ invoice.invoice_status }}</td> 
+                            <td title='{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}' data-toggle='toggletip' class="table-overflow-field">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
+                            <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip' class="table-overflow-field">{{ invoice.invoice_delivery_address }}</td> 
+                            <td>{{ invoice.invoice_total|floatformat:2 }}$</td>
+                            <td class="text-center ">
+                                <div class="d-flex">
+                                    <div class="col-action">                        
+                                        <!-- Button #1 -->
+                                        <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #2 -->
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #3 -->  
+                                    </div> 
+                                </div>                             
+                            </td>  
+                        </tr>
+                    {% endfor %}                   
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    </div>
+</div>
+
+{% endblock %}

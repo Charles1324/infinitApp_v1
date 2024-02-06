@@ -256,6 +256,7 @@ class Invoices(models.Model):
     invoice_location = models.CharField(max_length=15)
     fk_paymentmethod = models.ForeignKey('PaymentMethod', models.DO_NOTHING, db_column='fk_paymentmethod')
     fk_emp = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_emp', related_name='invoices_fk_emp_set', blank=True, null=True)
+    invoice_expe_date = models.DateTimeField()
 
     class Meta:
         managed = False

@@ -127,10 +127,6 @@ body {
   max-height: 43%;
 }
 
-#btnprintviewinvoice{
-  background-color: #0dcaf0;
-}
-
 #ficheEmploye{
   height: 22rem;
   max-height: 22rem;
@@ -208,6 +204,13 @@ body {
   overflow: auto;
   position: relative;
   font-size: 15px;
+}
+
+.online-orders-table{
+  font-size: 14px;
+  height: 40vh;
+  max-height: 40vh;
+  overflow: auto;
 }
 
 .tables-productsize{
