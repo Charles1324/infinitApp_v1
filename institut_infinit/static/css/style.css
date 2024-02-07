@@ -95,6 +95,10 @@ div.alert-error{
   border-color: #f5c6cb!important;
 }
 
+.box-alert{
+  min-width: 50%!important;
+}
+
 .h-85vh{
   height: 85vh!important;
 }
@@ -372,7 +376,14 @@ button.btn-gradient{
 
 .btnRegisterLogin {
   background-color: var(--background-dark)!important;
+  transition: all 0.5s ease-in-out;
 }
+
+  button.btnRegisterLogin:hover {
+    font-weight: 600;
+    color:  var(--background-dark)!important;
+    background-color: #d4b111!important;
+  }
 
 /* Template pour filtre */
 #sidebar{

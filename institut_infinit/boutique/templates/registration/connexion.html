@@ -11,28 +11,24 @@
 
 {% block content %}
 <section class="space-top space-extra-bottom" style="height: 83vh;">
+    <div id="errorRegisterDj" class="d-flex justify-content-center">
+        {% for message in messages %}
+        <div class="alert box-alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-0 d-flex align-items-center justify-content-between" role="alert">
+            <div>
+                <strong>Message : </strong> {{ message }}
+            </div>
+            <button type="button" class="close btn btn-{% if message.tags == 'error' %}danger{% else %}success{% endif %}" onclick="closeNotifRegister()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+
+        {% endfor %}
+    </div>
     <div class="container mt-5 h-100">
         <div class="d-flex justify-content-center align-items-center h-100">
             <div class="text-center">
 
                 <h3>Connexion</h3>
-
-                <div id="error">
-                </div>
-
-                <div id="errorRegisterDj">
-                    {% for message in messages %}
-                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} d-flex align-items-center justify-content-between" role="alert">
-                        <div>
-                            <strong>Message : </strong> {{ message }}
-                        </div>
-                        <button type="button" class="close btn btn-{% if message.tags == 'error' %}danger{% else %}success{% endif %}" onclick="closeNotifRegister()">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-
-                    {% endfor %}
-                </div>
 
                 <form method="post" action="{% url 'connexion' %}">
                     {% csrf_token %}
@@ -42,9 +38,14 @@
                         <label for="username">Courriel</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="password" class="form-control" id="password" name="password" placeholder="Mot de Passe" required>
-                        <label for="password">Mot de Passe</label>
+                    <div class="d-flex align-items-center">
+                        <div class="form-floating mb-1 col-md-3 mt-1 w-75" style="min-width: 600px;">
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Mot de Passe" required>
+                            <label for="password">Mot de Passe</label>
+                        </div>
+                        <div class="ms-2">
+                            <button id="btnShowPassword" type="button" class="btn btnRegisterLogin" onclick="showPassword()"><i class="fa-regular fa-eye"></i></button>
+                        </div>
                     </div>
 
                     <div class="mb-2">

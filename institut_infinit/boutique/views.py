@@ -99,6 +99,9 @@ def connexion(request):
 
 def inscription(request):
     treatments = Treatments.objects.all()
+    fname = ""
+    lname = ""
+    email= ""
     if request.method == "POST":
         username = request.POST["email"]
         fname = request.POST["fname"]
@@ -114,6 +117,14 @@ def inscription(request):
         if pass1 != pass2:
             messages.error(request, "Le mot de passe saisi ne correspond pas!")
             return redirect('inscription')
+        elif len(pass1) < 10:
+            messages.error(request, "Le mot de passe saisi est trop cours")
+            messages.error(request, "Le mot de passe saisi est trop cours")
+            messages.error(request, "Le mot de passe saisi est trop cours")
+            return redirect('inscription')
+        
+        print(len(pass1))
+
         
         if fname.strip() == "" or lname.strip() == "" or email.strip() == "" or pass1.strip() == "" or pass2.strip() == "":
             messages.error(request, "Veuillez remplire tout les champs pour terminer l'inscription!")
@@ -148,7 +159,7 @@ def inscription(request):
         )
 
         send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
-        messages.success(request, "Votre compte a été créer avec succès. Veuillez vérifier vos courriel pour confirmer l'activation.")
+        messages.success(request, "Votre compte a été créer avec succès.\nVeuillez vérifier vos courriel pour confirmer l'activation.")
         return redirect("connexion")
     return render(request, "registration/inscription.html", {"treatments" : treatments})
 
@@ -262,6 +273,7 @@ def custom_login(request):
             return redirect('profil')
         else:
             messages.error(request, "Nom d'utilisateur ou mot de passe invalide")
+            return redirect('connexion')
 
     return render(request, 'registration/connexion.html', {'error_message': error_message, "treatments" : treatments})
 
@@ -278,6 +290,37 @@ def profil(request):
 
     data = {"treatments" : treatments, "user" : user}
     return render(request, "boutique/profil.html", data)
+
+@login_required
+def changepw(request):
+    treatments = Treatments.objects.all()
+    user = request.user
+    username = user.username
+
+    if request.method == "POST":
+        ancienPw = request.POST["password1"]
+        nouveauPw1 = request.POST["password2"]
+        nouveauPw2 = request.POST["password3"]
+
+        user = authenticate(request, username=username, password=ancienPw)
+
+        if user is not None:
+            if nouveauPw1 != nouveauPw2:
+                messages.error(request, "Le nouveau mot de passe ne conresponde pas!")
+                return redirect("changepw")
+            # elif len(nouveauPw1) < 10:
+            #     messages.error(request, "Le nouveau mot de passe saisi est trop court!")
+            #     return redirect("changepw")
+            
+            request.user.set_password(nouveauPw1)
+            request.user.save()
+            messages.success(request, "Le mot de passe a été modifier avec succès.")
+            return render(request, "boutique/profil.html", {"treatments" : treatments, "user" : user})
+        else:
+            messages.error(request, "L'ancien mot de passe entrer n'est pas valide!")
+            return redirect("changepw")
+    
+    return render(request, "registration/changepassword.html", {"treatments" : treatments, "username" : username})
 
 @login_required
 def panier(request):
