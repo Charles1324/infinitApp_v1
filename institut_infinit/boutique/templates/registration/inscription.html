@@ -33,15 +33,15 @@
                     {% csrf_token %}
         
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="text" class="form-control" id="fname" name="fname" placeholder="Prénom" {% if fname %}value="{{ fname }}"{% endif %} required>
+                        <input type="text" class="form-control" id="fname" name="fname" placeholder="Prénom" required>
                         <label for="fname">Prénom</label>
                     </div>
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="text" class="form-control" id="lname" name="lname" placeholder="Nom" {% if lname %}value="{{ lname }}"{% endif %} required>
+                        <input type="text" class="form-control" id="lname" name="lname" placeholder="Nom" required>
                         <label for="lname">Nom</label>
                     </div>
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="email" class="form-control" id="email" name="email" placeholder="Courriel" {% if email %}value="{{ email }}"{% endif %} required>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Courriel" max="10" required>
                         <label for="email">Courriel</label>
                     </div>
  

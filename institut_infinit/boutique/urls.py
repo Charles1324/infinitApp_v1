@@ -17,11 +17,12 @@ urlpatterns = [
     path('inscription/', views.inscription, name="inscription"),
     path('resetMotDePasse/', views.ForgettenPassword, name="ResetMotDePasse"),
     path('resetpw/<str:uidb64>/<str:token>', views.resetpw, name='resetpw'),
-    path('changepw/', views.changepw, name='changepw'),
     path('contact/', views.contact, name="contact"),
 
     # Utilisateur
     path('profil/', views.profil, name="profil"),
+    path('modifierprofil/', views.modifierprofil, name="modifierprofil"),
+    path('changepw/', views.changepw, name='changepw'),
     path('panier/', views.panier, name="panier"),
 
     # Autre

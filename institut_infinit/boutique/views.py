@@ -64,7 +64,7 @@ def faq(request):
 def apropos(request):
     treatments = Treatments.objects.all()
     nbPage = len(AuthUser.objects.filter(is_staff=1)) / 4
-    print(nbPage)
+
     # Organisation des employé et des services pour la section employé
     employees = AuthUser.objects.filter(is_staff=1)
     sectionEmployees = []
@@ -99,9 +99,7 @@ def connexion(request):
 
 def inscription(request):
     treatments = Treatments.objects.all()
-    fname = ""
-    lname = ""
-    email= ""
+
     if request.method == "POST":
         username = request.POST["email"]
         fname = request.POST["fname"]
@@ -119,14 +117,10 @@ def inscription(request):
             return redirect('inscription')
         elif len(pass1) < 10:
             messages.error(request, "Le mot de passe saisi est trop cours")
-            messages.error(request, "Le mot de passe saisi est trop cours")
-            messages.error(request, "Le mot de passe saisi est trop cours")
             return redirect('inscription')
         
-        print(len(pass1))
-
         
-        if fname.strip() == "" or lname.strip() == "" or email.strip() == "" or pass1.strip() == "" or pass2.strip() == "":
+        if fname.strip() == "" or lname.strip() == "" or email.strip() == "":
             messages.error(request, "Veuillez remplire tout les champs pour terminer l'inscription!")
             return redirect('inscription')
     
@@ -137,7 +131,7 @@ def inscription(request):
         myuser.save()
 
         subject = "Bienvenue sur la boutique en ligne d'Institut Infini-T!"
-        message = f"Bonjour {myuser.first_name}!\n\nMerci de vous enregistrer sur notre site."
+        message = f"Bonjour {myuser.first_name}!\n\nMerci de vous avoir inscrit sur notre site."
         from_email = settings.EMAIL_HOST_USER
         to_list = [myuser.email]
         send_mail(subject, message, from_email, to_list, fail_silently=True)
@@ -151,16 +145,17 @@ def inscription(request):
             "token" : generate_token.make_token(myuser)
         })
 
-        email = EmailMessage(
-            email_subject,
-            message2,
-            settings.EMAIL_HOST_USER,
-            [myuser.email]
-        )
+        # email = EmailMessage(
+        #     email_subject,
+        #     message2,
+        #     settings.EMAIL_HOST_USER,
+        #     [myuser.email]
+        # )
 
         send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
         messages.success(request, "Votre compte a été créer avec succès.\nVeuillez vérifier vos courriel pour confirmer l'activation.")
         return redirect("connexion")
+    
     return render(request, "registration/inscription.html", {"treatments" : treatments})
 
 
@@ -170,7 +165,6 @@ def activate(request, uidb64, token):
         myuser = User.objects.get(pk=uid)
     except (TypeError, ValueError, OverflowError, User.DoesNotExist) as e:
         myuser = None
-        print(f"erreur : ", e)
 
     if myuser is not None and generate_token.check_token(myuser, token):
         myuser.is_active = True
@@ -184,15 +178,12 @@ def activate(request, uidb64, token):
 
 def ForgettenPassword(request):
     treatments = Treatments.objects.all()
-    print(request.method)
     if request.method == "POST":
         username = request.POST["username"]
         
         if User.objects.filter(username=username).exists():
     
             myuser = User.objects.get(username=username)
-
-            print(myuser)
 
             from_email = settings.EMAIL_HOST_USER
             to_list = [myuser.email]
@@ -226,10 +217,8 @@ def resetpw(request, uidb64, token):
         myuser = User.objects.get(pk=uid)
     except (TypeError, ValueError, OverflowError, User.DoesNotExist) as e:
         myuser = None
-        print(f"erreur : ", e)
 
     if myuser is None:
-        print("error")
         return render(request, "activation_failed.html")
 
     if request.method == "POST":
@@ -265,15 +254,11 @@ def custom_login(request):
         password = request.POST["password"]
         user = authenticate(request, username=username, password=password)
 
-        print(user)
-
         if user is not None:
-            print("ici")
             login(request, user)
             return redirect('profil')
         else:
             messages.error(request, "Nom d'utilisateur ou mot de passe invalide")
-            return redirect('connexion')
 
     return render(request, 'registration/connexion.html', {'error_message': error_message, "treatments" : treatments})
 
@@ -290,6 +275,31 @@ def profil(request):
 
     data = {"treatments" : treatments, "user" : user}
     return render(request, "boutique/profil.html", data)
+
+@login_required
+def modifierprofil(request):
+    treatments = Treatments.objects.all()
+    user = request.user
+
+    if request.method == "POST":
+        fname = request.POST["fname"]
+        lname = request.POST["lname"]
+        email = request.POST["email"]
+        phone = request.POST["phone"]
+        address = request.POST["address"]
+        postalCode = request.POST["postalCode"]
+        region = request.POST["region"]
+        country = request.POST["country"]
+
+        if fname.strip() == "" or lname.strip() == "" or email.strip() == "":
+            fname = user.first_name
+            lname = user.last_name
+            email = user.email
+
+        if phone == "000 000-0000":
+            phone = ""
+
+    return render(request, "boutique/modifierprofil.html", {"treatments" : treatments, "user" : user})
 
 @login_required
 def changepw(request):
