@@ -28,7 +28,14 @@ function validationForm(){
     if (lastName.value.trim() == "" || firstName.value.trim() == "")
     {
         document.getElementById("error").innerHTML = "";
-        document.getElementById("error").insertAdjacentHTML("afterbegin", "<p class='text-danger'>Veuillez saisir un nom complet!</p>");
+        document.getElementById("error").insertAdjacentHTML("afterbegin", "<div class='alert alert-danger d-flex align-items-center justify-content-between' role='alert'>"
+        + "<div>"
+        + "<strong>Message : </strong> Veuillez saisir un nom complet!"
+        + "</div>"
+        + "<button type='button' class='close btn btn-danger' onclick='closeNotifRegister()'>"
+        + "<span aria-hidden='true'>&times;</span>"
+        + "</button>"
+        + "</div>");
         lastName.style.border = "2px solid crimson";
         firstName.style.border = "2px solid crimson";
 
@@ -44,7 +51,15 @@ function validationForm(){
     if (email.value.trim() == "")
     {
         document.getElementById("error").innerHTML = "";
-        document.getElementById("error").insertAdjacentHTML("afterbegin", "<p class='text-danger'>Veuillez saisir une adresse courriel valide!</p>");
+        document.getElementById("error").insertAdjacentHTML("afterbegin", "<div class='alert alert-danger d-flex align-items-center justify-content-between' role='alert'>"
+        + "<div>"
+        + "<strong>Message : </strong> Veuillez saisir une adresse courriel valide!"
+        + "</div>"
+        + "<button type='button' class='close btn btn-danger' onclick='closeNotifRegister()'>"
+        + "<span aria-hidden='true'>&times;</span>"
+        + "</button>"
+        + "</div>"
+        );
         email.style.border = "2px solid crimson";
 
         return;
@@ -55,16 +70,7 @@ function validationForm(){
         email.style.border = "2px solid green";
     }
 
-
-    if (password.value.trim() != confirmPassword.value.trim() || password.value.trim() == "" && confirmPassword.value.trim() == "")
-    {
-        password.style.border = "2px solid crimson";
-        confirmPassword.style.border = "2px solid crimson";
-
-        document.getElementById("error").innerHTML = "";
-        document.getElementById("error").insertAdjacentHTML("afterbegin", "<p class='text-danger'>Le mot de passe saisi ne correspond pas!</p>");
-    }
-    else if (password.value.trim() == confirmPassword.value.trim())
+    if (password.value.trim() == confirmPassword.value.trim())
     {
         password.style.border = "2px solid green";
         confirmPassword.style.border = "2px solid green";

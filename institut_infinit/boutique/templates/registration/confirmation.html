@@ -1,0 +1,33 @@
+{% extends "boutique/base.html" %}
+{% load static %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block ajoutLink %}
+
+<script defer src="{% static 'js/script_register.js' %}"></script>
+
+{% endblock %}
+
+{% block content %}
+<section class="space-top space-extra-bottom" style="height: 83vh;">
+    <div class="container mt-5 h-100">
+        <div class="d-flex justify-content-center align-items-center h-100">
+            <div class="text-center">
+
+                <h3>Mot de passe oublier</h3>
+
+                <div id="error">
+                </div>
+
+                <div class="alert alert-success d-flex align-items-center justify-content-between" role="alert">
+                    <div>
+                        Le courriel de réinitialisation de votre mot de passe à été envoyer. Veuiller vérifier vos courriel et vos pourriel.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -171,6 +171,80 @@ def activate(request, uidb64, token):
         return render(request, "activation_failed.html")
     
 
+def ForgettenPassword(request):
+    treatments = Treatments.objects.all()
+    print(request.method)
+    if request.method == "POST":
+        username = request.POST["username"]
+        
+        if User.objects.filter(username=username).exists():
+    
+            myuser = User.objects.get(username=username)
+
+            print(myuser)
+
+            from_email = settings.EMAIL_HOST_USER
+            to_list = [myuser.email]
+
+            current_site = get_current_site(request)
+            email_subject = "Réinitialisation de mot de passe - Institut Infini-T"
+            message2 = render_to_string("email_resetpassword.html", {
+                "domain" : current_site.domain,
+                "uid" : urlsafe_base64_encode(force_bytes(myuser.pk)),
+                "token" : generate_token.make_token(myuser)
+            })
+
+            email = EmailMessage(
+                email_subject,
+                message2,
+                settings.EMAIL_HOST_USER,
+                [myuser.email]
+            )
+
+            send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
+            return redirect("confirmationEnvoie")
+        else:
+            messages.error(request, "Ce courriel n'est associer à aucun compte!")
+            return redirect('ResetMotDePasse')
+    
+    return render(request, "registration/resetpassword.html", {"treatments" : treatments})
+
+def resetpw(request, uidb64, token):
+    try:
+        uid = force_str(urlsafe_base64_decode(uidb64))
+        myuser = User.objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist) as e:
+        myuser = None
+        print(f"erreur : ", e)
+
+    if myuser is None:
+        print("error")
+        return render(request, "activation_failed.html")
+
+    if request.method == "POST":
+        pass1 = request.POST["password"]
+        pass2 = request.POST["password2"]
+
+        if pass1 != pass2:
+            messages.error(request, "Le mot de passe saisi ne correspond pas!")
+            return redirect('resetpw', uidb64, token)
+        
+        if myuser is not None and generate_token.check_token(myuser, token):
+            myuser.set_password(pass1)
+            myuser.save()
+            messages.success(request, "Le mot de passe a été réinitialiser avec succès!")
+            return redirect("connexion")
+        else:
+            return render(request, "activation_failed.html")
+    else:
+        username = myuser.username
+        return render(request, "registration/resetpw.html", {"username" : username})
+    
+
+def confirmation (request):
+    treatments = Treatments.objects.all()
+    return render(request, 'registration/confirmation.html', {"treatments" : treatments})
+
 def custom_login(request):
     treatments = Treatments.objects.all()
     error_message = None
@@ -180,12 +254,14 @@ def custom_login(request):
         password = request.POST["password"]
         user = authenticate(request, username=username, password=password)
 
+        print(user)
+
         if user is not None:
             print("ici")
             login(request, user)
             return redirect('profil')
         else:
-            error_message = "Nom d'utilisateur ou mot de passe invalide"
+            messages.error(request, "Nom d'utilisateur ou mot de passe invalide")
 
     return render(request, 'registration/connexion.html', {'error_message': error_message, "treatments" : treatments})
 

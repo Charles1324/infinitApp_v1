@@ -10,9 +10,9 @@
 {% endblock %}
 
 {% block content %}
-<section class="space-top space-extra-bottom"  style="min-height: 100vh;">
-    <div class="container-fluid mt-5">
-        <div class="d-flex justify-content-center align-items-center">
+<section class="space-top space-extra-bottom" style="height: 83vh;">
+    <div class="container mt-5 h-100">
+        <div class="d-flex justify-content-center align-items-center h-100">
             <div class="text-center">
 
                 <h3>Connexion</h3>
@@ -30,6 +30,7 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
+
                     {% endfor %}
                 </div>
 
@@ -46,8 +47,13 @@
                         <label for="password">Mot de Passe</label>
                     </div>
 
-                    <button id="connexion" type="submit" class="btn btnRegisterLogin mt-1">Connexion</button>
-                    
+                    <div class="mb-2">
+                        <button id="connexion" type="submit" class="btn btnRegisterLogin mt-2">Connexion</button>
+                    </div>
+                    <div class="row">
+                        <a style="color: black;" href="/inscription">S'inscrire</a>
+                        <a style="color: black;" href="/resetMotDePasse">Mot de passe oublier</a>
+                    </div>
                 </form>
             </div>
 
