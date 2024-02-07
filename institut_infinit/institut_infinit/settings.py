@@ -34,8 +34,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_USE_TLS = True 
 EMAIL_PORT = 587 # si le port est 587 il faut mettre "EMAIL_USE_TLS = True" et si c'est 465 il faut mettre "EMAIL_USE_SSL = True"
 EMAIL_HOST = 'smtp.gmail.com' # ********** Dois être modifier si ce n'est pas un gmail **********
-EMAIL_FROM = 'charlespt1324@gmail.com' # Mettre l'addresse mail de la client ex : institutinfinit@gmail.com 
-EMAIL_HOST_USER = 'charlespt1324@gmail.com'  # Mettre l'addresse mail de la client ex : institutinfinit@gmail.com 
+EMAIL_FROM = 'XXXX@gmail.com' # Mettre l'addresse mail de la client ex : institutinfinit@gmail.com 
+EMAIL_HOST_USER = 'XXXX@gmail.com'  # Mettre l'addresse mail de la client ex : institutinfinit@gmail.com 
 EMAIL_HOST_PASSWORD = 'ytfg fsdu kkid nqth' # Activer la validation a deux étape du mail et créer un mot de passe d'application
 
 
