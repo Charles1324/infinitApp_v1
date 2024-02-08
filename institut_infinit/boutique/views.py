@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from .models import *
 from .forms import *
 from django.contrib.auth.hashers import make_password
@@ -14,6 +14,7 @@ from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import authenticate, login, logout
 from .tokens import generate_token
+from django.db.models import Sum
 
 
 def index(request):
@@ -274,6 +275,7 @@ def profil(request):
     treatments = Treatments.objects.all()
     userId = request.user.pk
     userActiver = AuthUser.objects.get(id=userId)
+    sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
 
     if request.method == "POST":
         actifAlert = request.POST["actifalert"]
@@ -289,13 +291,14 @@ def profil(request):
             userActiver.save()
 
 
-    data = {"treatments" : treatments, "user" : userActiver}
+    data = {"treatments" : treatments, "user" : userActiver, "sum_credit" : sum_credit_events}
     return render(request, "boutique/profil.html", data)
 
 @login_required
 def modifierprofil(request):
     treatments = Treatments.objects.all()
     user = request.user
+    userActive = AuthUser.objects.get(id=user.pk)
 
     if request.method == "POST":
         fname = request.POST["fname"]
@@ -303,19 +306,49 @@ def modifierprofil(request):
         email = request.POST["email"]
         phone = request.POST["phone"]
         address = request.POST["address"]
+        city = request.POST["city"]
         postalCode = request.POST["postalCode"]
         region = request.POST["region"]
         country = request.POST["country"]
 
         if fname.strip() == "" or lname.strip() == "" or email.strip() == "":
-            fname = user.first_name
-            lname = user.last_name
-            email = user.email
+            fname = userActive.first_name
+            lname = userActive.last_name
+            email = userActive.email
 
-        if phone == "000 000-0000":
-            phone = ""
+        if phone == "000 000-0000" or phone == "":
+            phone = None
+        
+        if address == "":
+            address = None
 
-    return render(request, "boutique/modifierprofil.html", {"treatments" : treatments, "user" : user})
+        if city == "":
+            address = None
+        
+        if postalCode == "":
+            postalCode = None
+        
+        if region == "":
+            region == None
+
+        if country == "":
+            country = None
+        
+        userActive.first_name = fname
+        userActive.last_name = lname
+        userActive.email = email
+        userActive.phone = phone
+        userActive.address = address
+        userActive.city = city
+        userActive.postal_code = postalCode
+        userActive.region = region
+        userActive.country = country
+
+        userActive.save()
+        messages.success(request, "Les modifications on été apporter a votre profil avec succès.")
+        return redirect("profil")
+
+    return render(request, "boutique/modifierprofil.html", {"treatments" : treatments, "user" : userActive})
 
 @login_required
 def changepw(request):

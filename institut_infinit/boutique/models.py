@@ -152,3 +152,41 @@ class ServicesByEmp(models.Model):
     class Meta:
         managed = False
         db_table = 'services_by_emp'
+
+class Credits(models.Model):
+    credit_id = models.AutoField(primary_key=True)
+    fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    credit_event = models.IntegerField()
+    credit_date = models.DateTimeField()
+
+    class Meta:
+        managed = False
+        db_table = 'credits'
+
+class Invoices(models.Model):
+    invoice_id = models.AutoField(primary_key=True)
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    invoice_date = models.DateTimeField()
+    invoice_delivery_address = models.CharField(max_length=250, blank=True, null=True)
+    invoice_total = models.FloatField()
+    invoice_tps = models.FloatField()
+    invoice_tvq = models.FloatField()
+    invoice_discount = models.IntegerField(blank=True, null=True)
+    invoice_status = models.CharField(max_length=23)
+    invoice_location = models.CharField(max_length=15)
+    fk_paymentmethod = models.ForeignKey('PaymentMethod', models.DO_NOTHING, db_column='fk_paymentmethod')
+    fk_emp = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_emp', related_name='invoices_fk_emp_set', blank=True, null=True)
+    invoice_expe_date = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'invoices'
+
+class PaymentMethod(models.Model):
+    paymet_id = models.AutoField(primary_key=True)
+    paymet_name = models.CharField(max_length=16)
+
+    class Meta:
+        managed = False
+        db_table = 'payment_method'

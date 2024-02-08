@@ -84,7 +84,7 @@
                     <div class="profil-margin d-flex justify-content-between align-items-center">
                         <h6 class="m-0 me-2 mb-1">Points</h6>
                         
-                        <!-- points --> <p class="mb-0">123</p>
+                        <p class="mb-0">{% if sum_credit.credit_event__sum == None %}0{% else %}{{ sum_credit.credit_event__sum }}{% endif %}</p>
     
                     </div>
     
@@ -132,14 +132,47 @@
             </div>
 
             <div class="ms-3">
-                <div>
+    
+
+                
+                <div id="categorie-list">
                     <h2>Historique d'achat</h2>
+                    <div class="tables-size">
+                        <table class="table" style="min-width: 800px;">
+                            <thead class="thead-static table-light">
+                                <tr>
+                                    <th scope="col" style="width: 4%;" hidden>id</th>
+                                    <th scope="col" style="width: 20%;"># facture</th>
+                                    <th scope="col" style="width: 20%;">Date</th>
+                                    <th scope="col" style="width: 20%;">Statut</th>
+                                    <th scope="col" style="width: 20%;">Sous-total</th>
+                                    <th scope="col" style="width: 20%;">Points utiliser</th>
+                                    <th scope="col" style="width: 20%;">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Boucle for pour afficher les achats -->
 
-                    <!-- Boucle for pour afficher les achats -->
-
-                    <!-- Fin boucle for -->
-
+                                    <tr class="table-success align-middle">
+                                        <th scope="row" hidden>Facture ID</th>
+                                        <td title='{{ category.cat_name }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_name }}</td>
+                                        <td title='{{ category.cat_desc }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_desc }}</td>
+                                        <td class="text-center">
+                                            <form class="d-flex" method="POST" action="">
+                                                {% csrf_token %}
+                                                <a href="#" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
+                                            </form> 
+                                        </td>  
+                                    </tr>
+       
+                                <!-- Fin boucle for -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
+                
+
+
             </div>
 
         </div>

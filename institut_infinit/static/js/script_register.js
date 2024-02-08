@@ -1,3 +1,39 @@
+document.getElementById("phone").addEventListener("keypress", function(event) {
+    let phone = document.getElementById("phone");
+    let numberEnter = phone.value.length;
+
+    if(numberEnter == 12 && phone.value[0] !== "0")
+    {
+        phone.value = phone.value
+        event.preventDefault();
+    }
+});
+
+document.getElementById("phone").addEventListener("blur", function(event){
+    let phoneNumber = this.value
+
+    phoneNumber = phoneNumber.replace(/\D/g, '');
+
+    let phoneNumberFormatted = phoneNumber.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2-$3");
+
+    this.value = phoneNumberFormatted
+})
+
+function validationTelEntrer (elementId){
+    document.getElementById(elementId).addEventListener("beforeinput", function(event)
+    {
+        if(event.data != null)
+        {
+            if(!event.data.match(/^[0-9]*$/))
+            {
+                event.preventDefault();
+            }
+        }
+    });
+}
+
+validationTelEntrer("phone")
+
 
 // Validation caractère entrer par l'utilisateur pour nom et prénom
 validationInput("id_last_name");
@@ -105,3 +141,4 @@ function showPassword(){
     }
     
 }
+

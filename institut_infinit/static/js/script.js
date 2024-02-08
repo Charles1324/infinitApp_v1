@@ -232,17 +232,3 @@ document.addEventListener('DOMContentLoaded', function ()
     
         return selectedCheckbox;
     }
-
-    // Fonction pour vérifier si le prix est dans la plage spécifiée
-    function isPriceInRange(price, range)
-    {
-        let ranges = {
-            '0-50': { min: 0, max: 50 },
-            '51-100': { min: 51, max: 100 },
-            // Ajoutez d'autres plages de prix au besoin
-        };
-
-        let selectedRange = ranges[range];
-        return price >= selectedRange.min && price <= selectedRange.max;
-    }
-});
