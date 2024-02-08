@@ -298,9 +298,7 @@ function giftcardsRowVisibility() {
 
 
 //Lors d'une selection de photo dans le edit-employee on va aller mettre le name de l'image dans le input image
-
 var userIdElement = document.getElementById('user-id');
-
 if (userIdElement) {
     var userId = userIdElement.dataset.userId; // Receives the user.id
 

@@ -332,6 +332,7 @@ class Promotions(models.Model):
     promo_datestart = models.DateField()
     promo_dateend = models.DateField()
     promo_picture = models.CharField(max_length=1500)
+    promo_homepage = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False

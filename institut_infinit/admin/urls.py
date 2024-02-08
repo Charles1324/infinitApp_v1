@@ -24,7 +24,7 @@ urlpatterns = [
     path('products/<int:prod_id>/perm_remove/', permanent_remove_product, name='permanent_remove_product'),
     path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
     path('products/toggle_category_visibility/<int:category_id>/', toggle_category_visibility, name='toggle_category_visibility'),
-    path('products/toggle_serv_visibility/<int:service_id>/', toggle_service_visibility, name='toggle_service_visibility'),
+    path('products/toggle_serv_visibility/<int:serv_id>/', toggle_service_visibility, name='toggle_service_visibility'),
     # giftcards
     path('giftcards/', giftcards, name='admin-giftcards'),
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
@@ -47,6 +47,9 @@ urlpatterns = [
     path('invoices/<int:invoice_id>/update/', complete_invoice, name='complete_invoice'),
     # website management
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
+    path('sitemanagement/homepage', sitemanagement_home, name='admin-sitemanagementhome'),
+    path('sitemanagement/toggle_service_visibility_homepage/<int:serv_id>/', toggle_service_visibility_homepage, name='toggle_service_visibility_homepage'),
+    
     # services
     path('services/add/', edit_service, name='add_service'),
     path('services/<int:serv_id>/edit/', edit_service, name='edit_service'),
@@ -70,4 +73,7 @@ urlpatterns = [
     path('reports/print/cat', print_catreports, name='print_catreports'),
     # commandes en ligne
     path('onlineorders/', onlineorders, name='admin-onlineorders'),
+
+    #json
+    path('getServices', getServices, name='getServices'),
 ]

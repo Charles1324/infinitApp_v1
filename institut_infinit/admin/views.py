@@ -1,9 +1,9 @@
 import datetime
-import os, json, uuid
+import os, uuid
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.core.serializers import serialize
 from django.db.models import Sum
 from .models import *
@@ -74,7 +74,7 @@ def edit_infos(request, info_id=None):
 def edit_politique(request):
     info = get_object_or_404(Infos, info_id=1)
     if request.method == 'POST':
-        form = PolitiqueForm(request.POST or None, request.FILES or None, instance=info)
+        form = PolitiqueForm(request.POST, instance=info)
         form.save()       
         return redirect('admin-politique')
     else:     
@@ -90,7 +90,31 @@ def edit_politique(request):
 def sitemanagement(request):
     return render(request, "admin/sitemanagement.html")
 
+@superuser_required
+def sitemanagement_home(request):
+    promotions = Promotions.objects.all()
+    services = Services.objects.all()
+    if request.method == 'POST':
+        form = PolitiqueForm(request.POST)
+        form.save()       
+        return redirect('admin-politique')
+    else:     
+        form = PolitiqueForm()
 
+    return render(request, 'admin/sitemanagement-homepage.html', {'promotions': promotions, 'services': services, 'form': form})
+
+
+@superuser_required
+def toggle_service_visibility_homepage(request, serv_id):
+    service = get_object_or_404(Services, serv_id=serv_id)
+    service.serv_homepage = 1 if service.serv_homepage == None else None
+    service.save()
+    
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+def getServices(request):
+    services = Services.objects.all()
+    return JsonResponse({"services": list(services.values())})
 
 # SECTION FOURNISSEURS
 @superuser_required
@@ -355,8 +379,8 @@ def toggle_product_visibility(request, product_id):
     return HttpResponse(status=204) #retourne rien!!! <3
 
 @superuser_required
-def toggle_service_visibility(request, service_id):
-    service = get_object_or_404(Services, serv_id=service_id)
+def toggle_service_visibility(request, serv_id):
+    service = get_object_or_404(Services, serv_id=serv_id)
     service.serv_visible = 1 if service.serv_visible == 0 else 0
     service.save()
     return HttpResponse(status=204) #retourne rien!!! <3

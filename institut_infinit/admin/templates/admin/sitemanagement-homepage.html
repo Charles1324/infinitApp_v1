@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Modifier la page d'accueil{% endblock %}
+
+{% block content %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<h1 class="ms-5">Modifier la page d'accueil</h1>
+<div class="adminpage-content mt-3">
+
+
+    <div class="card col-md-4">
+        <ul class="list-group list-group-flush" id="displayservices">
+            <li class="list-group-item text-center bg-dark text-white">Services visible 0 / 6</li>
+            {% for service in services %}
+            <li id="service-{{ service.serv_id }}" class="list-group-item {% if service.serv_homepage is not None %}bg-success{% endif %}">
+                {{ service.serv_name }}
+                {% if service.serv_homepage is not None %}
+                <a href="{% url 'toggle_service_visibility_homepage' service.serv_id %}" title="Retirer de l'accueil" data-toggle='tooltip' class="float-end togglebtn-service"
+                    onclick='refreshManagementTable("services");'>
+                    <i class="bi bi-eye text-black"></i>
+                </a>
+                {% else %}
+                <a href="{% url 'toggle_service_visibility_homepage' service.serv_id %}" title="Afficher dans l'accueil" data-toggle='tooltip' class="float-end togglebtn-service"
+                    onclick='refreshManagementTable("services");'>
+                    <i class="bi bi-eye text-black"></i>
+                </a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>    
+
+<script>
+function refreshManagementTable(area) {
+    if (area = "services"){
+        setTimeout(function() {
+            $.ajax({
+                type: 'GET',
+                url: "{% url 'getServices' %}",
+                success: function(response) {
+                    console.log("AJAX request successful:", response);
+                    $("#displayservices").empty();
+                    var temp = "<li class='list-group-item text-center bg-dark text-white'>Services visible 0 / 6</li>";
+                    $("#displayservices").append(temp);
+                    for (var key in response.services) {
+                        var service = response.services[key];
+                        var urlToggleServiceVisibility = "/admin/sitemanagement/toggle_service_visibility_homepage/" + response.services[key].serv_id + "/";
+                        var serviceIsHomepage = (response.services[key].serv_homepage !== null);
+                        if (serviceIsHomepage)
+                            var temp = "<li id=" + response.services[key].serv_id + " class='list-group-item bg-success'>" + "<a href=" + urlToggleServiceVisibility + " title='Retirer de accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'><i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + " HI " + "</li>";
+                        else 
+                            var temp = "<li id=" + response.services[key].serv_id + " class='list-group-item'>" + "<a href=" + urlToggleServiceVisibility + " title='Afficher dans accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'><i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + " HI " + "</li>";
+                        $("#displayservices").append(temp);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300); 
+    }
+}
+
+</script>
+
+
+{% endblock %}
