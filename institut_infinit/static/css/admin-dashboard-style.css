@@ -135,6 +135,12 @@ body {
   height: 2rem;
   text-align: center;
 }
+#id_info_politique{
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh; 
+  overflow-y: auto; 
+}
 
 /* CLASS */
 .col-action{
@@ -211,6 +217,10 @@ body {
   height: 40vh;
   max-height: 40vh;
   overflow: auto;
+}
+
+.table tr:hover {
+  opacity: 0.9;
 }
 
 .tables-productsize{

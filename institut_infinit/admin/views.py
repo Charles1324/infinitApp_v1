@@ -41,7 +41,7 @@ def homepage(request):
     return render(request, "admin/base.html")
 
 
-#SECTION MANAGEMENT INFOS
+#SECTION INFOS
 @superuser_required
 def edit_infos(request, info_id=None):
     info = get_object_or_404(Infos, info_id=1)
@@ -66,6 +66,22 @@ def edit_infos(request, info_id=None):
         form = InfosForm(instance=info)
 
     return render(request, 'admin/infos.html', {'info': info, 'form': form})
+
+
+
+#SECTION POLITIQUE
+@superuser_required
+def edit_politique(request):
+    info = get_object_or_404(Infos, info_id=1)
+    if request.method == 'POST':
+        form = PolitiqueForm(request.POST or None, request.FILES or None, instance=info)
+        form.save()       
+        return redirect('admin-politique')
+    else:     
+        form = PolitiqueForm(instance=info)
+
+    return render(request, 'admin/politique.html', {'info': info, 'form': form})
+
 
 
 

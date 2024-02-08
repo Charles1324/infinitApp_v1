@@ -11,6 +11,8 @@ urlpatterns = [
     path('logout/', custom_logout, name='admin-logout'),
     # infos de la compagnie
     path('infos/', edit_infos, name='admin-infos'),
+    # politique de confidentialite
+    path('politique/', edit_politique, name='admin-politique'),
     # product category
     path('category/<int:category_id>/edit/', edit_category, name='edit_category'),
     path('category/<int:category_id>/perm_remove/', permanent_remove_category, name='permanent_remove_category'),

@@ -61,6 +61,7 @@
                                 <th scope="col" style="width: 8%;">Endroit</th>
                                 <th scope="col" style="width: 8%;">Total</th>
                                 <th scope="col" style="width: 8%;">État</th>
+                                <th scope="col" style="width: 8%;">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -70,7 +71,22 @@
                                 <td>{{ invoice.invoice_date|date:"d/m/Y H:i" }}</td>
                                 <td>{{ invoice.invoice_location }}</td> 
                                 <td>{{ invoice.invoice_total }}$</td> 
-                                <td>{{ invoice.invoice_status }}</td> 
+                                <td>{{ invoice.invoice_status }}</td>
+                                <td>
+                                <div class="d-flex">
+                                    <div class="col-action">  
+                                        <!-- Button #1 -->                      
+                                        <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #2 -->
+                                        <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"  title='Imprimer' data-toggle='tooltip'><i class="bi bi-printer text-primary"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #3 -->   
+                                    </div> 
+                                </div> 
+                                </td>  
                             </tr>
                             {% endfor %}           
                         </tbody>

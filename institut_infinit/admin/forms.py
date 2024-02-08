@@ -13,8 +13,8 @@ class InfosForm(forms.ModelForm):
             'info_city': forms.TextInput(attrs={'class': 'form-control'}),
             'info_region': forms.TextInput(attrs={'class': 'form-control'}),
             'info_country': forms.TextInput(attrs={'class': 'form-control'}),
-            'info_postal_code': forms.TextInput(attrs={'class': 'form-control'}),
-            'info_phone': forms.TextInput(attrs={'class': 'form-control'}),
+            'info_postal_code': forms.TextInput(attrs={'class': 'form-control', 'pattern': '[A-Z][0-9][A-Z] [0-9][A-Z][0-9]'}),
+            'info_phone': forms.TextInput(attrs={'class': 'form-control', 'pattern': '[0-9]{3} [0-9]{3}-[0-9]{4}'}),
             'info_tps': forms.TextInput(attrs={'class': 'form-control'}),
             'info_tvq': forms.TextInput(attrs={'class': 'form-control'}), 
             'info_img_menu': forms.TextInput(attrs={'class': 'form-control'}),
@@ -22,6 +22,14 @@ class InfosForm(forms.ModelForm):
             'info_img_rapport': forms.TextInput(attrs={'class': 'form-control'}),  
             'info_invoicemsg': forms.TextInput(attrs={'class': 'form-control'}),             
             'info_numerocommerce': forms.TextInput(attrs={'class': 'form-control'}),         
+        }
+
+class PolitiqueForm(forms.ModelForm):
+    class Meta:
+        model = Infos
+        fields = ['info_politique']
+        widgets = {
+            'info_politique': forms.Textarea(attrs={'class': 'form-control' }),       
         }
 
 class EmployeeForm(forms.ModelForm):

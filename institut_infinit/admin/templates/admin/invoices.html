@@ -19,7 +19,7 @@
         </div>
 
         <div class="invoices-table">
-            <table class="table table-sm" id="invoiceTable">
+            <table class="table table-sm invoice-table" id="invoiceTable">
                 <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 4%;">#</th>
@@ -40,12 +40,13 @@
                 <tbody>
                     {% for invoice in invoices|dictsortreversed:"invoice_date" %}
                         <tr class="{% if invoice.invoice_status == 'Completé' %}table-success
-                                    {% elif invoice.invoice_status == 'En attente de ramassage'%} table-warning
+                                    {% elif invoice.invoice_status == 'En attente de ramassage' %} table-warning  
+                                    {% elif invoice.invoice_status == 'En attente d\'expédition' %} table-warning
                                     {% elif invoice.invoice_status == 'Annulé' %} table-danger
                                     {% elif invoice.invoice_status == 'Suspendu' %} table-info
                                     {% endif %} 
                                     align-middle invoices-row">
-                            <!-- 'En attente de ramassage','Annulé','Completé','Suspendu' -->
+                            <!-- 'En attente de ramassage','Annulé','Completé','Suspendu', 'En attente d'expédition' -->
                             <th scope="row">{{ invoice.invoice_id }}</th>
                             <td>{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
                             <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td>
