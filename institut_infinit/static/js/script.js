@@ -232,3 +232,4 @@ document.addEventListener('DOMContentLoaded', function ()
     
         return selectedCheckbox;
     }
+});

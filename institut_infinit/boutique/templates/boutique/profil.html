@@ -138,33 +138,27 @@
                 <div id="categorie-list">
                     <h2>Historique d'achat</h2>
                     <div class="tables-size">
-                        <table class="table" style="min-width: 800px;">
+                        <table class="table" style="min-width: 700px;">
                             <thead class="thead-static table-light">
                                 <tr>
-                                    <th scope="col" style="width: 4%;" hidden>id</th>
-                                    <th scope="col" style="width: 20%;"># facture</th>
-                                    <th scope="col" style="width: 20%;">Date</th>
-                                    <th scope="col" style="width: 20%;">Statut</th>
-                                    <th scope="col" style="width: 20%;">Sous-total</th>
-                                    <th scope="col" style="width: 20%;">Points utiliser</th>
-                                    <th scope="col" style="width: 20%;">Total</th>
+                                    <th scope="col" style="width: 15%;"># facture</th>
+                                    <th scope="col" style="width: 15%;">Date</th>
+                                    <th scope="col" style="width: 10%;">Statut</th>
+                                    <th scope="col" style="width: 15%;">Points utiliser</th>
+                                    <th scope="col" style="width: 10%;">Total</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <!-- Boucle for pour afficher les achats -->
-
+                                {% for facture in factures %}
                                     <tr class="table-success align-middle">
-                                        <th scope="row" hidden>Facture ID</th>
-                                        <td title='{{ category.cat_name }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_name }}</td>
-                                        <td title='{{ category.cat_desc }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_desc }}</td>
-                                        <td class="text-center">
-                                            <form class="d-flex" method="POST" action="">
-                                                {% csrf_token %}
-                                                <a href="#" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
-                                            </form> 
-                                        </td>  
+                                        <td title="{{ facture.invoice_id }}" data-toggle="toggletip" class="table-overflow-field"># {{ facture.invoice_id }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_date|date:'Y-m-d' }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_status }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{% if facture.invoice_discount != None%}{{ facture.invoice_discount }}{% else %}0{% endif %}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_total }} $</td>
                                     </tr>
-       
+                                {% endfor %}
                                 <!-- Fin boucle for -->
                             </tbody>
                         </table>

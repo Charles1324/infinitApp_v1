@@ -276,6 +276,13 @@ def profil(request):
     userId = request.user.pk
     userActiver = AuthUser.objects.get(id=userId)
     sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
+    factures = Invoices.objects.filter(fk_user=userId)
+    creditsUses = Credits.objects.filter(fk_user=userId)
+
+    for facture in factures:
+        if facture.invoice_discount != None:
+            facture.invoice_discount = facture.invoice_discount * 100
+
 
     if request.method == "POST":
         actifAlert = request.POST["actifalert"]
@@ -291,7 +298,7 @@ def profil(request):
             userActiver.save()
 
 
-    data = {"treatments" : treatments, "user" : userActiver, "sum_credit" : sum_credit_events}
+    data = {"treatments" : treatments, "user" : userActiver, "sum_credit" : sum_credit_events, "factures" : factures}
     return render(request, "boutique/profil.html", data)
 
 @login_required

@@ -64,7 +64,7 @@
                     </div>
 
                     <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
-                        <input type="text" class="form-control" id="postalCode" name="postalCode" placeholder="Code Postal" {% if user.postal_code %}value="{{ user.postal_code }}"{% endif %}>
+                        <input id="codePostal" pattern="[A-Z][0-9][A-Z] [0-9][A-Z][0-9]" type="text" class="form-control" id="postalCode" name="postalCode" placeholder="Code Postal" {% if user.postal_code %}value="{{ user.postal_code }}"{% endif %}>
                         <label for="postalCode">Code Postal</label>
                     </div>
 

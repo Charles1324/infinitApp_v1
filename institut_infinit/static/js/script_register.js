@@ -9,7 +9,7 @@ document.getElementById("phone").addEventListener("keypress", function(event) {
     }
 });
 
-document.getElementById("phone").addEventListener("blur", function(event){
+document.getElementById("phone").addEventListener("blur", function(){
     let phoneNumber = this.value
 
     phoneNumber = phoneNumber.replace(/\D/g, '');
@@ -31,6 +31,56 @@ function validationTelEntrer (elementId){
         }
     });
 }
+
+function validationCodePostalEntrer(elementId){
+    document.getElementById(elementId).addEventListener("beforeinput", function(event){
+        let codePostal = this.value;
+    
+        console.log(codePostal.length)
+    
+        if(codePostal.length % 2 === 0)
+        {
+            if(event.data != null)
+            {
+                if(!event.data.match(/^[A-Za-z\s\-]*$/))
+                {
+                    event.preventDefault();
+                }
+            }
+        }
+        else
+        {
+            if(event.data != null)
+            {
+                if(!event.data.match(/^[0-9]*$/))
+                {
+                    event.preventDefault();
+                }
+            }
+        }
+    })
+}
+
+document.getElementById("codePostal").addEventListener("blur", function(){
+    let codePostal = this.value
+
+    let codePostalFormatted = codePostal.replace(/^([a-zA-Z]\d[a-zA-Z])?(\d[a-zA-Z]\d)$/, "$1 $2");
+
+    this.value = codePostalFormatted.toUpperCase();
+})
+
+document.getElementById("codePostal").addEventListener("keypress", function(event) {
+    let codePostal = document.getElementById("codePostal");
+    let charEnter = codePostal.value.length;
+
+    if(charEnter == 6)
+    {
+        codePostal.value = codePostal.value
+        event.preventDefault();
+    }
+});
+
+validationCodePostalEntrer("codePostal")
 
 validationTelEntrer("phone")
 
