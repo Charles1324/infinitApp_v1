@@ -115,9 +115,9 @@ def inscription(request):
         if pass1 != pass2:
             messages.error(request, "Le mot de passe saisi ne correspond pas!")
             return redirect('inscription')
-        elif len(pass1) < 10:
-            messages.error(request, "Le mot de passe saisi est trop cours")
-            return redirect('inscription')
+        # elif len(pass1) < 10:
+        #     messages.error(request, "Le mot de passe saisi est trop cours")
+        #     return redirect('inscription')
         
         
         if fname.strip() == "" or lname.strip() == "" or email.strip() == "":
@@ -127,6 +127,7 @@ def inscription(request):
         myuser = User.objects.create_user(username, email, pass1)
         myuser.first_name = fname
         myuser.last_name = lname
+        myuser.phone = None
         myuser.is_active = False
         myuser.save()
 
@@ -271,9 +272,24 @@ def custom_logout(request):
 @login_required
 def profil(request):
     treatments = Treatments.objects.all()
-    user = request.user
+    userId = request.user.pk
+    userActiver = AuthUser.objects.get(id=userId)
 
-    data = {"treatments" : treatments, "user" : user}
+    if request.method == "POST":
+        actifAlert = request.POST["actifalert"]
+        print(request.POST["actifalert"])
+
+        if actifAlert == "activateAlert":
+            if userActiver.lastminuteoffer == 1:
+                messages.success(request, "Alerte a été désactivé.")
+                userActiver.lastminuteoffer = False
+            else:
+                messages.success(request, "L'alerte a été activé avec succès.")
+                userActiver.lastminuteoffer = True
+            userActiver.save()
+
+
+    data = {"treatments" : treatments, "user" : userActiver}
     return render(request, "boutique/profil.html", data)
 
 @login_required

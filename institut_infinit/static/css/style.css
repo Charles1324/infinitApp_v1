@@ -234,12 +234,11 @@ div.alert-error{
 .bg-profil {
   background-color: var(--background-cart-product);
   color: var(--white-color);
-  margin-top: 24px!important;
   border-radius: 5px;
 }
 
 .profil-margin{
-  margin: 15px 0;
+  margin: 10px 0;
 }
 
 .bg-header{
@@ -301,9 +300,9 @@ div.alert-error{
   transition: all 0.3s ease-in-out!important;
 }
 
-button.btn-info-produit:hover{
-  background-color: var(--gold-light)!important;
-}
+  button.btn-info-produit:hover{
+    background-color: var(--gold-light)!important;
+  }
 
 .quantity-input{
   max-width: 30px;
@@ -397,7 +396,6 @@ button.btn-gradient{
   width: 15%;
   padding: 0 10px;
   margin: 0;
-  float: left;
 }
 
 ul{

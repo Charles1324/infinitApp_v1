@@ -27,87 +27,120 @@
 
     <div class="container-fluid mt-5">
     
-        <div class="d-flex justify-content-center align-items-center">
+        <div class="d-flex justify-content-center">
 
-            <section id="sidebar-profil" class="bg-profil">
+            <div id="sidebar-profil" class="pt-0 row">
 
-                <!-- Nom complet -->
-                <div class="profil-margin">
-                    <h6 class="m-0 me-2 mb-1">Nom complet</h6>
-                    
-                    <p class="mb-0">{{ user.first_name|capfirst }} {{ user.last_name|capfirst }}</p>
-
-                </div>
-                
-                <div class="border-bottom"></div>
-
-                <!-- Email -->
-                <div class="profil-margin">
-                    <h6 class="m-0 me-2 mb-1">email</h6>
-                    
-                    <p class="mb-0">{{ user.email }}</p>
-
-                </div>
-
-                <div class="border-bottom"></div>
-                
-                <!-- Téléphone -->
-                <div class="profil-margin d-flex justify-content-between align-items-center">
-                    <h6 class="m-0 me-2 mb-1">Téléphone</h6>
-                    
-                    {% if user.phone != None %}
-                        <p class="mb-0">{{ user.phone }}</p>
-                    {% else %}
-                        <p class="mb-0">-</p>
-                    {% endif %}
-
-                </div>
-
-                <div class="border-bottom"></div>
-                
-                <!-- Adresse -->
-                <div class="profil-margin">
-                    <h6 class="m-0 me-2 mb-1">Adresse</h6>
-                    
-                    {% if user.address != None %}
-                        <p class="mb-0">{{ user.address }}, {{ user.city }}, {{ user.region }}, {{ user.postal_code }}, {{ user.country }}</p>
-                    {% else %}
-                        <p class="mb-0">-</p>
-                    {% endif %}
-
-                </div>
-
-                <div class="border-bottom"></div>
-                
-                <!-- Points -->
-                <div class="profil-margin d-flex justify-content-between align-items-center">
-                    <h6 class="m-0 me-2 mb-1">Points</h6>
-                    
-                    <!-- points --> <p class="mb-0">123</p>
-
-                </div>
-
-                <div class="border-bottom"></div>
-                
-                <!-- Actions -->
-                <div class="profil-margin">
-
-                    <div class="row text-center">
-                        <a href="/modifierprofil">Modifier mon profil</a>
-                        <a href="/changepw">Changer mon mot de passe</a>
-                        <a href="#">Exporter mes informations</a>
+                <div class="bg-profil">
+                    <!-- Nom complet -->
+                    <div class="profil-margin">
+                        <h6 class="m-0 me-2 mb-1">Nom complet</h6>
+                        
+                        <p class="mb-0">{{ user.first_name|capfirst }} {{ user.last_name|capfirst }}</p>
+    
                     </div>
-
+                    
+                    <div class="border-bottom"></div>
+    
+                    <!-- Email -->
+                    <div class="profil-margin">
+                        <h6 class="m-0 me-2 mb-1">email</h6>
+                        
+                        <p class="mb-0">{{ user.email }}</p>
+    
+                    </div>
+    
+                    <div class="border-bottom"></div>
+                    
+                    <!-- Téléphone -->
+                    <div class="profil-margin d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 me-2 mb-1">Téléphone</h6>
+                        
+                        {% if user.phone != None %}
+                            <p class="mb-0">{{ user.phone }}</p>
+                        {% else %}
+                            <p class="mb-0">-</p>
+                        {% endif %}
+    
+                    </div>
+    
+                    <div class="border-bottom"></div>
+                    
+                    <!-- Adresse -->
+                    <div class="profil-margin">
+                        <h6 class="m-0 me-2 mb-1">Adresse</h6>
+                        
+                        {% if user.address != None %}
+                            <p class="mb-0">{{ user.address }}, {{ user.city }}, {{ user.region }}, {{ user.postal_code }}, {{ user.country }}</p>
+                        {% else %}
+                            <p class="mb-0">-</p>
+                        {% endif %}
+    
+                    </div>
+    
+                    <div class="border-bottom"></div>
+                    
+                    <!-- Points -->
+                    <div class="profil-margin d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 me-2 mb-1">Points</h6>
+                        
+                        <!-- points --> <p class="mb-0">123</p>
+    
+                    </div>
+    
+                    <div class="border-bottom"></div>
+                    
+                    <!-- Actions -->
+                    <div class="profil-margin">
+    
+                        <div class="row text-center">
+                            <a href="/modifierprofil">Modifier mon profil</a>
+                            <a href="/changepw">Changer mon mot de passe</a>
+                            <a href="#">Exporter mes informations</a>
+                        </div>
+    
+                    </div>
+    
+                    <div class="border-bottom"></div>
+    
+                    <div class="profil-margin text-center">
+      
+                        <a class="text-danger" href="#">Supprimer mon compte</a>
+    
+                    </div>
                 </div>
 
-                <div class="border-bottom"></div>
 
-                <div class="profil-margin text-center">
-  
-                    <a class="text-danger" href="#">Supprimer mon compte</a>
+                <div class="bg-profil mt-4">
+                    <div class="profil-margin">
+                        <h6 class="m-0 me-2 mb-1">Recevoir une alerte quand une place est disponible.</h6>
+            
+                        <form method="post">
+                            {% csrf_token %}
+                            <div>
+                                <input type="text" id="actifalert" name="actifalert" class="d-none" value="activateAlert">
+
+                                <button type="submit" class="btn btn-{% if user.lastminuteoffer == 0 %}light{% else %}warning{% endif %} text-black mt-1 w-100"  {% if user.phone == None %}disabled{% endif %}>{% if user.lastminuteoffer == 0 %}Activé maintenant{% else %}Désactivé maintenant{% endif %}</button>
+                            </div>
+                        </form>
+
+                        {% if user.phone == None %}
+                            <p class="m-0" style="line-height: 1.25; font-size: 15px;">Vous devez ajouter votre numéro de téléphone pour activé cette option.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="ms-3">
+                <div>
+                    <h2>Historique d'achat</h2>
+
+                    <!-- Boucle for pour afficher les achats -->
+
+                    <!-- Fin boucle for -->
 
                 </div>
-            </section>
+            </div>
 
         </div>
     </div>
