@@ -382,6 +382,7 @@ class Suppliers(models.Model):
     sup_phone = models.CharField(max_length=12, blank=True, null=True)
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
+    sup_visible = models.IntegerField(blank=True, null=True)
     sup_deleted = models.IntegerField(blank=True, null=True)
 
     def __str__(self):
@@ -397,7 +398,7 @@ class Treatments(models.Model):
     treat_name = models.CharField(max_length=150)
     treat_description = models.CharField(max_length=500, blank=True, null=True)
     treat_image = models.CharField(max_length=5000, blank=True, null=True)
-    treat_visibility = models.IntegerField(blank=True, null=True)
+    treat_visibility = models.IntegerField(blank=True, null=True, default=1)
 
     class Meta:
         managed = False

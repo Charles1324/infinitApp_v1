@@ -36,7 +36,7 @@
                 </thead>
                 <tbody>
                     {% for product in products %}
-                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
+                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle product-row">
                             <th scope="row" hidden>{{ product.prod_id }}</th>
                             <td><img src="/{{ product.prod_image }}" alt="" class="list-image"></td>
                             <td title='{{ product.prod_name }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_name }}</td>
@@ -133,7 +133,7 @@
                                             <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
                                             onclick='ShowToast(
                                                 "Catégorie rajouté!", 
-                                                "{{ category.prod_name }} est maintenant non-disponible", 
+                                                "{{ category.prod_name }} est maintenant disponible", 
                                                 "bg-success",
                                                 "{{ category.category_id}}",
                                                 "{{ category.cat_name }}"

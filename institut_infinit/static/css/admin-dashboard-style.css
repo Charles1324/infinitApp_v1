@@ -168,6 +168,9 @@ body {
 #id_serv_description{
   height: 7rem;
 }
+#id_treat_description{
+  height: 7rem;
+}
 #id_faq_answer{
   height: 8rem;
   min-height: 8rem; 
@@ -184,6 +187,9 @@ body {
 }
 .col-action{
   width: 33%;
+}
+.col-action-quarter{
+  width: 25%;
 }
 .edit-prod-img{
   height: 40rem;
@@ -231,6 +237,12 @@ body {
 .tables-size{
   height: 20rem;
   max-height: 20rem;
+  overflow: auto;
+  position: relative;
+}
+.treatplan-table{
+  height: 12rem;
+  max-height: 12rem;
   overflow: auto;
   position: relative;
 }
@@ -309,8 +321,8 @@ ul li:hover {
 }
 
 .treatment-table{
-  height: 66vh;
-  max-height: 66vh;
+  height: 60vh;
+  max-height: 60vh;
   overflow: auto;
 }
 

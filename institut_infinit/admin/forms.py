@@ -32,6 +32,27 @@ class PolitiqueForm(forms.ModelForm):
             'info_politique': forms.Textarea(attrs={'class': 'form-control' }),       
         }
 
+class TreatmentForm(forms.ModelForm):
+    class Meta:
+        model = Treatments
+        fields = ['treat_name', 'treat_description', 'treat_image']
+        widgets = {
+            'treat_name': forms.Textarea(attrs={'class': 'form-control' }), 
+            'treat_description': forms.Textarea(attrs={'class': 'form-control'}),
+            'treat_image': forms.TextInput(attrs={'class': 'form-control'}),      
+        }
+
+class TreatmentPlanForm(forms.ModelForm):
+    class Meta:
+        model = TreatmentsPlans
+        fields = ['treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price']
+        widgets = {
+            'treatplan_name': forms.TextInput(attrs={'class': 'form-control' }), 
+            'treatplan_description': forms.Textarea(attrs={'class': 'form-control'}),     
+            'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control'}),   
+            'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),   
+        }
+
 class AboutusForm(forms.ModelForm):
     class Meta:
         model = Infos

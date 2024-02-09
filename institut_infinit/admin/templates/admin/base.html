@@ -38,24 +38,26 @@
           <!-- Sections Administration rapports, employes, comptes, promos, produits, etc -->
           <ul class="nav flex-column ">
             <a href="#"><li class="nav-item"><i class="bi bi-credit-card-2-back"></i>Aller a la caisse</li></a>
+            {% if user.is_superuser %}
+              <a href="{% url 'admin-aboutus' %}"><li class="nav-item"><i class="bi bi-body-text"></i></i>A propos</li></a>
+            {% endif %} 
             <a href="#"><li class="nav-item"><i class="bi bi-calendar4-week"></i>Calendrier</li></a>
             <a href="{% url 'admin-onlineorders' %}"><li class="nav-item"><i class="bi bi-truck"></i></i>Commandes en ligne</li></a>
-              {% if user.is_superuser %}
-                <a href="{% url 'admin-giftcards' %}"><li class="nav-item"><i class="bi bi-gift"></i>Carte-Cadeaux</li></a>
-                <a href="{% url 'admin-users' %}"><li class="nav-item"><i class="bi bi-people"></i>Utilisateurs</li></a>
-                <a href="{% url 'admin-employee' %}"><li class="nav-item"><i class="bi bi-person-vcard"></i>Employés</li></a>
-                <a href="{% url 'admin-faqs' %}"><li class="nav-item"><i class="bi bi-question-circle"></i>FAQ</li></a>
-                <a href="{% url 'admin-sitemanagement' %}"><li class="nav-item"><i class="bi bi-gear"></i>Gestion des pages</li></a>
-                <a href="{% url 'admin-infos' %}"><li class="nav-item"><i class="bi bi-info-circle"></i>Info Compagnie</li></a>
-                <a href="{% url 'admin-aboutus' %}"><li class="nav-item"><i class="bi bi-body-text"></i></i>A propos</li></a>
-                <a href="{% url 'admin-politique' %}"><li class="nav-item"><i class="bi bi-file-earmark-lock"></i>Politique</li></a>
-                <a href="{% url 'admin-invoices' %}"><li class="nav-item"><i class="bi bi-currency-exchange"></i>Factures</li></a>
-                <a href="{% url 'admin-suppliers' %}"><li class="nav-item"><i class="bi bi-boxes"></i>Fournisseurs</li></a>
-                <a href="{% url 'admin-products' %}"><li class="nav-item"><i class="bi bi-list-columns-reverse"></i>Produits, Services & Catégories</li></a>
-                <a href="{% url 'admin-promotions' %}"><li class="nav-item"><i class="bi bi-piggy-bank"></i></i>Promotions</li></a>
-                <a href="{% url 'admin-reports' %}"><li class="nav-item"><i class="bi bi-receipt-cutoff"></i>Rapports</li></a>
-                <a href="{% url 'admin-treatments' %}"><li class="nav-item"><i class="bi bi-bandaid"></i>Traitements</li></a>
-              {% endif %}  
+            {% if user.is_superuser %}
+              <a href="{% url 'admin-giftcards' %}"><li class="nav-item"><i class="bi bi-gift"></i>Carte-Cadeaux</li></a>
+              <a href="{% url 'admin-users' %}"><li class="nav-item"><i class="bi bi-people"></i>Utilisateurs</li></a>
+              <a href="{% url 'admin-employee' %}"><li class="nav-item"><i class="bi bi-person-vcard"></i>Employés</li></a>
+              <a href="{% url 'admin-faqs' %}"><li class="nav-item"><i class="bi bi-question-circle"></i>FAQ</li></a>
+              <a href="{% url 'admin-sitemanagementhome' %}"><li class="nav-item"><i class="bi bi-house-gear"></i>Gestion de l'accueil</li></a>
+              <a href="{% url 'admin-infos' %}"><li class="nav-item"><i class="bi bi-info-circle"></i>Info Compagnie</li></a>
+              <a href="{% url 'admin-invoices' %}"><li class="nav-item"><i class="bi bi-currency-exchange"></i>Factures</li></a>
+              <a href="{% url 'admin-suppliers' %}"><li class="nav-item"><i class="bi bi-boxes"></i>Fournisseurs</li></a>
+              <a href="{% url 'admin-politique' %}"><li class="nav-item"><i class="bi bi-file-earmark-lock"></i>Politique</li></a>
+              <a href="{% url 'admin-products' %}"><li class="nav-item"><i class="bi bi-list-columns-reverse"></i>Produits, Services & Catégories</li></a>
+              <a href="{% url 'admin-promotions' %}"><li class="nav-item"><i class="bi bi-piggy-bank"></i></i>Promotions</li></a>
+              <a href="{% url 'admin-reports' %}"><li class="nav-item"><i class="bi bi-receipt-cutoff"></i>Rapports</li></a>
+              <a href="{% url 'admin-treatments' %}"><li class="nav-item"><i class="bi bi-bandaid"></i>Traitements</li></a>
+            {% endif %}  
           </ul>
         </div>
 
