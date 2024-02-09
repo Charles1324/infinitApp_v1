@@ -137,3 +137,4 @@ class FAQForm(forms.ModelForm):
 
 class FileUploadForm(forms.Form):
     file1 = forms.FileField(label='Image 1', required=False)
+

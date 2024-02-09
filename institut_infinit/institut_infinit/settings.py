@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 
+
 # Pour importer les variables d'environnement.
 import dotenv
 dotenv.load_dotenv()
@@ -24,6 +25,7 @@ SECRET_KEY = 'django-insecure-=v6^b0fox)&0^n4pxcg8$nsgjdtb9dytql15l+nth&-r)54lb1
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+
 ALLOWED_HOSTS = []
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -41,6 +43,7 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 INSTALLED_APPS = [
+  
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -49,6 +52,7 @@ INSTALLED_APPS = [
     'boutique',
     'admin',
     'caisse',
+    
 ]
 
 MIDDLEWARE = [
@@ -121,7 +125,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'EST'
 
 USE_I18N = True
 
@@ -131,11 +135,13 @@ USE_TZ = False
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+STATIC_ROOT = os.path.join(BASE_DIR)
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field

@@ -1,0 +1,269 @@
+{% extends "caisse/base.html" %}
+{% load static %}
+{% block title %}Caisse{% endblock %}
+{% block content %}
+
+
+
+
+<body>
+
+
+<div class="container-fluid bg-lightgrey h-100 w-100">
+  <div class="row">
+    <div class="col-12  bg-black">
+      <div class="header">
+        <img src="logo.png" alt="Logo">
+        <h1>Institut Infini-t</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    
+    <div class="col-4">
+        <!-- Barre de recherche -->
+        <div class="form-group">
+          <input type="search" class="form-control" placeholder="Recherche...">
+        </div>
+        
+        <!-- Form 1 avec les champs spécifiés -->
+        <div class="form">
+          <form>
+            <!-- Ligne 1 : Compte Email -->
+            <div class="row">
+              <div class="col-12">
+                <input type="email" class="form-control" placeholder="Compte Email">
+              </div>
+            </div>
+            <!-- Ligne 2 : Nom et Prénom -->
+            <div class="row">
+              <div class="col-6">
+                <input type="text" class="form-control" placeholder="Nom">
+              </div>
+              <div class="col-6">
+                <input type="text" class="form-control" placeholder="Prénom">
+              </div>
+            </div>
+            <!-- Ligne 3 : # de Téléphone et Points -->
+            <div class="row">
+              <div class="col-6">
+                <input type="tel" class="form-control" placeholder="# de Téléphone">
+              </div>
+              <div class="col-6">
+                <input type="text" class="form-control" placeholder="Points">
+              </div>
+            </div>
+            <div class="mb-2 text-right">
+                <button type="button" class="btn btn-dark mt-2">Sauvegarder</button>
+              </div>
+          </form>
+        </div>
+        <hr>
+        <!-- Checkbox avec texte à gauche -->
+        <div class="d-flex justify-content-around">
+            <div class="form-check d-flex">
+              <input class="form-check-input" type="checkbox" id="check2">
+              <label class="form-check-label" for="check2">
+                Nouveau client?
+              </label>
+            </div>
+          </div>
+          
+        
+        <!-- Bouton -->
+        <div class="mb-2">
+          <button type="button" class="btn btn-dark w-100">Ajouter le client</button>
+        </div>
+        
+        <!-- Séparateur -->
+        <hr>
+        <div class="form">
+            <form>
+              <!-- Checkbox -->
+              <div class="d-flex justify-content-around mt-4">
+                <div class="form-check d-flex">
+                  <input class="form-check-input" type="checkbox" id="check2">
+                  <label class="form-check-label" for="check2">
+                    Utiliser une carte-cadeaux?
+                  </label>
+                </div>
+              </div>
+              
+              
+              
+              <!-- Ligne 2 : # Carte-Cadeau -->
+              <div class="form-group mt-2">
+                <input type="text" class="form-control" placeholder="# Carte-Cadeau" name="carteCadeau">
+              </div>
+              
+              <!-- Ligne 3 : Montant Disponible et Bouton à gauche -->
+              <div class="row">
+                <div class="col-8">
+                  <input type="text" class="form-control" placeholder="Montant Disponible" name="montantDisponible">
+                </div>
+                <div class="col-4">
+                  <button type="button" class="btn btn-dark">Utiliser</button>
+                </div>
+              </div>
+              
+              <!-- Ligne 4 : Autre Bouton -->
+              <div class="form-group">
+                <button type="submit" class="btn btn-dark mt-4">Vérifier le solde</button>
+              </div>
+            </form>
+          </div>
+    </div>
+          
+    <div class="col-6">
+        <input type="text" class="search-bar form-control mb-2" placeholder="Recherche...">
+      
+        <!-- Select box côte à côte -->
+        <div class="row mb-2">
+          <div class="col-6">
+            <select class="form-control" name="select1">
+              <option value="">Sélectionnez une option</option>
+              <!-- Options du select1 ici -->
+            </select>
+          </div>
+          <div class="col-6">
+            <select class="form-control" name="select2">
+              <option value="">Sélectionnez une option</option>
+              <!-- Options du select2 ici -->
+            </select>
+          </div>
+        </div>
+        
+        <div class="tables-productsize table-scroll">
+            <table class="table table-sm">
+                <thead class="thead-static table-light">
+                    <tr>
+                        <th scope="col" style="width: 1%;" hidden>ID</th>
+                        <th scope="col" style="width: 8%;">Nom</th>
+                        <th scope="col" style="width: 4%;">Catégorie</th>
+                        <th scope="col" style="width: 6%;">Fournisseur</th>
+                        <th scope="col" style="width: 2%;">Prix</th>
+                        <th scope="col" style="width: 1%;">Inventaire</th>
+                    
+
+                        
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr class="align-middle product-row table-light">
+                            <th scope="row" hidden>{{ product.prod_id }}</th>
+                            <td title='{{ product.prod_name }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_name }}</td>
+                            <td>{{ product.fk_category.cat_name }}</td>
+                            <td>{{ product.fk_company.sup_companyname }}</td>                          
+                            <td>{{ product.prod_price|floatformat:2 }}$</td>
+                            <td>{{ product.prod_stock }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            
+            </table>          
+        </div>
+
+        
+        <!-- Services et Prix côte à côte -->
+        <div class="row">
+          <div class="col-6">
+            <select class="form-control" name="services">
+              <option value="">Sélectionnez un service</option>
+              <!-- Options des services ici -->
+            </select>
+          </div>
+          <div class="col-6">
+            <input type="text" class="form-control" name="prix" placeholder="Prix">
+          </div>
+        </div>
+        
+        <!-- Bouton Ajouter aligné à droite -->
+        <div class="text-right mt-2">
+          <button type="button" class="btn btn-dark ph-1">Ajouter</button>
+        </div>
+      </div>
+      
+      
+      <div class="col-2">
+        <!-- Première section : 60% de la hauteur -->
+        <div class="card mb-2 bg-dark text-light" style="height: 45vh;">
+          <div class="card-body">
+            <h5 class="card-title">Section 1</h5>
+            <p class="card-text">Contenu de la première section...</p>
+          </div>
+        </div>
+        
+        <!-- Deuxième section : 20% de la hauteur -->
+        <div class="card mb-2 bg-dark text-light" style="height: 20vh;">
+            <div class="card-body">
+              
+              <div class="d-flex justify-content-between mb-1">
+                <span>Sous-total</span>
+                <span>100$</span>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span>Réduction</span>
+                <span>5$</span>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span>TPS</span>
+                <span>5$</span>
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span>TVQ</span>
+                <span>9.975$</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <strong>Total</strong>
+                <strong>109.975$</strong>
+              </div>
+            </div>
+          </div>
+        
+        <!-- Troisième section : 15% de la hauteur -->
+        <div class="card bg-dark text-light">
+            <div class="card-body mx-2">
+              <h6 class="card-title">Payé par :</h6>
+              <div class="d-flex align-items-center mb-1">
+                <input class="form-check-input" type="checkbox" id="creditCard">
+                <label class="form-check-label flex-grow-1" for="creditCard">
+                  Carte de crédit
+                </label>
+              </div>
+              <div class="d-flex align-items-center mb-1">
+                <input class="form-check-input" type="checkbox" id="cash">
+                <label class="form-check-label flex-grow-1" for="cash">
+                  Argent
+                </label>
+                <input type="text" class="form-control form-control-sm w-50" placeholder="Montant">
+              </div>
+              <div class="d-flex align-items-center mb-1">
+                <input class="form-check-input" type="checkbox" id="giftCard">
+                <label class="form-check-label flex-grow-1" for="giftCard">
+                  Carte-cadeaux
+                </label>
+              </div>
+              <div class="d-flex align-items-center">
+                <input class="form-check-input" type="checkbox" id="points">
+                <label class="form-check-label flex-grow-1" for="points">
+                  Points
+                </label>
+                <input type="text" class="form-control form-control-sm w-50" placeholder="Montant">
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        {% endblock %}
+
+
+        
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

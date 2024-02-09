@@ -3,6 +3,7 @@ from .views import *
 from django.conf.urls.static import static
 from django.conf import settings
 
+
 urlpatterns = [
     #homepage
     path('homepage/', homepage, name='admin-homepage'),
@@ -30,6 +31,8 @@ urlpatterns = [
     # giftcards
     path('giftcards/', giftcards, name='admin-giftcards'),
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
+   
+
     # users
     path('users/', users, name='admin-users'),
     path('users/<int:id>/view/', view_user, name='view_user'),

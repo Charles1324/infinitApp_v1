@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+
+
+
+<!DOCTYPE html>
+<html>
+    {% block content %}
+<head>
+    <style>
+        .giftcard {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            width: 300px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="giftcard mt-5">
+    <h2>Carte Cadeau</h2>
+    <p>Code de la Carte: <strong>{{ giftcard_code }}</strong></p>
+    <p>Montant: <strong>${{ giftcard_balance | floatformat:2 }}</strong></p>
+    <p>Date de Création: {{ creation_date }}</p>
+</div>
+
+</body>
+{% endblock %}
+</html>
+
+
+

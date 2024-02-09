@@ -182,8 +182,8 @@ class Faq(models.Model):
 class Giftcards(models.Model):
     giftcard_id = models.AutoField(primary_key=True)
     gift_code = models.CharField(max_length=450)
-    gift_initial_value = models.FloatField()
-    gift_creationdate = models.DateTimeField(auto_now_add=True)
+    gift_balance = models.FloatField()
+    gift_creationdate = models.DateTimeField()
 
     class Meta:
         managed = False
@@ -282,7 +282,7 @@ class Products(models.Model):
     prod_description = models.CharField(max_length=2500)
     prod_image = models.CharField(max_length=1500, blank=True, null=True)
     prod_price = models.FloatField()
-    prod_size = models.CharField(max_length=25, blank=True, null=True)
+    prod_size = models.FloatField()
     prod_stock = models.IntegerField()
     prod_visible = models.IntegerField()
     prod_creationdate = models.DateTimeField(auto_now_add=True)
