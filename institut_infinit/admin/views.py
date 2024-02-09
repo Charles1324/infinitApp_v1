@@ -142,6 +142,32 @@ def getPromotions(request):
     promotions = Promotions.objects.all()
     return JsonResponse({"promotions": list(promotions.values())})
 
+
+# SECTION faq
+@superuser_required
+def faqs(request):
+    faqs = Faq.objects.all()  
+    return render(request, "admin/faqs.html", {'faqs': faqs})
+
+@superuser_required
+def edit_faq(request, id=None):
+    if id is not None:
+        faq = get_object_or_404(Faq, id=id)
+    else:
+        faq = None
+    form = FAQForm(request.POST or None, instance=faq)
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            return redirect('admin-faqs')
+    return render(request, 'admin/edit_faq.html', {'faq': faq, 'form': form})
+
+@superuser_required
+def permanent_remove_faq(request, id):
+    faq = get_object_or_404(Faq, id=id)
+    faq.delete()
+    return redirect('admin-faqs') 
+
 # SECTION FOURNISSEURS
 @superuser_required
 def suppliers(request):
@@ -163,27 +189,6 @@ def edit_supplier(request, sup_id=None):
             form.save()
             return redirect('admin-suppliers')
     return render(request, 'admin/edit_supplier.html', {'supplier': supplier, 'products': products, 'form': form})
-
-
-# SECTION faq
-@superuser_required
-def faqs(request):
-    faqs = Faq.objects.all()  
-    return render(request, "admin/faqs.html", {'faqs': faqs})
-
-# SECTION faq
-@superuser_required
-def edit_faq(request, id=None):
-    if id is not None:
-        faq = get_object_or_404(Faq, id=id)
-    else:
-        faq = None
-    form = FAQForm(request.POST or None, instance=faq)
-    if request.method == 'POST':
-        if form.is_valid():
-            form.save()
-            return redirect('admin-faqs')
-    return render(request, 'admin/edit_faq.html', {'faq': faq, 'form': form})
 
 
 @superuser_required
@@ -616,6 +621,42 @@ def onlineorders(request):
     return render(request, "admin/online_orders.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'invoice_idle': invoice_idle, 'invoice_sent_past30days': invoice_sent_past30days})
 
 
+# SECTION TREATMENTS
+@superuser_required
+def treatments(request):
+    treatments = Treatments.objects.all()
+    return render(request, "admin/treatments.html", {'treatments': treatments})
+
+
+@superuser_required
+def toggle_treatment_visibility(request, treat_id):
+    treatment = get_object_or_404(Treatments, treat_id=treat_id)
+    treatment.treat_visibility = 1 if treatment.treat_visibility == None else None
+    treatment.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Cest la section qui handle les uploads
@@ -634,31 +675,6 @@ def handle_remove_files(path):
         path = os.remove(path)
     except Exception as e:
         print(f"Error removing file {path}: {e}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 # SEULEMENT UTILISER DANS LES PHOTOS EMPLOYEE

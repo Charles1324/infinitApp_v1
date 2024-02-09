@@ -36,7 +36,7 @@
                 </thead>
                 <tbody>
                     {% for product in products %}
-                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle product-row">
+                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
                             <th scope="row" hidden>{{ product.prod_id }}</th>
                             <td><img src="/{{ product.prod_image }}" alt="" class="list-image"></td>
                             <td title='{{ product.prod_name }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_name }}</td>
@@ -50,7 +50,7 @@
                                     <div class="col-action">                        
                                         <!-- Button #1 -->
                                         {% if product.prod_visible == 1 %}
-                                        <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='cacher' data-toggle='tooltip' 
+                                        <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
                                         onclick='ShowToast(
                                             "Produit retiré!", 
                                             "{{ product.prod_name }} est maintenant non-disponible dans la boutique", 
@@ -60,7 +60,7 @@
                                             )'>
                                         <i class="bi bi-eye text-danger"></i></a>
                                     {% else %}
-                                        <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='Afficher' data-toggle='tooltip' 
+                                        <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
                                         onclick='ShowToast(
                                             "Produit rajouté!", 
                                             "{{ product.prod_name }} est maintenant disponible dans la boutique", 
@@ -120,7 +120,7 @@
                                         <div class="col-action">                        
                                             <!-- Button #1 -->
                                             {% if category.cat_visible == 1 %}
-                                            <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Cacher' data-toggle='tooltip' 
+                                            <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
                                             onclick='ShowToast(
                                                 "Catégorie retiré!", 
                                                 "{{ category.prod_name }} est maintenant non-disponible", 
@@ -130,7 +130,7 @@
                                                 )'>
                                             <i class="bi bi-eye text-danger"></i></a>
                                         {% else %}
-                                            <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Afficher' data-toggle='tooltip' 
+                                            <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
                                             onclick='ShowToast(
                                                 "Catégorie rajouté!", 
                                                 "{{ category.prod_name }} est maintenant non-disponible", 
@@ -190,11 +190,11 @@
                                         <div class="col-action">                        
                                             <!-- Button #1 -->
                                             {% if service.serv_visible == 1 %}
-                                                <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Cacher' data-toggle='tooltip' 
+                                                <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
                                                 onclick='ShowToast("Service retiré!", "{{ service.serv_name }} est maintenant non-disponible", "bg-danger")'>
                                                 <i class="bi bi-eye text-danger"></i></a>
                                             {% elif service.serv_visible == 0 %}
-                                                <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher' data-toggle='tooltip' 
+                                                <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
                                                 onclick='ShowToast("Service ajouté!", "{{ service.serv_name }} est maintenant disponible", "bg-success")'>
                                                 <i class="bi bi-eye text-black"></i></a>
                                             {% endif %}

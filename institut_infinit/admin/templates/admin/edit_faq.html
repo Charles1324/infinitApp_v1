@@ -28,7 +28,7 @@
                         {{ form.faq_answer }}
                         <label for="id_faq_answer">Réponse</label>
                     </div>  
-                    <button type="submit" id="btnSendModification" class="btn btn-success col-md-8 mt-3 mb-5">Sauvegarder</button>           
+                    <button type="submit" id="btnSendModification" class="btn btn-success col-md-8 mt-3 mb-5">{% if faq.id is not None %}Enregistrer les modifications{% else %}Ajouter la question{% endif %}</button>           
                 </div>
             </div>
         </form>

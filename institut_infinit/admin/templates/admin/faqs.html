@@ -7,7 +7,7 @@
 <h1 class="ms-5">Les questions fréquemment posées</h1>
 <div class="d-flex adminpage-content row">
 
-    <!-- Liste des cartes cadeaux -->
+    <!-- Liste des questions fréquemment posées -->
     <div id="faq-list" class="mb-xl-5 mt-4">
         <h3>Liste des questions fréquemment posées ({{ faqs.count }})</h3>
         
@@ -23,22 +23,29 @@
                 </thead>
                 <tbody>
                     {% for faq in faqs %}
-                        <tr class="align-middle faq-row table-light">
+                        <tr class="align-middle table-light">
                             <th scope="row" hidden>{{ faq.id }}</th>
-                            <td title='{{ faq.faq_question }}' data-toggle='toggletip'  class="table-overflow-field">{{ faq.faq_question }}</td>
-                            <td title='{{ faq.faq_answer }}' data-toggle='toggletip'  class="table-overflow-field">{{ faq.faq_answer }}$</td>
-                            <td class="text-center">
-                                <div class="col-action">
-                                    <!-- Button #1 -->
-                                    <a href="{% url 'edit_faq' id=faq.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black ms-3"></i></a>
-                                </div>
-                                <div class="col-action">
-                                    <!-- Button #2 -->
-                                </div>
-                                <div class="col-action">
-                                    <!-- Button #3 -->
-                                </div>
-                            </td>  
+                            <div class="d-flex col">
+                                <td title='{{ faq.faq_question }}' data-toggle='toggletip'  class="table-overflow-field">{{ faq.faq_question }}</td>
+                                <td title='{{ faq.faq_answer }}' data-toggle='toggletip'  class="table-overflow-field">{{ faq.faq_answer }}$</td>
+                                <td class="text-center"> 
+                                    <div class="d-flex ">
+                                        <div class="col-action">
+                                            <!-- Button #1 -->
+                                            <a href="{% url 'edit_faq' id=faq.id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
+                                        </div>
+                                        <div class="col-action">
+                                            <!-- Button #2 -->
+                                        </div>
+                                        <div class="col-action">
+                                            <!-- Button #3 -->
+                                            <a href="#" title="Éffacer {{ faq.id }} des faq?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                            data-id="{{ user.id }}" data-name="{{ faq.faq_id }}" data-delete-url="{% url 'permanent_remove_faq' id=faq.id %}"
+                                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-black"></i></a>   
+                                        </div>
+                                    </div>
+                                </td>  
+                            </div>
                         </tr>
                     {% endfor %}
                 </tbody>

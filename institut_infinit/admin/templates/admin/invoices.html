@@ -48,7 +48,7 @@
                                     align-middle invoices-row">
                             <!-- 'En attente de ramassage','Annulé','Completé','Suspendu', 'En attente d'expédition' -->
                             <th scope="row">{{ invoice.invoice_id }}</th>
-                            <td>{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
+                            <td title='{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
                             <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td>
                             <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.invoice_delivery_address }}</td>
                             <td>{{ invoice.invoice_total|floatformat:2 }}</td>

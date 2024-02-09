@@ -79,6 +79,11 @@ urlpatterns = [
     path('faq/', faqs, name='admin-faqs'),
     path('faq/<int:id>/edit/', edit_faq, name='edit_faq'),
     path('faq/add/', edit_faq, name='add_faq'),
+    path('faq/<int:id>/perm_remove/', permanent_remove_faq, name='permanent_remove_faq'),
+    #traitements
+    path('treatments/', treatments, name='admin-treatments'),
+    path('treatments/toggle_treatment_visibility/<int:treat_id>/', toggle_treatment_visibility, name='toggle_treatment_visibility'),
+    
     #json
     path('getServices', getServices, name='getServices'),
     path('getPromotions', getPromotions, name='getPromotions'),

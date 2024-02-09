@@ -127,6 +127,12 @@ body {
   max-height: 65%;
 }
 
+#treatment-list{
+  width: 95%;
+  height: 65%;
+  max-height: 65%;
+}
+
 #employee-list{
   width: 80%;
   height: 43%;
@@ -163,9 +169,9 @@ body {
   height: 7rem;
 }
 #id_faq_answer{
-  height: 7rem;
-  min-height: 7rem; 
-  max-height: 7rem; 
+  height: 8rem;
+  min-height: 8rem; 
+  max-height: 8rem; 
 }
 
 /* CLASS */
@@ -297,6 +303,12 @@ ul li:hover {
 }
 
 .faq-table{
+  height: 66vh;
+  max-height: 66vh;
+  overflow: auto;
+}
+
+.treatment-table{
   height: 66vh;
   max-height: 66vh;
   overflow: auto;
