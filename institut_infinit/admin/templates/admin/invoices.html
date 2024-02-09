@@ -7,54 +7,56 @@
 <h1 class="ms-5">Les factures</h1>
 <div class="d-flex adminpage-content row">
 
-
     <!-- Liste des factures -->
     <div id="invoices-list" class="mt-3">
-            <h3>Liste des Factures ({{ invoices.count }})</h3>
-            <div class="mb-3 col-md-3">
-                <input type="text" class="form-control" id="invoiceSearchBox" placeholder="Rechercher une facture par numéro ou nom">
+        <h3>Liste des Factures ({{ invoices.count }})</h3>
+        <div class="mb-3 col-md-3">
+            <input type="text" class="form-control" id="invoiceSearchBox" placeholder="Rechercher une facture par numéro ou nom">
+            <div class="form-check form-switch mt-3">
+                <input class="form-check-input" type="checkbox" role="switch" id="switchHideInvoices" checked>
+                <label class="form-check-label" for="switchHideInvoices" >Cacher les factures annulée</label>
             </div>
+        </div>
 
         <div class="invoices-table">
-            <table class="table table-sm" id="invoiceTable">
+            <table class="table table-sm invoice-table" id="invoiceTable">
                 <thead class="thead-static table-light">
                     <tr>
-                        <th scope="col" style="width: 2%;">#</th>
+                        <th scope="col" style="width: 4%;">#</th>
                         <th scope="col" style="width: 8%;">Nom du client</th>
-                        <th scope="col" style="width: 7%;">Date</th>
+                        <th scope="col" style="width: 8%;">Date</th>
                         <th scope="col" style="width: 11%;">Adresse</th>
                         <th scope="col" style="width: 3%;">Total</th>
                         <th scope="col" style="width: 2%;">TPS</th>
                         <th scope="col" style="width: 2%;">TVQ</th>
-                        <th scope="col" style="width: 2%;">Promotion</th>
-                        <th scope="col" style="width: 2%;">Rabais(%)</th>
+                        <th scope="col" style="width: 2%;">Rabais($)</th>
                         <th scope="col" style="width: 10%;">État</th>
                         <th scope="col" style="width: 6%;">Effectué</th>
                         <th scope="col" style="width: 9%;">Mode de paiement</th>
                         <th scope="col" style="width: 9%;">Nom de l'employé</th>
-                        <th scope="col" style="width: 3%;">Actions</th>
+                        <th scope="col" style="width: 4%;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for invoice in invoices %}
+                    {% for invoice in invoices|dictsortreversed:"invoice_date" %}
                         <tr class="{% if invoice.invoice_status == 'Completé' %}table-success
-                                    {% elif invoice.invoice_status == 'En attente de ramassage'%} table-warning
+                                    {% elif invoice.invoice_status == 'En attente de ramassage' %} table-warning  
+                                    {% elif invoice.invoice_status == 'En attente d\'expédition' %} table-warning
                                     {% elif invoice.invoice_status == 'Annulé' %} table-danger
                                     {% elif invoice.invoice_status == 'Suspendu' %} table-info
                                     {% endif %} 
-                                    align-middle">
-                            <!-- 'En attente de ramassage','Canceler','Completer','Suspendu' -->
+                                    align-middle invoices-row">
+                            <!-- 'En attente de ramassage','Annulé','Completé','Suspendu', 'En attente d'expédition' -->
                             <th scope="row">{{ invoice.invoice_id }}</th>
-                            <td>{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
-                            <td>{{ invoice.invoice_date|date:"d/m/Y" }}</td>
+                            <td title='{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
+                            <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td>
                             <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.invoice_delivery_address }}</td>
                             <td>{{ invoice.invoice_total|floatformat:2 }}</td>
                             <td>{{ invoice.invoice_tps|floatformat:2 }}</td>
                             <td>{{ invoice.invoice_tvq|floatformat:2 }}</td>                           
-                            <td title='{{ invoice.fk_promo.promo_name }}' data-toggle='toggletip'>{{ invoice.fk_promo.promo_code }}</td>
 
                             {% if invoice.invoice_discount > 1 %}
-                                <td>{{ invoice.invoice_discount }}%</td>
+                                <td>{{ invoice.invoice_discount }}$</td>
                             {% else %}
                                 <td> </td>
                             {% endif %}
@@ -63,19 +65,31 @@
                             <td>{{ invoice.invoice_location }}</td>
                             <td>{{ invoice.fk_paymentmethod.paymet_name }}</td>
                             <td>{{ invoice.fk_emp.first_name }} {{ invoice.fk_emp.last_name }}</td>
-                            <td class="align-items-center">
-                                <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                <a href="#" title='Imprimer' data-toggle='tooltip' class="ms-3"><i class="bi bi-printer text-blue"></i></a>
+                            <td class="text-center">
+                                <div class="d-flex">
+                                    <div class="col-action">  
+                                        <!-- Button #1 -->                      
+                                        <a href="{% url 'view_invoice' invoice_id=invoice.invoice_id %}" title='Voir la facture' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #2 -->
+                                        <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"  title='Imprimer' data-toggle='tooltip'><i class="bi bi-printer text-primary"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #3 -->  
+                                        {% if invoice.invoice_status == "Annulé" %}
+                                            <a href="#" title="Éffacer la facture #{{ invoice.invoice_id }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                            data-id="{{ user.id }}" data-name="{{ invoice.invoice_id }}"data-delete-url="{% url 'permanent_remove_invoice' invoice_id=invoice.invoice_id %}"
+                                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-black"></i></a>     
+                                        {% endif %}  
+                                    </div> 
+                                </div>          
                             </td>  
                         </tr>
                     {% endfor %}
                 </tbody>
             </table>
-            
         </div>
     </div>
-
-
-
-
 {% endblock %}
+

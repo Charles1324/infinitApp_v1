@@ -17,29 +17,31 @@
                     <tr>
                         <th scope="col" style="width: 5%;" hidden>ID</th>
                         <th scope="col" style="width: 5%;">Photo</th>
-                        <th scope="col" style="width: 15%;">Nom</th>
+                        <th scope="col" style="width: 8%;">Nom</th>
+                        <th scope="col" style="width: 8%;">Prénom</th>
                         <th scope="col" style="width: 15%;">Courriel/Nom d'utilisateur</th>
                         <th scope="col" style="width: 10%;">Téléphone</th>
                         <th scope="col" style="width: 12%;">Dernière connexion</th>
-                        <th scope="col" style="width: 5%;">Actions</th>
+                        <th scope="col" class="text-center" style="width: 5%;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for user in users %}
+                    {% for user in users|dictsort:"last_name" %}
                         {% if user.id != 13 %} <!-- L'utilisateur caisse ne doit pas etre afficher -->
                         <tr class="align-middle table-light">
                             <th scope="row" hidden>{{ user.id }}</th>
-                            <td><img src="{{ user.picture }}" class="emp-list-image" alt="..."></td>
-                            <td>{{ user.first_name }} {{ user.last_name }}</td>
+                            <td><img src="{{ user.picture }}" class="list-image" alt="..."></td>
+                            <td>{{ user.last_name }}</td>
+                            <td>{{ user.first_name }}</td>
                             <td>{{ user.email }}</td>
                             <td>{{ user.phone }}</td>
                             <td>{{ user.last_login }}</td>
-                            <td>                           
+                            <td class="text-center">                           
                                 <a href="{% url 'view_employee' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
                                 <a href="#" title="Supprimer {{ user.first_name }} {{ user.last_name }} des employés?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
                                 data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'remove_employee' user.id %}"
                                 data-bgcolor="bg-danger" data-description=" n'est plus employé!">
-                                <i class="bi bi-dash-circle text-danger ms-1"></i> 
+                                <i class="bi bi-dash-circle text-danger ms-2"></i> 
                             </td> 
                         </tr>
                         {% endif %}

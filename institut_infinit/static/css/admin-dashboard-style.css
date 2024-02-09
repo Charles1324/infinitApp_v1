@@ -49,7 +49,7 @@ body {
   text-decoration: none !important;
 }
 #sidebar ul {
-  margin-top: 8rem;
+  margin-top: 5rem;
 }
 
 #sidebar li:hover {
@@ -121,22 +121,77 @@ body {
   max-height: 43%;
 }
 
+#faq-list{
+  width: 95%;
+  height: 65%;
+  max-height: 65%;
+}
+
+#treatment-list{
+  width: 95%;
+  height: 65%;
+  max-height: 65%;
+}
+
 #employee-list{
   width: 80%;
   height: 43%;
   max-height: 43%;
 }
 
-#btnprintviewinvoice{
-  background-color: #0dcaf0;
-}
-
 #ficheEmploye{
-  height: 19rem;
-  max-height: 19rem;
+  height: 22rem;
+  max-height: 22rem;
+}
+#btn-addpromo{
+  height: 2rem;
+  text-align: center;
+}
+#id_info_politique{
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh; 
+  overflow-y: auto; 
+}
+#id_info_aboutus{
+  height: 50vh;
+  min-height: 50vh;
+  max-height: 50vh; 
+  overflow-y: auto; 
+}
+#id_prod_description{
+  height: 7rem;
+}
+#id_promo_description{
+  height: 7rem;
+}
+#id_serv_description{
+  height: 7rem;
+}
+#id_faq_answer{
+  height: 8rem;
+  min-height: 8rem; 
+  max-height: 8rem; 
 }
 
 /* CLASS */
+.management-list-size{
+  max-height: 65vh;
+  height: 65vh;
+}
+.list-row-smallsize{
+  max-height: 1.5rem;
+}
+.col-action{
+  width: 33%;
+}
+.edit-prod-img{
+  height: 40rem;
+  max-height: 40rem;
+  width: 40rem;
+  max-width: 40rem;
+  border: 4px solid white;
+}
 .hidden {
   display: none;
 }
@@ -149,7 +204,14 @@ body {
   height: 15rem; 
   max-height: 15rem;
 }
-.emp-list-image{
+.infos-preview-image{
+  width: 8rem; 
+  max-width: 8rem;
+  height: 8rem; 
+  max-height: 8rem;
+  border: 4px solid white;
+}
+.list-image{
   width: 5vh; 
   max-width: 5vh;
   height: 5vh; 
@@ -178,6 +240,21 @@ body {
   overflow: auto;
   position: relative;
   font-size: 15px;
+}
+
+.online-orders-table{
+  font-size: 14px;
+  height: 40vh;
+  max-height: 40vh;
+  overflow: auto;
+}
+
+.table tr:hover {
+  opacity: 0.9;
+}
+
+ul li:hover {
+  opacity: 0.9;
 }
 
 .tables-productsize{
@@ -213,7 +290,25 @@ body {
   overflow: auto;
 }
 
+.promos-table{
+  height: 14rem;
+  max-height: 14rem;
+  overflow: auto;
+}
+
 .giftcard-table{
+  height: 66vh;
+  max-height: 66vh;
+  overflow: auto;
+}
+
+.faq-table{
+  height: 66vh;
+  max-height: 66vh;
+  overflow: auto;
+}
+
+.treatment-table{
   height: 66vh;
   max-height: 66vh;
   overflow: auto;
@@ -252,10 +347,6 @@ body {
 .management-size{
   max-width: 30rem;
   height: 13.5rem;
-}
-
-.managementcontainer{
-  margin-top: auto;
 }
 
 .table-overflow-field {

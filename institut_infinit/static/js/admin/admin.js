@@ -1,6 +1,107 @@
+//ON LOAD
+// Confirmation modal
+document.addEventListener('DOMContentLoaded', function () {
+    var dataId, dataName, modalDescription, dataBgColor, dataTitle;
+    $('#confirmationModal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget);
+        dataId = button.data('id');
+        dataName = button.data('name');
+        dataTitle = button.attr('title');
+        dataBgColor = button.data('bgcolor');
+        modalDescription = button.data('description');
+        var deleteUrl = button.data('delete-url');
+
+        var modal = $(this);
+        modal.find('.modal-body').text('Etes-vous sûr de vouloir ' + dataTitle.toLowerCase());
+        modal.find('.modal-footer #confirmLink').attr('href', deleteUrl);
+        modal.find('#confirmLink').removeClass('bg-success bg-danger bg-info bg-warning bg-primary bg-secondary').addClass(dataBgColor);
+    });
+
+    $('#confirmationModal #confirmLink').on('click', function () {
+        $('#confirmationModal').removeClass('show');
+        $('.modal-backdrop').remove();
+        ShowToast(
+            "Action effectuer!", 
+            dataName + modalDescription, 
+            dataBgColor,
+            dataId,
+            dataName
+        );
+    });
+
+    var displayservices = document.getElementById('displayservices');
+    if (displayservices) {
+        refreshManagementTable('services'); 
+    }
+
+});
+
+
+//Function de confirmation d'impression de facture
+function showPrintConfirmation() {
+    var confirmPrint = window.confirm("Voulez-vous imprimer cette facture?");
+    if (confirmPrint) {
+        window.addEventListener('afterprint', function() {
+            window.close();  
+        });
+
+        window.print();
+    } else {
+        window.close(); 
+    }
+}
+
+//Reports.html
+// Declaration de variable pour date pre-etabli
+var currentDate = new Date();
+var oneMonthAgo = new Date(currentDate)
+oneMonthAgo.setMonth(currentDate.getMonth() - 1)
+
+//On met la date par defaut a aujourd'hui
+var reportSaleStartDateInput = document.getElementById('salestart_date');
+var reportSaleEndtDateInput = document.getElementById('saleend_date');
+var reportCatStartDateInput = document.getElementById('catstart_date');
+var reportCatEndtDateInput = document.getElementById('catend_date');
+
+if (reportSaleStartDateInput && reportSaleEndtDateInput) {
+    reportSaleStartDateInput.valueAsDate = currentDate;
+    reportSaleEndtDateInput.valueAsDate = currentDate;
+}
+if (reportCatStartDateInput && reportCatEndtDateInput) {
+    reportCatStartDateInput.valueAsDate = oneMonthAgo;
+    reportCatEndtDateInput.valueAsDate = currentDate;
+}
+
+
+//Cest la switch qui sert a cacher ou afficher les factures "Annulé"
+var switchHideInvoices = document.getElementById('switchHideInvoices');
+if (switchHideInvoices) {
+    invoicesRowVisibility();
+}
+
+//Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
+var switchHideUsers = document.getElementById('switchHideUsers');
+if (switchHideUsers) {
+    usersRowVisibility();
+}
+
+//Cest la switch qui sert a cacher les giftcards vide
+var switchHideGiftcards = document.getElementById('switchHideGiftcards');
+if (switchHideGiftcards) {
+    giftcardsRowVisibility();
+}
+
+//Cest la switch qui sert a cacher ou afficher les produits "supprimer"
+var switchHideProducts = document.getElementById('switchHideProducts');
+if (switchHideProducts) {
+    productsRowVisibility();
+}
+
+
+
 // Ici on confirme si l'admin veut vraiment apporter les modifications
 function AskUserConfirmation(action) {
-    var confirmation = confirm("Êtes-vous sûr de vouloir " + action + "?");   
+    var confirmation = confirm("Êtes-vous sûr de vouloir " + action);   
     if (confirmation) {
 
         // Logout
@@ -70,8 +171,11 @@ if (productSearchBox) {
         let rows = document.querySelectorAll('#product-list tbody tr.product-row');
 
         rows.forEach(function (row) {
-            let productName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
-            row.style.display = productName.includes(searchQuery) ? '' : 'none';
+            let productName = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+            let productCategory = row.querySelector('td:nth-child(4)').textContent.trim().toLowerCase();
+            let productSupplier = row.querySelector('td:nth-child(5)').textContent.trim().toLowerCase();
+            let match = productName.includes(searchQuery) || productCategory.includes(searchQuery) || productSupplier.includes(searchQuery);
+            row.style.display = match ? '' : 'none';
         });
     });
 }
@@ -116,72 +220,105 @@ if (usersSearchBox) {
     });
 }
 
+//Functions qui change le style des lignes dans les tables
+function usersRowVisibility() {
+    var switchHideUsers = document.getElementById('switchHideUsers'); 
+    updateRowsVisibility();
 
-//Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
-document.addEventListener('DOMContentLoaded', function () {
-    var switchHideUsers = document.getElementById('switchHideUsers');
-    if (switchHideUsers) {
-        switchHideUsers.addEventListener('change', function () {
-            var userRows = document.querySelectorAll('.user-row');
+    //Si la switch change
+    switchHideUsers.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
 
-            userRows.forEach(function (row) {
-                row.style.display = switchHideUsers.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
-            });
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var userRows = document.querySelectorAll('.user-row');
+
+        userRows.forEach(function (row) {
+            row.style.display = switchHideUsers.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
         });
-    };
-})
+    }
+}
+
+
+function productsRowVisibility() {
+    var switchHideProducts = document.getElementById('switchHideProducts'); 
+    updateRowsVisibility();
+
+    //Si la switch change
+    switchHideProducts.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
+
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var productRows = document.querySelectorAll('.product-row');
+
+        productRows.forEach(function (row) {
+            row.style.display = switchHideProducts.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+        });
+    }
+}
+
+
+function invoicesRowVisibility() {
+    var switchHideInvoices = document.getElementById('switchHideInvoices'); 
+    updateRowsVisibility();
+
+    //Si la switch change
+    switchHideInvoices.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
+
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var invoiceRows = document.querySelectorAll('.invoices-row');
+
+        invoiceRows.forEach(function (row) {
+            row.style.display = switchHideInvoices.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+        });
+    }
+}
+
+
+function giftcardsRowVisibility() {
+    var switchHideGiftcards = document.getElementById('switchHideGiftcards'); 
+    updateRowsVisibility();
+
+    //Si la switch change
+    switchHideGiftcards.addEventListener('change', function () {
+        updateRowsVisibility();
+    });
+
+    //Function qui cache ou affiche la ligne
+    function updateRowsVisibility() {
+        var giftcardRows = document.querySelectorAll('.giftcards-row');
+
+        giftcardRows.forEach(function (row) {
+            row.style.display = switchHideGiftcards.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
+        });
+    }
+}
+
+
 
 
 //Lors d'une selection de photo dans le edit-employee on va aller mettre le name de l'image dans le input image
-document.addEventListener('DOMContentLoaded', function () {
-    var userIdElement = document.getElementById('user-id');
+var userIdElement = document.getElementById('user-id');
+if (userIdElement) {
+    var userId = userIdElement.dataset.userId; // Receives the user.id
 
-    if (userIdElement) {
-        var userId = userIdElement.dataset.userId; // Receives the user.id
+    var clickableImages = document.querySelectorAll('.clickable-image');
+    var formPicture = document.querySelector('.form-floating input[name="picture"]');
 
-        var clickableImages = document.querySelectorAll('.clickable-image');
-        var formPicture = document.querySelector('.form-floating input[name="picture"]');
-
-        clickableImages.forEach(function (image) {
-            image.addEventListener('click', function () {
-                var imageName = this.getAttribute('name');
-                formPicture.value = imageName;
-                ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-warning");
-            });
+    clickableImages.forEach(function (image) {
+        image.addEventListener('click', function () {
+            var imageName = this.getAttribute('name');
+            formPicture.value = imageName;
+            ShowToast("Nouvelle image", "Une nouvelle image a été sélectionnée, n'oubliez pas de sauvegarder", "bg-success");
         });
-    }
-});
-
-// Confirmation modal
-document.addEventListener('DOMContentLoaded', function () {
-    var dataId, dataName, modalDescription, dataBgColor, dataTitle;
-    $('#confirmationModal').on('show.bs.modal', function (event) {
-        var button = $(event.relatedTarget);
-        dataId = button.data('id');
-        dataName = button.data('name');
-        dataTitle = button.attr('title');
-        dataBgColor = button.data('bgcolor');
-        modalDescription = button.data('description');
-        var deleteUrl = button.data('delete-url');
-
-        var modal = $(this);
-        modal.find('.modal-body').text('Etes-vous sûr de vouloir ' + dataTitle.toLowerCase());
-        modal.find('.modal-footer #confirmLink').attr('href', deleteUrl);
-        modal.find('#confirmLink').removeClass('bg-success bg-danger bg-info bg-warning bg-primary bg-secondary').addClass(dataBgColor);
     });
-
-    $('#confirmationModal #confirmLink').on('click', function () {
-        $('#confirmationModal').removeClass('show');
-        $('.modal-backdrop').remove();
-        ShowToast(
-            "Action effectuer!", 
-            dataName + modalDescription, 
-            dataBgColor,
-            dataId,
-            dataName
-        );
-    });
-});
+}
 
 
 
@@ -203,4 +340,118 @@ function ShowToast(customHeader, customBody, headerClass) {
 
     const toastBootstrap = new bootstrap.Toast(toastLive);
     toastBootstrap.show();
+}
+
+
+
+// Ici on transfer le nom du fichier et son extension dans le input cacher, sinon il devient a null par defaut et on perds les anciennes infos
+function updateFormFields(fileInput, formField) {
+    var infoImgValue = fileInput.value.replace(/^.*[\\\/]/, '');
+    formField.value = infoImgValue;
+}
+
+var fileInputImgMenu = document.getElementById('fileinput_info_img_menu');
+var fileInputImgFavicon = document.getElementById('fileinput_info_img_favicon');
+var fileInputImgRapport = document.getElementById('fileinput_info_img_rapport');
+var fileInputImgProduct = document.getElementById('fileinput_prod_image');
+var fileInputImgPromo = document.getElementById('fileinput_promo_picture');
+var fileInputImgService = document.getElementById('fileinput_serv_image');
+
+var formInfoImgMenu = document.getElementById('id_info_img_menu');
+var formInfoImgFavicon = document.getElementById('id_info_img_favicon');
+var formInfoImgRapport = document.getElementById('id_info_img_rapport');
+var formImgProduct = document.getElementById('id_prod_image');
+var formImgPromo = document.getElementById('id_promo_picture');
+var formImgService = document.getElementById('id_serv_image');
+
+if (fileInputImgMenu) {
+    fileInputImgMenu.addEventListener('change', function () {
+        updateFormFields(fileInputImgMenu, formInfoImgMenu);
+    });
+}
+
+if (fileInputImgFavicon) {
+    fileInputImgFavicon.addEventListener('change', function () {
+        updateFormFields(fileInputImgFavicon, formInfoImgFavicon);
+    });
+}
+
+if (fileInputImgRapport) {
+    fileInputImgRapport.addEventListener('change', function () {
+        updateFormFields(fileInputImgRapport, formInfoImgRapport);
+    });
+}
+
+if (fileInputImgProduct) {
+    fileInputImgProduct.addEventListener('change', function () {
+        updateFormFields(fileInputImgProduct, formImgProduct);
+    });
+}
+
+if (fileInputImgPromo) {
+    fileInputImgPromo.addEventListener('change', function () {
+        updateFormFields(fileInputImgPromo, formImgPromo);
+    });
+}
+
+if (fileInputImgService) {
+    fileInputImgService.addEventListener('change', function () {
+        updateFormFields(fileInputImgService, formImgService);
+    });
+}
+
+
+//Sitemanagement
+function refreshManagementTable(area) {
+    if (area = "services"){
+        var count = 0
+        setTimeout(function() {
+            var url = $("#displayservices").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayservices").empty();
+                    var temp = "<li class='list-group-item text-center bg-dark' id='displayServiceTableHeader'></li>";
+                    $("#displayservices").append(temp);
+                    var temp =
+                        "<li id='promotion-{{ promotion.promo_id }}' class='list-group-item bg-dark text-white'>" +
+                            "<div class='d-flex row list-row-smallsize'>" +
+                                "<p class='col-md-6'>Nom du service</p>" +
+                                "<p class='col-md-3'></p>" +
+                                "<p class='col-md-3'></p>"  +  
+                            "</div>" +
+                        "</li>"
+                    $("#displayservices").append(temp);
+                    for (var key in response.services) {
+                        if (response.services[key].serv_homepage === 1) {
+                            count++;
+                        }
+                    }                   
+                    for (var key in response.services) {
+                        var service = response.services[key];
+                        var urlToggleServiceVisibility = "/admin/sitemanagement/toggle_service_visibility_homepage/" + service.serv_id + "/";
+                        var serviceIsHomepage = (service.serv_homepage !== null);
+
+                        if (serviceIsHomepage) {
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item bg-success'><a href=" + urlToggleServiceVisibility + " title='Retirer de accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
+                                     + "<i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                        } else if (!serviceIsHomepage && count >= 6) {
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item'>" + response.services[key].serv_name + "</li>";
+                        } else {
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item'><a href=" + urlToggleServiceVisibility + " title='Afficher dans accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
+                                     + "<i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                        }
+
+                        $("#displayservices").append(temp);
+                        $("#displayServiceTableHeader").addClass("text-white").text("Services visible " + count + " / 6");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300); 
+    }
+
 }

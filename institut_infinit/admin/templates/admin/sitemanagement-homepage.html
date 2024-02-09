@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Modifier la page d'accueil{% endblock %}
+
+{% block content %}
+
+<h1 class="ms-5">Modifier la page d'accueil</h1>
+<div class="adminpage-content mt-3">
+
+<div class="d-flex mt-5">
+    <div class="card col-md-4 management-list-size bg-light">
+        <ul class="list-group list-group-flush scrollable-container" id="displayservices" data-get-url="{% url 'getServices' %}">
+            <li class="list-group-item text-center bg-dark text-white" id="displayServiceTableHeader">Services visible ? / 6</li>
+            <li id="promotion-{{ promotion.promo_id }}" class="list-group-item bg-dark text-white">
+                <div class="d-flex row list-row-smallsize">
+                    <p class="col-md-6">Nom du service</p>
+                    <p class="col-md-3"></p>
+                    <p class="col-md-3"></p>   
+                </div> 
+            </li>  
+            {% for service in services %}
+            <li id="service-{{ service.serv_id }}" class="list-group-item {% if service.serv_homepage is not None %}bg-success{% endif %}">
+                {{ service.serv_name }}
+                {% if service.serv_homepage is not None %}
+                <a href="{% url 'toggle_service_visibility_homepage' service.serv_id %}" title="Retirer de l'accueil" data-toggle='tooltip' class="float-end togglebtn-service"
+                    onclick='refreshManagementTable("services");'>
+                    <i class="bi bi-eye text-black"></i>
+                </a>
+                {% else %}
+                <a href="{% url 'toggle_service_visibility_homepage' service.serv_id %}" title="Afficher dans l'accueil" data-toggle='tooltip' class="float-end togglebtn-service"
+                    onclick='refreshManagementTable("services");'>
+                    <i class="bi bi-eye text-black"></i>
+                </a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="col-md-1"></div>
+
+    <div class="card col-md-7 management-list-size bg-light">
+        <ul class="list-group list-group-flush scrollable-container" id="displaypromotions" data-get-url="{% url 'getPromotions' %}">
+            <li class="list-group-item text-center bg-dark text-white" id="displayPromotionTableHeader">Promotions visible</li>
+            <li id="promotion-{{ promotion.promo_id }}" class="list-group-item bg-dark text-white">
+                <div class="d-flex row list-row-smallsize">
+                    <p class="col-md-6">Nom de la promotion</p>
+                    <p class="col-md-3">Depart</p>
+                    <p class="col-md-3">Fin</p>   
+                </div> 
+            </li>  
+            {% for promotion in promotions %}
+                {% if promotion.promo_homepage is not None %}
+                <li id="promotion-{{ promotion.promo_id }}" class="list-group-item {% if promotion.promo_homepage is not None %}bg-success{% endif %}">
+                    <div class="d-flex row list-row-smallsize">
+                        <p class="col-md-6">{{ promotion.promo_name }}</p>
+                        <p class="col-md-3">{{ promotion.promo_datestart }}</p>
+                        <p class="col-md-3">{{ promotion.promo_dateend }}</p>   
+                    </div>    
+                </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+</div>    
+
+
+
+{% endblock %}

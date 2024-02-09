@@ -1,4 +1,20 @@
+# This is an auto-generated Django model module.
+# You'll have to do the following manually to clean this up:
+#   * Rearrange models' order
+#   * Make sure each model has one field with primary_key=True
+#   * Make sure each ForeignKey and OneToOneField has `on_delete` set to the desired behavior
+#   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
+# Feel free to rename the models, but don't rename db_table values or field names.
 from django.db import models
+
+
+class Achievements(models.Model):
+    fk_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='fk_service')
+    achiev_image = models.CharField(max_length=500)
+
+    class Meta:
+        managed = False
+        db_table = 'achievements'
 
 
 class AuthGroup(models.Model):
@@ -42,7 +58,7 @@ class AuthUser(models.Model):
     is_staff = models.IntegerField()
     is_active = models.IntegerField()
     date_joined = models.DateTimeField()
-    phone = models.CharField(max_length=15, blank=True, null=True)
+    phone = models.CharField(max_length=12, blank=True, null=True)
     address = models.CharField(max_length=200, blank=True, null=True)
     region = models.CharField(max_length=6)
     country = models.CharField(max_length=6)
@@ -53,7 +69,7 @@ class AuthUser(models.Model):
     rappelrdv = models.IntegerField()
     lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
-    deleted_user = models.IntegerField()
+    deleted_user = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -102,7 +118,7 @@ class Credits(models.Model):
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     credit_event = models.IntegerField()
-    credit_date = models.DateTimeField()
+    credit_date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         managed = False
@@ -154,11 +170,20 @@ class DjangoSession(models.Model):
         db_table = 'django_session'
 
 
+class Faq(models.Model):
+    faq_question = models.CharField(max_length=100)
+    faq_answer = models.CharField(max_length=500)
+
+    class Meta:
+        managed = False
+        db_table = 'faq'
+
+
 class Giftcards(models.Model):
     giftcard_id = models.AutoField(primary_key=True)
     gift_code = models.CharField(max_length=450)
-    gift_balance = models.FloatField()
-    gift_creationdate = models.DateTimeField()
+    gift_initial_value = models.FloatField()
+    gift_creationdate = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         managed = False
@@ -185,13 +210,17 @@ class Infos(models.Model):
     info_region = models.CharField(max_length=100)
     info_country = models.CharField(max_length=100)
     info_postal_code = models.CharField(max_length=7)
-    info_phone = models.CharField(max_length=30)
+    info_phone = models.CharField(max_length=12)
     info_email = models.CharField(max_length=150)
     info_img_menu = models.CharField(max_length=5000, blank=True, null=True)
     info_img_favicon = models.CharField(max_length=5000, blank=True, null=True)
     info_img_rapport = models.CharField(max_length=5000, blank=True, null=True)
     info_tps = models.FloatField()
     info_tvq = models.FloatField()
+    info_invoicemsg = models.CharField(max_length=100, null=True)
+    info_numerocommerce = models.CharField(max_length=50, null=True)
+    info_politique = models.TextField(null=True)
+    info_aboutus = models.TextField(null=True)
 
     class Meta:
         managed = False
@@ -200,11 +229,16 @@ class Infos(models.Model):
 
 class InvoiceDetails(models.Model):
     invdet_id = models.AutoField(primary_key=True)
+    invdet_other = models.CharField(max_length=50, blank=True, null=True)
     fk_order = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_order')
     fk_product = models.ForeignKey('Products', models.DO_NOTHING, db_column='fk_product', blank=True, null=True)
     fk_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='fk_service', blank=True, null=True)
+    fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
     invdet_quantity = models.FloatField()
     invdet_unitprice = models.FloatField()
+
+    def row_total(self):
+        return self.invdet_quantity * self.invdet_unitprice
 
     class Meta:
         managed = False
@@ -219,12 +253,12 @@ class Invoices(models.Model):
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()
     invoice_tvq = models.FloatField()
-    fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
     invoice_discount = models.IntegerField(blank=True, null=True)
     invoice_status = models.CharField(max_length=23)
     invoice_location = models.CharField(max_length=15)
     fk_paymentmethod = models.ForeignKey('PaymentMethod', models.DO_NOTHING, db_column='fk_paymentmethod')
     fk_emp = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_emp', related_name='invoices_fk_emp_set', blank=True, null=True)
+    invoice_expe_date = models.DateTimeField()
 
     class Meta:
         managed = False
@@ -246,13 +280,15 @@ class Products(models.Model):
     fk_company = models.ForeignKey('Suppliers', models.DO_NOTHING, db_column='fk_company')
     fk_category = models.ForeignKey('ProductsCategories', models.DO_NOTHING, db_column='fk_category')
     prod_description = models.CharField(max_length=2500)
-    prod_image = models.CharField(max_length=1500)
+    prod_image = models.CharField(max_length=1500, blank=True, null=True)
     prod_price = models.FloatField()
-    prod_size = models.FloatField()
+    prod_size = models.CharField(max_length=25, blank=True, null=True)
     prod_stock = models.IntegerField()
     prod_visible = models.IntegerField()
-    prod_creationdate = models.DateTimeField(blank=True, null=True)
+    prod_creationdate = models.DateTimeField(auto_now_add=True)
     prod_enddate = models.DateTimeField(blank=True, null=True)
+    prod_homepage = models.IntegerField(blank=True, null=True)
+    prod_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -263,6 +299,10 @@ class ProductsCategories(models.Model):
     category_id = models.AutoField(primary_key=True)
     cat_name = models.CharField(max_length=150)
     cat_desc = models.CharField(max_length=1500, blank=True, null=True)
+    cat_visible = models.IntegerField(blank=True, null=True, default=1)
+    
+    def __str__(self):
+        return self.cat_name
 
     class Meta:
         managed = False
@@ -293,6 +333,7 @@ class Promotions(models.Model):
     promo_datestart = models.DateField()
     promo_dateend = models.DateField()
     promo_picture = models.CharField(max_length=1500)
+    promo_homepage = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -301,15 +342,25 @@ class Promotions(models.Model):
 
 class Services(models.Model):
     serv_id = models.AutoField(primary_key=True)
-    serv_name = models.CharField(max_length=150)
+    serv_name = models.CharField(max_length=20)
     serv_price = models.FloatField()
-    serv_description = models.CharField(max_length=2500)
+    serv_description = models.CharField(max_length=141)
     serv_image = models.CharField(max_length=1500, blank=True, null=True)
-    serv_visible = models.IntegerField()
+    serv_homepage = models.IntegerField(blank=True, null=True)
+    serv_visible = models.IntegerField(default=1)
 
     class Meta:
         managed = False
         db_table = 'services'
+
+
+class ServicesByEmp(models.Model):
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    fk_service = models.ForeignKey(Services, models.DO_NOTHING, db_column='fk_service')
+
+    class Meta:
+        managed = False
+        db_table = 'services_by_emp'
 
 
 class ServicesReviews(models.Model):
@@ -328,9 +379,13 @@ class Suppliers(models.Model):
     sup_id = models.AutoField(primary_key=True)
     sup_companyname = models.CharField(max_length=200)
     sup_email = models.CharField(max_length=150, blank=True, null=True)
-    sup_phone = models.CharField(max_length=11, blank=True, null=True)
+    sup_phone = models.CharField(max_length=12, blank=True, null=True)
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
+    sup_deleted = models.IntegerField(blank=True, null=True)
+
+    def __str__(self):
+        return self.sup_companyname
 
     class Meta:
         managed = False
@@ -342,7 +397,7 @@ class Treatments(models.Model):
     treat_name = models.CharField(max_length=150)
     treat_description = models.CharField(max_length=500, blank=True, null=True)
     treat_image = models.CharField(max_length=5000, blank=True, null=True)
-    treat_visibility = models.IntegerField()
+    treat_visibility = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -351,12 +406,23 @@ class Treatments(models.Model):
 
 class TreatmentsOptions(models.Model):
     treatopt_id = models.AutoField(primary_key=True)
-    treatopt_name = models.CharField(max_length=150)
-    treatopt_description = models.CharField(max_length=500, blank=True, null=True)
-    treatopt_efficacity = models.IntegerField(db_comment='efficacitee de 1 a 5')
-    treatopt_price = models.IntegerField()
-    fk_treatment = models.ForeignKey(Treatments, models.DO_NOTHING, db_column='fk_treatment', blank=True, null=True)
+    fk_plan = models.ForeignKey('TreatmentsPlans', models.DO_NOTHING, db_column='fk_plan')
+    treatopt_name = models.CharField(max_length=40)
+    treatopt_description = models.CharField(max_length=75, blank=True, null=True)
 
     class Meta:
         managed = False
         db_table = 'treatments_options'
+
+
+class TreatmentsPlans(models.Model):
+    treatplan_id = models.AutoField(primary_key=True)
+    treatplan_name = models.CharField(max_length=150)
+    treatplan_description = models.CharField(max_length=500, blank=True, null=True)
+    treatplan_efficacity = models.IntegerField(db_comment='efficacitee de 1 a 5')
+    treatplan_price = models.IntegerField()
+    fk_treatment = models.ForeignKey(Treatments, models.DO_NOTHING, db_column='fk_treatment', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'treatments_plans'

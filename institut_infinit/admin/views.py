@@ -1,14 +1,17 @@
-import os, json, uuid
-from django.conf import settings
+import datetime
+import os, uuid
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
 from django.http import Http404, HttpResponse, JsonResponse
 from django.core.serializers import serialize
-from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Sum
 from .models import *
-from .forms import InfosForm, EmployeeForm, FileUploadForm  
+from .forms import *
+
+def is_superuser(user):
+    return user.is_superuser
+superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -21,7 +24,7 @@ def custom_login(request):
 
         if user is not None and user.is_staff:
             login(request, user)
-            return redirect('admin-users')
+            return redirect('admin-homepage')
         elif user is not None and user.is_staff is not True:
             error_message = "Accès non-autorisé"
         else:
@@ -33,41 +36,176 @@ def custom_logout(request):
     logout(request)
     return redirect('admin-login')
 
-
-
-
-#SECTION MANAGEMENT INFOS
 @staff_member_required
-def edit_infos(request):
-    infos = get_object_or_404(Infos, info_id=1)
+def homepage(request):
+    return render(request, "admin/base.html")
+
+
+#SECTION INFOS
+@superuser_required
+def edit_infos(request, info_id=None):
+    info = get_object_or_404(Infos, info_id=1)
     if request.method == 'POST':
-        form = InfosForm(request.POST, instance=infos)
-        if form.is_valid() :
-            form.save()
-            return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
-    else:
-        form = InfosForm(instance=infos)
-    return render(request, 'admin/infos.html', {'infos': infos, 'form': form})
+        form = InfosForm(request.POST or None, request.FILES or None, instance=info)
+        filepath = f'static/media/img/infos/'
+        
+        if request.FILES.get('fileinput_img_menu'): # On verifi si le input field est nul, si oui on fait le changement
+            handle_uploaded_files(request.FILES['fileinput_img_menu'], 'img_menu.png', filepath) 
+        if request.FILES.get('fileinput_img_favicon'):
+            handle_uploaded_files(request.FILES['fileinput_img_favicon'], 'img_favicon.ico', filepath) 
+        if request.FILES.get('fileinput_img_rapport'):     
+            handle_uploaded_files(request.FILES['fileinput_img_rapport'], 'img_rapport.png', filepath)
+
+        form.save() 
+        info.info_img_menu = 'img_menu.png'            # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
+        info.info_img_favicon = 'img_favicon.ico'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
+        info.info_img_rapport = 'img_rapport.png'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
+        info.save()        
+        return redirect('admin-infos')
+    else:     
+        form = InfosForm(instance=info)
+
+    return render(request, 'admin/infos.html', {'info': info, 'form': form})
+
+
+
+#SECTION POLITIQUE
+@superuser_required
+def edit_politique(request):
+    info = get_object_or_404(Infos, info_id=1)
+    if request.method == 'POST':
+        form = PolitiqueForm(request.POST, instance=info)
+        form.save()       
+        return redirect('admin-politique')
+    else:     
+        form = PolitiqueForm(instance=info)
+
+    return render(request, 'admin/politique.html', {'info': info, 'form': form})
+
+
+#SECTION ABOUTUS
+@superuser_required
+def edit_aboutus(request):
+    info = get_object_or_404(Infos, info_id=1)
+    if request.method == 'POST':
+        form = AboutusForm(request.POST, instance=info)
+        form.save()       
+        return redirect('admin-aboutus')
+    else:     
+        form = AboutusForm(instance=info)
+
+    return render(request, 'admin/aboutus.html', {'info': info, 'form': form})
+
 
 
 
 #SECTION SITE MANAGEMENT ( MANAGEMENT DES PAGES DU SITEWEB )
-@staff_member_required
+@superuser_required
 def sitemanagement(request):
     return render(request, "admin/sitemanagement.html")
 
+@superuser_required
+def sitemanagement_home(request):
+    promotions = Promotions.objects.all()
+    services = Services.objects.all()
+    if request.method == 'POST':
+        form = PolitiqueForm(request.POST)
+        form.save()       
+        return redirect('admin-politique')
+    else:     
+        form = PolitiqueForm()
 
+    return render(request, 'admin/sitemanagement-homepage.html', {'promotions': promotions, 'services': services, 'form': form})
+
+
+@superuser_required
+def toggle_service_visibility_homepage(request, serv_id):
+    service = get_object_or_404(Services, serv_id=serv_id)
+    service.serv_homepage = 1 if service.serv_homepage == None else None
+    service.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
+def toggle_promotion_visibility_homepage(request, promo_id):
+    promotion = get_object_or_404(Promotions, promo_id=promo_id)
+    promotion.promo_homepage = 1 if promotion.promo_homepage == None else None
+    promotion.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
+def getServices(request):
+    services = Services.objects.all()
+    return JsonResponse({"services": list(services.values())})
+
+@superuser_required
+def getPromotions(request):
+    promotions = Promotions.objects.all()
+    return JsonResponse({"promotions": list(promotions.values())})
+
+
+# SECTION faq
+@superuser_required
+def faqs(request):
+    faqs = Faq.objects.all()  
+    return render(request, "admin/faqs.html", {'faqs': faqs})
+
+@superuser_required
+def edit_faq(request, id=None):
+    if id is not None:
+        faq = get_object_or_404(Faq, id=id)
+    else:
+        faq = None
+    form = FAQForm(request.POST or None, instance=faq)
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            return redirect('admin-faqs')
+    return render(request, 'admin/edit_faq.html', {'faq': faq, 'form': form})
+
+@superuser_required
+def permanent_remove_faq(request, id):
+    faq = get_object_or_404(Faq, id=id)
+    faq.delete()
+    return redirect('admin-faqs') 
 
 # SECTION FOURNISSEURS
-@staff_member_required
+@superuser_required
 def suppliers(request):
     suppliers = Suppliers.objects.all()  
     return render(request, "admin/suppliers.html", {'suppliers': suppliers})
 
 
+@superuser_required
+def edit_supplier(request, sup_id=None):
+    if sup_id is not None:
+        supplier = get_object_or_404(Suppliers, sup_id=sup_id)
+        products = supplier.products_set.all()  
+    else:
+        supplier = None
+        products = None
+    form = SupplierForm(request.POST or None, instance=supplier)
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            return redirect('admin-suppliers')
+    return render(request, 'admin/edit_supplier.html', {'supplier': supplier, 'products': products, 'form': form})
+
+
+@superuser_required
+def permanent_remove_supplier(request, sup_id):
+    supplier = get_object_or_404(Suppliers, sup_id=sup_id)
+    supplier.delete()
+    return redirect('admin-suppliers') 
+
+@superuser_required
+def permanent_remove_supplier_with_products(request, sup_id):
+    Products.objects.filter(fk_company=sup_id).update(fk_company=9595, prod_deleted=1, prod_visible=0)
+    supplier = get_object_or_404(Suppliers, sup_id=sup_id)
+    supplier.delete()
+    return redirect('admin-suppliers')
 
 # SECTIONS INVOICES
-@staff_member_required
+@superuser_required
 def invoices(request):
     invoices = Invoices.objects.all()
     invoicedetails = InvoiceDetails.objects.all()
@@ -77,44 +215,78 @@ def invoices(request):
     products = Products.objects.all()
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
 
-@staff_member_required
+@superuser_required
+def complete_invoice(request, invoice_id):
+    now = datetime.date.today()
+    user = get_object_or_404(Invoices, invoice_id=invoice_id)
+    user.invoice_status = 'Completé'
+    user.invoice_expe_date = now;
+    user.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
 def view_invoice(request, invoice_id):
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
-    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id)
-    return render(
-        request,
-        "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products,}) 
+    invoicedet = InvoiceDetails.objects.filter(fk_order=invoice.invoice_id)
+    promotions = Promotions.objects.all()
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
+    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'invoicedet': invoicedet, 'promotions': promotions}) 
 
+@superuser_required
+def print_invoice(request, invoice_id):
+    now = datetime.date.today()
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    infos = get_object_or_404(Infos, info_id=1)
+    credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
+    sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
+    subtotal = invoice.invoice_total - (invoice.invoice_tps * invoice.invoice_tvq)
+    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal})
+
+@superuser_required
+def permanent_remove_invoice(request, invoice_id):
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    invoice.delete()
+    return redirect('admin-invoices') 
 
 # SECTION ACCOUNTS
-@staff_member_required
+@superuser_required
 def users(request):
     users = AuthUser.objects.all()
     invoices = Invoices.objects.filter(fk_user__in=users)
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
 
-@staff_member_required
+@superuser_required
 def view_user(request, id):
     user = AuthUser.objects.get(pk=id)
     invoices = Invoices.objects.filter(fk_user=user)
-    return render(request, "admin/view_user.html", {'user': user, 'invoices': invoices})
+    sum_credit_events = Credits.objects.filter(fk_user=id).aggregate(Sum('credit_event'))
+    return render(request, "admin/view_user.html", {'user': user, 'invoices': invoices, 'sum_credit_events': sum_credit_events})
 
 
-@staff_member_required
-def toggle_user_visibility(request, id):
+@superuser_required
+def toggle_user_delete(request, id):
     user = get_object_or_404(AuthUser, id=id)
     user.deleted_user = 1 if user.deleted_user is None else None
     user.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
+@superuser_required
+def toggle_user_active(request, id):
+    user = get_object_or_404(AuthUser, id=id)
+    user.is_active = not user.is_active
+    user.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
 
 # SECTION EMPLOYEES
-@staff_member_required
+@superuser_required
 def employees(request):
     users = AuthUser.objects.filter(is_staff=1)
     return render(request, "admin/employees.html", {'users': users})
 
-@staff_member_required
+@superuser_required
 def view_employee(request, id):
     # Si le dossier n'existe pas on va le creer
     user_folder_path = f"static/media/img/pictures/{id}/"
@@ -127,7 +299,7 @@ def view_employee(request, id):
     return render(request, "admin/view_employee.html", {'user': user,'invoices': invoices,'invoicedets': invoicedets,'services': services,})
 
 
-@staff_member_required
+@superuser_required
 def edit_employee(request, id):
     # Si le dossier n'existe pas on va le creer
     user_folder_path = f"static/media/img/pictures/{id}/"
@@ -144,14 +316,14 @@ def edit_employee(request, id):
             return redirect('view_employee', id=id)
     return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images})
 
-@staff_member_required
+@superuser_required
 def add_employee(request, id):
     user = get_object_or_404(AuthUser, id=id)
     user.is_staff = 1 
     user.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
-@staff_member_required
+@superuser_required
 def remove_employee(request, id):
     user = get_object_or_404(AuthUser, id=id)
     user.is_staff = 0 
@@ -160,79 +332,352 @@ def remove_employee(request, id):
 
 
 # SECTION CARTE CADEAU
-@staff_member_required
+@superuser_required
 def giftcards(request):
     giftcards = Giftcards.objects.all()
 
     for giftcard in giftcards:
         giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard.giftcard_id)
         giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
-        total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
+        total_gift_balance = giftcard.gift_initial_value - giftt_event_sum if giftt_event_sum is not None else giftcard.gift_initial_value
         giftcard.total_gift_balance = total_gift_balance
     return render(request, "admin/giftcards.html", {'giftcards': giftcards})
 
-@staff_member_required
+@superuser_required
 def view_giftcard(request, giftcard_id):
     giftcard = get_object_or_404(Giftcards, giftcard_id=giftcard_id)
     giftcardtransactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard_id)
     giftt_event_sum = giftcardtransactions.aggregate(Sum('giftt_event'))['giftt_event__sum']
-    total_gift_balance = giftcard.gift_balance + giftt_event_sum if giftt_event_sum is not None else giftcard.gift_balance
+    total_gift_balance = giftcard.gift_initial_value - giftt_event_sum if giftt_event_sum is not None else giftcard.gift_initial_value
     invoice_ids = giftcardtransactions.values_list('fk_invoice', flat=True)
     invoices = Invoices.objects.filter(invoice_id__in=invoice_ids)
     user_ids = invoices.values_list('fk_user', flat=True)
     users = AuthUser.objects.filter(id__in=user_ids)
     return render(request, "admin/view_gctrans.html", {'giftcard': giftcard,'giftcardtransactions': giftcardtransactions,'invoices': invoices,'users': users,'total_gift_balance': total_gift_balance,})
 
+# SECTION PRODUITS CATEGORY
+@superuser_required
+def edit_category(request, category_id=None):
+    if category_id is not None:
+        category = get_object_or_404(ProductsCategories, category_id=category_id)
+    else:
+        category = None
+
+    if request.method == 'POST':
+        form = ProductCategoryForm(request.POST or None, instance=category)
+        if form.is_valid():
+            form.save()
+        return redirect('admin-products')
+    else:
+        form = ProductCategoryForm(instance=category)
+
+    return render(request, 'admin/edit_category.html', {'category': category, 'form': form})
+
+# SECTION SERVICES
+@superuser_required
+def edit_service(request, serv_id=None):
+    if serv_id is not None:
+        service = get_object_or_404(Services, serv_id=serv_id)
+    else:
+        service = None
+        
+    if request.method == 'POST':
+        form = ServiceForm(request.POST or None, request.FILES or None, instance=service)
+
+        if request.FILES.get('fileinput_serv_image'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_serv_image"].name}'
+            filepath = 'static/media/img/services/'
+
+            if service and service.serv_image:
+                handle_remove_files(service.serv_image)
+
+            handle_uploaded_files(request.FILES['fileinput_serv_image'], filename, filepath)
+            service = form.save(commit=False)
+            service.serv_image = f'{filepath}{filename}'
+            service.save()
+            
+            return redirect('admin-products')
+        else:
+            form.save()       
+            return redirect('admin-products')
+    
+    else:
+        form = ServiceForm(instance=service)
+
+    return render(request, 'admin/edit_service.html', {'service': service, 'form': form})
+
+@superuser_required
+def permanent_remove_service(request, serv_id):
+    service = get_object_or_404(Services, serv_id=serv_id)
+    service.delete()
+    return redirect('admin-products') 
 
 
 
 # SECTION PRODUITS
-@staff_member_required
+@superuser_required
 def products(request):
     products = Products.objects.all()
     productscategories = ProductsCategories.objects.all()
     services = Services.objects.all()
     return render(request, "admin/products.html", {'products': products, 'categories' : productscategories, 'services' : services})
 
-@staff_member_required
+@superuser_required
 def toggle_product_visibility(request, product_id):
     product = get_object_or_404(Products, prod_id=product_id)
     product.prod_visible = 1 if product.prod_visible == 0 else 0
     product.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
-@staff_member_required
-def toggle_service_visibility(request, service_id):
-    service = get_object_or_404(Services, serv_id=service_id)
+@superuser_required
+def toggle_service_visibility(request, serv_id):
+    service = get_object_or_404(Services, serv_id=serv_id)
     service.serv_visible = 1 if service.serv_visible == 0 else 0
     service.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
+def toggle_category_visibility(request, category_id):
+    category = get_object_or_404(ProductsCategories, category_id=category_id)
+    category.cat_visible = 1 if category.cat_visible == 0 else 0
+    category.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
+def edit_product(request, prod_id=None):
+    if prod_id is not None:
+        product = get_object_or_404(Products, prod_id=prod_id)
+    else:
+        product = None
+
+    if request.method == 'POST':
+        form = ProductForm(request.POST or None, request.FILES or None, instance=product)
+
+        if request.FILES.get('fileinput_prod_image'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_prod_image"].name}'
+            filepath = 'static/media/img/products/'
+
+            if product and product.prod_image:
+                handle_remove_files(product.prod_image)
+
+            handle_uploaded_files(request.FILES['fileinput_prod_image'], filename, filepath)
+            product = form.save(commit=False)
+            product.prod_image = f'{filepath}{filename}'
+            product.save()
+
+            return redirect('admin-products')
+        else:
+            form.save()
+            return redirect('admin-products')
+    else:
+        form = ProductForm(instance=product)
+
+    return render(request, 'admin/edit_product.html', {'product': product, 'form': form})
+
+@superuser_required
+def permanent_remove_product(request, prod_id):
+    product = get_object_or_404(Products, prod_id=prod_id)
+    product.delete()
+    if product and product.prod_image:
+        handle_remove_files(product.prod_image)
+    return redirect('admin-products') 
+
+@superuser_required
+def permanent_remove_category(request, category_id):
+    category = get_object_or_404(ProductsCategories, category_id=category_id)
+    category.delete()
+    return redirect('admin-products')
+
+
+# SECTION Promotions
+@superuser_required
+def promotions(request):
+    promotions = Promotions.objects.all()
+    now = datetime.date.today()
+    return render(request, "admin/promotions.html", {'promotions': promotions, 'now': now})
+
+@superuser_required
+def edit_promotion(request, promo_id=None):
+    if promo_id is not None:
+        promotion = get_object_or_404(Promotions, promo_id=promo_id)
+    else:
+        promotion = None
+
+    if request.method == 'POST':
+        form = PromotionForm(request.POST or None, request.FILES or None, instance=promotion)
+
+        if request.FILES.get('fileinput_promo_picture'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_promo_picture"].name}'
+            filepath = 'static/media/img/promotions/'
+
+            if promotion and promotion.promo_picture:
+                handle_remove_files(promotion.promo_picture)
+
+            handle_uploaded_files(request.FILES['fileinput_promo_picture'], filename, filepath)
+            promotion = form.save(commit=False)
+            promotion.promo_picture = f'{filepath}{filename}'
+            promotion.save()
+
+            return redirect('admin-promotions')
+        else:
+            if form.is_valid():
+                form.save()
+            return redirect('admin-promotions')
+    else:
+        form = PromotionForm(instance=promotion)
+
+    return render(request, 'admin/edit_promotion.html', {'promotion': promotion, 'form': form})
+
+@superuser_required
+def permanent_remove_promo(request, promo_id):
+    promotion = get_object_or_404(Promotions, promo_id=promo_id)
+    promotion.delete()
+    return redirect('admin-promotions') 
+
+
+# SECTION ACCOUNTS
+@superuser_required
+def reports(request):
+    prodcat = ProductsCategories.objects.all()
+    return render(request, "admin/reports.html", {'prodcat': prodcat})
+
+@superuser_required
+def print_salereports(request):
+    error_message = None
+    datestart = request.GET.get('salestart_date')
+    dateend = request.GET.get('saleend_date')
+    location = None
+
+    if 'saleRadioOption' in request.GET:
+        location = request.GET['saleRadioOption']
+    print(location)
+
+    if datestart and dateend:
+        if location != 'all':
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_location=location)
+        else:
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend])
+
+        infos = get_object_or_404(Infos, info_id=1)
+        total = invoices.aggregate(Sum('invoice_total'))['invoice_total__sum']
+        totaltps = invoices.aggregate(Sum('invoice_tps'))['invoice_tps__sum']
+        totaltvq = invoices.aggregate(Sum('invoice_tvq'))['invoice_tvq__sum']
+        payment_method_totals = invoices.values('fk_paymentmethod__paymet_name').annotate(total=Sum('invoice_total'))
+        total_sanscartecadeau = invoices.exclude(fk_paymentmethod__paymet_name='Carte-Cadeau').aggregate(total=Sum('invoice_total'))['total']
+
+        return render(request, "admin/printform/print_salereport.html", {'invoices': invoices, 'infos': infos, 'total': total, 'totaltps' : totaltps, 'totaltvq' : totaltvq, 'payment_method_totals': payment_method_totals, 'total_sanscartecadeau': total_sanscartecadeau})
+
+    return render(request, "admin/printform/print_salereport.html", {'error_message': error_message})
+
+@superuser_required
+def print_catreports(request):
+    error_message = None
+    catselect = request.GET.get('catreport_select')
+    datestart = request.GET.get('catstart_date')
+    dateend = request.GET.get('catend_date')
+
+    if datestart and dateend and catselect:
+        infos = get_object_or_404(Infos, info_id=1)
+        if catselect == 'all':
+            categories = ProductsCategories.objects.all()
+            categories_sales = []
+            for category in categories:
+                products_category = category.products_set.all()
+                sales_count = 0
+                for product in products_category:
+                    sales_count += InvoiceDetails.objects.filter(fk_product=product,fk_order__invoice_date__range=[datestart, dateend]).count()
+                categories_sales.append({'category': category, 'sales_count': sales_count})
+
+            return render(request, "admin/printform/print_catreport.html", {'categories_sales': categories_sales,'infos': infos,'catselect': catselect})
+        else:
+            categorie = get_object_or_404(ProductsCategories, category_id=catselect)
+            categories_sales = []
+            products_category = categorie.products_set.all()
+            for product in products_category:
+                sales_count = InvoiceDetails.objects.filter(fk_product=product,fk_order__invoice_date__range=[datestart, dateend]).count()
+                categories_sales.append({'product': product, 'sales_count': sales_count})
+
+            return render(request, "admin/printform/print_catreport.html", {'products_sales': categories_sales,'infos': infos,'catselect': catselect})
+
+    return render(request, "admin/printform/print_catreport.html", {'error_message': error_message})
+
+
+
+# SECTIONS ONLINE ORDERS
+@superuser_required
+def onlineorders(request):
+    #'En attente de ramassage','Annulé','Completé','Suspendu','En attente d/'expédition'
+    now = datetime.date.today()
+    thirty_days_ago = now - datetime.timedelta(days=30)
+    invoices = Invoices.objects.all()
+    invoice_idle = Invoices.objects.filter(invoice_status='En attente d\'expédition')
+    invoice_sent_past30days = Invoices.objects.filter(invoice_status='Completé', invoice_expe_date__range=[thirty_days_ago, now])
+    invoicedetails = InvoiceDetails.objects.all()
+    authuser = AuthUser.objects.all()
+    paymentmethod = PaymentMethod.objects.all()
+    return render(request, "admin/online_orders.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'invoice_idle': invoice_idle, 'invoice_sent_past30days': invoice_sent_past30days})
+
+
+# SECTION TREATMENTS
+@superuser_required
+def treatments(request):
+    treatments = Treatments.objects.all()
+    return render(request, "admin/treatments.html", {'treatments': treatments})
+
+
+@superuser_required
+def toggle_treatment_visibility(request, treat_id):
+    treatment = get_object_or_404(Treatments, treat_id=treat_id)
+    treatment.treat_visibility = 1 if treatment.treat_visibility == None else None
+    treatment.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
 
 
 
-# Ici on produit le json des produits ( FONCTIONNEL )
-def get_products_json(request):
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Cest la section qui handle les uploads
+def handle_uploaded_files(file, filename, path):
+    if file:
+        path = os.path.join(path, filename)
+
+        with open(path, 'wb+') as destination:
+            for chunk in file.chunks():
+                destination.write(chunk)
+
+
+# Cest la section qui handle les file remove
+def handle_remove_files(path):
     try:
-        products_queryset = Products.objects.all()
-        products_data = json.loads(serialize('json', products_queryset, cls=DjangoJSONEncoder))
-
-        for product in products_data:
-            for key, value in product['fields'].items():
-                if isinstance(value, set):
-                    product['fields'][key] = list(value)
-
-        return JsonResponse({'products': products_data})
+        path = os.remove(path)
     except Exception as e:
-        return JsonResponse({'error': str(e)}, status=500)
-    
+        print(f"Error removing file {path}: {e}")
 
 
-
-
-
-
-# Cest la section qui hangle les uploads
+# SEULEMENT UTILISER DANS LES PHOTOS EMPLOYEE
 def handle_uploaded_file(file, folder_path):
     os.makedirs(folder_path, exist_ok=True)
     random_filename = str(uuid.uuid4())
@@ -242,14 +687,14 @@ def handle_uploaded_file(file, folder_path):
             destination.write(chunk)
 
     return random_filename
-
-
+            
 def upload_files(request, id):
     try:
         employee = AuthUser.objects.get(id=id)
         if request.method == 'POST':
             form = FileUploadForm(request.POST, request.FILES)
             if form.is_valid():
+                user_folder_path = f"media/img/pictures/{id}/"
                 user_folder_path = f"static/media/img/pictures/{id}/"
                 file = request.FILES['file1']
                 handle_uploaded_file(file, user_folder_path)
@@ -259,6 +704,11 @@ def upload_files(request, id):
             form = FileUploadForm()
     except AuthUser.DoesNotExist:
         raise Http404("Employee does not exist")
-
     return render(request, 'admin/upload_files.html', {'form': form, 'selected_user': employee})
+
+
+
+
+
+
 

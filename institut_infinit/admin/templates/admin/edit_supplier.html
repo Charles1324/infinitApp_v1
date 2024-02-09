@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if supplier.sup_id is not None %}Modifier un fournisseur{% else %}Ajouter un fournisseur{% endif %}{% endblock %}
+
+{% block content %}
+<h1 class="ms-4">{% if supplier.sup_id is not None %}Modifier les informations du {% else %}Ajouter un {% endif %}fournisseur</h1>
+<form method="post" class="mt-4 ms-4">
+    {% csrf_token %}
+
+    <div class="mb-3 d-flex col-md-12 mt-4">
+        <div class="col-md-4">
+            <h2>Informations du fournisseur</h2>
+            <p class="bottom-white-line col-md-10"></p>
+        </div>
+    </div>
+
+    <div class="d-flex">
+        <div class="col-md-6">
+            <div class="d-flex col-md-12">
+                <div class="row mb-3 col-md-12">
+                    <div class="d-flex flex-column text-black">
+                        <div class="form-floating mb-1">
+                            {{ form.sup_companyname }}
+                            <label for="id_sup_companyname">Nom de la compagnie {% if form.sup_companyname.field.required %}(obligatoire){% endif %}</label>
+                        </div>
+                        <div class="form-floating mb-1">
+                            {{ form.sup_email }}
+                            <label for="id_sup_email">Courriel</label>
+                        </div>
+                        <div class="form-floating mb-1">
+                            {{ form.sup_phone }}
+                            <label for="id_sup_phone">Téléphone</label>
+                        </div>
+                        <div class="form-floating mb-1 d-flex align-items-center">
+                            {{ form.sup_website }}
+                            <label for="id_sup_website">Siteweb</label>
+                        </div>
+                        <div class="form-floating mb-1">
+                            {{ form.sup_contactname }}
+                            <label for="id_sup_contactname">Personne ressource</label>
+                        </div>
+                        <button type="submit" class="btn btn-success mt-1">{% if supplier.sup_id is not None %}Enregistrer{% else %}Ajouter le fournisseur{% endif %}</button>
+                        {% if supplier.sup_id is not None and products.count == 0 %}
+                            <a href="#" title="Effacer {{ supplier.sup_companyname }} des fournisseurs?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                            data-id="{{ supplier.sup_id }}" data-name="{{ supplier.sup_companyname }}"data-delete-url="{% url 'permanent_remove_supplier' sup_id=supplier.sup_id %}"
+                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer le fournisseur</a>  
+                        {% elif supplier.sup_id is not None and products.count > 1 %}
+                            <a href="#" title="Effacer {{ supplier.sup_companyname }} des fournisseurs?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                            data-id="{{ supplier.sup_id }}" data-name="{{ supplier.sup_companyname }}"data-delete-url="{% url 'permanent_remove_supplier_with_products' sup_id=supplier.sup_id %}"
+                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer le fournisseur - irreversible</a> 
+                        {% endif %}
+                        <a href="{% url 'admin-suppliers' %}" class="btn btn-primary mt-1">Retour en arrière</a>
+                    </div>
+                </div>   
+            </div>
+        </div>
+        <div class="col-md-6">
+            {% if supplier.sup_id is not None %}
+            <div class="col-md-12">
+                <div class="card col-md-10">
+                    <div class="card-header text-black">
+                       <span>Produits ({{ products.count }})</span> 
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            {% for product in products|dictsort:"prod_name" %}
+                                <li class="list-group-item mb-1 d-flex row">
+                                    <span class="col-md-8">{{ product.fk_category.cat_name }} | {{ product.prod_name }} </span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</form>
+
+{% endblock %}
