@@ -49,7 +49,7 @@ body {
   text-decoration: none !important;
 }
 #sidebar ul {
-  margin-top: 8rem;
+  margin-top: 5rem;
 }
 
 #sidebar li:hover {
@@ -121,6 +121,12 @@ body {
   max-height: 43%;
 }
 
+#faq-list{
+  width: 95%;
+  height: 65%;
+  max-height: 65%;
+}
+
 #employee-list{
   width: 80%;
   height: 43%;
@@ -141,8 +147,35 @@ body {
   max-height: 100vh; 
   overflow-y: auto; 
 }
+#id_info_aboutus{
+  height: 50vh;
+  min-height: 50vh;
+  max-height: 50vh; 
+  overflow-y: auto; 
+}
+#id_prod_description{
+  height: 7rem;
+}
+#id_promo_description{
+  height: 7rem;
+}
+#id_serv_description{
+  height: 7rem;
+}
+#id_faq_answer{
+  height: 7rem;
+  min-height: 7rem; 
+  max-height: 7rem; 
+}
 
 /* CLASS */
+.management-list-size{
+  max-height: 65vh;
+  height: 65vh;
+}
+.list-row-smallsize{
+  max-height: 1.5rem;
+}
 .col-action{
   width: 33%;
 }
@@ -155,15 +188,6 @@ body {
 }
 .hidden {
   display: none;
-}
-#id_prod_description{
-  height: 7rem;
-}
-#id_promo_description{
-  height: 7rem;
-}
-#id_serv_description{
-  height: 7rem;
 }
 .emp-current-image{
   border: 4px solid green;
@@ -223,6 +247,10 @@ body {
   opacity: 0.9;
 }
 
+ul li:hover {
+  opacity: 0.9;
+}
+
 .tables-productsize{
   height: 38rem;
   max-height: 38rem;
@@ -268,6 +296,12 @@ body {
   overflow: auto;
 }
 
+.faq-table{
+  height: 66vh;
+  max-height: 66vh;
+  overflow: auto;
+}
+
 .giftcardtrans-table{
   height: 43vh;
   max-height: 43vh;
@@ -301,10 +335,6 @@ body {
 .management-size{
   max-width: 30rem;
   height: 13.5rem;
-}
-
-.managementcontainer{
-  margin-top: auto;
 }
 
 .table-overflow-field {

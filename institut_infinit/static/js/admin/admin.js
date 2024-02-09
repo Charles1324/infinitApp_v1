@@ -28,6 +28,12 @@ document.addEventListener('DOMContentLoaded', function () {
             dataName
         );
     });
+
+    var displayservices = document.getElementById('displayservices');
+    if (displayservices) {
+        refreshManagementTable('services'); 
+    }
+
 });
 
 
@@ -392,4 +398,60 @@ if (fileInputImgService) {
     fileInputImgService.addEventListener('change', function () {
         updateFormFields(fileInputImgService, formImgService);
     });
+}
+
+
+//Sitemanagement
+function refreshManagementTable(area) {
+    if (area = "services"){
+        var count = 0
+        setTimeout(function() {
+            var url = $("#displayservices").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayservices").empty();
+                    var temp = "<li class='list-group-item text-center bg-dark' id='displayServiceTableHeader'></li>";
+                    $("#displayservices").append(temp);
+                    var temp =
+                        "<li id='promotion-{{ promotion.promo_id }}' class='list-group-item bg-dark text-white'>" +
+                            "<div class='d-flex row list-row-smallsize'>" +
+                                "<p class='col-md-6'>Nom du service</p>" +
+                                "<p class='col-md-3'></p>" +
+                                "<p class='col-md-3'></p>"  +  
+                            "</div>" +
+                        "</li>"
+                    $("#displayservices").append(temp);
+                    for (var key in response.services) {
+                        if (response.services[key].serv_homepage === 1) {
+                            count++;
+                        }
+                    }                   
+                    for (var key in response.services) {
+                        var service = response.services[key];
+                        var urlToggleServiceVisibility = "/admin/sitemanagement/toggle_service_visibility_homepage/" + service.serv_id + "/";
+                        var serviceIsHomepage = (service.serv_homepage !== null);
+
+                        if (serviceIsHomepage) {
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item bg-success'><a href=" + urlToggleServiceVisibility + " title='Retirer de accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
+                                     + "<i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                        } else if (!serviceIsHomepage && count >= 6) {
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item'>" + response.services[key].serv_name + "</li>";
+                        } else {
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item'><a href=" + urlToggleServiceVisibility + " title='Afficher dans accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
+                                     + "<i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                        }
+
+                        $("#displayservices").append(temp);
+                        $("#displayServiceTableHeader").addClass("text-white").text("Services visible " + count + " / 6");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300); 
+    }
+
 }

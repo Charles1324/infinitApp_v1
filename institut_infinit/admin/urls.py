@@ -13,6 +13,8 @@ urlpatterns = [
     path('infos/', edit_infos, name='admin-infos'),
     # politique de confidentialite
     path('politique/', edit_politique, name='admin-politique'),
+    # about us
+    path('aboutus/', edit_aboutus, name='admin-aboutus'),
     # product category
     path('category/<int:category_id>/edit/', edit_category, name='edit_category'),
     path('category/<int:category_id>/perm_remove/', permanent_remove_category, name='permanent_remove_category'),
@@ -49,7 +51,7 @@ urlpatterns = [
     path('sitemanagement/', sitemanagement, name='admin-sitemanagement'),
     path('sitemanagement/homepage', sitemanagement_home, name='admin-sitemanagementhome'),
     path('sitemanagement/toggle_service_visibility_homepage/<int:serv_id>/', toggle_service_visibility_homepage, name='toggle_service_visibility_homepage'),
-    
+    path('sitemanagement/toggle_promotion_visibility_homepage/<int:promo_id>/', toggle_promotion_visibility_homepage, name='toggle_promotion_visibility_homepage'),
     # services
     path('services/add/', edit_service, name='add_service'),
     path('services/<int:serv_id>/edit/', edit_service, name='edit_service'),
@@ -73,7 +75,11 @@ urlpatterns = [
     path('reports/print/cat', print_catreports, name='print_catreports'),
     # commandes en ligne
     path('onlineorders/', onlineorders, name='admin-onlineorders'),
-
+    # faq
+    path('faq/', faqs, name='admin-faqs'),
+    path('faq/<int:id>/edit/', edit_faq, name='edit_faq'),
+    path('faq/add/', edit_faq, name='add_faq'),
     #json
     path('getServices', getServices, name='getServices'),
+    path('getPromotions', getPromotions, name='getPromotions'),
 ]

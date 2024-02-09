@@ -4,15 +4,21 @@
 {% block title %}Modifier la page d'accueil{% endblock %}
 
 {% block content %}
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <h1 class="ms-5">Modifier la page d'accueil</h1>
 <div class="adminpage-content mt-3">
 
-
-    <div class="card col-md-4">
-        <ul class="list-group list-group-flush" id="displayservices">
-            <li class="list-group-item text-center bg-dark text-white">Services visible 0 / 6</li>
+<div class="d-flex mt-5">
+    <div class="card col-md-4 management-list-size bg-light">
+        <ul class="list-group list-group-flush scrollable-container" id="displayservices" data-get-url="{% url 'getServices' %}">
+            <li class="list-group-item text-center bg-dark text-white" id="displayServiceTableHeader">Services visible ? / 6</li>
+            <li id="promotion-{{ promotion.promo_id }}" class="list-group-item bg-dark text-white">
+                <div class="d-flex row list-row-smallsize">
+                    <p class="col-md-6">Nom du service</p>
+                    <p class="col-md-3"></p>
+                    <p class="col-md-3"></p>   
+                </div> 
+            </li>  
             {% for service in services %}
             <li id="service-{{ service.serv_id }}" class="list-group-item {% if service.serv_homepage is not None %}bg-success{% endif %}">
                 {{ service.serv_name }}
@@ -31,41 +37,35 @@
             {% endfor %}
         </ul>
     </div>
+    <div class="col-md-1"></div>
+
+    <div class="card col-md-7 management-list-size bg-light">
+        <ul class="list-group list-group-flush scrollable-container" id="displaypromotions" data-get-url="{% url 'getPromotions' %}">
+            <li class="list-group-item text-center bg-dark text-white" id="displayPromotionTableHeader">Promotions visible</li>
+            <li id="promotion-{{ promotion.promo_id }}" class="list-group-item bg-dark text-white">
+                <div class="d-flex row list-row-smallsize">
+                    <p class="col-md-6">Nom de la promotion</p>
+                    <p class="col-md-3">Depart</p>
+                    <p class="col-md-3">Fin</p>   
+                </div> 
+            </li>  
+            {% for promotion in promotions %}
+                {% if promotion.promo_homepage is not None %}
+                <li id="promotion-{{ promotion.promo_id }}" class="list-group-item {% if promotion.promo_homepage is not None %}bg-success{% endif %}">
+                    <div class="d-flex row list-row-smallsize">
+                        <p class="col-md-6">{{ promotion.promo_name }}</p>
+                        <p class="col-md-3">{{ promotion.promo_datestart }}</p>
+                        <p class="col-md-3">{{ promotion.promo_dateend }}</p>   
+                    </div>    
+                </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+</div>
 
 </div>    
 
-<script>
-function refreshManagementTable(area) {
-    if (area = "services"){
-        setTimeout(function() {
-            $.ajax({
-                type: 'GET',
-                url: "{% url 'getServices' %}",
-                success: function(response) {
-                    console.log("AJAX request successful:", response);
-                    $("#displayservices").empty();
-                    var temp = "<li class='list-group-item text-center bg-dark text-white'>Services visible 0 / 6</li>";
-                    $("#displayservices").append(temp);
-                    for (var key in response.services) {
-                        var service = response.services[key];
-                        var urlToggleServiceVisibility = "/admin/sitemanagement/toggle_service_visibility_homepage/" + response.services[key].serv_id + "/";
-                        var serviceIsHomepage = (response.services[key].serv_homepage !== null);
-                        if (serviceIsHomepage)
-                            var temp = "<li id=" + response.services[key].serv_id + " class='list-group-item bg-success'>" + "<a href=" + urlToggleServiceVisibility + " title='Retirer de accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'><i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + " HI " + "</li>";
-                        else 
-                            var temp = "<li id=" + response.services[key].serv_id + " class='list-group-item'>" + "<a href=" + urlToggleServiceVisibility + " title='Afficher dans accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'><i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + " HI " + "</li>";
-                        $("#displayservices").append(temp);
-                    }
-                },
-                error: function(xhr, status, error) {
-                    console.error("Ajax request error:", xhr, status, error);
-                }
-            });
-        }, 300); 
-    }
-}
-
-</script>
 
 
 {% endblock %}

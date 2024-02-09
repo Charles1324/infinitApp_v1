@@ -32,6 +32,14 @@ class PolitiqueForm(forms.ModelForm):
             'info_politique': forms.Textarea(attrs={'class': 'form-control' }),       
         }
 
+class AboutusForm(forms.ModelForm):
+    class Meta:
+        model = Infos
+        fields = ['info_aboutus']
+        widgets = {
+            'info_aboutus': forms.Textarea(attrs={'class': 'form-control' }),       
+        }
+
 class EmployeeForm(forms.ModelForm):
     class Meta:
         model = AuthUser
@@ -115,9 +123,17 @@ class ServiceForm(forms.ModelForm):
             'serv_name': forms.TextInput(attrs={'class': 'form-control'}),
             'serv_price': forms.NumberInput(attrs={'class': 'form-control'}),
             'serv_description': forms.Textarea(attrs={'class': 'form-control'}),
-            'serv_image': forms.TextInput(attrs={'class': 'form-control'}),        
+            'serv_image': forms.TextInput(attrs={'class': 'form-control', 'rows': '4'}),        
         }
 
+class FAQForm(forms.ModelForm):
+    class Meta:
+        model = Faq
+        fields = ['faq_question', 'faq_answer']
+        widgets = {
+            'faq_question': forms.TextInput(attrs={'class': 'form-control' }),       
+            'faq_answer': forms.Textarea(attrs={'class': 'form-control' }),  
+        }
 
 class FileUploadForm(forms.Form):
     file1 = forms.FileField(label='Image 1', required=False)

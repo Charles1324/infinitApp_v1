@@ -83,6 +83,20 @@ def edit_politique(request):
     return render(request, 'admin/politique.html', {'info': info, 'form': form})
 
 
+#SECTION ABOUTUS
+@superuser_required
+def edit_aboutus(request):
+    info = get_object_or_404(Infos, info_id=1)
+    if request.method == 'POST':
+        form = AboutusForm(request.POST, instance=info)
+        form.save()       
+        return redirect('admin-aboutus')
+    else:     
+        form = AboutusForm(instance=info)
+
+    return render(request, 'admin/aboutus.html', {'info': info, 'form': form})
+
+
 
 
 #SECTION SITE MANAGEMENT ( MANAGEMENT DES PAGES DU SITEWEB )
@@ -109,12 +123,24 @@ def toggle_service_visibility_homepage(request, serv_id):
     service = get_object_or_404(Services, serv_id=serv_id)
     service.serv_homepage = 1 if service.serv_homepage == None else None
     service.save()
-    
     return HttpResponse(status=204) #retourne rien!!! <3
 
+@superuser_required
+def toggle_promotion_visibility_homepage(request, promo_id):
+    promotion = get_object_or_404(Promotions, promo_id=promo_id)
+    promotion.promo_homepage = 1 if promotion.promo_homepage == None else None
+    promotion.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
 def getServices(request):
     services = Services.objects.all()
     return JsonResponse({"services": list(services.values())})
+
+@superuser_required
+def getPromotions(request):
+    promotions = Promotions.objects.all()
+    return JsonResponse({"promotions": list(promotions.values())})
 
 # SECTION FOURNISSEURS
 @superuser_required
@@ -137,6 +163,27 @@ def edit_supplier(request, sup_id=None):
             form.save()
             return redirect('admin-suppliers')
     return render(request, 'admin/edit_supplier.html', {'supplier': supplier, 'products': products, 'form': form})
+
+
+# SECTION faq
+@superuser_required
+def faqs(request):
+    faqs = Faq.objects.all()  
+    return render(request, "admin/faqs.html", {'faqs': faqs})
+
+# SECTION faq
+@superuser_required
+def edit_faq(request, id=None):
+    if id is not None:
+        faq = get_object_or_404(Faq, id=id)
+    else:
+        faq = None
+    form = FAQForm(request.POST or None, instance=faq)
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            return redirect('admin-faqs')
+    return render(request, 'admin/edit_faq.html', {'faq': faq, 'form': form})
 
 
 @superuser_required
