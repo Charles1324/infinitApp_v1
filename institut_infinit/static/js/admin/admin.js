@@ -117,6 +117,8 @@ if (usersSearchBox) {
 }
 
 
+
+
 //Cest la switch qui sert a cacher ou afficher les utilisateurs "supprimer"
 document.addEventListener('DOMContentLoaded', function () {
     var switchHideUsers = document.getElementById('switchHideUsers');

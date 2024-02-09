@@ -16,7 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- File CSS -->
-    <link rel="stylesheet" href="{% static 'css/admin-dashboard-style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/admin-dashboard-style.css' %}">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,8 +73,8 @@
     </div>
 
 
-    <script src="{% static 'js/bootstrap.min.js' %}"></script>
-    <script src="{% static 'js/admin/admin.js' %}"></script> 
+    <script type="application/javascript" src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script type="application/javascript" src="{% static 'js/admin/admin.js' %}"></script> 
     
     <!-- Ici on rajoute les components -->
     {% include "admin/components/components.html" %}

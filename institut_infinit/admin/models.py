@@ -157,7 +157,7 @@ class DjangoSession(models.Model):
 class Giftcards(models.Model):
     giftcard_id = models.AutoField(primary_key=True)
     gift_code = models.CharField(max_length=450)
-    gift_balance = models.FloatField()
+    gift_initial_value = models.FloatField()
     gift_creationdate = models.DateTimeField()
 
     class Meta:

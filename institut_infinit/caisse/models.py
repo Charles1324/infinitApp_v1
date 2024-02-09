@@ -20,6 +20,7 @@ class AuthGroupPermissions(models.Model):
     id = models.BigAutoField(primary_key=True)
     group = models.ForeignKey(AuthGroup, models.DO_NOTHING)
     permission = models.ForeignKey('AuthPermission', models.DO_NOTHING)
+    
 
     class Meta:
         managed = False
@@ -106,7 +107,7 @@ class Calendar(models.Model):
 class Credits(models.Model):
     credit_id = models.AutoField(primary_key=True)
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
-    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user' , related_name='credits')
     credit_event = models.IntegerField()
     credit_date = models.DateTimeField()
 
@@ -163,7 +164,7 @@ class DjangoSession(models.Model):
 class Giftcards(models.Model):
     giftcard_id = models.AutoField(primary_key=True)
     gift_code = models.CharField(max_length=450)
-    gift_balance = models.FloatField()
+    gift_initial_value = models.FloatField()
     gift_creationdate = models.DateTimeField()
 
     class Meta:

@@ -16,7 +16,7 @@ urlpatterns = [
     # giftcards
     path('giftcards/', giftcards, name='admin-giftcards'),
     path('giftcards/<int:giftcard_id>/view/', view_giftcard, name='view_giftcard'),
-    path('giftcards/add_giftcard/', add_giftcard, name='add_giftcard'),
+   
 
     # users
     path('users/', users, name='admin-users'),

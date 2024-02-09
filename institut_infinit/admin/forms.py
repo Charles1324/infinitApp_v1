@@ -26,16 +26,3 @@ class EmployeeForm(forms.ModelForm):
 class FileUploadForm(forms.Form):
     file1 = forms.FileField(label='Image 1', required=False)
 
-class GiftcardForm(forms.ModelForm):
-    class Meta:
-        model = Giftcards
-        fields = ['gift_balance']
-        widgets = {
-            
-            'gift_balance': forms.TextInput(attrs={'class': 'form-control' , 'placeholder': 'Montant de la carte cadeau' }), 
-        }
-    def clean_gift_balance(self):
-            gift_balance = self.cleaned_data['gift_balance']
-            if gift_balance <= 0:
-                raise forms.ValidationError("Le montant ne peut pas être négatif ou 0")
-            return gift_balance
