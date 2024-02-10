@@ -4,7 +4,6 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
 from django.http import Http404, HttpResponse, JsonResponse
-from django.core.serializers import serialize
 from django.db.models import Sum
 from .models import *
 from .forms import *
@@ -130,10 +129,13 @@ def getServices(request):
     services = Services.objects.all()
     return JsonResponse({"services": list(services.values())})
 
+
 @superuser_required
-def getPromotions(request):
-    promotions = Promotions.objects.all()
-    return JsonResponse({"promotions": list(promotions.values())})
+def getProducts(request):
+    products = Products.objects.all()
+    suppliers = Suppliers.objects.all()
+    productcategory = ProductsCategories.objects.all()
+    return JsonResponse({"products": list(products.values()), "suppliers": list(suppliers.values()), "productcategory": list(productcategory.values())})
 
 
 # SECTION faq

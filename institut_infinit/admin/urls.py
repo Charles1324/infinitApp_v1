@@ -89,6 +89,6 @@ urlpatterns = [
     path('treatments/toggle_treatment_visibility/<int:treat_id>/', toggle_treatment_visibility, name='toggle_treatment_visibility'),
     
     #json
-    path('getServices', getServices, name='getServices'),
-    path('getPromotions', getPromotions, name='getPromotions'),
+    path('getServices/', getServices, name='getServices'),
+    path('getProducts/', getProducts, name='getProducts'),
 ]

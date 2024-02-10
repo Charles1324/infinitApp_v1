@@ -33,6 +33,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (displayservices) {
         refreshManagementTable('services'); 
     }
+    var displayproducts = document.getElementById('displayproducts');
+    if (displayproducts) {
+        refreshManagementTable('products'); 
+    }
 
 });
 
@@ -403,7 +407,7 @@ if (fileInputImgService) {
 
 //Sitemanagement
 function refreshManagementTable(area) {
-    if (area = "services"){
+    if (area === "services"){
         var count = 0
         setTimeout(function() {
             var url = $("#displayservices").data("get-url");
@@ -435,7 +439,7 @@ function refreshManagementTable(area) {
 
                         if (serviceIsHomepage) {
                             var temp = "<li id=" + service.serv_id + " class='list-group-item bg-success'><a href=" + urlToggleServiceVisibility + " title='Retirer de accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
-                                     + "<i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                                     + "<i class='bi bi-eye-slash text-black'></i></a>" + response.services[key].serv_name + "</li>";
                         } else if (!serviceIsHomepage && count >= 6) {
                             var temp = "<li id=" + service.serv_id + " class='list-group-item'>" + response.services[key].serv_name + "</li>";
                         } else {
@@ -453,5 +457,65 @@ function refreshManagementTable(area) {
             });
         }, 300); 
     }
+
+
+    if (area === "products") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displayproducts").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayproducts tbody").empty(); 
+                    for (var key in response.products) {
+                        var product = response.products[key];
+                        var rowClass = (product.prod_visible === 0) ? 'table-danger' : 'table-success';
+                        var visibilityIcon = (product.prod_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
+                        var visibilityTitle = (product.prod_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
+                        var urlPermanentProductRemove = "/admin/products/perm_remove/" + product.prod_id +"/"
+                        var urlToggleProductVisibility = "/admin/products/toggle_prod_visibility/" + product.prod_id +"/"
+                        var urlToggleProductEdit = "/admin/edit/" + product.prod_id +"/"
+        
+                        var row = "<tr class='" + rowClass + " align-middle product-row'>" +
+                            "<th scope='row' hidden>" + product.prod_id + "</th>" +
+                            "<td><img src='/" + product.prod_image + "' alt='NoImage' class='list-image'></td>" +
+                            "<td title='" + product.prod_name + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_name + "</td>" +
+                            "<td>" + product.fk_category + "</td>" +
+                            "<td>" + product.fk_company + "</td>" +
+                            "<td title='" + product.prod_description + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_description + "</td>" +
+                            "<td>" + product.prod_price.toFixed(2) + "$</td>" +
+                            "<td>" + product.prod_stock + "</td>" +
+                            "<td class='text-center'>" +
+                            "<div class='d-flex'>" +
+                            "<div class='col-action'>" +
+                            "<a href='" + urlToggleProductVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip' onclick='refreshManagementTable(\"products\");'>" +
+                            visibilityIcon + "</a>" +
+                            "</div>" +
+                            "<div class='col-action'>" +
+                            "<a href='" + urlToggleProductEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                            "</div>" +
+                            "<div class='col-action'>" +
+                            "<a href='#' title='Éffacer " + product.prod_name + " des produits?' data-toggle='tooltip' data-bs-toggle='modal' data-bs-target='#confirmationModal' " +
+                            "data-id='" + product.prod_id + "' data-name='" + product.prod_name + "' data-delete-url='" + urlPermanentProductRemove + "' data-bgcolor='bg-danger' " +
+                            "data-description=' est maintenant éffacé!'><i class='bi bi-trash3 text-black'></i></a>" +
+                            "</div>" +
+                            "</div>" +
+                            "</td>" +
+                            "</tr>";
+        
+                        $("#displayproducts tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+
+            });
+        }, 300);       
+    }
+    
+
 
 }

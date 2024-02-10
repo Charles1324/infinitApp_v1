@@ -14,13 +14,13 @@
         <div class="mb-3 col-md-3">
             <input type="text" class="form-control" id="productSearchBox" placeholder="Rechercher un nom de produit">
             <div class="form-check form-switch mt-3">
-                <input class="form-check-input" type="checkbox" role="switch" id="switchHideProducts" checked>
+                <input class="form-check-input" type="checkbox" role="switch" id="switchHideProducts">
                 <label class="form-check-label" for="switchHideProducts" >Cacher les produits désactivé</label>
             </div>
         </div>
 
-        <div class="tables-productsize">
-            <table class="table table-sm">
+        <div class="tables-productsize" >
+            <table class="table table-sm"  id="displayproducts" data-get-url="{% url 'getProducts' %}">
                 <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 1%;" hidden>ID</th>
@@ -51,23 +51,11 @@
                                         <!-- Button #1 -->
                                         {% if product.prod_visible == 1 %}
                                         <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
-                                        onclick='ShowToast(
-                                            "Produit retiré!", 
-                                            "{{ product.prod_name }} est maintenant non-disponible dans la boutique", 
-                                            "bg-danger",
-                                            "{{ product.prod_id}}",
-                                            "{{ product.prod_name }}"
-                                            )'>
-                                        <i class="bi bi-eye text-danger"></i></a>
+                                        onclick='refreshManagementTable("products");'>
+                                        <i class="bi bi-eye-slash text-black"></i></a>
                                     {% else %}
                                         <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
-                                        onclick='ShowToast(
-                                            "Produit rajouté!", 
-                                            "{{ product.prod_name }} est maintenant disponible dans la boutique", 
-                                            "bg-success",
-                                            "{{ product.prod_id}}",
-                                            "{{ product.prod_name }}"
-                                            )'>
+                                        onclick='refreshManagementTable("products");'>
                                         <i class="bi bi-eye text-black"></i></a>
                                     {% endif %}
                                     </div> 
@@ -128,7 +116,7 @@
                                                 "{{ category.category_id}}",
                                                 "{{ category.cat_name }}"
                                                 )'>
-                                            <i class="bi bi-eye text-danger"></i></a>
+                                            <i class="bi bi-eye-slash text-black"></i></a>
                                         {% else %}
                                             <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
                                             onclick='ShowToast(
@@ -192,7 +180,7 @@
                                             {% if service.serv_visible == 1 %}
                                                 <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
                                                 onclick='ShowToast("Service retiré!", "{{ service.serv_name }} est maintenant non-disponible", "bg-danger")'>
-                                                <i class="bi bi-eye text-danger"></i></a>
+                                                <i class="bi bi-eye-slash text-black"></i></a>
                                             {% elif service.serv_visible == 0 %}
                                                 <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
                                                 onclick='ShowToast("Service ajouté!", "{{ service.serv_name }} est maintenant disponible", "bg-success")'>

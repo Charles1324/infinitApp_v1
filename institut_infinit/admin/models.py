@@ -280,7 +280,7 @@ class Products(models.Model):
     fk_company = models.ForeignKey('Suppliers', models.DO_NOTHING, db_column='fk_company')
     fk_category = models.ForeignKey('ProductsCategories', models.DO_NOTHING, db_column='fk_category')
     prod_description = models.CharField(max_length=2500)
-    prod_image = models.CharField(max_length=1500, blank=True, null=True)
+    prod_image = models.CharField(max_length=1500, blank=True, null=True, default="static/media/img/products/blank_product.png")
     prod_price = models.FloatField()
     prod_size = models.CharField(max_length=25, blank=True, null=True)
     prod_stock = models.IntegerField()
