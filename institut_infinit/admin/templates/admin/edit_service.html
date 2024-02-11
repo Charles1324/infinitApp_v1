@@ -34,6 +34,14 @@
                         </div>
                         <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_serv_image" id="fileinput_serv_image" value="{{ service.serv_image }}" accept="image/png"></input>
                         <button type="submit" class="btn btn-success mt-1">{% if service.serv_id is not None %}Enregistrer{% else %}Ajouter le service{% endif %}</button>
+                        {% if service.serv_id != None %}
+                        <a href="#" title="Éffacer {{ service.serv_name }} des services?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                           data-id="{{ user.id }}" data-name="{{ service.serv_name }}" data-delete-url="{% url 'permanent_remove_service' serv_id=service.serv_id %}"
+                           data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer le service - PERMANENT - IRRÉVERSIBLE</a>
+                        {% endif %}
+                        {% if service.serv_id != None %}
+                        <a href="{% url 'edit_serv_review' fk_service=service.serv_id %}" class="btn btn-info mt-1">Voir les commentaires</a>
+                        {% endif %}
                         <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                     </div>
                 </div>   

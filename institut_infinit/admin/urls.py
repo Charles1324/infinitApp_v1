@@ -19,14 +19,13 @@ urlpatterns = [
     path('category/edit/<int:category_id>/', edit_category, name='edit_category'),
     path('category/perm_remove/<int:category_id>/', permanent_remove_category, name='permanent_remove_category'),
     path('category/add/', edit_category, name='add_category'),
+    path('category/toggle_category_visibility/<int:category_id>/', toggle_category_visibility, name='toggle_category_visibility'),
     # products
     path('products/', products, name='admin-products'),
     path('products/edit/<int:prod_id>/', edit_product, name='edit_product'),
     path('products/add/', edit_product, name='add_product'),
     path('products/perm_remove/<int:prod_id>/', permanent_remove_product, name='permanent_remove_product'),
     path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
-    path('products/toggle_category_visibility/<int:category_id>/', toggle_category_visibility, name='toggle_category_visibility'),
-    path('products/toggle_serv_visibility/<int:serv_id>/', toggle_service_visibility, name='toggle_service_visibility'),
     # giftcards
     path('giftcards/', giftcards, name='admin-giftcards'),
     path('giftcards/view/<int:giftcard_id>/', view_giftcard, name='view_giftcard'),
@@ -56,6 +55,9 @@ urlpatterns = [
     path('services/add/', edit_service, name='add_service'),
     path('services/edit/<int:serv_id>/', edit_service, name='edit_service'),
     path('services/perm_remove/<int:serv_id>/', permanent_remove_service, name='permanent_remove_service'),
+    path('services/toggle_serv_visibility/<int:serv_id>/', toggle_service_visibility, name='toggle_service_visibility'),
+    path('services/viewreviews/<int:fk_service>/', edit_serv_review, name='edit_serv_review'),
+    path('services/toggle_servreview_visibility/<int:review_id>/', toggle_servreview_visibility, name='toggle_servreview_visibility'),
     # suppliers
     path('suppliers/', suppliers, name='admin-suppliers'),
     path('suppliers/add/', edit_supplier, name='add_supplier'),
@@ -91,4 +93,6 @@ urlpatterns = [
     #json
     path('getServices/', getServices, name='getServices'),
     path('getProducts/', getProducts, name='getProducts'),
+    path('getCategories/', getCategories, name='getCategories'),
+    path('getServReviews/', getServReviews, name='getServReviews'),
 ]

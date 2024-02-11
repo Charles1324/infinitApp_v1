@@ -48,7 +48,7 @@
                         {% elif supplier.sup_id is not None and products.count > 1 %}
                             <a href="#" title="Effacer {{ supplier.sup_companyname }} des fournisseurs?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
                             data-id="{{ supplier.sup_id }}" data-name="{{ supplier.sup_companyname }}"data-delete-url="{% url 'permanent_remove_supplier_with_products' sup_id=supplier.sup_id %}"
-                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer le fournisseur - irreversible</a> 
+                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer le fournisseur - PERMANENT - IRRÉVERSIBLE</a> 
                         {% endif %}
                         <a href="{% url 'admin-suppliers' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                     </div>

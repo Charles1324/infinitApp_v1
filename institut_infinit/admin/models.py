@@ -248,7 +248,7 @@ class InvoiceDetails(models.Model):
 class Invoices(models.Model):
     invoice_id = models.AutoField(primary_key=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    invoice_date = models.DateTimeField()
+    invoice_date = models.DateTimeField(auto_now_add=True)
     invoice_delivery_address = models.CharField(max_length=250, blank=True, null=True)
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()
@@ -369,7 +369,9 @@ class ServicesReviews(models.Model):
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     review_message = models.CharField(max_length=500)
     review_rating = models.IntegerField()
-
+    review_date = models.DateTimeField(auto_now_add=True)
+    review_visible = models.IntegerField(default=None)
+    review_new = models.IntegerField(default=1)
     class Meta:
         managed = False
         db_table = 'services_reviews'
@@ -383,7 +385,7 @@ class Suppliers(models.Model):
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
     sup_visible = models.IntegerField(blank=True, null=True)
-    sup_deleted = models.IntegerField(blank=True, null=True)
+    sup_deleted = models.IntegerField(default=None)
 
     def __str__(self):
         return self.sup_companyname

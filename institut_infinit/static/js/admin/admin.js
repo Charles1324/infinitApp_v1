@@ -1,6 +1,30 @@
 //ON LOAD
-// Confirmation modal
 document.addEventListener('DOMContentLoaded', function () {
+    let displayServicesTable = this.getElementById('displayservices');
+    if (displayServicesTable){
+        refreshManagementTable('services');
+    }
+
+    let displayProducstTable = this.getElementById('displayproducts');
+    if (displayProducstTable){
+        refreshManagementTable('products');
+    }
+
+    let displayProdCategoriesTable = this.getElementById('displayprodcategories');
+    if (displayProdCategoriesTable){
+        refreshManagementTable('prodcategories');
+    }
+
+    let displayProdServicesTable = this.getElementById('displayprodservices');
+    if (displayProdServicesTable){
+        refreshManagementTable('prodservices');
+    }
+
+    let displayServReviewsTable = this.getElementById('displayservreviews');
+    if (displayServReviewsTable){
+        refreshManagementTable('servreview');
+    }
+
     var dataId, dataName, modalDescription, dataBgColor, dataTitle;
     $('#confirmationModal').on('show.bs.modal', function (event) {
         var button = $(event.relatedTarget);
@@ -17,6 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.find('#confirmLink').removeClass('bg-success bg-danger bg-info bg-warning bg-primary bg-secondary').addClass(dataBgColor);
     });
 
+    // Confirmation modal
     $('#confirmationModal #confirmLink').on('click', function () {
         $('#confirmationModal').removeClass('show');
         $('.modal-backdrop').remove();
@@ -28,16 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
             dataName
         );
     });
-
-    var displayservices = document.getElementById('displayservices');
-    if (displayservices) {
-        refreshManagementTable('services'); 
-    }
-    var displayproducts = document.getElementById('displayproducts');
-    if (displayproducts) {
-        refreshManagementTable('products'); 
-    }
-
 });
 
 
@@ -470,40 +485,49 @@ function refreshManagementTable(area) {
                     $("#displayproducts tbody").empty(); 
                     for (var key in response.products) {
                         var product = response.products[key];
-                        var rowClass = (product.prod_visible === 0) ? 'table-danger' : 'table-success';
+                        var rowClass;
+
+                        var switchHideProducts = document.getElementById('switchHideProducts');
+                        if (switchHideProducts.checked) {
+                            rowClass = (product.prod_visible === 0) ? 'table-danger hidden' : 'table-success';
+                        }else{
+                            rowClass = (product.prod_visible === 0) ? 'table-danger' : 'table-success';
+                        }
+
                         var visibilityIcon = (product.prod_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
                         var visibilityTitle = (product.prod_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
-                        var urlPermanentProductRemove = "/admin/products/perm_remove/" + product.prod_id +"/"
                         var urlToggleProductVisibility = "/admin/products/toggle_prod_visibility/" + product.prod_id +"/"
-                        var urlToggleProductEdit = "/admin/edit/" + product.prod_id +"/"
+                        var urlProductEdit = "/admin/products/edit/" + product.prod_id +"/"
+
+                        if (product.prod_visible === 1) 
+                            var showVisToast = "ShowToast(\"Produit retiré!\", \"" + product.prod_name + " est maintenant non-disponible\", \"bg-danger\",\"" + product.prod_id + "\",\"" + product.prod_name + "\");'>"
+                        else
+                            var showVisToast = "ShowToast(\"Produit ajouté!\", \"" + product.prod_name + " est maintenant disponible\", \"bg-success\",\"" + product.prod_id + "\",\"" + product.prod_name + "\");'>"
+                        
         
                         var row = "<tr class='" + rowClass + " align-middle product-row'>" +
                             "<th scope='row' hidden>" + product.prod_id + "</th>" +
                             "<td><img src='/" + product.prod_image + "' alt='NoImage' class='list-image'></td>" +
                             "<td title='" + product.prod_name + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_name + "</td>" +
-                            "<td>" + product.fk_category + "</td>" +
-                            "<td>" + product.fk_company + "</td>" +
+                            "<td>" + product.fk_category__cat_name + "</td>" +
+                            "<td>" + product.fk_company__sup_companyname + "</td>" +
                             "<td title='" + product.prod_description + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_description + "</td>" +
                             "<td>" + product.prod_price.toFixed(2) + "$</td>" +
                             "<td>" + product.prod_stock + "</td>" +
                             "<td class='text-center'>" +
                             "<div class='d-flex'>" +
-                            "<div class='col-action'>" +
-                            "<a href='" + urlToggleProductVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip' onclick='refreshManagementTable(\"products\");'>" +
-                            visibilityIcon + "</a>" +
-                            "</div>" +
-                            "<div class='col-action'>" +
-                            "<a href='" + urlToggleProductEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
-                            "</div>" +
-                            "<div class='col-action'>" +
-                            "<a href='#' title='Éffacer " + product.prod_name + " des produits?' data-toggle='tooltip' data-bs-toggle='modal' data-bs-target='#confirmationModal' " +
-                            "data-id='" + product.prod_id + "' data-name='" + product.prod_name + "' data-delete-url='" + urlPermanentProductRemove + "' data-bgcolor='bg-danger' " +
-                            "data-description=' est maintenant éffacé!'><i class='bi bi-trash3 text-black'></i></a>" +
-                            "</div>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlToggleProductVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                    "onclick='refreshManagementTable(\"products\");" + showVisToast + visibilityIcon + "</a>" +
+                                "</div>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlProductEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                "</div>" +
+                                "<div class='col-action'>" + 
+                                "</div>" +
                             "</div>" +
                             "</td>" +
-                            "</tr>";
-        
+                            "</tr>";     
                         $("#displayproducts tbody").append(row);
                         count++;
                     }
@@ -511,7 +535,175 @@ function refreshManagementTable(area) {
                 error: function(xhr, status, error) {
                     console.error("Ajax request error:", xhr, status, error);
                 }
+            });
+        }, 300);       
+    }
 
+    if (area === "prodcategories") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displayprodcategories").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayprodcategories tbody").empty(); 
+                    for (var key in response.prodcategory) {
+                        var prodcategory = response.prodcategory[key];
+                        var rowClass = (prodcategory.cat_visible === 0) ? 'table-danger' : 'table-success';
+
+                        var visibilityIcon = (prodcategory.cat_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
+                        var visibilityTitle = (prodcategory.cat_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
+                        var urlToggleCategoryVisibility = "/admin/category/toggle_category_visibility/" + prodcategory.category_id +"/"
+
+                        var urlCategoryEdit = "/admin/category/edit/" + prodcategory.category_id +"/"   
+                        
+                        if (prodcategory.cat_visible === 1) 
+                            var showVisToast = "ShowToast(\"Categorie retiré!\", \"" + prodcategory.cat_name + " est maintenant non-disponible\", \"bg-danger\",\"" + prodcategory.category_id + "\",\"" + prodcategory.cat_name + "\");'>"
+                        else
+                            var showVisToast = "ShowToast(\"Categorie ajouté!\", \"" + prodcategory.cat_name + " est maintenant disponible\", \"bg-success\",\"" + prodcategory.category_id + "\",\"" + prodcategory.cat_name + "\");'>"
+        
+                        var row = "<tr class='" + rowClass + " align-middle product-row'>" +
+                            "<th scope='row' hidden>" + prodcategory.category_id + "</th>" +
+                            "<td title='" + prodcategory.cat_name + "' data-toggle='tooltip' class='table-overflow-field'>" + prodcategory.cat_name + "</td>" +
+                            "<td title='" + prodcategory.cat_desc + "' data-toggle='tooltip' class='table-overflow-field'>" + prodcategory.cat_desc + "</td>" +
+                            "<td class='text-center'>" +
+                            "<div class='d-flex'>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlToggleCategoryVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                    "onclick='refreshManagementTable(\"prodcategories\");" + showVisToast + visibilityIcon + "</a>" +
+                                "</div>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlCategoryEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                "</div>" +
+                                "<div class='col-action'>" + 
+                                "</div>" +
+                            "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displayprodcategories tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
+    }
+
+    if (area === "prodservices") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displayprodservices").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayprodservices tbody").empty(); 
+                    for (var key in response.services) {
+                        var prodservice = response.services[key];
+                        var rowClass = (prodservice.serv_visible === 0) ? 'table-danger' : 'table-success';
+
+                        var visibilityIcon = (prodservice.serv_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
+                        var visibilityTitle = (prodservice.serv_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
+                        var urlToggleProdServiceVisibility = "/admin/services/toggle_serv_visibility/" + prodservice.serv_id +"/"
+
+                        var urlProdServiceEdit = "/admin/services/edit/" + prodservice.serv_id +"/"   
+                        
+                        if (prodservice.serv_visible === 1) 
+                            var showVisToast = "ShowToast(\"Service retiré!\", \"" + prodservice.serv_name + " est maintenant non-disponible\", \"bg-danger\",\"" + prodservice.serv_id + "\",\"" + prodservice.serv_name + "\");'>"
+                        else
+                            var showVisToast = "ShowToast(\"Service ajouté!\", \"" + prodservice.serv_name + " est maintenant disponible\", \"bg-success\",\"" + prodservice.serv_id + "\",\"" + prodservice.serv_name + "\");'>"
+        
+                        var row = "<tr class='" + rowClass + " align-middle product-row'>" +
+                            "<th scope='row' hidden>" + prodservice.category_id + "</th>" +
+                            "<td title='" + prodservice.serv_name + "' data-toggle='tooltip' class='table-overflow-field'>" + prodservice.serv_name + "</td>" +
+                            "<td title='" + prodservice.serv_description + "' data-toggle='tooltip' class='table-overflow-field'>" + prodservice.serv_description + "</td>" +
+                            "<td>" + prodservice.serv_price.toFixed(2) + "$</td>" +
+                            "<td class='text-center'>" +
+                            "<div class='d-flex'>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlToggleProdServiceVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                    "onclick='refreshManagementTable(\"prodservices\");" + showVisToast + visibilityIcon + "</a>" +
+                                "</div>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlProdServiceEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                "</div>" +
+                                "<div class='col-action'>" + 
+                                "</div>" +
+                            "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displayprodservices tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
+    }
+
+    
+    if (area === "servreview") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displayservreviews").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                data: { fk_service: serv_id },
+                success: function(response) {
+                    $("#displayservreviews tbody").empty(); 
+                    for (var key in response.reviews) {
+                        var servreview = response.reviews[key];
+                        var rowClass;
+                        if (servreview.review_visible === null) {
+                            rowClass = 'table-info';
+                        } else if (servreview.review_visible === 0) {
+                            rowClass = 'table-danger';
+                        } else if (servreview.review_visible === 1) {
+                            rowClass = 'table-success';
+                        }
+
+                        var visibilityIcon = (servreview.review_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
+                        var visibilityTitle = (servreview.review_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
+                        var urlToggleServReviewVisibility = "/admin/services/toggle_servreview_visibility/" + servreview.review_id +"/"
+                
+                        if (servreview.review_visible === 1) 
+                            var showVisToast = "ShowToast(\"Review retiré!\", \"" + servreview.review_id + " est maintenant non-disponible\", \"bg-danger\",\"" + servreview.review_id + "\",\"" + servreview.review_id + "\");'>"
+                        else
+                            var showVisToast = "ShowToast(\"Review ajouté!\", \"" + servreview.review_id + " est maintenant disponible\", \"bg-success\",\"" + servreview.review_id + "\",\"" + servreview.review_id + "\");'>"
+        
+                        var row = "<tr class='" + rowClass + " align-middle product-row'>" +
+                            "<th scope='row' hidden>" + servreview.review_id + "</th>" +
+                            "<td title='" + servreview.fk_service__serv_name + "' data-toggle='tooltip' class='table-overflow-field'>" + servreview.fk_service__serv_name + "</td>" +
+                            "<td>" + servreview.review_date + "</td>" +
+                            "<td>" + servreview.review_rating + "$</td>" +
+                            "<td title='" + servreview.review_message + "' data-toggle='toggletip' class='table-overflow-field'>" + servreview.review_message + "</td>" +
+                            "<td title='" + servreview.fk_user__first_name + "' data-toggle='toggletip' class='table-overflow-field'>" + servreview.fk_user__first_name + "</td>" +
+                            "<td class='text-center'>" +
+                            "<div class='d-flex'>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlToggleServReviewVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                    "onclick='refreshManagementTable(\"servreview\");" + showVisToast + visibilityIcon + "</a>" +
+                                "</div>" +
+                                "<div class='col-action'>" +
+                                "</div>" +
+                                "<div class='col-action'>" + 
+                                "</div>" +
+                            "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displayservreviews tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
             });
         }, 300);       
     }

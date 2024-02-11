@@ -132,10 +132,18 @@ def getServices(request):
 
 @superuser_required
 def getProducts(request):
-    products = Products.objects.all()
-    suppliers = Suppliers.objects.all()
-    productcategory = ProductsCategories.objects.all()
-    return JsonResponse({"products": list(products.values()), "suppliers": list(suppliers.values()), "productcategory": list(productcategory.values())})
+    products = Products.objects.all().order_by('prod_name').values('prod_id', 'prod_name', 'prod_description', 'prod_image', 'prod_price', 'prod_stock', 'prod_visible', 'fk_category__cat_name', 'fk_company__sup_companyname')
+    return JsonResponse({"products": list(products)})
+
+@superuser_required
+def getCategories(request):
+    prodcategory = ProductsCategories.objects.all()
+    return JsonResponse({"prodcategory": list(prodcategory.values())})
+
+@superuser_required
+def getServReviews(request):
+    reviews = ServicesReviews.objects.all().order_by('review_date').values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
+    return JsonResponse({"reviews": list(reviews)})
 
 
 # SECTION faq
@@ -205,7 +213,7 @@ def permanent_remove_supplier(request, sup_id):
 
 @superuser_required
 def permanent_remove_supplier_with_products(request, sup_id):
-    Products.objects.filter(fk_company=sup_id).update(fk_company=9595, prod_deleted=1, prod_visible=0)
+    Products.objects.filter(fk_company=sup_id).update(fk_company=9595, prod_deleted=1, prod_visible=0) #Ici on assigne le fk_company a une autre compagnie, ici 9595 = institut_infinit
     supplier = get_object_or_404(Suppliers, sup_id=sup_id)
     supplier.delete()
     return redirect('admin-suppliers')
@@ -418,15 +426,18 @@ def edit_service(request, serv_id=None):
 @superuser_required
 def permanent_remove_service(request, serv_id):
     service = get_object_or_404(Services, serv_id=serv_id)
+    related_reviews = ServicesReviews.objects.filter(fk_service=serv_id)
+    related_emp_service = ServicesByEmp.objects.filter(fk_service=serv_id)
+    related_emp_service.delete()
+    related_reviews.delete()
     service.delete()
     return redirect('admin-products') 
-
 
 
 # SECTION PRODUITS
 @superuser_required
 def products(request):
-    products = Products.objects.all()
+    products = Products.objects.all().order_by('prod_name')
     productscategories = ProductsCategories.objects.all()
     services = Services.objects.all()
     return render(request, "admin/products.html", {'products': products, 'categories' : productscategories, 'services' : services})
@@ -456,8 +467,10 @@ def toggle_category_visibility(request, category_id):
 def edit_product(request, prod_id=None):
     if prod_id is not None:
         product = get_object_or_404(Products, prod_id=prod_id)
+        related_invoicedetails = InvoiceDetails.objects.filter(fk_product=prod_id)
     else:
         product = None
+        related_invoicedetails = None
     if request.method == 'POST':
         form = ProductForm(request.POST or None, request.FILES or None, instance=product)
         if request.FILES.get('fileinput_prod_image'):
@@ -476,7 +489,7 @@ def edit_product(request, prod_id=None):
             return redirect('admin-products')
     else:
         form = ProductForm(instance=product)
-    return render(request, 'admin/edit_product.html', {'product': product, 'form': form})
+    return render(request, 'admin/edit_product.html', {'product': product, 'related_invoicedetails': related_invoicedetails, 'form': form})
 
 @superuser_required
 def permanent_remove_product(request, prod_id):
@@ -491,6 +504,21 @@ def permanent_remove_category(request, category_id):
     category = get_object_or_404(ProductsCategories, category_id=category_id)
     category.delete()
     return redirect('admin-products')
+
+#SECTION REVIEWS
+@superuser_required
+def edit_serv_review(request, fk_service):
+    reviews = ServicesReviews.objects.filter(fk_service=fk_service)
+    return render(request, 'admin/edit_reviews.html', {'reviews': reviews})
+
+@superuser_required
+def toggle_servreview_visibility(request, review_id):
+    review = get_object_or_404(ServicesReviews, review_id=review_id)
+    review.review_visible = 1 if review.review_visible == None else None
+    review.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+
 
 
 # SECTION Promotions
