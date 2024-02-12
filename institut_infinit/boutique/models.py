@@ -205,11 +205,13 @@ class Infos(models.Model):
     info_img_menu = models.CharField(max_length=5000, blank=True, null=True)
     info_img_favicon = models.CharField(max_length=5000, blank=True, null=True)
     info_img_rapport = models.CharField(max_length=5000, blank=True, null=True)
+    info_img_accueil = models.CharField(max_length=5000, blank=True, null=True)
     info_tps = models.FloatField()
     info_tvq = models.FloatField()
     info_invoicemsg = models.CharField(max_length=100, blank=True, null=True)
     info_numerocommerce = models.CharField(max_length=50, blank=True, null=True)
     info_politique = models.TextField(blank=True, null=True)
+    info_aboutus = models.TextField(blank=True, null=True)
 
     class Meta:
         managed = False

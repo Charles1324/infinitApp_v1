@@ -21,6 +21,9 @@ from datetime import datetime
 
 def index(request):
     treatments = Treatments.objects.all()
+    infos = Infos.objects.get()
+
+    
 
     servicesOnHome = Services.objects.filter(serv_homepage=1)
     productsOnHome = Products.objects.filter(prod_homepage=1)
@@ -50,10 +53,9 @@ def index(request):
 
     for promo in promotions:
         if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and promo.promo_picture != "":
-            print("ok")
-            promoIsActive.append(promoIsActive)
+            promoIsActive.append(promo)
 
-    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive}
+    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos}
     return render(request, "boutique/index.html", data)
 
 def produits(request):

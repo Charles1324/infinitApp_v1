@@ -13,55 +13,56 @@
     <header class="masthead h-100vh"> <!-- style="background-image:url('{% static 'img/header-bg.jpg' %}');" -->
         <div class="container-fluid d-flex justify-content-center align-items-center p-0" style="height: 100%;">
             <div class="glide">
-                <div class="glide__track" data-glide-el="track">
+                <div class="glide__track" {% if promotions %}data-glide-el="track"{% endif %}>
         
                     <ul class="glide__slides m-0">
         
-                        <!-- Boucle for pour les feedback -->
-        
-                                <li class="glide__slide d-flex justify-content-center m-0">
-        
-                                    <!-- Box feedback 1 -->
-                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('{% static 'img/header-bg.jpg' %}');">
-                                        <div class="container header_slogan" style="height: 100%;">
-                                            <div class="intro-text d-flex align-items-center" style="height: 100%;">
-                                                <div>
-                                                    <div class="intro-heading text-uppercase mb-2 mt-5"><span>SLOGAN</span></div>
-                                                    <div class="mb-4">
-                                                        <span style="font-weight: 600;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere rem tempore labore unde mollitia perspiciatis minima, architecto magni ea hic sequi harum, quam nostrum iste suscipit dolorum molestiae molestias aliquid.</span>
-                                                    </div>
-                                                    <a href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">Contacter nous</button></a>
-                                                </div>
-                                                
+                        <li class="glide__slide d-flex justify-content-center m-0">
+
+                            <!-- Image Accueil de base -->
+                            <div class="w-100 h-100vh image_carousel_header" style="background-image:url('{% static 'media/img/infos/img_accueil.png' %}');">
+                                <div class="container" style="height: 100%;">
+                                    <div class="intro-text d-flex align-items-center" style="height: 100%;">
+                                        <div>
+                                            <div class="intro-heading text-uppercase mb-2"><span>SLOGAN</span></div>
+                                            <div class="mb-4">
+                                                <span style="font-weight: 600;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere rem tempore labore unde mollitia perspiciatis minima, architecto magni ea hic sequi harum, quam nostrum iste suscipit dolorum molestiae molestias aliquid.</span>
                                             </div>
+                                            <a href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">Contacter nous</button></a>
                                         </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+                        </li>
+
+                        <!-- Boucle for pour les images de promotions -->
+                            {% for promo in promotions %}
+
+                                <li class="glide__slide m-0">
+        
+                                    <!-- Image promotion accueil -->
+                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ promo.promo_picture }}');">
+
                                     </div>
         
                                 </li>
-        
-        
+
+                                {{ forloop.counter0 }}
+
+                            {% endfor %}
                         <!-- Fin boucle for -->
         
                     </ul>
                 </div>
-        
+                
+                {% if promotions %}
                 <div class="glide__arrows" data-glide-el="controls">
                     <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
                     <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
                 </div>
-        
-                <div class="glide__bullets" data-glide-el="controls[nav]">
-        
-                    <!-- Boucle for pour le nombre de "bullet" **** IMPORTANT : Le prochain bullet dois avoir un "data-glide-dir" = a 1 ensuit 2 ... -->
-                    {% for feedback in feedbacks %}
-
-                        <button class="glide__bullet" data-glide-dir="={{ forloop.counter0 }}"></button>
-        
-                    {% endfor %}
-                    <!-- Fin boucle for -->
-        
-                </div>
-
+                {% endif %}
 
             </div>
         </div>
@@ -83,7 +84,7 @@
                     {% if forloop.counter0 < 6 %}
 
                         <div class="col-md-5 d-flex align-items-center mx-2 mb-3 border-services">
-                            <img class="icone-services me-4" src="{% static 'img/la-cire.png' %}" alt="">
+                            <img class="icone-services me-4" src="/{{ service.serv_image }}" alt="">
                             <div class="text-start">
                                 <h4 class="section-heading mb-0">E-Commerce</h4>
                                 <p class="text-muted mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
