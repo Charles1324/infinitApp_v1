@@ -42,7 +42,7 @@
               <a href="{% url 'admin-aboutus' %}"><li class="nav-item"><i class="bi bi-body-text"></i></i>A propos</li></a>
             {% endif %} 
             <a href="#"><li class="nav-item"><i class="bi bi-calendar4-week"></i>Calendrier</li></a>
-            <a href="{% url 'admin-onlineorders' %}"><li class="nav-item"><i class="bi bi-truck"></i></i>Commandes en ligne</li></a>
+            <a href="{% url 'admin-onlineorders' %}"><li class="nav-item"><i class="bi bi-truck"></i></i>Commandes en ligne {% if new_orders_count >= 1 %}({{ new_orders_count }}){% endif %} </p></li></a>
             {% if user.is_superuser %}
               <a href="{% url 'admin-giftcards' %}"><li class="nav-item"><i class="bi bi-gift"></i>Carte-Cadeaux</li></a>
               <a href="{% url 'admin-users' %}"><li class="nav-item"><i class="bi bi-people"></i>Utilisateurs</li></a>

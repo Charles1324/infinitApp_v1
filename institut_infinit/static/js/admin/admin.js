@@ -25,6 +25,18 @@ document.addEventListener('DOMContentLoaded', function () {
         refreshManagementTable('servreview');
     }
 
+    
+    let displayProdReviewsTable = this.getElementById('displayprodreviews');
+    if (displayProdReviewsTable){
+        refreshManagementTable('prodreview');
+    }
+
+    let displayTreatOptTable = this.getElementById('displaytreatopt');
+    if (displayTreatOptTable){
+        refreshManagementTable('treatopt');
+    }
+    
+
     var dataId, dataName, modalDescription, dataBgColor, dataTitle;
     $('#confirmationModal').on('show.bs.modal', function (event) {
         var button = $(event.relatedTarget);
@@ -660,10 +672,7 @@ function refreshManagementTable(area) {
                         var servreview = response.reviews[key];
 
                         var rowClass;
-                        if (servreview.review_new === 1) {
-                            rowClass = 'table-info';
-                            servreview.review_date = '-NOUVEAU- ' + servreview.review_date;
-                        } else if (servreview.review_visible === null) {
+                        if (servreview.review_visible === null) {
                             rowClass = 'table-danger';
                         } else {
                             rowClass = 'table-success';
@@ -700,6 +709,108 @@ function refreshManagementTable(area) {
                             "</td>" +
                             "</tr>";     
                         $("#displayservreviews tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
+    }
+
+    if (area === "prodreview") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displayprodreviews").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayprodreviews tbody").empty(); 
+                    for (var key in response.reviews) {
+                        var prodreview = response.reviews[key];
+
+                        var rowClass;
+                        if (prodreview.review_visible === null) {
+                            rowClass = 'table-danger';
+                        } else {
+                            rowClass = 'table-success';
+                        }
+
+
+                        var visibilityIcon = (prodreview.review_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
+                        var visibilityTitle = (prodreview.review_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
+                        var urlToggleProdReviewVisibility = "/admin/products/toggle_prodreview_visibility/" + prodreview.review_id + "/"
+                
+                        if (prodreview.review_visible === 1) 
+                            var showVisToast = "ShowToast(\"Review retiré!\", \"" + prodreview.review_id + " est maintenant non-disponible\", \"bg-danger\",\"" + prodreview.review_id + "\",\"" + prodreview.review_id + "\");'>"
+                        else
+                            var showVisToast = "ShowToast(\"Review ajouté!\", \"" + prodreview.review_id + " est maintenant disponible\", \"bg-success\",\"" + prodreview.review_id + "\",\"" + prodreview.review_id + "\");'>"
+        
+                        var row = "<tr class='" + rowClass + " align-middle product-row'>" +
+                            "<th scope='row' hidden>" + prodreview.review_id + "</th>" +
+                            "<td>" + prodreview.review_date.replace('T', ' ') + "</td>" +
+                            "<td>" + prodreview.fk_product__prod_name + "</td>" +
+                            "<td>" + prodreview.review_rating + "</td>" +
+                            "<td title='" + prodreview.review_message + "' data-toggle='toggletip' class='table-overflow-field'>" + prodreview.review_message + "</td>" +
+                            "<td title='" + prodreview.fk_user__first_name + "' data-toggle='toggletip' class='table-overflow-field'>" + prodreview.fk_user__first_name + "</td>" +
+                            "<td class='text-center'>" +
+                            "<div class='d-flex'>" +
+                                "<div class='col-action'>" +
+                                    "<a href='" + urlToggleProdReviewVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                    "onclick='refreshManagementTable(\"prodreview\");" + showVisToast + visibilityIcon + "</a>" +
+                                "</div>" +
+                                "<div class='col-action'>" +
+                                "</div>" +
+                                "<div class='col-action'>" + 
+                                "</div>" +
+                            "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displayprodreviews tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
+    }
+
+    if (area === "treatopt") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displaytreatopt").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displaytreatopt tbody").empty(); 
+                    for (var key in response.treatmentopts) {
+                        var treatmentopt = response.treatmentopts[key];
+                        var trashIcon = '<i class="bi bi-trash3 text-danger"></i>' 
+                        var urlOptRemove = "/admin/treatments/permanent_remove_treatopt/" + treatmentopt.treatopt_id + "/"
+                        var showVisToast = "ShowToast(\"Option éffacé!\", \"" + treatmentopt.treatopt_name + " est maintenant éffacé!\", \"bg-danger\",\"" + treatmentopt.treatopt_id + "\",\"" + treatmentopt.treatopt_id + "\");'>"
+
+                        var row = "<tr class='table-success align-middle product-row'>" +
+                            "<th scope='row' hidden>" + treatmentopt.treatopt_id + "</th>" +
+                            "<td title='" + treatmentopt.treatopt_name + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentopt.treatopt_name + "</td>" +
+                            "<td title='" + treatmentopt.treatopt_description + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentopt.treatopt_description + "</td>" +
+                            "<td class='text-center'>" +
+                            "<div class='d-flex'>" +
+                                "<div class='col-action'>" +
+                                "</div>" +
+                                "<div class='col-action'>" +
+                                "</div>" +
+                                "<div class='col-action'>" + 
+                                "<a href='" + urlOptRemove + "' onclick='refreshManagementTable(\"treatopt\");" + showVisToast + trashIcon + "</a>" +
+                                "</div>" +
+                            "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displaytreatopt tbody").append(row);
                         count++;
                     }
                 },

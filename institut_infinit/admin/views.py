@@ -56,10 +56,13 @@ def edit_infos(request, info_id=None):
             handle_uploaded_files(request.FILES['fileinput_img_favicon'], 'img_favicon.ico', filepath) 
         if request.FILES.get('fileinput_img_rapport'):     
             handle_uploaded_files(request.FILES['fileinput_img_rapport'], 'img_rapport.png', filepath)
+        if request.FILES.get('fileinput_img_accueil'):     
+            handle_uploaded_files(request.FILES['fileinput_img_accueil'], 'img_accueil.png', filepath)
         form.save() 
         info.info_img_menu = 'img_menu.png'            # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
         info.info_img_favicon = 'img_favicon.ico'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
-        info.info_img_rapport = 'img_rapport.png'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database 
+        info.info_img_rapport = 'img_rapport.png'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database
+        info.info_img_rapport = 'img_accueil.png'      # Ici on inscris le path au complet et le nom du nouveau fichier dans la database  
         info.save()        
         return redirect('admin-infos')
     else:     
@@ -136,6 +139,11 @@ def getProducts(request):
     return JsonResponse({"products": list(products)})
 
 @superuser_required
+def getProdReviews(request, fk_product):
+    reviews = ProductsReviews.objects.order_by('review_date').filter(fk_product=fk_product).values('review_id', 'fk_product__prod_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
+    return JsonResponse({"reviews": list(reviews)})
+
+@superuser_required
 def getCategories(request):
     prodcategory = ProductsCategories.objects.all()
     return JsonResponse({"prodcategory": list(prodcategory.values())})
@@ -144,6 +152,11 @@ def getCategories(request):
 def getServReviews(request, fk_service):
     reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
     return JsonResponse({"reviews": list(reviews)})
+
+@superuser_required
+def getTreatmentsOption(request, fk_plan):
+    treatmentopts = TreatmentsOptions.objects.filter(fk_plan=fk_plan).values('treatopt_id', 'treatopt_name', 'treatopt_description', 'fk_plan__treatplan_id', 'fk_plan__fk_treatment')
+    return JsonResponse({"treatmentopts": list(treatmentopts)})
 
 
 # SECTION faq
@@ -383,10 +396,14 @@ def view_giftcard(request, giftcard_id):
 # SECTION PRODUITS CATEGORY
 @superuser_required
 def edit_category(request, category_id=None):
+    related_products = None  # Initialize the variable outside of the conditional statement
+    
     if category_id is not None:
         category = get_object_or_404(ProductsCategories, category_id=category_id)
+        related_products = Products.objects.filter(fk_category=category_id)
     else:
         category = None
+    
     if request.method == 'POST':
         form = ProductCategoryForm(request.POST or None, instance=category)
         if form.is_valid():
@@ -394,15 +411,20 @@ def edit_category(request, category_id=None):
         return redirect('admin-products')
     else:
         form = ProductCategoryForm(instance=category)
-    return render(request, 'admin/edit_category.html', {'category': category, 'form': form})
+    
+    return render(request, 'admin/edit_category.html', {'category': category, 'form': form, 'related_products': related_products})
+
 
 # SECTION SERVICES
 @superuser_required
 def edit_service(request, serv_id=None):
+    reviews = None
     if serv_id is not None:
         service = get_object_or_404(Services, serv_id=serv_id)
+        reviews = ServicesReviews.objects.filter(fk_service=serv_id)
     else:
-        service = None      
+        service = None
+
     if request.method == 'POST':
         form = ServiceForm(request.POST or None, request.FILES or None, instance=service)
         if request.FILES.get('fileinput_serv_image'):
@@ -414,14 +436,19 @@ def edit_service(request, serv_id=None):
             handle_uploaded_files(request.FILES['fileinput_serv_image'], filename, filepath)
             service = form.save(commit=False)
             service.serv_image = f'{filepath}{filename}'
-            service.save()      
+            service.save()
             return redirect('admin-products')
         else:
-            form.save()       
-            return redirect('admin-products')   
+            form.save()
+            return redirect('admin-products')
     else:
+        new_reviewcount = 0
+        if reviews is not None: 
+            new_reviewcount = reviews.filter(review_new=1).count()
         form = ServiceForm(instance=service)
-    return render(request, 'admin/edit_service.html', {'service': service, 'form': form})
+
+    return render(request, 'admin/edit_service.html', {'service': service, 'form': form, 'new_reviewcount': new_reviewcount})
+
 
 @superuser_required
 def permanent_remove_service(request, serv_id):
@@ -465,12 +492,15 @@ def toggle_category_visibility(request, category_id):
 
 @superuser_required
 def edit_product(request, prod_id=None):
+    reviews = None  
     if prod_id is not None:
         product = get_object_or_404(Products, prod_id=prod_id)
         related_invoicedetails = InvoiceDetails.objects.filter(fk_product=prod_id)
+        reviews = ProductsReviews.objects.filter(fk_product=prod_id) 
     else:
         product = None
         related_invoicedetails = None
+    
     if request.method == 'POST':
         form = ProductForm(request.POST or None, request.FILES or None, instance=product)
         if request.FILES.get('fileinput_prod_image'):
@@ -488,8 +518,13 @@ def edit_product(request, prod_id=None):
             form.save()
             return redirect('admin-products')
     else:
+        new_reviewcount = 0
+        if reviews:  
+            new_reviewcount = reviews.filter(review_new=1).count()
         form = ProductForm(instance=product)
-    return render(request, 'admin/edit_product.html', {'product': product, 'related_invoicedetails': related_invoicedetails, 'form': form})
+    
+    return render(request, 'admin/edit_product.html', {'product': product, 'related_invoicedetails': related_invoicedetails, 'form': form, 'new_reviewcount': new_reviewcount})
+
 
 @superuser_required
 def permanent_remove_product(request, prod_id):
@@ -505,12 +540,32 @@ def permanent_remove_category(request, category_id):
     category.delete()
     return redirect('admin-products')
 
+@superuser_required
+def edit_prod_review(request, fk_product):
+    reviews = ProductsReviews.objects.filter(fk_product=fk_product)
+    product = Products.objects.get(pk=fk_product)
+    for review in reviews:
+        review.review_new = None
+        review.save()
+    return render(request, 'admin/edit_prodreviews.html', {'reviews': reviews, 'product': product})
+
+@superuser_required
+def toggle_prodreview_visibility(request, review_id):
+    review = get_object_or_404(ProductsReviews, review_id=review_id)
+    review.review_visible = 1 if review.review_visible == None else None
+    review.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
 #SECTION REVIEWS
 @superuser_required
 def edit_serv_review(request, fk_service):
     reviews = ServicesReviews.objects.filter(fk_service=fk_service)
     service = Services.objects.get(pk=fk_service)
-    return render(request, 'admin/edit_reviews.html', {'reviews': reviews, 'service': service})
+    for review in reviews:
+        review.review_new = None
+        review.save()
+    return render(request, 'admin/edit_servreviews.html', {'reviews': reviews, 'service': service})
+
 
 @superuser_required
 def toggle_servreview_visibility(request, review_id):
@@ -518,8 +573,6 @@ def toggle_servreview_visibility(request, review_id):
     review.review_visible = 1 if review.review_visible == None else None
     review.save()
     return HttpResponse(status=204) #retourne rien!!! <3
-
-
 
 
 # SECTION Promotions
@@ -692,9 +745,32 @@ def edit_treatment(request, treat_id=None):
 
 
 @superuser_required
-def edit_treatmentplan(request, treatplan_id):
-    treatmentplan = get_object_or_404(TreatmentsPlans, treatplan_id=treatplan_id)
-    return render(request, "admin/edit_treatmentsplans.html", {'treatmentsplan': treatmentplan})
+def edit_treatmentplan(request, fk_plan):
+    treatmentplan = get_object_or_404(TreatmentsPlans, treatplan_id=fk_plan)
+    return render(request, "admin/edit_treatmentsplans.html", {'treatmentplan': treatmentplan})
+
+
+@superuser_required
+def permanent_remove_treatopt(request, treatopt_id):
+    treatmentopt = get_object_or_404(TreatmentsOptions, treatopt_id=treatopt_id)
+    treatmentopt.delete()
+    return HttpResponse(status=204) 
+
+
+@superuser_required
+def add_treatmentopt(request, fk_plan):
+    if request.method == 'POST':
+        form = TreatmentOptForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('edit_treatmentplan', fk_plan=fk_plan)
+    else:
+        form = TreatmentOptForm(initial={'fk_plan': fk_plan}) 
+
+    return render(request, 'admin/edit_treatmentoption.html', {'form': form, 'fk_plan': fk_plan})
+
+
+
 
 
 

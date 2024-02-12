@@ -215,6 +215,7 @@ class Infos(models.Model):
     info_img_menu = models.CharField(max_length=5000, blank=True, null=True)
     info_img_favicon = models.CharField(max_length=5000, blank=True, null=True)
     info_img_rapport = models.CharField(max_length=5000, blank=True, null=True)
+    info_img_accueil = models.CharField(max_length=5000, blank=True, null=True)
     info_tps = models.FloatField()
     info_tvq = models.FloatField()
     info_invoicemsg = models.CharField(max_length=100, null=True)
@@ -278,13 +279,13 @@ class Products(models.Model):
     prod_id = models.AutoField(primary_key=True)
     prod_name = models.CharField(max_length=150)
     fk_company = models.ForeignKey('Suppliers', models.DO_NOTHING, db_column='fk_company')
-    fk_category = models.ForeignKey('ProductsCategories', models.DO_NOTHING, db_column='fk_category')
+    fk_category = models.ForeignKey('ProductsCategories', models.DO_NOTHING, db_column='fk_category', blank=True, null=True)
     prod_description = models.CharField(max_length=2500)
     prod_image = models.CharField(max_length=1500, blank=True, null=True, default="static/media/img/products/blank_product.png")
     prod_price = models.FloatField()
     prod_size = models.CharField(max_length=25, blank=True, null=True)
     prod_stock = models.IntegerField()
-    prod_visible = models.IntegerField()
+    prod_visible = models.IntegerField(default=1)
     prod_creationdate = models.DateTimeField(auto_now_add=True)
     prod_enddate = models.DateTimeField(blank=True, null=True)
     prod_homepage = models.IntegerField(blank=True, null=True)
@@ -315,6 +316,9 @@ class ProductsReviews(models.Model):
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     review_rating = models.IntegerField()
     review_message = models.CharField(max_length=500)
+    review_date = models.DateTimeField(auto_now_add=True)
+    review_visible = models.IntegerField(default=None)
+    review_new = models.IntegerField(default=1)
 
     class Meta:
         managed = False
@@ -429,3 +433,6 @@ class TreatmentsPlans(models.Model):
     class Meta:
         managed = False
         db_table = 'treatments_plans'
+
+    def __str__(self):
+        return self.treatplan_name

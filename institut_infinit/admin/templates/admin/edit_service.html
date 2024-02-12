@@ -40,7 +40,7 @@
                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer le service - PERMANENT - IRRÉVERSIBLE</a>
                         {% endif %}
                         {% if service.serv_id != None %}
-                        <a href="{% url 'edit_serv_review' fk_service=service.serv_id %}" class="btn btn-info mt-1">Voir les commentaires</a>
+                        <a href="{% url 'edit_serv_review' fk_service=service.serv_id %}" class="btn btn-info mt-1">Voir les commentaires {% if new_reviewcount == 1 %}({{ new_reviewcount }} Nouveau){% elif new_reviewcount >= 2 %}({{ new_reviewcount }} Nouveaux){% endif %}</a>
                         {% endif %}
                         <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                     </div>
