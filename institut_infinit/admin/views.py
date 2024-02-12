@@ -245,11 +245,28 @@ def invoices(request):
 @superuser_required
 def complete_invoice(request, invoice_id):
     now = datetime.date.today()
-    user = get_object_or_404(Invoices, invoice_id=invoice_id)
-    user.invoice_status = 'Completé'
-    user.invoice_expe_date = now
-    user.save()
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    invoice.invoice_status = 'Completé'
+    invoice.invoice_expe_date = now
+    invoice.save()
     return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
+def cancel_invoice(request, invoice_id):
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    invoicedet = InvoiceDetails.objects.filter(fk_order=invoice.invoice_id)
+    promotions = Promotions.objects.all()
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
+    invoice.invoice_status = 'Annulé'
+    invoice.save()
+    for invoicedetail in invoicedet:
+        if invoicedetail.fk_product is not None:
+            product = invoicedetail.fk_product
+            product.prod_stock += invoicedetail.invdet_quantity
+            product.save()
+            invoicedetail.delete()     
+    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'invoicedet': invoicedet, 'promotions': promotions}) 
 
 @superuser_required
 def view_invoice(request, invoice_id):
@@ -396,7 +413,7 @@ def view_giftcard(request, giftcard_id):
 # SECTION PRODUITS CATEGORY
 @superuser_required
 def edit_category(request, category_id=None):
-    related_products = None  # Initialize the variable outside of the conditional statement
+    related_products = None  
     
     if category_id is not None:
         category = get_object_or_404(ProductsCategories, category_id=category_id)
@@ -507,7 +524,7 @@ def edit_product(request, prod_id=None):
             random_str = str(uuid.uuid4())
             filename = f'{random_str}_{request.FILES["fileinput_prod_image"].name}'
             filepath = 'static/media/img/products/'
-            if product and product.prod_image:
+            if product and (product.prod_image != "static/media/img/products/blank_product.png"):
                 handle_remove_files(product.prod_image)
             handle_uploaded_files(request.FILES['fileinput_prod_image'], filename, filepath)
             product = form.save(commit=False)
@@ -633,9 +650,9 @@ def print_salereports(request):
     print(location)
     if datestart and dateend:
         if location != 'all':
-            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_location=location)
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_location=location, invoice_status__in=['En attente de ramassage', 'Completé', 'En attente d\'expédition', 'Suspendu'])
         else:
-            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend])
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_status__in=['En attente de ramassage', 'Completé', 'En attente d\'expédition', 'Suspendu'])
         infos = get_object_or_404(Infos, info_id=1)
         total = invoices.aggregate(Sum('invoice_total'))['invoice_total__sum']
         totaltps = invoices.aggregate(Sum('invoice_tps'))['invoice_tps__sum']
@@ -691,12 +708,13 @@ def onlineorders(request):
     now = datetime.date.today()
     thirty_days_ago = now - datetime.timedelta(days=30)
     invoices = Invoices.objects.all()
-    invoice_idle = Invoices.objects.filter(invoice_status='En attente d\'expédition')
+    invoice_waiting_pickup = Invoices.objects.filter(invoice_status='En attente d\'expédition')
+    invoice_waiting_ship = Invoices.objects.filter(invoice_status='En attente de ramassage')
     invoice_sent_past30days = Invoices.objects.filter(invoice_status='Completé', invoice_expe_date__range=[thirty_days_ago, now])
     invoicedetails = InvoiceDetails.objects.all()
     authuser = AuthUser.objects.all()
     paymentmethod = PaymentMethod.objects.all()
-    return render(request, "admin/online_orders.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'invoice_idle': invoice_idle, 'invoice_sent_past30days': invoice_sent_past30days})
+    return render(request, "admin/online_orders.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'invoice_waiting_pickup': invoice_waiting_pickup, 'invoice_waiting_ship': invoice_waiting_ship, 'invoice_sent_past30days': invoice_sent_past30days})
 
 
 # SECTION TREATMENTS

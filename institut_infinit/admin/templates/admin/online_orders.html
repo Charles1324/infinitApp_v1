@@ -37,7 +37,7 @@
                         </tr>
                     </thead>
                     <tbody> 
-                        {% for invoice in invoice_idle %}                        
+                        {% for invoice in invoice_waiting_pickup %}                        
                             <tr class="user-row align-middle bg-white table-warning">
                                 <th scope="row" hidden>{{ invoice.invoice_id }}</th>
                                 <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td> 
@@ -73,7 +73,7 @@
                         <tr>
                             <th scope="col" style="width: 1%;" hidden>ID</th>
                             <th scope="col" style="width: 6%;">Date</th>
-                            <th scope="col" style="width: 10%;">État</th>
+                            <th scope="col" style="width: 11%;">État</th>
                             <th scope="col" style="width: 8%;">Utilisateur</th>
                             <th scope="col" style="width: 12%;">Adresse de livraison</th>
                             <th scope="col" style="width: 3%;">Total</th>
@@ -81,7 +81,7 @@
                         </tr>
                     </thead>
                     <tbody> 
-                        {% for invoice in invoice_idle %}                        
+                        {% for invoice in invoice_waiting_ship %}                        
                             <tr class="user-row align-middle bg-white table-warning">
                                 <th scope="row" hidden>{{ invoice.invoice_id }}</th>
                                 <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td> 

@@ -49,6 +49,7 @@ urlpatterns = [
     path('invoices/print/<int:invoice_id>/', print_invoice, name='print_invoice'),
     path('invoices/viewprint/<int:invoice_id>/', view_print_invoice, name='view_print_invoice'),
     path('invoices/update/<int:invoice_id>/', complete_invoice, name='complete_invoice'),
+    path('invoices/cancel/<int:invoice_id>/', cancel_invoice, name='cancel_invoice'),
     # website management
     path('sitemanagement/', sitemanagement_home, name='admin-sitemanagementhome'),
     path('sitemanagement/toggle_service_visibility_homepage/<int:serv_id>/', toggle_service_visibility_homepage, name='toggle_service_visibility_homepage'),
