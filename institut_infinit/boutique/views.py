@@ -16,35 +16,102 @@ from django.contrib.auth import authenticate, login, logout
 from .tokens import generate_token
 from django.db.models import Sum
 
+from datetime import datetime
+
 
 def index(request):
     treatments = Treatments.objects.all()
 
     servicesOnHome = Services.objects.filter(serv_homepage=1)
     productsOnHome = Products.objects.filter(prod_homepage=1)
-    
-    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : productsOnHome}
+    promotions = Promotions.objects.all()
+    currentDay = datetime.now()
+
+    allProducts = []
+
+    for product in productsOnHome:
+        isPromo = False
+
+        for promo in promotions:
+            if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and (product.fk_category == promo.fk_category or product.fk_company == promo.fk_company):
+                isPromo = True
+                break
+
+        if isPromo:
+            promoDiscount = promo.promo_discount / 100
+            priceDiscount = product.prod_price * promoDiscount
+            newPrice = product.prod_price - priceDiscount
+
+            allProducts.append({"product" : product, "newPrice" : newPrice , "isPromo" : True})
+        else:
+            allProducts.append({"product" : product, "newPrice" : 0.0 , "isPromo" : False})
+
+    promoIsActive = []
+
+    for promo in promotions:
+        if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and promo.promo_picture != "":
+            print("ok")
+            promoIsActive.append(promoIsActive)
+
+    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive}
     return render(request, "boutique/index.html", data)
 
 def produits(request):
     treatments = Treatments.objects.all()
     products = Products.objects.all()
+    promotions = Promotions.objects.all()
+    currentDay = datetime.now()
+
+    allProducts = []
+
+    for product in products:
+        isPromo = False
+
+        for promo in promotions:
+            if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and (product.fk_category == promo.fk_category or product.fk_company == promo.fk_company):
+                isPromo = True
+                break
+
+        if isPromo:
+            promoDiscount = promo.promo_discount / 100
+            priceDiscount = product.prod_price * promoDiscount
+            newPrice = product.prod_price - priceDiscount
+
+            allProducts.append({"product" : product, "newPrice" : newPrice , "isPromo" : True})
+        else:
+            allProducts.append({"product" : product, "newPrice" : 0.0 , "isPromo" : False})
 
     suppliers = Suppliers.objects.all()
     categorys = ProductsCategories.objects.all()
-    
-    data = {"products" : products, "treatments" : treatments, "suppliers" : suppliers, "categorys" : categorys}
+
+    data = {"allProducts" : allProducts, "treatments" : treatments, "suppliers" : suppliers, "categorys" : categorys}
     return render(request, "boutique/produits.html", data)
 
 def produitInfo(request, productId):
     treatments = Treatments.objects.all()
     product = Products.objects.get(prod_id=productId)
+    promotions = Promotions.objects.all()
+    currentDay = datetime.now()
+
+    isPromo = False
+    newPrice = 0
+
+    for promo in promotions:
+        if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and (product.fk_category == promo.fk_category or product.fk_company == promo.fk_company):
+
+            promoDiscount = promo.promo_discount / 100
+            priceDiscount = product.prod_price * promoDiscount
+            newPrice = product.prod_price - priceDiscount
+
+            isPromo = True
+
+    userIsLogin = request.user.is_authenticated
 
     inStock = ""
     if product.prod_stock == 0:
         inStock = "disabled"
 
-    return render(request, "boutique/produit-info.html", {"product" : product, "inStock" : inStock, "treatments" : treatments})
+    return render(request, "boutique/produit-info.html", {"product" : product, "newPrice" : newPrice, "isPromo" : isPromo, "inStock" : inStock, "userIsLogin" : userIsLogin, "treatments" : treatments})
 
 def services(request):
     treatments = Treatments.objects.all()

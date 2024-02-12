@@ -1,16 +1,16 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block title %}{% if category.category_id is not None %}Modifier une categorie{% else %}Ajouter une categorie{% endif %}{% endblock %}
+{% block title %}{% if category.category_id is not None %}Modifier une catégorie{% else %}Ajouter une catégorie{% endif %}{% endblock %}
 
 {% block content %}
-<h1 class="ms-4">{% if category.category_id is not None %}Modifier les informations de la categorie{% else %}Ajouter une categorie {% endif %}</h1>
+<h1 class="ms-4">{% if category.category_id is not None %}Modifier les informations de la catégorie{% else %}Ajouter une catégorie {% endif %}</h1>
 <form method="post" class="mt-4 ms-4">
     {% csrf_token %}
 
     <div class="mb-3 d-flex col-md-12 mt-4">
         <div class="col-md-4">
-            <h2>Informations de la categorie</h2>
+            <h2>Informations de la catégorie</h2>
             <p class="bottom-white-line col-md-10"></p>
         </div>
     </div>
@@ -22,13 +22,18 @@
                     <div class="d-flex flex-column text-black">
                         <div class="form-floating mb-1">
                             {{ form.cat_name }}
-                            <label for="id_cat_name">Nom de la categorie {% if form.cat_name.field.required %}(obligatoire){% endif %}</label>
+                            <label for="id_cat_name">Nom de la catégorie {% if form.cat_name.field.required %}(obligatoire){% endif %}</label>
                         </div>
                         <div class="form-floating mb-1">
                             {{ form.cat_desc }}
                             <label for="id_cat_desc">Description</label>
                         </div>
-                        <button type="submit" class="btn btn-success mt-1">{% if category.category_id is not None %}Enregistrer{% else %}Ajouter la categorie{% endif %}</button>
+                        <button type="submit" class="btn btn-success mt-1">{% if category.category_id is not None %}Enregistrer{% else %}Ajouter la catégorie{% endif %}</button>
+                        {% if related_products.count == 0 %}
+                            <a href="#" title="Éffacer {{ category.cat_name }} des categoris?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                            data-id="{{ user.id }}" data-name="{{ category.cat_name }}" data-delete-url="{% url 'permanent_remove_category' category_id=category.category_id %}"
+                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer la catégorie - PERMANENT - IRRÉVERSIBLE</a>
+                        {% endif %}
                         <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                     </div>
                 </div>   

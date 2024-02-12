@@ -214,3 +214,20 @@ class Infos(models.Model):
     class Meta:
         managed = False
         db_table = 'infos'
+
+class Promotions(models.Model):
+    promo_id = models.AutoField(primary_key=True)
+    promo_name = models.CharField(max_length=150)
+    promo_code = models.CharField(max_length=8)
+    promo_title = models.CharField(max_length=150)
+    promo_description = models.CharField(max_length=1500, blank=True, null=True)
+    promo_discount = models.IntegerField()
+    fk_company = models.ForeignKey('Suppliers', models.DO_NOTHING, db_column='fk_company', blank=True, null=True)
+    fk_category = models.ForeignKey(ProductsCategories, models.DO_NOTHING, db_column='fk_category', blank=True, null=True)
+    promo_datestart = models.DateField()
+    promo_dateend = models.DateField()
+    promo_picture = models.CharField(max_length=1500)
+
+    class Meta:
+        managed = False
+        db_table = 'promotions'

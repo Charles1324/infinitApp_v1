@@ -114,22 +114,28 @@
 
                             {% if forloop.counter0 < 10 %}
 
-                                <a class="col-xl-3 col-lg-4 col-sm-6 cart-size" href="/produits/{{ product.prod_id }}">
+                                <a class="col-xl-3 col-lg-4 col-sm-6 cart-size" href="/produits/{{ product.product.prod_id }}">
                                     <div class="th-product product-grid cart-product">
                                         <div class="product-img">
-                                            <img src="{% static 'img/product_1_1.jpg' %}" alt="Product Image">
+                                            <img src="/{{ product.product.prod_image }}" alt="{{ product.product.prod_name }}">
                                             
                                         </div>
                                         <div class="product-content">
-                                            <h3 title="{{ product.prod_name }}" data-toggle="toggletip" class="product-title text-white text-truncate">{{ product.prod_name }}</h3>
+                                            <h3 title="{{ product.product.prod_name }}" data-toggle="toggletip" class="product-title text-white text-truncate m-0">{{ product.product.prod_name }}</h3>
+                                            <p class="m-0">{{ product.product.fk_company.sup_companyname }}</p>
                                             <div class="product-tag-price">
-
-                                                <!-- Si le produit a un rabais -->
-                                                <!-- <span class="price">$20.00 <del>$30.00</del></span> -->
-                                                <span class="price">{{ product.prod_price }} $</span>
-
+        
+                                                <!-- Exemple pour rabais -->
+                                                {% if product.isPromo %}
+                                                    <span class="price">{{ product.newPrice|floatformat:2 }} $ <del>{{ product.product.prod_price|floatformat:2 }} $</del></span>
+                                                {% else %}
+                                                    <span class="price">{{ product.product.prod_price|floatformat:2 }} $</span>
+                                                {% endif %}
+        
+                                                <!--  -->
+        
                                                 <!-- Condition pour vérifier si le produit est en stock ou non -->
-                                                {% if product.prod_stock > 0 %}
+                                                {% if product.product.prod_stock > 0 %}
                                                     <span class="product-tag-InStock">En stock</span>
                                                 {% else %}
                                                     <span class="product-tag-OutOfStock">En Rupture</span>

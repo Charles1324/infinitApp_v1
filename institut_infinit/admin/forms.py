@@ -20,6 +20,7 @@ class InfosForm(forms.ModelForm):
             'info_img_menu': forms.TextInput(attrs={'class': 'form-control'}),
             'info_img_favicon': forms.TextInput(attrs={'class': 'form-control'}),
             'info_img_rapport': forms.TextInput(attrs={'class': 'form-control'}),  
+            'info_img_accueil': forms.TextInput(attrs={'class': 'form-control'}),  
             'info_invoicemsg': forms.TextInput(attrs={'class': 'form-control'}),             
             'info_numerocommerce': forms.TextInput(attrs={'class': 'form-control'}),         
         }
@@ -51,6 +52,16 @@ class TreatmentPlanForm(forms.ModelForm):
             'treatplan_description': forms.Textarea(attrs={'class': 'form-control'}),     
             'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control'}),   
             'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),   
+        }
+
+class TreatmentOptForm(forms.ModelForm):
+    class Meta:
+        model = TreatmentsOptions
+        fields = ['fk_plan', 'treatopt_name', 'treatopt_description']
+        widgets = {
+            'fk_plan': forms.Select(attrs={'class': 'form-control' }), 
+            'treatopt_name': forms.Textarea(attrs={'class': 'form-control'}),     
+            'treatopt_description': forms.NumberInput(attrs={'class': 'form-control'}),    
         }
 
 class AboutusForm(forms.ModelForm):

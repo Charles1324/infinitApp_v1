@@ -10,7 +10,7 @@
 
         <div class="row d-flex justify-content-center align-items-center" style="min-height: 55vh;">
 
-            <img src="{% static 'img/produit.jpg' %}" alt="Produit" class="info-img-product">
+            <img src="/{{ product.prod_image }}" alt="{{ product.prod_name }}" class="info-img-product">
 
             <div class="col-md-2 product-card-info w-25">
                 <div class="text-start w-100 h-100">
@@ -21,7 +21,13 @@
                         <p class="mb-0 info-product">Size : {{ product.prod_size }}</p>
                     </div>
                     <div class="d-flex align-items-center">
-                        <h4 class="section-heading mb-0 me-2 text-white">{{ product.prod_price|floatformat:2 }} $</h4>
+
+                        {% if isPromo %}
+                            <h4 class="section-heading mb-0 me-2 text-white">{{ newPrice|floatformat:2 }} $ <del style="font-size: 18px; color: gray;">{{ product.prod_price|floatformat:2 }} $</del></h4>
+                        {% else %}
+                            <h4 class="section-heading mb-0 me-2 text-white">{{ product.prod_price|floatformat:2 }} $</h4>
+                        {% endif %}
+
                         <div>
                             <!-- Condition pour vérifier si le produit est en stock ou non -->
                             {% if product.prod_stock > 0 %}
@@ -42,7 +48,11 @@
                         <form action="post">
 
                             <!-- Condition IF si l'usagé n'est pas conecter dois être redirigé vers le form d'inscription -->
-                            <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Ajouter au panier <i class="fa-solid fa-cart-shopping"></i></button>
+                            {% if userIsLogin %}
+                                <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Ajouter au panier <i class="fa-solid fa-cart-shopping"></i></button>
+                            {% else %}
+                                <a href="{% url 'inscription' %}" {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Ajouter au panier <i class="fa-solid fa-cart-shopping"></i></a>
+                            {% endif %}
                             <!-- Fin IF -->
 
                             <label {{ inStock }} for="qty" class="text-white ms-2">Qty : </label>

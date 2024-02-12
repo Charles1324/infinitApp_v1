@@ -88,14 +88,15 @@ urlpatterns = [
     #traitements
     path('treatments/', treatments, name='admin-treatments'),
     path('treatments/edit/<int:treat_id>/', edit_treatment, name='edit_treatment'),
-    path('treatmentsplans/edit/<int:treatplan_id>/', edit_treatmentplan, name='edit_treatmentplan'),
+    path('treatmentsplans/edit/<int:fk_plan>/', edit_treatmentplan, name='edit_treatmentplan'),
     path('treatments/add/', edit_treatment, name='add_treatment'),
     path('treatments/toggle_treatment_visibility/<int:treat_id>/', toggle_treatment_visibility, name='toggle_treatment_visibility'),
-    
+    path('treatments/permanent_remove_treatopt/<int:treatopt_id>/', permanent_remove_treatopt, name='permanent_remove_treatopt'),
     #json
     path('getServices/', getServices, name='getServices'),
     path('getProducts/', getProducts, name='getProducts'),
     path('getProdReviews/<int:fk_product>/', getProdReviews, name='getProdReviews'),
     path('getCategories/', getCategories, name='getCategories'),
     path('getServReviews/<int:fk_service>/', getServReviews, name='getServReviews'),
+    path('getTreatmentsOption/<int:fk_plan>/', getTreatmentsOption, name='getTreatmentsOption'),
 ]
