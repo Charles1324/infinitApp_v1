@@ -17,8 +17,8 @@
                 <img src="{% static 'img/logo.png' %}" alt="">
             </div>
             <div class="about-text text-start ms-5">
-                <h5 class="mb-3" style="color: var(--gold-light);">Nom Services</h5>
-                <p style="color: var(--white-color); ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, optio. Quasi eum rerum asperiores necessitatibus, quos qui. Necessitatibus nesciunt explicabo odit illo non, ab earum deleniti quibusdam laboriosam optio enim!</p>
+                <h5 class="mb-3" style="color: var(--gold-light);">{{ infos.info_name }}</h5>
+                <p style="color: var(--white-color); ">{{ infos.info_description }}</p>
             </div>
         </div>
     </div>
@@ -46,7 +46,7 @@
                                 <div class="col-md-4 employe-card">
 
                                     <div class="employe">
-                                        <div class="employe-img" style="background-image:url('{% static 'img/12.jpg' %}');"></div>
+                                        <div class="employe-img" style="background-image:url('{{sectionEmployee.employee.picture}}');"></div>
             
                                         <div class="text-center">
                                             <h5 class="section-heading mb-0 me-2">{{ sectionEmployee.employee.first_name }} {{ sectionEmployee.employee.last_name }}</h5>

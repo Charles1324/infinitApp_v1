@@ -58,7 +58,7 @@
                                     </div>
                                     <div class="col-action">
                                         <!-- Button #2 -->
-                                        <a href="#" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
+                                        <a href="{% url 'edit_treatment' treatment.treat_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
                                     </div>
                                     <div class="col-action">
                                         <!-- Button #3 -->
@@ -70,7 +70,7 @@
                 </tbody>
             </table>
         </div>
-        <a href="#">
+        <a href="{% url 'add_treatment' %}">
             <button class="btn btn-success col-md-12 mt-2">Ajouter un traitement</button>
         </a>
     </div>

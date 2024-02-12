@@ -51,9 +51,9 @@
                             <td title='{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
                             <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td>
                             <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.invoice_delivery_address }}</td>
-                            <td>{{ invoice.invoice_total|floatformat:2 }}</td>
-                            <td>{{ invoice.invoice_tps|floatformat:2 }}</td>
-                            <td>{{ invoice.invoice_tvq|floatformat:2 }}</td>                           
+                            <td>{{ invoice.invoice_total|floatformat:2 }}$</td>
+                            <td>{{ invoice.invoice_tps|floatformat:2 }}$</td>
+                            <td>{{ invoice.invoice_tvq|floatformat:2 }}$</td>                           
 
                             {% if invoice.invoice_discount > 1 %}
                                 <td>{{ invoice.invoice_discount }}$</td>
@@ -76,12 +76,8 @@
                                         <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"  title='Imprimer' data-toggle='tooltip'><i class="bi bi-printer text-primary"></i></a>
                                     </div> 
                                     <div class="col-action">                        
-                                        <!-- Button #3 -->  
-                                        {% if invoice.invoice_status == "Annulé" %}
-                                            <a href="#" title="Éffacer la facture #{{ invoice.invoice_id }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                            data-id="{{ user.id }}" data-name="{{ invoice.invoice_id }}"data-delete-url="{% url 'permanent_remove_invoice' invoice_id=invoice.invoice_id %}"
-                                            data-bgcolor="bg-danger" data-description=" est maintenant éffacé!"><i class="bi bi-trash3 text-black"></i></a>     
-                                        {% endif %}  
+                                        <!-- Button #3 -->
+                                        <a href="{% url 'view_print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"  title='Voir la version imprimer' data-toggle='tooltip'><i class="bi bi-incognito text-secondary"></i></a>
                                     </div> 
                                 </div>          
                             </td>  

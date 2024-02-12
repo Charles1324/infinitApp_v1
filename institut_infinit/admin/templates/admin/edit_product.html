@@ -60,8 +60,14 @@
                                     <label for="id_prod_stock">Inventaire</label>
                                 </div>
                             </div>
-                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_prod_image" id="fileinput_prod_image" value="{{ product.prod_image }}" accept="image/png"></input>
+                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_prod_image" id="fileinput_prod_image" value="{{ product.prod_image }}" accept="image/*"></input>
                             <button type="submit" class="btn btn-success mt-1">{% if product.prod_id is not None %}Enregistrer les modifications{% else %}Ajouter le produit{% endif %}</button>
+                            {% if related_invoicedetails.count == 0 %}
+                            <a href="#" title="Éffacer {{ product.prod_name }} des produits?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                               data-id="{{ user.id }}" data-name="{{ product.prod_name }}" data-delete-url="{% url 'permanent_remove_product' prod_id=product.prod_id %}"
+                               data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Éffacer le produit</a>
+                            {% endif %}
+                            <a href="{% url 'edit_prod_review' fk_product=product.prod_id %}" class="btn btn-info mt-1">Voir les commentaires {% if new_reviewcount == 1 %}({{ new_reviewcount }} Nouveau){% elif new_reviewcount >= 2 %}({{ new_reviewcount }} Nouveaux){% endif %}</a>
                             <a href="{% url 'admin-products' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                         </div>
                     </div>   

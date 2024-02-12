@@ -102,8 +102,12 @@
             </tbody>
         </table>
     </section>
-    <script src="{% static 'js/admin/admin.js' %}"></script> 
-    <script>showPrintConfirmation()</script>
+    
+    {% if printconfirmation %}
+        <script src="{% static 'js/admin/admin.js' %}"></script> 
+        <script>showPrintConfirmation()</script>
+    {% endif %}
+
 </body>
 
 </html>

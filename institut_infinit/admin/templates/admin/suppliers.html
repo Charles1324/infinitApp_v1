@@ -29,7 +29,7 @@
                 <tbody>
                     {% for supplier in suppliers %}
                         {% if supplier.sup_id != 9595 %} <!-- Ici on cache le supplier Institut_infinit -->
-                            <tr class="align-middle bg-white"p>
+                            <tr class="{% if supplier.sup_visible is None %}table-danger{% else %}table-success{% endif %} align-middle"p>
                                 <th scope="row" hidden>{{ supplier.sup_id }}</th>
                                 <td title='{{ supplier.sup_companyname }}' data-toggle='toggletip' class="table-overflow-field">{{ supplier.sup_companyname }}</td>
                                 <td>{{ supplier.products_set.all.count }}</td>
@@ -41,6 +41,27 @@
                                     <div class="d-flex">
                                         <div class="col-action">                        
                                             <!-- Button #1 -->
+                                            {% if supplier.sup_visible == 1 %}
+                                            <a href="{% url 'toggle_supplier_visibility' supplier.sup_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
+                                            onclick='ShowToast(
+                                                "Fournisseur non visible!", 
+                                                "{{ supplier.sup_companyname }} est maintenant non-disponible", 
+                                                "bg-danger",
+                                                "{{ supplier.sup_id }}",
+                                                "{{ supplier.sup_companyname }}"
+                                                )'>
+                                            <i class="bi bi-eye text-danger"></i></a>
+                                        {% else %}
+                                            <a href="{% url 'toggle_supplier_visibility' supplier.sup_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
+                                            onclick='ShowToast(
+                                                "Fournisseur visible!", 
+                                                "{{ supplier.sup_companyname }} est maintenant disponible", 
+                                                "bg-success",
+                                                "{{ supplier.sup_id }}",
+                                                "{{ supplier.sup_companyname }}"
+                                                )'>
+                                            <i class="bi bi-eye text-black"></i></a>
+                                        {% endif %}
                                         </div>
                                         <div class="col-action"> 
                                             <!-- Button #2 -->

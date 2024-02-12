@@ -182,8 +182,8 @@ class Faq(models.Model):
 class Giftcards(models.Model):
     giftcard_id = models.AutoField(primary_key=True)
     gift_code = models.CharField(max_length=450)
-    gift_balance = models.FloatField()
-    gift_creationdate = models.DateTimeField()
+    gift_initial_value = models.FloatField()
+    gift_creationdate = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         managed = False
@@ -248,7 +248,7 @@ class InvoiceDetails(models.Model):
 class Invoices(models.Model):
     invoice_id = models.AutoField(primary_key=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    invoice_date = models.DateTimeField()
+    invoice_date = models.DateTimeField(auto_now_add=True)
     invoice_delivery_address = models.CharField(max_length=250, blank=True, null=True)
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()
@@ -280,9 +280,9 @@ class Products(models.Model):
     fk_company = models.ForeignKey('Suppliers', models.DO_NOTHING, db_column='fk_company')
     fk_category = models.ForeignKey('ProductsCategories', models.DO_NOTHING, db_column='fk_category')
     prod_description = models.CharField(max_length=2500)
-    prod_image = models.CharField(max_length=1500, blank=True, null=True)
+    prod_image = models.CharField(max_length=1500, blank=True, null=True, default="static/media/img/products/blank_product.png")
     prod_price = models.FloatField()
-    prod_size = models.FloatField()
+    prod_size = models.CharField(max_length=25, blank=True, null=True)
     prod_stock = models.IntegerField()
     prod_visible = models.IntegerField()
     prod_creationdate = models.DateTimeField(auto_now_add=True)
@@ -315,6 +315,9 @@ class ProductsReviews(models.Model):
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     review_rating = models.IntegerField()
     review_message = models.CharField(max_length=500)
+    review_date = models.DateTimeField(auto_now_add=True)
+    review_visible = models.IntegerField(default=None)
+    review_new = models.IntegerField(default=1)
 
     class Meta:
         managed = False
@@ -369,7 +372,9 @@ class ServicesReviews(models.Model):
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     review_message = models.CharField(max_length=500)
     review_rating = models.IntegerField()
-
+    review_date = models.DateTimeField(auto_now_add=True)
+    review_visible = models.IntegerField(default=None)
+    review_new = models.IntegerField(default=1)
     class Meta:
         managed = False
         db_table = 'services_reviews'
@@ -382,7 +387,8 @@ class Suppliers(models.Model):
     sup_phone = models.CharField(max_length=12, blank=True, null=True)
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
-    sup_deleted = models.IntegerField(blank=True, null=True)
+    sup_visible = models.IntegerField(blank=True, null=True)
+    sup_deleted = models.IntegerField(default=None)
 
     def __str__(self):
         return self.sup_companyname
@@ -397,7 +403,7 @@ class Treatments(models.Model):
     treat_name = models.CharField(max_length=150)
     treat_description = models.CharField(max_length=500, blank=True, null=True)
     treat_image = models.CharField(max_length=5000, blank=True, null=True)
-    treat_visibility = models.IntegerField(blank=True, null=True)
+    treat_visibility = models.IntegerField(blank=True, null=True, default=1)
 
     class Meta:
         managed = False

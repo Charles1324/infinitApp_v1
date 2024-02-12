@@ -190,3 +190,27 @@ class PaymentMethod(models.Model):
     class Meta:
         managed = False
         db_table = 'payment_method'
+
+class Infos(models.Model):
+    info_id = models.AutoField(primary_key=True)
+    info_name = models.CharField(max_length=150)
+    info_description = models.CharField(max_length=150)
+    info_adress = models.CharField(max_length=150)
+    info_city = models.CharField(max_length=100)
+    info_region = models.CharField(max_length=100)
+    info_country = models.CharField(max_length=100)
+    info_postal_code = models.CharField(max_length=7)
+    info_phone = models.CharField(max_length=12)
+    info_email = models.CharField(max_length=150)
+    info_img_menu = models.CharField(max_length=5000, blank=True, null=True)
+    info_img_favicon = models.CharField(max_length=5000, blank=True, null=True)
+    info_img_rapport = models.CharField(max_length=5000, blank=True, null=True)
+    info_tps = models.FloatField()
+    info_tvq = models.FloatField()
+    info_invoicemsg = models.CharField(max_length=100, blank=True, null=True)
+    info_numerocommerce = models.CharField(max_length=50, blank=True, null=True)
+    info_politique = models.TextField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'infos'

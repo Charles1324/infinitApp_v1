@@ -156,6 +156,7 @@ div.alert-error{
   border-radius: 5px;
   background-repeat: no-repeat;
   background-size: cover;
+  background-position: 0%;
   margin-bottom: 19px;
 }
 
@@ -329,6 +330,19 @@ div.alert-error{
   padding: 12px;
   border-radius: 5px;
   max-width: 260px!important;
+}
+
+.header_slogan {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%, -66.66%);
+}
+
+.image_carousel_header{
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 button.btn-home-contact{

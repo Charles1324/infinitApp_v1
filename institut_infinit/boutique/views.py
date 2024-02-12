@@ -64,6 +64,7 @@ def faq(request):
 
 def apropos(request):
     treatments = Treatments.objects.all()
+    infos = Infos.objects.get()
     nbPage = len(AuthUser.objects.filter(is_staff=1)) / 4
 
     # Organisation des employé et des services pour la section employé
@@ -82,7 +83,7 @@ def apropos(request):
         if imagesAchivements:
             sectionAchivements.append({"service" : service, "images" : imagesAchivements})
 
-    data = {"treatments" : treatments, "sectionEmployees" : sectionEmployees, "nbPage" : nbPage, "sectionAchivements" : sectionAchivements}
+    data = {"treatments" : treatments, "sectionEmployees" : sectionEmployees, "nbPage" : nbPage, "sectionAchivements" : sectionAchivements, "infos" : infos}
     return render(request, "boutique/apropos.html", data)
 
 def contact(request):
@@ -96,7 +97,6 @@ def connexion(request):
 
     data = {"treatments" : treatments}
     return render(request, "boutique/connexion.html", data)
-
 
 def inscription(request):
     treatments = Treatments.objects.all()
@@ -160,7 +160,6 @@ def inscription(request):
     
     return render(request, "registration/inscription.html", {"treatments" : treatments})
 
-
 def activate(request, uidb64, token):
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))
@@ -176,7 +175,6 @@ def activate(request, uidb64, token):
         return redirect("connexion")
     else:
         return render(request, "activation_failed.html")
-    
 
 def ForgettenPassword(request):
     treatments = Treatments.objects.all()
@@ -241,7 +239,6 @@ def resetpw(request, uidb64, token):
     else:
         username = myuser.username
         return render(request, "registration/resetpw.html", {"username" : username})
-    
 
 def confirmation (request):
     treatments = Treatments.objects.all()
@@ -268,6 +265,34 @@ def custom_logout(request):
     logout(request)
     return redirect('boutique-index')
 
+def problematiques(request, probId):
+    treatments = Treatments.objects.all()
+    selectedTreatment = Treatments.objects.get(treat_id=probId)
+    treatmentsPlans = TreatmentsPlans.objects.all()
+    treatmentsOptions = TreatmentsOptions.objects.all()
+
+    probName = selectedTreatment.treat_name.split()
+    letters = ["e", "a", "o", "u", "h", "i"]
+
+    if probName[-1][0].lower() in letters:
+        probName = "d'" + probName[-1].capitalize()
+    else:
+        probName = "de " + probName[-1].capitalize()
+
+    data = {
+        "treatments" : treatments,
+        "selectedTreatment" : selectedTreatment,
+        "treatmentsPlans" : treatmentsPlans,
+        "treatmentsOptions" : treatmentsOptions,
+        "probName" : probName
+        }
+    return render(request, "boutique/problematiques.html", data)
+
+def politique(request):
+    treatments = Treatments.objects.all()
+
+    data = {"treatments" : treatments}
+    return render(request, "boutique/politique.html", data)
 
 
 @login_required
@@ -395,31 +420,3 @@ def panier(request):
     data = {"treatments" : treatments}
     return render(request, "boutique/panier.html", data)
 
-def problematiques(request, probId):
-    treatments = Treatments.objects.all()
-    selectedTreatment = Treatments.objects.get(treat_id=probId)
-    treatmentsPlans = TreatmentsPlans.objects.all()
-    treatmentsOptions = TreatmentsOptions.objects.all()
-
-    probName = selectedTreatment.treat_name.split()
-    letters = ["e", "a", "o", "u", "h", "i"]
-
-    if probName[-1][0].lower() in letters:
-        probName = "d'" + probName[-1].capitalize()
-    else:
-        probName = "de " + probName[-1].capitalize()
-
-    data = {
-        "treatments" : treatments,
-        "selectedTreatment" : selectedTreatment,
-        "treatmentsPlans" : treatmentsPlans,
-        "treatmentsOptions" : treatmentsOptions,
-        "probName" : probName
-        }
-    return render(request, "boutique/problematiques.html", data)
-
-def politique(request):
-    treatments = Treatments.objects.all()
-
-    data = {"treatments" : treatments}
-    return render(request, "boutique/politique.html", data)
