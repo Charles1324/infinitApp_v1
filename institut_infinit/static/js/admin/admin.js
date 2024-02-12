@@ -654,19 +654,21 @@ function refreshManagementTable(area) {
             $.ajax({
                 type: 'GET',
                 url: url,
-                data: { fk_service: serv_id },
                 success: function(response) {
                     $("#displayservreviews tbody").empty(); 
                     for (var key in response.reviews) {
                         var servreview = response.reviews[key];
+
                         var rowClass;
-                        if (servreview.review_visible === null) {
+                        if (servreview.review_new === 1) {
                             rowClass = 'table-info';
-                        } else if (servreview.review_visible === 0) {
+                            servreview.review_date = '-NOUVEAU- ' + servreview.review_date;
+                        } else if (servreview.review_visible === null) {
                             rowClass = 'table-danger';
-                        } else if (servreview.review_visible === 1) {
+                        } else {
                             rowClass = 'table-success';
                         }
+
 
                         var visibilityIcon = (servreview.review_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
                         var visibilityTitle = (servreview.review_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
@@ -679,9 +681,9 @@ function refreshManagementTable(area) {
         
                         var row = "<tr class='" + rowClass + " align-middle product-row'>" +
                             "<th scope='row' hidden>" + servreview.review_id + "</th>" +
-                            "<td title='" + servreview.fk_service__serv_name + "' data-toggle='tooltip' class='table-overflow-field'>" + servreview.fk_service__serv_name + "</td>" +
-                            "<td>" + servreview.review_date + "</td>" +
-                            "<td>" + servreview.review_rating + "$</td>" +
+                            "<td>" + servreview.review_date.replace('T', ' ') + "</td>" +
+                            "<td>" + servreview.fk_service__serv_name + "</td>" +
+                            "<td>" + servreview.review_rating + "</td>" +
                             "<td title='" + servreview.review_message + "' data-toggle='toggletip' class='table-overflow-field'>" + servreview.review_message + "</td>" +
                             "<td title='" + servreview.fk_user__first_name + "' data-toggle='toggletip' class='table-overflow-field'>" + servreview.fk_user__first_name + "</td>" +
                             "<td class='text-center'>" +

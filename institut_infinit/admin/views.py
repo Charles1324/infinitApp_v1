@@ -141,8 +141,8 @@ def getCategories(request):
     return JsonResponse({"prodcategory": list(prodcategory.values())})
 
 @superuser_required
-def getServReviews(request):
-    reviews = ServicesReviews.objects.all().order_by('review_date').values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
+def getServReviews(request, fk_service):
+    reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
     return JsonResponse({"reviews": list(reviews)})
 
 
@@ -509,7 +509,8 @@ def permanent_remove_category(request, category_id):
 @superuser_required
 def edit_serv_review(request, fk_service):
     reviews = ServicesReviews.objects.filter(fk_service=fk_service)
-    return render(request, 'admin/edit_reviews.html', {'reviews': reviews})
+    service = Services.objects.get(pk=fk_service)
+    return render(request, 'admin/edit_reviews.html', {'reviews': reviews, 'service': service})
 
 @superuser_required
 def toggle_servreview_visibility(request, review_id):

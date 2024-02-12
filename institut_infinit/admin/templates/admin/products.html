@@ -35,41 +35,6 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for product in products %}
-                        <tr class="{% if product.prod_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle product-row">
-                            <th scope="row" hidden>{{ product.prod_id }}</th>
-                            <td><img src="/{{ product.prod_image }}" alt="" class="list-image"></td>
-                            <td title='{{ product.prod_name }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_name }}</td>
-                            <td>{{ product.fk_category.cat_name }}</td>
-                            <td>{{ product.fk_company.sup_companyname }}</td>
-                            <td title='{{ product.prod_description }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_description }}</td>
-                            <td>{{ product.prod_price|floatformat:2 }}$</td>
-                            <td>{{ product.prod_stock }}</td>
-                            <td class="text-center"> 
-                                <div class="d-flex">
-                                    <div class="col-action">                        
-                                        <!-- Button #1 -->
-                                        {% if product.prod_visible == 1 %}
-                                        <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
-                                        onclick='refreshManagementTable("products");'>
-                                        <i class="bi bi-eye-slash text-black"></i></a>
-                                    {% else %}
-                                        <a href="{% url 'toggle_product_visibility' product.prod_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
-                                        onclick='refreshManagementTable("products");'>
-                                        <i class="bi bi-eye text-black"></i></a>
-                                    {% endif %}
-                                    </div> 
-                                    <div class="col-action">                        
-                                        <!-- Button #2 -->
-                                        <a href="{% url 'edit_product' prod_id=product.prod_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>  
-                                    </div> 
-                                    <div class="col-action">                        
-                                        <!-- Button #3 -->   
-                                    </div> 
-                                </div>                                   
-                            </td> 
-                        </tr>
-                    {% endfor %}
                 </tbody>
             </table>          
         </div>
@@ -92,38 +57,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {% for category in categories %}
-                            {% if category.category_id != 9595 %} <!-- Ici on cache la categories des carte cadeaux -->
-                            <tr class="{% if category.cat_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle product-row">
-                                <th scope="row" hidden>{{ category.category_id }}</th>
-                                <td title='{{ category.cat_name }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_name }}</td>
-                                <td title='{{ category.cat_desc }}' data-toggle='toggletip' class="table-overflow-field">{{ category.cat_desc }}</td>
-                                <td class="text-center">
-                                    <div class="d-flex">
-                                        <div class="col-action">                        
-                                            <!-- Button #1 -->
-                                            {% if category.cat_visible == 1 %}
-                                            <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
-                                            onclick='refreshManagementTable("prodcategories");'>
-                                            <i class="bi bi-eye-slash text-black"></i></a>
-                                        {% else %}
-                                            <a href="{% url 'toggle_category_visibility' category.category_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
-                                            onclick='refreshManagementTable("prodcategories");'>
-                                            <i class="bi bi-eye text-black"></i></a>
-                                        {% endif %}
-                                        </div> 
-                                        <div class="col-action">                        
-                                            <!-- Button #2 -->
-                                            <a href="{% url 'edit_category' category_id=category.category_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a> 
-                                        </div> 
-                                        <div class="col-action">                        
-                                            <!-- Button #3 -->    
-                                        </div> 
-                                    </div>                                    
-                                </td>  
-                            </tr>
-                            {% endif %}
-                        {% endfor %}
                     </tbody>
                 </table>
             </div>
@@ -145,36 +78,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {% for service in services %}
-                            <tr class="{% if service.serv_visible == 0 %}table-danger{% else %}table-success{% endif %} align-middle">
-                                <th scope="row" hidden>{{ service.serv_id }}</th>
-                                <td>{{ service.serv_name }}</td>
-                                <td title='{{ service.serv_description }}' data-toggle='toggletip' class="table-overflow-field">{{ service.serv_description }}</td>
-                                <td>{{ service.serv_price }}$</td>
-                                <td class="text-center"> 
-                                    <div class="d-flex">
-                                        <div class="col-action">                        
-                                            <!-- Button #1 -->
-                                            {% if service.serv_visible == 1 %}
-                                                <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
-                                                onclick='refreshManagementTable("prodservices");'>
-                                            {% elif service.serv_visible == 0 %}
-                                                <a href="{% url 'toggle_service_visibility' service.serv_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
-                                                onclick='refreshManagementTable("prodservices");'>
-                                                <i class="bi bi-eye text-black"></i></a>
-                                            {% endif %}
-                                        </div> 
-                                        <div class="col-action">                        
-                                            <!-- Button #2 -->
-                                            <a href="{% url 'edit_service' service.serv_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>  
-                                        </div> 
-                                        <div class="col-action">                        
-                                            <!-- Button #3 -->   
-                                        </div> 
-                                    </div>
-                                </td> 
-                            </tr>
-                        {% endfor %}
                     </tbody>
                 </table>
             </div>

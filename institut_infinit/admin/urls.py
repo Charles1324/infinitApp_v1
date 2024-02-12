@@ -94,5 +94,5 @@ urlpatterns = [
     path('getServices/', getServices, name='getServices'),
     path('getProducts/', getProducts, name='getProducts'),
     path('getCategories/', getCategories, name='getCategories'),
-    path('getServReviews/', getServReviews, name='getServReviews'),
+    path('getServReviews/<int:fk_service>/', getServReviews, name='getServReviews'),
 ]
