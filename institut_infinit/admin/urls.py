@@ -90,6 +90,7 @@ urlpatterns = [
     path('treatments/', treatments, name='admin-treatments'),
     path('treatments/edit/<int:treat_id>/', edit_treatment, name='edit_treatment'),
     path('treatmentsplans/edit/<int:fk_plan>/', edit_treatmentplan, name='edit_treatmentplan'),
+    path('treatmentsplans/add/<int:fk_treatment>/', add_treatmentplan, name='add_treatmentplan'),
     path('treatmentsopt/add/<int:fk_plan>/', add_treatmentopt, name='add_treatmentopt'),
     path('treatments/add/', edit_treatment, name='add_treatment'),
     path('treatments/toggle_treatment_visibility/<int:treat_id>/', toggle_treatment_visibility, name='toggle_treatment_visibility'),
@@ -101,4 +102,5 @@ urlpatterns = [
     path('getCategories/', getCategories, name='getCategories'),
     path('getServReviews/<int:fk_service>/', getServReviews, name='getServReviews'),
     path('getTreatmentsOption/<int:fk_plan>/', getTreatmentsOption, name='getTreatmentsOption'),
+    path('getTreatments/', getTreatments, name='getTreatments'),
 ]

@@ -410,6 +410,9 @@ class Treatments(models.Model):
         managed = False
         db_table = 'treatments'
 
+    def __str__(self):
+        return self.treat_name
+
 
 class TreatmentsOptions(models.Model):
     treatopt_id = models.AutoField(primary_key=True)

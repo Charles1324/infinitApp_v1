@@ -12,61 +12,16 @@
         <h3>Liste des traitements ({{ treatments.count }})</h3>
         
         <div class="treatment-table">
-            <table class="table table-sm">
+            <table class="table table-striped table-sm" id="displaytreatments" data-get-url="{% url 'getTreatments' %}">
                 <thead class="thead-static table-light">
                     <tr>
                         <th scope="col" style="width: 10%;" hidden>ID</th>
                         <th scope="col" style="width: 20%;">Nom</th>
                         <th scope="col" style="width: 20%;">Description</th>
-                        <th scope="col" style="width: 2%;" class="text-center">Plans</th>
                         <th scope="col" style="width: 1%;" class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for treatment in treatments %}
-                        <tr class="{% if treatment.treat_visibility is None %}table-danger{% else %}table-success{% endif %} align-middle">
-                            <th scope="row" hidden>{{ treatment.treat_id }}</th>
-                            <td title='{{ treatment.treat_name }}' data-toggle='toggletip'  class="table-overflow-field">{{ treatment.treat_name }}</td>
-                            <td title='{{ treatment.faq_answer }}' data-toggle='toggletip'  class="table-overflow-field">{{ treatment.treat_description }}</td>
-                            <td class="text-center">{{ treatment.treatmentsplans_set.all.count }}</td>
-                            <td class="text-center"> 
-                                <div class="d-flex ">
-                                    <div class="col-action">
-                                        <!-- Button #1 -->
-                                        {% if treatment.treat_visibility == 1 %}
-                                        <a href="{% url 'toggle_treatment_visibility' treatment.treat_id %}" title='Cacher sur le siteweb' data-toggle='tooltip' 
-                                        onclick='ShowToast(
-                                            "Service retiré!", 
-                                            "{{ treatment.treat_name }} est maintenant non visible sur votre siteweb", 
-                                            "bg-danger",
-                                            "{{ treatment.treat_id }}",
-                                            "{{ treatment.treat_name }}"
-                                            )'>
-                                        <i class="bi bi-eye text-danger"></i></a>
-                                    {% else %}
-                                        <a href="{% url 'toggle_treatment_visibility' treatment.treat_id %}" title='Afficher sur le siteweb' data-toggle='tooltip' 
-                                        onclick='ShowToast(
-                                            "Service rajouté!", 
-                                            "{{ treatment.treat_name }} est maintenant visible sur votre siteweb", 
-                                            "bg-success",
-                                            "{{ treatment.treat_id }}",
-                                            "{{ treatment.treat_name }}"
-                                            )'>
-                                        <i class="bi bi-eye text-black"></i></a>
-                                    {% endif %}
-                                        
-                                    </div>
-                                    <div class="col-action">
-                                        <!-- Button #2 -->
-                                        <a href="{% url 'edit_treatment' treatment.treat_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
-                                    </div>
-                                    <div class="col-action">
-                                        <!-- Button #3 -->
-                                    </div>
-                                </div>
-                            </td>  
-                        </tr>
-                    {% endfor %}
                 </tbody>
             </table>
         </div>

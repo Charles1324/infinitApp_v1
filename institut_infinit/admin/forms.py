@@ -46,12 +46,14 @@ class TreatmentForm(forms.ModelForm):
 class TreatmentPlanForm(forms.ModelForm):
     class Meta:
         model = TreatmentsPlans
-        fields = ['treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price']
-        widgets = {
+        fields = ['treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price', 'fk_treatment']
+        widgets = {  
+            'treatplan_name': forms.Select(attrs={'class': 'form-control' }),
             'treatplan_name': forms.TextInput(attrs={'class': 'form-control' }), 
             'treatplan_description': forms.Textarea(attrs={'class': 'form-control'}),     
             'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control'}),   
-            'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),   
+            'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),
+            'fk_treatment': forms.Select(attrs={'class': 'form-control' }),   
         }
 
 class TreatmentOptForm(forms.ModelForm):

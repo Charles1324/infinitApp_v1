@@ -132,33 +132,6 @@ def getServices(request):
     services = Services.objects.all()
     return JsonResponse({"services": list(services.values())})
 
-
-@superuser_required
-def getProducts(request):
-    products = Products.objects.all().order_by('prod_name').values('prod_id', 'prod_name', 'prod_description', 'prod_image', 'prod_price', 'prod_stock', 'prod_visible', 'fk_category__cat_name', 'fk_company__sup_companyname')
-    return JsonResponse({"products": list(products)})
-
-@superuser_required
-def getProdReviews(request, fk_product):
-    reviews = ProductsReviews.objects.order_by('review_date').filter(fk_product=fk_product).values('review_id', 'fk_product__prod_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
-    return JsonResponse({"reviews": list(reviews)})
-
-@superuser_required
-def getCategories(request):
-    prodcategory = ProductsCategories.objects.all()
-    return JsonResponse({"prodcategory": list(prodcategory.values())})
-
-@superuser_required
-def getServReviews(request, fk_service):
-    reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
-    return JsonResponse({"reviews": list(reviews)})
-
-@superuser_required
-def getTreatmentsOption(request, fk_plan):
-    treatmentopts = TreatmentsOptions.objects.filter(fk_plan=fk_plan).values('treatopt_id', 'treatopt_name', 'treatopt_description', 'fk_plan__treatplan_id', 'fk_plan__fk_treatment')
-    return JsonResponse({"treatmentopts": list(treatmentopts)})
-
-
 # SECTION faq
 @superuser_required
 def faqs(request):
@@ -774,6 +747,17 @@ def permanent_remove_treatopt(request, treatopt_id):
     treatmentopt.delete()
     return HttpResponse(status=204) 
 
+@superuser_required
+def add_treatmentplan(request, fk_treatment):
+    if request.method == 'POST':
+        form = TreatmentPlanForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('add_treatmentplan')
+    else:
+        form = TreatmentPlanForm(initial={'fk_treatment': fk_treatment}) 
+    return render(request, 'admin/add_treatmentplan.html', {'form': form, 'fk_treatment': fk_treatment})
+
 
 @superuser_required
 def add_treatmentopt(request, fk_plan):
@@ -784,8 +768,51 @@ def add_treatmentopt(request, fk_plan):
             return redirect('edit_treatmentplan', fk_plan=fk_plan)
     else:
         form = TreatmentOptForm(initial={'fk_plan': fk_plan}) 
-
     return render(request, 'admin/edit_treatmentoption.html', {'form': form, 'fk_plan': fk_plan})
+
+
+
+
+
+
+
+
+
+
+
+
+################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON #################
+@superuser_required
+def getProducts(request):
+    products = Products.objects.all().order_by('prod_name').values('prod_id', 'prod_name', 'prod_description', 'prod_image', 'prod_price', 'prod_stock', 'prod_visible', 'fk_category__cat_name', 'fk_company__sup_companyname')
+    return JsonResponse({"products": list(products)})
+
+@superuser_required
+def getProdReviews(request, fk_product):
+    reviews = ProductsReviews.objects.order_by('review_date').filter(fk_product=fk_product).values('review_id', 'fk_product__prod_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
+    return JsonResponse({"reviews": list(reviews)})
+
+@superuser_required
+def getCategories(request):
+    prodcategory = ProductsCategories.objects.all()
+    return JsonResponse({"prodcategory": list(prodcategory.values())})
+
+@superuser_required
+def getServReviews(request, fk_service):
+    reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
+    return JsonResponse({"reviews": list(reviews)})
+
+@superuser_required
+def getTreatments(request):
+    treatments = Treatments.objects.all()
+    return JsonResponse({"treatments": list(treatments.values())})
+
+@superuser_required
+def getTreatmentsOption(request, fk_plan):
+    treatmentopts = TreatmentsOptions.objects.filter(fk_plan=fk_plan).values('treatopt_id', 'treatopt_name', 'treatopt_description', 'fk_plan__treatplan_id', 'fk_plan__fk_treatment')
+    return JsonResponse({"treatmentopts": list(treatmentopts)})
+
+
 
 
 

@@ -37,15 +37,15 @@
                             </div>
                             <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_treat_image" id="fileinput_treat_image" value="{{ treatment.treat_image }}" accept="image/png" ></input>
                             
-                            <div class="col-md-12">
-                                <div class="d-flex">
+                            <div class="col-md-12 {% if treatment.treat_id is None %}hidden{% endif %}">
+                                <div class="d-flex ">
                                     <h2 class="text-white">Plans offert</h2>
-                                    <h2 class="ms-5"><a href="" class="text-white"><i class="bi bi-plus-square"></i></a></h2>
+                                    <h2 class="ms-5"><a href="{% url 'add_treatmentplan' fk_treatment=treatment.treat_id %}" class="text-white"><i class="bi bi-plus-square"></i></a></h2>
                                 </div>
                                 
                                 <p class="bottom-white-line col-md-4"></p>
                             </div>
-                            <div class="treatplan-table">
+                            <div class="treatplan-table {% if treatment.treat_id is None %}hidden{% endif %}">
                                 <table class="table table-sm">
                                     <thead class="thead-static table-light">
                                         <tr>
