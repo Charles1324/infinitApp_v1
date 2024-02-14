@@ -35,10 +35,17 @@ document.addEventListener('DOMContentLoaded', function () {
         refreshManagementTable('treatments');
     }
 
+    let displayTreatPlanTable = this.getElementById('displaytreatplan');
+    if (displayTreatPlanTable){
+        refreshManagementTable('treatplan');
+    }
+
     let displayTreatOptTable = this.getElementById('displaytreatopt');
     if (displayTreatOptTable){
         refreshManagementTable('treatopt');
     }
+
+
 
     
     
@@ -828,6 +835,52 @@ function refreshManagementTable(area) {
         }, 300);       
     }
     
-
+    if (area === "treatplan") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displaytreatplan").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displaytreatplan tbody").empty(); 
+                    for (var key in response.treatmentplans) {
+                        var treatmentplan = response.treatmentplans[key];
+                        var trashIcon = '<i class="bi bi-trash3 text-danger"></i>' 
+                        var urlTreatPlanRemove = "/admin/treatments/permanent_remove_treatmentplan/" + treatmentplan.treatplan_id + "/"
+                        var showVisToast = "ShowToast(\"Plan éffacé!\", \"" + treatmentplan.treatplan_name + " est maintenant éffacé!\", \"bg-danger\",\"" + treatmentplan.treatplan_id + "\",\"" + treatmentplan.treatplan_id + "\");'>"
+    
+                        urlTreatPlanEdit = "/admin/treatmentsplans/edit/" + treatmentplan.treatplan_id +"/" 
+    
+                        var row = "<tr class='align-middle product-row text-white'>" +
+                            "<th scope='row'>" + treatmentplan.treatplan_id + "</th>" +
+                            "<td title='" + treatmentplan.treatplan_name + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentplan.treatplan_name + "</td>" +
+                            "<td title='" + treatmentplan.treatplan_description + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentplan.treatplan_description + "</td>" +
+                            "<td class='text-center'>" + treatmentplan.treatplan_efficacity + "</td>" +
+                            "<td class='text-center'>" + treatmentplan.treatplan_price.toFixed(2) + "$</td>" +
+                            "<td class='text-center'>" +
+                                "<div class='d-flex'>" +
+                                    "<div class='col-action'>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" +
+                                    "<a href='" + urlTreatPlanEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" + 
+                                    "<a href='" + urlTreatPlanRemove + "' title='Supprimer' data-toggle='tooltip' onclick='refreshManagementTable(\"treatplan\");" + showVisToast + trashIcon + "</a>" +
+                                    "</div>" +
+                                "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displaytreatplan tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
+    }
+    
 
 }

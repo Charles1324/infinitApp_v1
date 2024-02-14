@@ -8,7 +8,7 @@
 <h1 class="ms-5">Ajouter un plan de traitement</h1>
 <div class="adminpage-content mt-3">
     <div>
-        <form method="post" enctype="multipart/form-data" onsubmit="return AskUserConfirmation('Effectuer l\'ajout\' ?');">
+        <form method="post" enctype="multipart/form-data" onsubmit="return AskUserConfirmation('effectuer l\'ajout ?');">
             {% csrf_token %}
             <div class="row">
                 <div class="col-md-12 d-flex">
@@ -23,11 +23,11 @@
                     <div class="d-flex row col-md-8">
                         <div class="form-floating mb-1 col-md-6" id="politique-textarea">
                             {{ form.fk_treatment }}
-                            <label for="id_fk_treatment">Choisir un traitement {% if form.fk_treatment.field.required %}(obligatoire){% endif %}</label>
+                            <label for="id_fk_treatment">Choisir un traitement (obligatoire)</label>
                         </div> 
                         <div class="form-floating mb-1 col-md-3" id="politique-textarea">
                             {{ form.treatplan_efficacity }}
-                            <label for="id_treatplan_efficacity">Efficacité du plan {% if form.treatplan_efficacity.field.required %}(obligatoire){% endif %}</label>
+                            <label for="id_treatplan_efficacity">Efficacité du plan 1 a 5 {% if form.treatplan_efficacity.field.required %}(obligatoire){% endif %}</label>
                         </div>   
                         <div class="form-floating mb-1 col-md-3" id="politique-textarea">
                             {{ form.treatplan_price }}
@@ -44,7 +44,7 @@
                     </div>   
 
                     <button type="submit" id="btnSendModification" class="btn btn-success col-md-8 mt-3 ">Sauvegarder</button>
-                    <a href="#" class="btn btn-primary mt-1 col-md-8">Retour en arrière</a></button>        
+                    <a href="{% url 'edit_treatment' treat_id=fk_treatment %}" class="btn btn-primary mt-1 col-md-8">Retour en arrière</a></button>        
                 </div>
             </div>
         </form>

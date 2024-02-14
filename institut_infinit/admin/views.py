@@ -740,23 +740,37 @@ def edit_treatmentplan(request, fk_plan):
     treatmentplan = get_object_or_404(TreatmentsPlans, treatplan_id=fk_plan)
     return render(request, "admin/edit_treatmentsplans.html", {'treatmentplan': treatmentplan})
 
-
-@superuser_required
-def permanent_remove_treatopt(request, treatopt_id):
-    treatmentopt = get_object_or_404(TreatmentsOptions, treatopt_id=treatopt_id)
-    treatmentopt.delete()
-    return HttpResponse(status=204) 
-
 @superuser_required
 def add_treatmentplan(request, fk_treatment):
     if request.method == 'POST':
         form = TreatmentPlanForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('add_treatmentplan')
+            return redirect('edit_treatment', treat_id=fk_treatment)
     else:
         form = TreatmentPlanForm(initial={'fk_treatment': fk_treatment}) 
     return render(request, 'admin/add_treatmentplan.html', {'form': form, 'fk_treatment': fk_treatment})
+
+@superuser_required
+def permanent_remove_treatment(request, treat_id):
+    treatment = get_object_or_404(Treatments, treat_id=treat_id)
+    TreatmentsOptions.objects.filter(fk_plan__fk_treatment=treat_id).delete()
+    TreatmentsPlans.objects.filter(fk_treatment=treatment).delete()
+    treatment.delete()
+    return redirect('admin-treatments')
+
+@superuser_required
+def permanent_remove_treatplan(request, treatplan_id):
+    treatmentplan = get_object_or_404(TreatmentsPlans, treatplan_id=treatplan_id)
+    TreatmentsOptions.objects.filter(fk_plan=treatmentplan).delete()
+    treatmentplan.delete()
+    return HttpResponse(status=204) 
+
+@superuser_required
+def permanent_remove_treatopt(request, treatopt_id):
+    treatmentopt = get_object_or_404(TreatmentsOptions, treatopt_id=treatopt_id)
+    treatmentopt.delete()
+    return HttpResponse(status=204) 
 
 
 @superuser_required
@@ -806,6 +820,11 @@ def getServReviews(request, fk_service):
 def getTreatments(request):
     treatments = Treatments.objects.all()
     return JsonResponse({"treatments": list(treatments.values())})
+
+@superuser_required
+def getTreatmentsPlan(request, fk_treatment):
+    treatmentplan = TreatmentsPlans.objects.filter(fk_treatment=fk_treatment).values('treatplan_id', 'treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price')
+    return JsonResponse({"treatmentplans": list(treatmentplan)})
 
 @superuser_required
 def getTreatmentsOption(request, fk_plan):

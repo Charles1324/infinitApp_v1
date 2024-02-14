@@ -51,7 +51,7 @@ class TreatmentPlanForm(forms.ModelForm):
             'treatplan_name': forms.Select(attrs={'class': 'form-control' }),
             'treatplan_name': forms.TextInput(attrs={'class': 'form-control' }), 
             'treatplan_description': forms.Textarea(attrs={'class': 'form-control'}),     
-            'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control'}),   
+            'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control', 'max': '5', 'min': '1'}),   
             'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),
             'fk_treatment': forms.Select(attrs={'class': 'form-control' }),   
         }

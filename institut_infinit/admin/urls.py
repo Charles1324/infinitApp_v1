@@ -94,6 +94,8 @@ urlpatterns = [
     path('treatmentsopt/add/<int:fk_plan>/', add_treatmentopt, name='add_treatmentopt'),
     path('treatments/add/', edit_treatment, name='add_treatment'),
     path('treatments/toggle_treatment_visibility/<int:treat_id>/', toggle_treatment_visibility, name='toggle_treatment_visibility'),
+    path('treatments/permanent_remove_treatment/<int:treat_id>/', permanent_remove_treatment, name='permanent_remove_treatment'),
+    path('treatments/permanent_remove_treatmentplan/<int:treatplan_id>/', permanent_remove_treatplan, name='permanent_remove_treatplan'),
     path('treatments/permanent_remove_treatopt/<int:treatopt_id>/', permanent_remove_treatopt, name='permanent_remove_treatopt'),
     #json
     path('getServices/', getServices, name='getServices'),
@@ -101,6 +103,7 @@ urlpatterns = [
     path('getProdReviews/<int:fk_product>/', getProdReviews, name='getProdReviews'),
     path('getCategories/', getCategories, name='getCategories'),
     path('getServReviews/<int:fk_service>/', getServReviews, name='getServReviews'),
-    path('getTreatmentsOption/<int:fk_plan>/', getTreatmentsOption, name='getTreatmentsOption'),
     path('getTreatments/', getTreatments, name='getTreatments'),
+    path('getTreatmentsPlans/<int:fk_treatment>/', getTreatmentsPlan, name='getTreatmentsPlan'),
+    path('getTreatmentsOption/<int:fk_plan>/', getTreatmentsOption, name='getTreatmentsOption'),
 ]
