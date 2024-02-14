@@ -157,6 +157,25 @@ def apropos(request):
 def contact(request):
     treatments = Treatments.objects.all()
 
+    if request.method == "POST":
+        contactEmail = request.POST["email"]
+        contactSubject = request.POST["subjet"]
+        contactMessage = request.POST["message"]
+
+        subject = f"CONTACT! - {contactSubject}"
+        message = f"Courriel : {contactEmail}\n\nSujet : {contactSubject}\nMessage : {contactMessage}"
+        from_email = settings.EMAIL_HOST_USER
+        to_list = [settings.EMAIL_HOST_USER]
+        send_mail(subject, message, from_email, to_list, fail_silently=True)
+
+        subject = contactSubject
+        message = "Votre message a bien été envoyer.\nNous vous répondrons aux courant des prochains jour ouvrable.\n\nMerci de votre patience.\n\nInstitut Infini-T"
+        from_email = settings.EMAIL_HOST_USER
+        to_list = [contactEmail]
+        send_mail(subject, message, from_email, to_list, fail_silently=True)
+
+        messages.success(request, "Votre message a été envoyer avec succès!")
+
     data = {"treatments" : treatments}
     return render(request, "boutique/contact.html", data)
 
