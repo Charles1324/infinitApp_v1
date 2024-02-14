@@ -191,7 +191,7 @@
           $(this).css('background-color', color);
           $(this).removeAttr('data-bg-color');
         });
-    };
+    }
       
     if ($('[data-mask-src]').length > 0) {
         $('[data-mask-src]').each(function () {
@@ -203,7 +203,7 @@
           $(this).addClass('bg-mask');
           $(this).removeAttr('data-mask-src');
         });
-    };
+    }
 
     /*----------- 07. Global Slider ----------*/
 
@@ -515,7 +515,7 @@
         e.stopPropagation();
         $($sideMenu).removeClass($toggleCls);
         });
-    };
+    }
     popupSideMenu('.sidemenu-cart', '.sideMenuCart', '.sideMenuCls', 'show');
     popupSideMenu('.sidemenu-info', '.sideMenuInfo', '.sideMenuCls', 'show');
 

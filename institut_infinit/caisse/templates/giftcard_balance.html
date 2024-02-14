@@ -1,0 +1,20 @@
+{% extends "caisse/base.html" %}
+
+{% block content %}
+  <h2>Vérification du solde de la carte cadeau</h2>
+  
+  <!-- Formulaire pour entrer le code de la carte cadeau -->
+  <form method="post" action="">
+    {% csrf_token %}
+    <label for="giftcard_code">Entrez le code de la carte cadeau :</label>
+    <input type="text" id="giftcard_code" name="giftcard_code" required>
+    <button type="submit">Vérifier le solde</button>
+  </form>
+  
+  <!-- Affichage de la balance ou des messages d'erreur -->
+  {% if balance is not None %}
+    <p>Le solde de la carte cadeau {{ code }} est de {{ balance }}.</p>
+  {% elif error %}
+    <p>{{ error }}</p>
+  {% endif %}
+{% endblock %}
