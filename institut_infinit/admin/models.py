@@ -439,3 +439,11 @@ class TreatmentsPlans(models.Model):
 
     def __str__(self):
         return self.treatplan_name
+    
+class InfoImgAcceuil(models.Model):
+    img_id = models.AutoField(primary_key=True)
+    img_path = models.CharField(max_length=5000, null=False)
+
+    class Meta:
+        managed = False
+        db_table = 'infos_img_acceuil'

@@ -1,7 +1,6 @@
 from django.urls import path
 from .views import *
 from django.conf.urls.static import static
-from django.conf import settings
 
 urlpatterns = [
     #homepage
@@ -52,6 +51,9 @@ urlpatterns = [
     path('invoices/cancel/<int:invoice_id>/', cancel_invoice, name='cancel_invoice'),
     # website management
     path('sitemanagement/', sitemanagement_home, name='admin-sitemanagementhome'),
+    path('sitemanagement/homeimages/', view_sitemanagement_homeimages, name='view_sitemanagement_homeimages'),
+    path('sitemanagement/homeimages/add/', edit_sitemanagement_homeimages, name='edit_sitemanagement_homeimages'),
+    path('sitemanagement/perm_removehomeimg/<int:img_id>/', permanent_remove_homeimg, name='permanent_remove_homeimg'),
     path('sitemanagement/toggle_service_visibility_homepage/<int:serv_id>/', toggle_service_visibility_homepage, name='toggle_service_visibility_homepage'),
     path('sitemanagement/toggle_promotion_visibility_homepage/<int:promo_id>/', toggle_promotion_visibility_homepage, name='toggle_promotion_visibility_homepage'),
     # services
@@ -106,4 +108,6 @@ urlpatterns = [
     path('getTreatments/', getTreatments, name='getTreatments'),
     path('getTreatmentsPlans/<int:fk_treatment>/', getTreatmentsPlan, name='getTreatmentsPlan'),
     path('getTreatmentsOption/<int:fk_plan>/', getTreatmentsOption, name='getTreatmentsOption'),
+    path('getHomeImg/', getHomeImg, name='getHomeImg'),
+    
 ]

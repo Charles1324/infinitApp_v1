@@ -127,10 +127,39 @@ def toggle_promotion_visibility_homepage(request, promo_id):
     promotion.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
+
 @superuser_required
-def getServices(request):
-    services = Services.objects.all()
-    return JsonResponse({"services": list(services.values())})
+def view_sitemanagement_homeimages(request):
+    homeimgs = InfoImgAcceuil.objects.all()  
+    return render(request, "admin/view_homepageimg.html", {'homeimgs': homeimgs})
+
+@superuser_required
+def edit_sitemanagement_homeimages(request):
+    if request.method == 'POST':
+        form = HomeImagesForm(request.POST, request.FILES)
+        if request.FILES.get('fileinput_img_path'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_img_path"].name}'
+            filepath = 'static/media/img/acceuil/'
+            handle_uploaded_files(request.FILES['fileinput_img_path'], filename, filepath)
+            homeimg = form.save(commit=False)
+            homeimg.img_path = f'{filepath}{filename}'
+            homeimg.save()
+            print(form.is_valid())
+        if form.is_valid():
+            form.save()
+            return redirect('view_sitemanagement_homeimages')
+    else:
+        form = HomeImagesForm() 
+    return render(request, 'admin/edit_homepageimg.html', {'form': form})
+
+@superuser_required
+def permanent_remove_homeimg(request, img_id):
+    homeimg = get_object_or_404(InfoImgAcceuil, img_id=img_id)
+    handle_remove_files(homeimg.img_path)
+    homeimg.delete()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
 
 # SECTION faq
 @superuser_required
@@ -812,6 +841,11 @@ def getCategories(request):
     return JsonResponse({"prodcategory": list(prodcategory.values())})
 
 @superuser_required
+def getServices(request):
+    services = Services.objects.all()
+    return JsonResponse({"services": list(services.values())})
+
+@superuser_required
 def getServReviews(request, fk_service):
     reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
     return JsonResponse({"reviews": list(reviews)})
@@ -831,12 +865,10 @@ def getTreatmentsOption(request, fk_plan):
     treatmentopts = TreatmentsOptions.objects.filter(fk_plan=fk_plan).values('treatopt_id', 'treatopt_name', 'treatopt_description', 'fk_plan__treatplan_id', 'fk_plan__fk_treatment')
     return JsonResponse({"treatmentopts": list(treatmentopts)})
 
-
-
-
-
-
-
+@superuser_required
+def getHomeImg(request):
+    homeimgs = InfoImgAcceuil.objects.all()
+    return JsonResponse({"homeimgs": list(homeimgs.values())})
 
 
 
@@ -898,10 +930,3 @@ def upload_files(request, id):
     except AuthUser.DoesNotExist:
         raise Http404("Employee does not exist")
     return render(request, 'admin/upload_files.html', {'form': form, 'selected_user': employee})
-
-
-
-
-
-
-

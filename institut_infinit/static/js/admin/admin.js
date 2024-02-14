@@ -45,7 +45,10 @@ document.addEventListener('DOMContentLoaded', function () {
         refreshManagementTable('treatopt');
     }
 
-
+    let displayHomeImgTable = this.getElementById('displayhomeimg');
+    if (displayHomeImgTable){
+        refreshManagementTable('homeimg');
+    }
 
     
     
@@ -400,6 +403,7 @@ var fileInputImgRapport = document.getElementById('fileinput_info_img_rapport');
 var fileInputImgProduct = document.getElementById('fileinput_prod_image');
 var fileInputImgPromo = document.getElementById('fileinput_promo_picture');
 var fileInputImgService = document.getElementById('fileinput_serv_image');
+var fileInputImgAcceuil = document.getElementById('fileinput_img_path');
 
 var formInfoImgMenu = document.getElementById('id_info_img_menu');
 var formInfoImgFavicon = document.getElementById('id_info_img_favicon');
@@ -407,6 +411,7 @@ var formInfoImgRapport = document.getElementById('id_info_img_rapport');
 var formImgProduct = document.getElementById('id_prod_image');
 var formImgPromo = document.getElementById('id_promo_picture');
 var formImgService = document.getElementById('id_serv_image');
+var formImgAcceuil = document.getElementById('id_img_path');
 
 if (fileInputImgMenu) {
     fileInputImgMenu.addEventListener('change', function () {
@@ -444,6 +449,12 @@ if (fileInputImgService) {
     });
 }
 
+if (fileInputImgAcceuil) {
+    fileInputImgAcceuil.addEventListener('change', function () {
+        updateFormFields(fileInputImgAcceuil, formImgAcceuil);
+    });
+}
+
 
 //Sitemanagement
 function refreshManagementTable(area) {
@@ -459,11 +470,9 @@ function refreshManagementTable(area) {
                     var temp = "<li class='list-group-item text-center bg-dark' id='displayServiceTableHeader'></li>";
                     $("#displayservices").append(temp);
                     var temp =
-                        "<li id='promotion-{{ promotion.promo_id }}' class='list-group-item bg-dark text-white'>" +
+                        "<li id='service-{{ promotion.promo_id }}' class='list-group-item bg-dark text-white'>" +
                             "<div class='d-flex row list-row-smallsize'>" +
-                                "<p class='col-md-6'>Nom du service</p>" +
-                                "<p class='col-md-3'></p>" +
-                                "<p class='col-md-3'></p>"  +  
+                                "<p class='col-md-6'>Nom du service</p>" +    
                             "</div>" +
                         "</li>"
                     $("#displayservices").append(temp);
@@ -479,12 +488,12 @@ function refreshManagementTable(area) {
 
                         if (serviceIsHomepage) {
                             var temp = "<li id=" + service.serv_id + " class='list-group-item bg-success'><a href=" + urlToggleServiceVisibility + " title='Retirer de accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
-                                     + "<i class='bi bi-eye-slash text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                                     + "<i class='bi bi-eye-slash text-black'></i></a>" + service.serv_name + "</li>";
                         } else if (!serviceIsHomepage && count >= 6) {
-                            var temp = "<li id=" + service.serv_id + " class='list-group-item'>" + response.services[key].serv_name + "</li>";
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item'>" + service.serv_name + "</li>";
                         } else {
                             var temp = "<li id=" + service.serv_id + " class='list-group-item'><a href=" + urlToggleServiceVisibility + " title='Afficher dans accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
-                                     + "<i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                                     + "<i class='bi bi-eye text-black'></i></a>" + service.serv_name + "</li>";
                         }
 
                         $("#displayservices").append(temp);
@@ -880,6 +889,35 @@ function refreshManagementTable(area) {
                 }
             });
         }, 300);       
+    }
+
+    if (area === "homeimg"){
+        var count = 0
+        setTimeout(function() {
+            var url = $("#displayhomeimg").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayhomeimg").empty();               
+                    for (var key in response.homeimgs) {
+                        var homeimgs = response.homeimgs[key];
+                        var showToast = "ShowToast(\"Image éffacé!\", \"Image #" + homeimgs.img_id + " est maintenant éffacé!\", \"bg-danger\",\"" + homeimgs.img_id + "\",\"" + homeimgs.img_id + "\");'>"
+                        var permanent_remove_homeimg = "/admin/sitemanagement/perm_removehomeimg/" + homeimgs.img_id + "/"
+                        temp= "<div class='card col-md-3 bg-dark m-1'>" +
+                                "<img class='card-img-top col-md-3 emp-preview-image mt-3' src='/" + homeimgs.img_path + "' alt='Card image cap'>" +
+                                "<div class='d-flex justify-content-center card-body'>" +
+                                    "<a href='" + permanent_remove_homeimg + "' class='text-danger text-decoration-none' title=\"Supprimer l\'image?\" data-toggle='tooltip' onclick='refreshManagementTable(\"homeimg\");" + showToast + "Effacer</a>" +
+                                "</div>" +
+                            "</div>";
+                        $("#displayhomeimg").append(temp);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300); 
     }
     
 

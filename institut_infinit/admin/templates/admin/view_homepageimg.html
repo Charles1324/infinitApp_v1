@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Voir/ajouter des images{% endblock %}
+
+{% block content %}
+
+<h1 class="ms-5">Voir/ajouter des images sur la page d'accueil</h1>
+<div class="adminpage-content mt-3">
+    <div class="d-flex mt-4">
+        <div class="d-flex row col-md-12 justify-content-center" id="displayhomeimg" data-get-url="{% url 'getHomeImg' %}">
+        </div>
+    </div>
+    <a href="{% url 'edit_sitemanagement_homeimages' %}" class="btn btn-success mt-1 col-md-12 mt-3">Ajouter un image</a>
+    <a href="{% url 'admin-sitemanagementhome' %}" class="btn btn-primary mt-1 col-md-12 mb-3 mt-1">Retour en arriere</a>
+</div>    
+
+
+
+{% endblock %}

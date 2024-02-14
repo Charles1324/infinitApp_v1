@@ -169,5 +169,13 @@ class FAQForm(forms.ModelForm):
             'faq_answer': forms.Textarea(attrs={'class': 'form-control' }),  
         }
 
+class HomeImagesForm(forms.ModelForm):
+    class Meta:
+        model = InfoImgAcceuil
+        fields = ['img_path']
+        widgets = {     
+            'img_path': forms.TextInput(attrs={'class': 'form-control'}),    
+        }
+
 class FileUploadForm(forms.Form):
     file1 = forms.FileField(label='Image 1', required=False)

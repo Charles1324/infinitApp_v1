@@ -205,10 +205,8 @@ body {
   border: 4px solid green;
 }
 .emp-preview-image{
-  width: 15rem; 
-  max-width: 15rem;
-  height: 15rem; 
-  max-height: 15rem;
+  height: 20rem; 
+  max-height: 20rem;
 }
 .infos-preview-image{
   width: 8rem; 
@@ -222,6 +220,12 @@ body {
   max-width: 5vh;
   height: 5vh; 
   max-height: 5vh;
+}
+.list-homeimage{
+  width: 15vh; 
+  max-width: 15vh;
+  height: 15vh; 
+  max-height: 15vh;
 }
 .clickable-image{
   cursor: grab;

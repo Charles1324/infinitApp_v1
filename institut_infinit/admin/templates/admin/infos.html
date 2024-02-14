@@ -82,12 +82,12 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group col-md-12">            
-                        <label class="text-white">Logo: ( .png )</label>
+                        <label class="text-white">Logo: ( .png/.jpg )</label>
                         <div class="input-group mb-3">
                             <img src="/static/media/img/infos/img_menu.png" class="infos-preview-image" alt="principal">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">
-                                    <input type="file" class="form-control rounded" name="fileinput_img_menu" id="fileinput_info_img_menu" value="{{ infos.info_img_menu }}" accept="image/png">
+                                    <input type="file" class="form-control rounded" name="fileinput_img_menu" id="fileinput_info_img_menu" value="{{ infos.info_img_menu }}" accept="image/*">
                                 </div>
                             </div>
                         </div>
@@ -102,16 +102,17 @@
                             </div>
                         </div>
                         
-                        <label class="text-white">Rapports/Factures: ( .png )</label>
+                        <label class="text-white">Rapports/Factures: ( .png/.jpg )</label>
                         <div class="input-group mb-3">
                             <img src="/static/media/img/infos/img_rapport.png" class="infos-preview-image" alt="rapport">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">                    
-                                    <input type="file" class="form-control rounded" name="fileinput_img_rapport" id="fileinput_info_img_rapport" value="{{ info_img_rapport }}" accept="image/png">
+                                    <input type="file" class="form-control rounded" name="fileinput_img_rapport" id="fileinput_info_img_rapport" value="{{ info_img_rapport }}" accept="image/*">
                                 </div>
                             </div>
                         </div>
 
+                        <label class="text-white">Page d'acceuil: </label>
                         <div class="input-group mb-3">
                             <img src="/static/media/img/infos/img_accueil.png" class="infos-preview-image" alt="accueil">
                             <div class="d-flex flex-column align-items-start">
