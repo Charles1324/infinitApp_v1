@@ -1,7 +1,6 @@
 from django.urls import path
 from .views import *
 from django.conf.urls.static import static
-from django.conf import settings
 
 urlpatterns = [
     #homepage
@@ -49,8 +48,12 @@ urlpatterns = [
     path('invoices/print/<int:invoice_id>/', print_invoice, name='print_invoice'),
     path('invoices/viewprint/<int:invoice_id>/', view_print_invoice, name='view_print_invoice'),
     path('invoices/update/<int:invoice_id>/', complete_invoice, name='complete_invoice'),
+    path('invoices/cancel/<int:invoice_id>/', cancel_invoice, name='cancel_invoice'),
     # website management
     path('sitemanagement/', sitemanagement_home, name='admin-sitemanagementhome'),
+    path('sitemanagement/homeimages/', view_sitemanagement_homeimages, name='view_sitemanagement_homeimages'),
+    path('sitemanagement/homeimages/add/', edit_sitemanagement_homeimages, name='edit_sitemanagement_homeimages'),
+    path('sitemanagement/perm_removehomeimg/<int:img_id>/', permanent_remove_homeimg, name='permanent_remove_homeimg'),
     path('sitemanagement/toggle_service_visibility_homepage/<int:serv_id>/', toggle_service_visibility_homepage, name='toggle_service_visibility_homepage'),
     path('sitemanagement/toggle_promotion_visibility_homepage/<int:promo_id>/', toggle_promotion_visibility_homepage, name='toggle_promotion_visibility_homepage'),
     # services
@@ -89,8 +92,12 @@ urlpatterns = [
     path('treatments/', treatments, name='admin-treatments'),
     path('treatments/edit/<int:treat_id>/', edit_treatment, name='edit_treatment'),
     path('treatmentsplans/edit/<int:fk_plan>/', edit_treatmentplan, name='edit_treatmentplan'),
+    path('treatmentsplans/add/<int:fk_treatment>/', add_treatmentplan, name='add_treatmentplan'),
+    path('treatmentsopt/add/<int:fk_plan>/', add_treatmentopt, name='add_treatmentopt'),
     path('treatments/add/', edit_treatment, name='add_treatment'),
     path('treatments/toggle_treatment_visibility/<int:treat_id>/', toggle_treatment_visibility, name='toggle_treatment_visibility'),
+    path('treatments/permanent_remove_treatment/<int:treat_id>/', permanent_remove_treatment, name='permanent_remove_treatment'),
+    path('treatments/permanent_remove_treatmentplan/<int:treatplan_id>/', permanent_remove_treatplan, name='permanent_remove_treatplan'),
     path('treatments/permanent_remove_treatopt/<int:treatopt_id>/', permanent_remove_treatopt, name='permanent_remove_treatopt'),
     #json
     path('getServices/', getServices, name='getServices'),
@@ -98,5 +105,9 @@ urlpatterns = [
     path('getProdReviews/<int:fk_product>/', getProdReviews, name='getProdReviews'),
     path('getCategories/', getCategories, name='getCategories'),
     path('getServReviews/<int:fk_service>/', getServReviews, name='getServReviews'),
+    path('getTreatments/', getTreatments, name='getTreatments'),
+    path('getTreatmentsPlans/<int:fk_treatment>/', getTreatmentsPlan, name='getTreatmentsPlan'),
     path('getTreatmentsOption/<int:fk_plan>/', getTreatmentsOption, name='getTreatmentsOption'),
+    path('getHomeImg/', getHomeImg, name='getHomeImg'),
+    
 ]

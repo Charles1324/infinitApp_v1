@@ -46,12 +46,14 @@ class TreatmentForm(forms.ModelForm):
 class TreatmentPlanForm(forms.ModelForm):
     class Meta:
         model = TreatmentsPlans
-        fields = ['treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price']
-        widgets = {
+        fields = ['treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price', 'fk_treatment']
+        widgets = {  
+            'treatplan_name': forms.Select(attrs={'class': 'form-control' }),
             'treatplan_name': forms.TextInput(attrs={'class': 'form-control' }), 
             'treatplan_description': forms.Textarea(attrs={'class': 'form-control'}),     
-            'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control'}),   
-            'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),   
+            'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control', 'max': '5', 'min': '1'}),   
+            'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),
+            'fk_treatment': forms.Select(attrs={'class': 'form-control' }),   
         }
 
 class TreatmentOptForm(forms.ModelForm):
@@ -59,9 +61,9 @@ class TreatmentOptForm(forms.ModelForm):
         model = TreatmentsOptions
         fields = ['fk_plan', 'treatopt_name', 'treatopt_description']
         widgets = {
-            'fk_plan': forms.Select(attrs={'class': 'form-control' }), 
-            'treatopt_name': forms.Textarea(attrs={'class': 'form-control'}),     
-            'treatopt_description': forms.NumberInput(attrs={'class': 'form-control'}),    
+            'fk_plan': forms.Select(attrs={'class': 'form-control' }),  
+            'treatopt_name': forms.TextInput(attrs={'class': 'form-control'}),     
+            'treatopt_description': forms.TextInput(attrs={'class': 'form-control'}),    
         }
 
 class AboutusForm(forms.ModelForm):
@@ -165,6 +167,14 @@ class FAQForm(forms.ModelForm):
         widgets = {
             'faq_question': forms.TextInput(attrs={'class': 'form-control' }),       
             'faq_answer': forms.Textarea(attrs={'class': 'form-control' }),  
+        }
+
+class HomeImagesForm(forms.ModelForm):
+    class Meta:
+        model = InfoImgAcceuil
+        fields = ['img_path']
+        widgets = {     
+            'img_path': forms.TextInput(attrs={'class': 'form-control'}),    
         }
 
 class FileUploadForm(forms.Form):

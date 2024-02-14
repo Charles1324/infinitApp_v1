@@ -22,8 +22,8 @@
                 </tbody>
             </table>
         </div>
-        <a href="#"><button class="btn btn-success col-md-12 mt-2">Ajouter un option</button></a>
-        <a href="{% url 'edit_treatment' treat_id=treatmentplan.fk_treatment.treat_id %}" class="btn btn-primary mt-1 col-md-12">Retour en arrière</a>
+        <a href="{% url 'add_treatmentopt' treatmentplan.treatplan_id %}"><button class="btn btn-success col-md-12 mt-2" data-cur-plan="{{ treatmentplan.treatplan_id }}">Ajouter un option</button></a>
+        <a href="{% url 'edit_treatment' treat_id=treatmentplan.fk_treatment.treat_id %}" class="btn btn-primary mt-1 col-md-12" >Retour en arrière</a>
     </div>    
  
 

@@ -25,11 +25,33 @@ document.addEventListener('DOMContentLoaded', function () {
         refreshManagementTable('servreview');
     }
 
-    
     let displayProdReviewsTable = this.getElementById('displayprodreviews');
     if (displayProdReviewsTable){
         refreshManagementTable('prodreview');
     }
+
+    let desplayTreatTable = this.getElementById('displaytreatments');
+    if (desplayTreatTable){
+        refreshManagementTable('treatments');
+    }
+
+    let displayTreatPlanTable = this.getElementById('displaytreatplan');
+    if (displayTreatPlanTable){
+        refreshManagementTable('treatplan');
+    }
+
+    let displayTreatOptTable = this.getElementById('displaytreatopt');
+    if (displayTreatOptTable){
+        refreshManagementTable('treatopt');
+    }
+
+    let displayHomeImgTable = this.getElementById('displayhomeimg');
+    if (displayHomeImgTable){
+        refreshManagementTable('homeimg');
+    }
+
+    
+    
 
     var dataId, dataName, modalDescription, dataBgColor, dataTitle;
     $('#confirmationModal').on('show.bs.modal', function (event) {
@@ -381,6 +403,7 @@ var fileInputImgRapport = document.getElementById('fileinput_info_img_rapport');
 var fileInputImgProduct = document.getElementById('fileinput_prod_image');
 var fileInputImgPromo = document.getElementById('fileinput_promo_picture');
 var fileInputImgService = document.getElementById('fileinput_serv_image');
+var fileInputImgAcceuil = document.getElementById('fileinput_img_path');
 
 var formInfoImgMenu = document.getElementById('id_info_img_menu');
 var formInfoImgFavicon = document.getElementById('id_info_img_favicon');
@@ -388,6 +411,7 @@ var formInfoImgRapport = document.getElementById('id_info_img_rapport');
 var formImgProduct = document.getElementById('id_prod_image');
 var formImgPromo = document.getElementById('id_promo_picture');
 var formImgService = document.getElementById('id_serv_image');
+var formImgAcceuil = document.getElementById('id_img_path');
 
 if (fileInputImgMenu) {
     fileInputImgMenu.addEventListener('change', function () {
@@ -425,6 +449,12 @@ if (fileInputImgService) {
     });
 }
 
+if (fileInputImgAcceuil) {
+    fileInputImgAcceuil.addEventListener('change', function () {
+        updateFormFields(fileInputImgAcceuil, formImgAcceuil);
+    });
+}
+
 
 //Sitemanagement
 function refreshManagementTable(area) {
@@ -440,11 +470,9 @@ function refreshManagementTable(area) {
                     var temp = "<li class='list-group-item text-center bg-dark' id='displayServiceTableHeader'></li>";
                     $("#displayservices").append(temp);
                     var temp =
-                        "<li id='promotion-{{ promotion.promo_id }}' class='list-group-item bg-dark text-white'>" +
+                        "<li id='service-{{ promotion.promo_id }}' class='list-group-item bg-dark text-white'>" +
                             "<div class='d-flex row list-row-smallsize'>" +
-                                "<p class='col-md-6'>Nom du service</p>" +
-                                "<p class='col-md-3'></p>" +
-                                "<p class='col-md-3'></p>"  +  
+                                "<p class='col-md-6'>Nom du service</p>" +    
                             "</div>" +
                         "</li>"
                     $("#displayservices").append(temp);
@@ -460,12 +488,12 @@ function refreshManagementTable(area) {
 
                         if (serviceIsHomepage) {
                             var temp = "<li id=" + service.serv_id + " class='list-group-item bg-success'><a href=" + urlToggleServiceVisibility + " title='Retirer de accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
-                                     + "<i class='bi bi-eye-slash text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                                     + "<i class='bi bi-eye-slash text-black'></i></a>" + service.serv_name + "</li>";
                         } else if (!serviceIsHomepage && count >= 6) {
-                            var temp = "<li id=" + service.serv_id + " class='list-group-item'>" + response.services[key].serv_name + "</li>";
+                            var temp = "<li id=" + service.serv_id + " class='list-group-item'>" + service.serv_name + "</li>";
                         } else {
                             var temp = "<li id=" + service.serv_id + " class='list-group-item'><a href=" + urlToggleServiceVisibility + " title='Afficher dans accueil' data-toggle='tooltip' class='float-end togglebtn-service' onclick='refreshManagementTable(\"services\");'>"
-                                     + "<i class='bi bi-eye text-black'></i></a>" + response.services[key].serv_name + "</li>";
+                                     + "<i class='bi bi-eye text-black'></i></a>" + service.serv_name + "</li>";
                         }
 
                         $("#displayservices").append(temp);
@@ -713,56 +741,99 @@ function refreshManagementTable(area) {
         }, 300);       
     }
 
-    if (area === "prodreview") {
+    if (area === "treatments") {
         var count = 0;
         setTimeout(function() {
-            var url = $("#displayprodreviews").data("get-url");
+            var url = $("#displaytreatments").data("get-url");
             $.ajax({
                 type: 'GET',
                 url: url,
                 success: function(response) {
-                    $("#displayprodreviews tbody").empty(); 
-                    for (var key in response.reviews) {
-                        var prodreview = response.reviews[key];
+                    $("#displaytreatments tbody").empty(); 
+                    for (var key in response.treatments) {
+                        var treatment = response.treatments[key];
 
                         var rowClass;
-                        if (prodreview.review_visible === null) {
+                        if (treatment.treat_visibility === null) {
                             rowClass = 'table-danger';
                         } else {
                             rowClass = 'table-success';
                         }
 
 
-                        var visibilityIcon = (prodreview.review_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
-                        var visibilityTitle = (prodreview.review_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
-                        var urlToggleProdReviewVisibility = "/admin/products/toggle_prodreview_visibility/" + prodreview.review_id +"/"
+                        var visibilityIcon = (treatment.treat_visibibility === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
+                        var visibilityTitle = (treatment.treat_visibibility === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
+                        var urlToggleTreatVisibility = "/admin/treatments/toggle_treatment_visibility/" + treatment.treat_id +"/"
+
+                        urlProdServiceEdit = "/admin/treatments/edit/" + treatment.treat_id +"/" 
                 
-                        if (prodreview.review_visible === 1) 
-                            var showVisToast = "ShowToast(\"Review retiré!\", \"" + prodreview.review_id + " est maintenant non-disponible\", \"bg-danger\",\"" + prodreview.review_id + "\",\"" + prodreview.review_id + "\");'>"
+                        if (treatment.treat_visibibility === 1) 
+                            var showVisToast = "ShowToast(\"Review retiré!\", \"" + treatment.treat_id + " est maintenant non-disponible\", \"bg-danger\",\"" + treatment.treat_id + "\",\"" + treatment.treat_id + "\");'>"
                         else
-                            var showVisToast = "ShowToast(\"Review ajouté!\", \"" + prodreview.review_id + " est maintenant disponible\", \"bg-success\",\"" + prodreview.review_id + "\",\"" + prodreview.review_id + "\");'>"
+                            var showVisToast = "ShowToast(\"Review ajouté!\", \"" + treatment.treat_id + " est maintenant disponible\", \"bg-success\",\"" + treatment.treat_id + "\",\"" + treatment.treat_id + "\");'>"
         
                         var row = "<tr class='" + rowClass + " align-middle product-row'>" +
-                            "<th scope='row' hidden>" + prodreview.review_id + "</th>" +
-                            "<td>" + prodreview.review_date.replace('T', ' ') + "</td>" +
-                            "<td>" + prodreview.fk_product__prod_name + "</td>" +
-                            "<td>" + prodreview.review_rating + "</td>" +
-                            "<td title='" + prodreview.review_message + "' data-toggle='toggletip' class='table-overflow-field'>" + prodreview.review_message + "</td>" +
-                            "<td title='" + prodreview.fk_user__first_name + "' data-toggle='toggletip' class='table-overflow-field'>" + prodreview.fk_user__first_name + "</td>" +
+                            "<th scope='row' hidden>" + treatment.treat_id + "</th>" +
+                            "<td>" + treatment.treat_name + "</td>" +
+                            "<td title='" + treatment.treat_description + "' data-toggle='toggletip' class='table-overflow-field'>" + treatment.treat_description + "</td>" +
                             "<td class='text-center'>" +
                             "<div class='d-flex'>" +
                                 "<div class='col-action'>" +
-                                    "<a href='" + urlToggleProdReviewVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
-                                    "onclick='refreshManagementTable(\"servreview\");" + showVisToast + visibilityIcon + "</a>" +
+                                    "<a href='" + urlToggleTreatVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                    "onclick='refreshManagementTable(\"treatments\");" + showVisToast + visibilityIcon + "</a>" +
                                 "</div>" +
                                 "<div class='col-action'>" +
+                                "<a href='" + urlProdServiceEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
                                 "</div>" +
                                 "<div class='col-action'>" + 
                                 "</div>" +
                             "</div>" +
                             "</td>" +
                             "</tr>";     
-                        $("#displayprodreviews tbody").append(row);
+                        $("#displaytreatments tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
+    }
+
+
+    if (area === "treatopt") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displaytreatopt").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displaytreatopt tbody").empty(); 
+                    for (var key in response.treatmentopts) {
+                        var treatmentopt = response.treatmentopts[key];
+                        var trashIcon = '<i class="bi bi-trash3 text-danger"></i>' 
+                        var urlOptRemove = "/admin/treatments/permanent_remove_treatopt/" + treatmentopt.treatopt_id + "/"
+                        var showVisToast = "ShowToast(\"Option éffacé!\", \"" + treatmentopt.treatopt_name + " est maintenant éffacé!\", \"bg-danger\",\"" + treatmentopt.treatopt_id + "\",\"" + treatmentopt.treatopt_id + "\");'>"
+
+                        var row = "<tr class='table-success align-middle product-row'>" +
+                            "<th scope='row' hidden>" + treatmentopt.treatopt_id + "</th>" +
+                            "<td title='" + treatmentopt.treatopt_name + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentopt.treatopt_name + "</td>" +
+                            "<td title='" + treatmentopt.treatopt_description + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentopt.treatopt_description + "</td>" +
+                            "<td class='text-center'>" +
+                            "<div class='d-flex'>" +
+                                "<div class='col-action'>" +
+                                "</div>" +
+                                "<div class='col-action'>" +
+                                "</div>" +
+                                "<div class='col-action'>" + 
+                                "<a href='" + urlOptRemove + "' onclick='refreshManagementTable(\"treatopt\");" + showVisToast + trashIcon + "</a>" +
+                                "</div>" +
+                            "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displaytreatopt tbody").append(row);
                         count++;
                     }
                 },
@@ -773,6 +844,81 @@ function refreshManagementTable(area) {
         }, 300);       
     }
     
+    if (area === "treatplan") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displaytreatplan").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displaytreatplan tbody").empty(); 
+                    for (var key in response.treatmentplans) {
+                        var treatmentplan = response.treatmentplans[key];
+                        var trashIcon = '<i class="bi bi-trash3 text-danger"></i>' 
+                        var urlTreatPlanRemove = "/admin/treatments/permanent_remove_treatmentplan/" + treatmentplan.treatplan_id + "/"
+                        var showVisToast = "ShowToast(\"Plan éffacé!\", \"" + treatmentplan.treatplan_name + " est maintenant éffacé!\", \"bg-danger\",\"" + treatmentplan.treatplan_id + "\",\"" + treatmentplan.treatplan_id + "\");'>"
+    
+                        urlTreatPlanEdit = "/admin/treatmentsplans/edit/" + treatmentplan.treatplan_id +"/" 
+    
+                        var row = "<tr class='align-middle product-row text-white'>" +
+                            "<th scope='row'>" + treatmentplan.treatplan_id + "</th>" +
+                            "<td title='" + treatmentplan.treatplan_name + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentplan.treatplan_name + "</td>" +
+                            "<td title='" + treatmentplan.treatplan_description + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentplan.treatplan_description + "</td>" +
+                            "<td class='text-center'>" + treatmentplan.treatplan_efficacity + "</td>" +
+                            "<td class='text-center'>" + treatmentplan.treatplan_price.toFixed(2) + "$</td>" +
+                            "<td class='text-center'>" +
+                                "<div class='d-flex'>" +
+                                    "<div class='col-action'>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" +
+                                    "<a href='" + urlTreatPlanEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" + 
+                                    "<a href='" + urlTreatPlanRemove + "' title='Supprimer' data-toggle='tooltip' onclick='refreshManagementTable(\"treatplan\");" + showVisToast + trashIcon + "</a>" +
+                                    "</div>" +
+                                "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displaytreatplan tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
+    }
 
+    if (area === "homeimg"){
+        var count = 0
+        setTimeout(function() {
+            var url = $("#displayhomeimg").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayhomeimg").empty();               
+                    for (var key in response.homeimgs) {
+                        var homeimgs = response.homeimgs[key];
+                        var showToast = "ShowToast(\"Image éffacé!\", \"Image #" + homeimgs.img_id + " est maintenant éffacé!\", \"bg-danger\",\"" + homeimgs.img_id + "\",\"" + homeimgs.img_id + "\");'>"
+                        var permanent_remove_homeimg = "/admin/sitemanagement/perm_removehomeimg/" + homeimgs.img_id + "/"
+                        temp= "<div class='card col-md-3 bg-dark m-1'>" +
+                                "<img class='card-img-top col-md-3 emp-preview-image mt-3' src='/" + homeimgs.img_path + "' alt='Card image cap'>" +
+                                "<div class='d-flex justify-content-center card-body'>" +
+                                    "<a href='" + permanent_remove_homeimg + "' class='text-danger text-decoration-none' title=\"Supprimer l\'image?\" data-toggle='tooltip' onclick='refreshManagementTable(\"homeimg\");" + showToast + "Effacer</a>" +
+                                "</div>" +
+                            "</div>";
+                        $("#displayhomeimg").append(temp);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300); 
+    }
+    
 
 }

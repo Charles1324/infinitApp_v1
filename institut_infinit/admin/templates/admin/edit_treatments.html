@@ -36,17 +36,17 @@
                                 <label for="id_treat_description">Description du traitement {% if form.treat_description.field.required %}(obligatoire){% endif %}</label>
                             </div>
                             <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_treat_image" id="fileinput_treat_image" value="{{ treatment.treat_image }}" accept="image/png" ></input>
-                            
+                            {% if treatment.treat_id is not None %}
                             <div class="col-md-12">
-                                <div class="d-flex">
+                                <div class="d-flex ">
                                     <h2 class="text-white">Plans offert</h2>
-                                    <h2 class="ms-5"><a href="" class="text-white"><i class="bi bi-plus-square"></i></a></h2>
+                                    <h2 class="ms-5"><a href="{% url 'add_treatmentplan' fk_treatment=treatment.treat_id %}" class="text-white"><i class="bi bi-plus-square"></i></a></h2>
                                 </div>
                                 
                                 <p class="bottom-white-line col-md-4"></p>
                             </div>
-                            <div class="treatplan-table">
-                                <table class="table table-sm">
+                            <div class="treatplan-table {% if treatment.treat_id is None %}hidden{% endif %}">
+                                <table class="table table-sm" id="displaytreatplan" data-get-url="{% url 'getTreatmentsPlan' fk_treatment=treatment.treat_id %}">
                                     <thead class="thead-static table-light">
                                         <tr>
                                             <th scope="col" style="width: 1%;" >ID</th>
@@ -58,36 +58,17 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {% for treatmentplan in treatmentsplans %}
-                                        <tr class="user-row align-middle text-white">
-                                            <th scope="row" >{{ treatmentplan.treatplan_id }}</th>
-                                            <td title='{{ treatmentplan.treatplan_name }}' data-toggle='toggletip'  class="table-overflow-field">{{ treatmentplan.treatplan_name }}</td>
-                                            <td title='{{ treatmentplan.treatplan_description }}' data-toggle='toggletip'  class="table-overflow-field">{{ treatmentplan.treatplan_description }}</td>
-                                            <td class="text-center">{{ treatmentplan.treatplan_efficacity }}</td>
-                                            <td class="text-center">{{ treatmentplan.treatplan_price|floatformat:2 }}$</td>                
-                                            <td class="text-center">  
-                                                <div class="d-flex">
-                                                    <div class="col-action">                        
-                                                        <!-- Button #1 -->                               
-                                                    </div>    
-                                                    <div class="col-action">                        
-                                                        <!-- Button #2 -->
-                                                        <a href="{% url 'edit_treatmentplan' fk_plan=treatmentplan.treatplan_id %}" title='Éditer' data-toggle='tooltip'><i class="bi bi-pencil text-blue"></i></a>
-                                                    </div>  
-                                                    <div class="col-action">                        
-                                                        <!-- Button #3 -->
-
-                                                    </div>
-                                                </div>                            
-                                            </td>  
-                                        </tr>
-                                    {% endfor %}
                                     </tbody>
                                 </table>
                             </div>
-
+                            {% endif %}
 
                             <button type="submit" class="btn btn-success mt-4">{% if treatment.treat_id is not None %}Enregistrer les modifications{% else %}Ajouter le traitement{% endif %}</button>
+                            {% if treatment.treat_id is not None %}
+                                <a href="#" title="Éffacer {{ treatment.treat_name }} des traitements?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                data-id="{{ user.id }}" data-name="{{ treatment.treat_name }}" data-delete-url="{% url 'permanent_remove_treatment' treat_id=treatment.treat_id %}"
+                                data-bgcolor="bg-danger" data-description=" est maintenant éffacé!" class="btn btn-danger mt-1">Effacer le traitement - PERMANENT - IRRÉVERSIBLE</a>
+                            {% endif %}
                             <a href="{% url 'admin-treatments' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                         </div>
                     </div>   

@@ -127,36 +127,38 @@ def toggle_promotion_visibility_homepage(request, promo_id):
     promotion.save()
     return HttpResponse(status=204) #retourne rien!!! <3
 
-@superuser_required
-def getServices(request):
-    services = Services.objects.all()
-    return JsonResponse({"services": list(services.values())})
-
 
 @superuser_required
-def getProducts(request):
-    products = Products.objects.all().order_by('prod_name').values('prod_id', 'prod_name', 'prod_description', 'prod_image', 'prod_price', 'prod_stock', 'prod_visible', 'fk_category__cat_name', 'fk_company__sup_companyname')
-    return JsonResponse({"products": list(products)})
+def view_sitemanagement_homeimages(request):
+    homeimgs = InfoImgAcceuil.objects.all()  
+    return render(request, "admin/view_homepageimg.html", {'homeimgs': homeimgs})
 
 @superuser_required
-def getProdReviews(request, fk_product):
-    reviews = ProductsReviews.objects.order_by('review_date').filter(fk_product=fk_product).values('review_id', 'fk_product__prod_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
-    return JsonResponse({"reviews": list(reviews)})
+def edit_sitemanagement_homeimages(request):
+    if request.method == 'POST':
+        form = HomeImagesForm(request.POST, request.FILES)
+        if request.FILES.get('fileinput_img_path'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_img_path"].name}'
+            filepath = 'static/media/img/acceuil/'
+            handle_uploaded_files(request.FILES['fileinput_img_path'], filename, filepath)
+            homeimg = form.save(commit=False)
+            homeimg.img_path = f'{filepath}{filename}'
+            homeimg.save()
+            print(form.is_valid())
+        if form.is_valid():
+            form.save()
+            return redirect('view_sitemanagement_homeimages')
+    else:
+        form = HomeImagesForm() 
+    return render(request, 'admin/edit_homepageimg.html', {'form': form})
 
 @superuser_required
-def getCategories(request):
-    prodcategory = ProductsCategories.objects.all()
-    return JsonResponse({"prodcategory": list(prodcategory.values())})
-
-@superuser_required
-def getServReviews(request, fk_service):
-    reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
-    return JsonResponse({"reviews": list(reviews)})
-
-@superuser_required
-def getTreatmentsOption(request, fk_plan):
-    treatmentopts = TreatmentsOptions.objects.filter(fk_plan=fk_plan).values('treatopt_id', 'treatopt_name', 'treatopt_description', 'fk_plan__treatplan_id', 'fk_plan__fk_treatment')
-    return JsonResponse({"treatmentopts": list(treatmentopts)})
+def permanent_remove_homeimg(request, img_id):
+    homeimg = get_object_or_404(InfoImgAcceuil, img_id=img_id)
+    handle_remove_files(homeimg.img_path)
+    homeimg.delete()
+    return HttpResponse(status=204) #retourne rien!!! <3
 
 
 # SECTION faq
@@ -245,11 +247,28 @@ def invoices(request):
 @superuser_required
 def complete_invoice(request, invoice_id):
     now = datetime.date.today()
-    user = get_object_or_404(Invoices, invoice_id=invoice_id)
-    user.invoice_status = 'Completé'
-    user.invoice_expe_date = now
-    user.save()
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    invoice.invoice_status = 'Completé'
+    invoice.invoice_expe_date = now
+    invoice.save()
     return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
+def cancel_invoice(request, invoice_id):
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    invoicedet = InvoiceDetails.objects.filter(fk_order=invoice.invoice_id)
+    promotions = Promotions.objects.all()
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
+    invoice.invoice_status = 'Annulé'
+    invoice.save()
+    for invoicedetail in invoicedet:
+        if invoicedetail.fk_product is not None:
+            product = invoicedetail.fk_product
+            product.prod_stock += invoicedetail.invdet_quantity
+            product.save()
+            invoicedetail.delete()     
+    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'invoicedet': invoicedet, 'promotions': promotions}) 
 
 @superuser_required
 def view_invoice(request, invoice_id):
@@ -396,7 +415,7 @@ def view_giftcard(request, giftcard_id):
 # SECTION PRODUITS CATEGORY
 @superuser_required
 def edit_category(request, category_id=None):
-    related_products = None  # Initialize the variable outside of the conditional statement
+    related_products = None  
     
     if category_id is not None:
         category = get_object_or_404(ProductsCategories, category_id=category_id)
@@ -507,7 +526,7 @@ def edit_product(request, prod_id=None):
             random_str = str(uuid.uuid4())
             filename = f'{random_str}_{request.FILES["fileinput_prod_image"].name}'
             filepath = 'static/media/img/products/'
-            if product and product.prod_image:
+            if product and (product.prod_image != "static/media/img/products/blank_product.png"):
                 handle_remove_files(product.prod_image)
             handle_uploaded_files(request.FILES['fileinput_prod_image'], filename, filepath)
             product = form.save(commit=False)
@@ -633,9 +652,9 @@ def print_salereports(request):
     print(location)
     if datestart and dateend:
         if location != 'all':
-            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_location=location)
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_location=location, invoice_status__in=['En attente de ramassage', 'Completé', 'En attente d\'expédition', 'Suspendu'])
         else:
-            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend])
+            invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_status__in=['En attente de ramassage', 'Completé', 'En attente d\'expédition', 'Suspendu'])
         infos = get_object_or_404(Infos, info_id=1)
         total = invoices.aggregate(Sum('invoice_total'))['invoice_total__sum']
         totaltps = invoices.aggregate(Sum('invoice_tps'))['invoice_tps__sum']
@@ -691,12 +710,13 @@ def onlineorders(request):
     now = datetime.date.today()
     thirty_days_ago = now - datetime.timedelta(days=30)
     invoices = Invoices.objects.all()
-    invoice_idle = Invoices.objects.filter(invoice_status='En attente d\'expédition')
+    invoice_waiting_pickup = Invoices.objects.filter(invoice_status='En attente d\'expédition')
+    invoice_waiting_ship = Invoices.objects.filter(invoice_status='En attente de ramassage')
     invoice_sent_past30days = Invoices.objects.filter(invoice_status='Completé', invoice_expe_date__range=[thirty_days_ago, now])
     invoicedetails = InvoiceDetails.objects.all()
     authuser = AuthUser.objects.all()
     paymentmethod = PaymentMethod.objects.all()
-    return render(request, "admin/online_orders.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'invoice_idle': invoice_idle, 'invoice_sent_past30days': invoice_sent_past30days})
+    return render(request, "admin/online_orders.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'invoice_waiting_pickup': invoice_waiting_pickup, 'invoice_waiting_ship': invoice_waiting_ship, 'invoice_sent_past30days': invoice_sent_past30days})
 
 
 # SECTION TREATMENTS
@@ -749,6 +769,31 @@ def edit_treatmentplan(request, fk_plan):
     treatmentplan = get_object_or_404(TreatmentsPlans, treatplan_id=fk_plan)
     return render(request, "admin/edit_treatmentsplans.html", {'treatmentplan': treatmentplan})
 
+@superuser_required
+def add_treatmentplan(request, fk_treatment):
+    if request.method == 'POST':
+        form = TreatmentPlanForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('edit_treatment', treat_id=fk_treatment)
+    else:
+        form = TreatmentPlanForm(initial={'fk_treatment': fk_treatment}) 
+    return render(request, 'admin/add_treatmentplan.html', {'form': form, 'fk_treatment': fk_treatment})
+
+@superuser_required
+def permanent_remove_treatment(request, treat_id):
+    treatment = get_object_or_404(Treatments, treat_id=treat_id)
+    TreatmentsOptions.objects.filter(fk_plan__fk_treatment=treat_id).delete()
+    TreatmentsPlans.objects.filter(fk_treatment=treatment).delete()
+    treatment.delete()
+    return redirect('admin-treatments')
+
+@superuser_required
+def permanent_remove_treatplan(request, treatplan_id):
+    treatmentplan = get_object_or_404(TreatmentsPlans, treatplan_id=treatplan_id)
+    TreatmentsOptions.objects.filter(fk_plan=treatmentplan).delete()
+    treatmentplan.delete()
+    return HttpResponse(status=204) 
 
 @superuser_required
 def permanent_remove_treatopt(request, treatopt_id):
@@ -757,11 +802,73 @@ def permanent_remove_treatopt(request, treatopt_id):
     return HttpResponse(status=204) 
 
 
+@superuser_required
+def add_treatmentopt(request, fk_plan):
+    if request.method == 'POST':
+        form = TreatmentOptForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('edit_treatmentplan', fk_plan=fk_plan)
+    else:
+        form = TreatmentOptForm(initial={'fk_plan': fk_plan}) 
+    return render(request, 'admin/edit_treatmentoption.html', {'form': form, 'fk_plan': fk_plan})
 
 
 
 
 
+
+
+
+
+
+
+
+################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON #################
+@superuser_required
+def getProducts(request):
+    products = Products.objects.all().order_by('prod_name').values('prod_id', 'prod_name', 'prod_description', 'prod_image', 'prod_price', 'prod_stock', 'prod_visible', 'fk_category__cat_name', 'fk_company__sup_companyname')
+    return JsonResponse({"products": list(products)})
+
+@superuser_required
+def getProdReviews(request, fk_product):
+    reviews = ProductsReviews.objects.order_by('review_date').filter(fk_product=fk_product).values('review_id', 'fk_product__prod_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
+    return JsonResponse({"reviews": list(reviews)})
+
+@superuser_required
+def getCategories(request):
+    prodcategory = ProductsCategories.objects.all()
+    return JsonResponse({"prodcategory": list(prodcategory.values())})
+
+@superuser_required
+def getServices(request):
+    services = Services.objects.all()
+    return JsonResponse({"services": list(services.values())})
+
+@superuser_required
+def getServReviews(request, fk_service):
+    reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
+    return JsonResponse({"reviews": list(reviews)})
+
+@superuser_required
+def getTreatments(request):
+    treatments = Treatments.objects.all()
+    return JsonResponse({"treatments": list(treatments.values())})
+
+@superuser_required
+def getTreatmentsPlan(request, fk_treatment):
+    treatmentplan = TreatmentsPlans.objects.filter(fk_treatment=fk_treatment).values('treatplan_id', 'treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price')
+    return JsonResponse({"treatmentplans": list(treatmentplan)})
+
+@superuser_required
+def getTreatmentsOption(request, fk_plan):
+    treatmentopts = TreatmentsOptions.objects.filter(fk_plan=fk_plan).values('treatopt_id', 'treatopt_name', 'treatopt_description', 'fk_plan__treatplan_id', 'fk_plan__fk_treatment')
+    return JsonResponse({"treatmentopts": list(treatmentopts)})
+
+@superuser_required
+def getHomeImg(request):
+    homeimgs = InfoImgAcceuil.objects.all()
+    return JsonResponse({"homeimgs": list(homeimgs.values())})
 
 
 
@@ -823,10 +930,3 @@ def upload_files(request, id):
     except AuthUser.DoesNotExist:
         raise Http404("Employee does not exist")
     return render(request, 'admin/upload_files.html', {'form': form, 'selected_user': employee})
-
-
-
-
-
-
-
