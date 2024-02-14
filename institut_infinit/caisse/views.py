@@ -1,59 +1,76 @@
 import string
 import random
 from django.db.models import Sum
-from django.shortcuts import render
-from django.http import HttpResponse , JsonResponse
-from .forms import CaisseClientForms , CaisseServiceForms , GiftcardForm
+from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponse, JsonResponse
+from .forms import CaisseClientForms, CaisseServiceForms, GiftcardForm
 from .models import *
 from django.db import models
-from django.views.decorators.http import require_http_methods
 from django.utils import timezone
-
-
 
 
 def add_giftcard(request):
     if request.method == 'POST':
         form = GiftcardForm(request.POST)
         if form.is_valid():
-            gift_initial_value = form.cleaned_data['gift_initial_value']           
-            generate_giftcode(gift_initial_value)     
-            giftcard_code, giftcard_balance, creation_date = generate_giftcode(gift_initial_value)           
-            context = {'giftcard_code': giftcard_code, 'giftcard_balance': giftcard_balance, 'creation_date': creation_date}
+            gift_initial_value = form.cleaned_data['gift_initial_value']
+            generate_giftcode(gift_initial_value)
+            giftcard_code, giftcard_balance, creation_date = generate_giftcode(gift_initial_value)
+            context = {'giftcard_code': giftcard_code, 'giftcard_balance': giftcard_balance,
+                       'creation_date': creation_date}
             return render(request, 'caisse/giftcard.html', context)
-    else: 
+    else:
         form = GiftcardForm()
     return render(request, 'caisse/add_giftcard.html', {'form': form})
+
 
 def generate_giftcode(giftcard_balance):
     charset = string.ascii_uppercase + string.digits[1:]
     giftcard_code = ''.join(random.choice(charset) for _ in range(6))
-    creation_date = timezone.now()  
-    
+    creation_date = timezone.now()
+
     while Giftcards.objects.filter(gift_code=giftcard_code).exists():
         giftcard_code = ''.join(random.choice(charset) for _ in range(6))
-        giftcard = Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=giftcard_balance, gift_creationdate=creation_date)
+        giftcard = Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=giftcard_balance,
+                                            gift_creationdate=creation_date)
         giftcard.save()
     return giftcard_code, giftcard_balance, creation_date
 
+
+def check_giftcard_balance(request):
+    if request.method == "POST":
+        code = request.POST.get('giftcard_code')
+        try:
+            giftcard = Giftcards.objects.get(gift_code=code)
+            total_transactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard.giftcard_id).aggregate(
+                Sum('giftt_event'))
+            balance = giftcard.gift_initial_value - (total_transactions.get('giftt_event__sum') or 0)
+            return JsonResponse({'balance': balance})
+        except Giftcards.DoesNotExist:
+            return JsonResponse({'error': 'Carte cadeau non trouvée.'}, status=404)
+    else:
+        
+        return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
 
 
 def giftcards(request):
     giftcard_code = generate_giftcode()
     return HttpResponse(giftcard_code)
 
+
 def caisse(request):
     customer = CaisseClientForms()
     service = CaisseServiceForms()
     products = Products.objects.all()
     productscategories = ProductsCategories.objects.all()
+    productssuppliers = Suppliers.objects.all()
     services = Services.objects.all()
-    
- 
-    return render(request, "caisse/caisse.html" , {'customer': customer, 'service': service, 'products': products, 'productscategories': productscategories, 'services': services})
+    users = AuthUser.objects.all()
 
+    return render(request, "caisse/caisse.html", {'customer': customer, 'service': service, 'products': products,
+                                                  'productscategories': productscategories, 'services': services,
+                                                  'productssuppliers': productssuppliers, 'users': users})
 
-   
 
 def search_customer(request):
     if 'term' in request.GET:
@@ -70,16 +87,21 @@ def search_customer(request):
             'email': user.email,
             'phone': user.phone,
             'total_credits': user.total_credits if user.total_credits else 0,
+            'selected_customer_id': user.id
+
         } for user in qs]
-        
+
+        print(results)
+
         return JsonResponse(results, safe=False)
     return JsonResponse([], safe=False)
+
 
 def search_service(request):
     if 'term' in request.GET:
         qs = Services.objects.filter(
-            models.Q(serv_name__icontains=request.GET['term']) 
-          
+            models.Q(serv_name__icontains=request.GET['term'])
+
         )
         results = [{
             'label': f"{service.serv_name}",
@@ -88,6 +110,81 @@ def search_service(request):
         } for service in qs]
         return JsonResponse(results, safe=False)
     return JsonResponse([], safe=False)
-# Create your views here.
 
+
+def filter_products(request):
+    cat_select_value = request.GET.get('cat_select', None)
+    vendor_select_value = request.GET.get('vendor_select', None)
+    product_query = request.GET.get('product_search', None)
+    sort_field = request.GET.get('sort_field', 'prod_name')
+    sort_order = request.GET.get('sort_order', 'desc')
+
+    products = Products.objects.all()
+
+    if cat_select_value:
+        products = products.filter(fk_category__category_id=cat_select_value)
+    if vendor_select_value:
+        products = products.filter(fk_company__sup_id=vendor_select_value)
+    if product_query:
+        products = products.filter(prod_name__icontains=product_query)
+
+    if sort_field:
+        products = products.order_by(sort_field)
+
+    if sort_order == 'desc':
+        sort_field = f"-{sort_field}"
+        products = products.order_by(sort_field)
+
+    products_data = list(
+        products.values('prod_id', 'prod_name', 'fk_category__cat_name', 'fk_company__sup_companyname', 'prod_price',
+                        'prod_stock'))
+
+    return JsonResponse({'products': products_data})
+
+def save_infos_customer(request):
+    if request.method == 'POST':
+        form = CaisseClientForms(request.POST)
+        if form.is_valid():
+            
+            selected_customer_id = request.POST.get('selected_customer_id')
+            
+            
+            user_instance = AuthUser.objects.get(pk=selected_customer_id)
+            
+            
+            user_instance.first_name = form.cleaned_data['first_name']
+            user_instance.last_name = form.cleaned_data['last_name']
+            user_instance.email = form.cleaned_data['email']
+            user_instance.phone = form.cleaned_data['phone']
+            
+            
+            user_instance.save()
+            
+            
+            return JsonResponse({'message': 'Les informations client ont été mises à jour avec succès.'})
+        else:
+            
+            return JsonResponse({'errors': form.errors}, status=400)
+    else:
+        
+        return JsonResponse({'error': 'La requête doit être de type POST.'}, status=405)
     
+
+
+
+def add_new_customer(request):
+    if request.method == 'POST':
+        form = CaisseClientForms(request.POST)
+        if form.is_valid():
+            
+            new_customer = form.save(commit=False)  
+            new_customer.save()  
+            print("Nouveau client ajouté :", new_customer.pk, new_customer.first_name, new_customer.last_name)
+            
+            return JsonResponse({'message': 'Nouveau client ajouté avec succès.', 'customer_id': new_customer.pk})
+        else:
+            
+            return JsonResponse({'errors': form.errors}, status=400)
+    else:
+        
+        return JsonResponse({'error': 'La requête doit être de type POST.'}, status=405)

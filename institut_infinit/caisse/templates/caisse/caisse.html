@@ -1,9 +1,16 @@
+
+
 {% extends "caisse/base.html" %}
-{% load static %}
+
+
 {% block title %}Caisse{% endblock %}
 {% block content %}
+<script type="text/javascript">
+  var filterProductsUrl = "{% url 'filter_products' %}";
+</script>
 
 
+  
 
 
 <body>
@@ -13,8 +20,8 @@
   <div class="row">
     <div class="col-12  bg-black">
       <div class="header">
-        <img src="logo.png" alt="Logo">
-        <h1>Institut Infini-t</h1>
+        <img src="" alt="Logo">
+        <h1 class="text-light">Institut Infini-t</h1>
       </div>
     </div>
   </div>
@@ -22,69 +29,89 @@
   <div class="row mt-3">
     
     <div class="col-4">
+      <div class="title">Infos client</div>
         <!-- Barre de recherche -->
         <div class="form-group">
-          <input type="search" class="form-control" placeholder="Recherche...">
+          <input type="text" name="search_customer" id="id_search_customer"
+          class="autocomplete-customer form-control my-1" placeholder="nom,prénom,e-mail ou # téléphone...">
         </div>
+
+
+      
         
         <!-- Form 1 avec les champs spécifiés -->
+       
         <div class="form">
-          <form>
-            <!-- Ligne 1 : Compte Email -->
-            <div class="row">
-              <div class="col-12">
-                <input type="email" class="form-control" placeholder="Compte Email">
+          <form id="client-form" method="POST" action="">
+              {% csrf_token %}
+              {% if customer_id %}
+              <input type="hidden" name="selected_customer_id" id="id_selected_customer_id" value="{{ customer_id }}">
+              {% endif %}
+              <input type="hidden" id="save-url" value="{% url 'save_infos_customer' %}">
+              <input type="hidden" id="add-url" value="{% url 'add_new_customer' %}">
+      
+              <div class="row">
+                  <div class="col-12">
+                      <label for="id_email">E-mail:</label>
+                      {{ customer.email}}
+                  </div>
               </div>
-            </div>
-            <!-- Ligne 2 : Nom et Prénom -->
-            <div class="row">
-              <div class="col-6">
-                <input type="text" class="form-control" placeholder="Nom">
+              <div class="row">
+                  <div class="col-6">
+                      <label for="id_first_name">Prénom:</label>
+                      {{ customer.first_name }}             
+                  </div>
+                  <div class="col-6">
+                      <label for="id_last_name">Nom:</label>
+                      {{ customer.last_name }}   
+                  </div>
               </div>
-              <div class="col-6">
-                <input type="text" class="form-control" placeholder="Prénom">
+              <div class="row">
+                  <div class="col-6">
+                      <label for="id_phone"># de téléphone</label>
+                      {{ customer.phone }}   
+                  </div>
+                  <div class="col-6">
+                      <label for="id_first_name">Points:</label>
+                      {{ customer.total_credits }}   
+                  </div>
               </div>
-            </div>
-            <!-- Ligne 3 : # de Téléphone et Points -->
-            <div class="row">
-              <div class="col-6">
-                <input type="tel" class="form-control" placeholder="# de Téléphone">
+      
+              <div class="text-end mb-2">
+                  <button type="submit" class="btn btn-dark mt-2 mb-4" value="save" name="action">Sauvegarder</button>
               </div>
-              <div class="col-6">
-                <input type="text" class="form-control" placeholder="Points">
+      
+              <hr>
+              <!-- Checkbox avec texte à gauche -->
+              <div class="d-flex justify-content-around">
+                  <div class="form-check d-flex">
+                      <input class="form-check-input" type="checkbox" id="customer_checkbox">
+                      <label class="form-check-label" for="customer_checkbox">
+                          Nouveau client?
+                      </label>
+                  </div>
               </div>
-            </div>
-            <div class="mb-2 text-right">
-                <button type="button" class="btn btn-dark mt-2">Sauvegarder</button>
+              
+              <!-- Bouton -->
+              <div class="mb-2">
+                  <button type="submit" class="btn btn-dark w-100" value="add" name="action">Ajouter le client</button>
               </div>
           </form>
-        </div>
-        <hr>
-        <!-- Checkbox avec texte à gauche -->
-        <div class="d-flex justify-content-around">
-            <div class="form-check d-flex">
-              <input class="form-check-input" type="checkbox" id="check2">
-              <label class="form-check-label" for="check2">
-                Nouveau client?
-              </label>
-            </div>
-          </div>
+    
           
-        
-        <!-- Bouton -->
-        <div class="mb-2">
-          <button type="button" class="btn btn-dark w-100">Ajouter le client</button>
-        </div>
+
         
         <!-- Séparateur -->
         <hr>
+        <div class="title mt-5">Infos carte-cadeau</div>
         <div class="form">
-            <form>
+          <form action="{% url 'check_giftcard_balance' %}" method="post">
+            {% csrf_token %}
               <!-- Checkbox -->
               <div class="d-flex justify-content-around mt-4">
                 <div class="form-check d-flex">
-                  <input class="form-check-input" type="checkbox" id="check2">
-                  <label class="form-check-label" for="check2">
+                  <input class="form-check-input" type="checkbox" id="giftcard_checkbox">
+                  <label class="form-check-label" for="giftcard_checkbox">
                     Utiliser une carte-cadeaux?
                   </label>
                 </div>
@@ -94,13 +121,16 @@
               
               <!-- Ligne 2 : # Carte-Cadeau -->
               <div class="form-group mt-2">
-                <input type="text" class="form-control" placeholder="# Carte-Cadeau" name="carteCadeau">
+                <input type="text" id="giftcard-code-input" class="form-control my-1" placeholder="# Carte-Cadeau" name="giftcard_code" value="{{ giftcard_code }}">
               </div>
               
               <!-- Ligne 3 : Montant Disponible et Bouton à gauche -->
+     
+              
               <div class="row">
                 <div class="col-8">
-                  <input type="text" class="form-control" placeholder="Montant Disponible" name="montantDisponible">
+                  <input type="text" id="giftcard-balance-display" class="form-control my-1" placeholder="Montant Disponible" name="montantDisponible" >
+
                 </div>
                 <div class="col-4">
                   <button type="button" class="btn btn-dark">Utiliser</button>
@@ -108,42 +138,63 @@
               </div>
               
               <!-- Ligne 4 : Autre Bouton -->
-              <div class="form-group">
-                <button type="submit" class="btn btn-dark mt-4">Vérifier le solde</button>
+              <div class="text-center">
+                <button type="button" class="btn btn-dark mt-4 check-balance-btn">Vérifier le solde</button>
               </div>
             </form>
           </div>
-    </div>
+        </div>
+  </div>
+    
+
           
     <div class="col-6">
-        <input type="text" class="search-bar form-control mb-2" placeholder="Recherche...">
+      <div class="title">Infos produits</div>
+        <input type="text" class="search-bar form-control mb-2" placeholder="Recherche..." name="product_search">
       
         <!-- Select box côte à côte -->
         <div class="row mb-2">
           <div class="col-6">
-            <select class="form-control" name="select1">
-              <option value="">Sélectionnez une option</option>
-              <!-- Options du select1 ici -->
+            <select class="form-control" name="cat_select">
+              <option value="">Tout les catégories</option>
+             {% for productscategory in productscategories %}
+              <option value="{{ productscategory.category_id }}">{{ productscategory.cat_name }}</option>
+              {% endfor %}
             </select>
           </div>
           <div class="col-6">
-            <select class="form-control" name="select2">
-              <option value="">Sélectionnez une option</option>
-              <!-- Options du select2 ici -->
+            <select class="form-control" name="vendor_select">
+              <option value="">Tout les fournisseurs</option>
+              {% for productssupplier in productssuppliers %}
+              <option value="{{ productssupplier.sup_id }}">{{ productssupplier.sup_companyname }}</option>
+              {% endfor %}
             </select>
           </div>
         </div>
         
         <div class="tables-productsize table-scroll">
             <table class="table table-sm">
-                <thead class="thead-static table-light">
+                <thead class="thead-static table-dark">
                     <tr>
-                        <th scope="col" style="width: 1%;" hidden>ID</th>
-                        <th scope="col" style="width: 8%;">Nom</th>
-                        <th scope="col" style="width: 4%;">Catégorie</th>
-                        <th scope="col" style="width: 6%;">Fournisseur</th>
-                        <th scope="col" style="width: 2%;">Prix</th>
-                        <th scope="col" style="width: 1%;">Inventaire</th>
+                      
+                        <th scope="col" style="width: 1%;" hidden>ID
+                          <i></i></th>
+                        <th class="cursor-pointer" scope="col" style="width: 8%;" data-sort="prod_name" data-sort-order="desc">Nom
+                        <i class="bi bi-arrow-down"></i></th>
+                        <th class="cursor-pointer" scope="col" style="width: 4%;" data-sort="fk_category__cat_name" data-sort-order="desc">Catégorie
+                          <i></i></th>
+                        <th class="cursor-pointer" scope="col" style="width: 6%;" data-sort="fk_company__sup_companyname" data-sort-order="desc">Fournisseur
+                          <i></i></th>
+                        <th class="cursor-pointer" scope="col" style="width: 2%;" data-sort="prod_price" data-sort-order="desc">Prix
+                          <i></i></th>
+                        <th class="cursor-pointer" scope="col" style="width: 1%;">Inventaire
+                          <i></i></th>
+                          <th scope="col" style="width: 0.6%;">Quantité
+                          <i></i></th>
+
+                        <th scope="col" style="width: 1%;">Ajouter
+                          <i></i></th>
+
                     
 
                         
@@ -159,6 +210,11 @@
                             <td>{{ product.fk_company.sup_companyname }}</td>                          
                             <td>{{ product.prod_price|floatformat:2 }}$</td>
                             <td>{{ product.prod_stock }}</td>
+                            <td>
+                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
+                            <td>
+                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">+</button>
+                          </td>
                         </tr>
                     {% endfor %}
                 </tbody>
@@ -169,56 +225,70 @@
         
         <!-- Services et Prix côte à côte -->
         <div class="row">
+          <div class="title mb-2">Infos service</div>
           <div class="col-6">
-            <select class="form-control" name="services">
+            
+            <select class="form-control" name="services" id="select_service">
               <option value="">Sélectionnez un service</option>
-              <!-- Options des services ici -->
+              {% for service in services %}
+              <option value="{{ service.serv_id }}" data-price="{{ service.serv_price }}">{{ service.serv_name }}</option>
+              {% endfor %}
+              
             </select>
           </div>
           <div class="col-6">
-            <input type="text" class="form-control" name="prix" placeholder="Prix">
+            
+            <input type="text" class="form-control" name="serv_price" placeholder="Prix">
+
+
           </div>
         </div>
         
         <!-- Bouton Ajouter aligné à droite -->
-        <div class="text-right mt-2">
-          <button type="button" class="btn btn-dark ph-1">Ajouter</button>
+        <div class="text-end mt-2">
+          <button type="button" class="btn btn-dark ph-1" id="add-service-btn">Ajouter</button>
         </div>
       </div>
+
+
       
       
       <div class="col-2">
         <!-- Première section : 60% de la hauteur -->
+        
         <div class="card mb-2 bg-dark text-light" style="height: 45vh;">
           <div class="card-body">
-            <h5 class="card-title">Section 1</h5>
-            <p class="card-text">Contenu de la première section...</p>
-          </div>
+            <h5 class="card-title">Panier</h5>
+            <div class="cart-items"></div> <!-- Les produits seront ajoutés ici -->
+        </div>
+
+        
         </div>
         
         <!-- Deuxième section : 20% de la hauteur -->
-        <div class="card mb-2 bg-dark text-light" style="height: 20vh;">
+        <div class="card mb-2 bg-dark text-light" style="height: 21vh;">
             <div class="card-body">
               
               <div class="d-flex justify-content-between mb-1">
                 <span>Sous-total</span>
-                <span>100$</span>
+                <span class="cart-subtotal">$0.00</span>
               </div>
               <div class="d-flex justify-content-between mb-1">
                 <span>Réduction</span>
-                <span>5$</span>
+                <span>0$ (temporaire) </span>
               </div>
               <div class="d-flex justify-content-between mb-1">
                 <span>TPS</span>
-                <span>5$</span>
+                <span class="cart-tps">$0.00</span>
               </div>
               <div class="d-flex justify-content-between mb-1">
                 <span>TVQ</span>
-                <span>9.975$</span>
+                <span class="cart-tvq">$0.00</span>
               </div>
+              <hr>
               <div class="d-flex justify-content-between">
-                <strong>Total</strong>
-                <strong>109.975$</strong>
+                <span><strong>Total</strong></span>
+              <span><strong class="cart-total">$0.00</strong></span>
               </div>
             </div>
           </div>

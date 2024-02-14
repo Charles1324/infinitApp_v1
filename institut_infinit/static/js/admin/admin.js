@@ -262,7 +262,7 @@ if (usersSearchBox) {
             }else{
                 switchHideUsers.disabled = false;
                 switchHideUsers.checked = false;
-            };
+            }
         });
     });
 }

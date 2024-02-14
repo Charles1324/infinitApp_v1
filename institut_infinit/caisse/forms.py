@@ -2,16 +2,25 @@ from django import forms
 from .models import *
 
 class CaisseClientForms(forms.ModelForm):
-    total_credits = forms.IntegerField(label='Crédits', required=False, widget=forms.TextInput(attrs={'class': 'form-control'}))
+    total_credits = forms.IntegerField(label='Crédits', required=False, disabled=True, widget=forms.TextInput(attrs={'class': 'form-control'}))
+    selected_customer_id = forms.IntegerField(widget=forms.HiddenInput())
+  
+    
     class Meta:
         model = AuthUser
-        fields = ['first_name', 'last_name', 'email', 'phone',]
+        fields = ['first_name', 'last_name', 'email', 'phone']
         widgets = {
             'first_name': forms.TextInput(attrs={'class': 'form-control'}),
             'last_name': forms.TextInput(attrs={'class': 'form-control'}),
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
-            'phone': forms.TextInput(attrs={'class': 'form-control'})
+            'phone': forms.TextInput(attrs={'class': 'form-control'}),
+      
+           
+                      
+           
         }
+
+
 
 class CaisseServiceForms(forms.ModelForm):
     class Meta:

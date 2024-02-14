@@ -1,36 +1,35 @@
 
+$('.autocomplete-customer').autocomplete({
+    source: function (request, response) {
+        $.getJSON("/caisse/search_customer/", { term: request.term }, function (data) {
+            response(data);
+        });
+    },
+    minLength: 3,
+    select: function (event, ui) {
+        $("#id_search_customer").val(ui.item.label);
+        $('#id_first_name').val(ui.item.first_name);
+        $('#id_last_name').val(ui.item.last_name);
+        $('#id_email').val(ui.item.email);
+        $('#id_phone').val(ui.item.phone);
+        $('#id_total_credits').val(ui.item.total_credits);
+        $('#id_selected_customer_id').val(ui.item.selected_customer_id);
 
-$(document).ready(function() {
-    $(".autocomplete-customer").autocomplete({
-        source: function(request, response) {
-            $.getJSON("/caisse/search_customer/", { term: request.term }, function(data) {
-                
-                response(data);
-            });
-        },
-        minLength: 3,
-        select: function(event, ui) {
-            $("#id_search_customer").val(ui.item.label);            
-            $('#id_first_name').val(ui.item.first_name);
-            $('#id_last_name').val(ui.item.last_name);
-            $('#id_email').val(ui.item.email);
-            $('#id_phone').val(ui.item.phone);
-            $('#id_total_credits').val(ui.item.total_credits);
-            return false; 
-        }
-    });
-}
-);
+        return false;
+    }
+});
 
-$(document).ready(function() {
+
+
+$(document).ready(function () {
     $(".autocomplete-service").autocomplete({
-        source: function(request, response) {
-            $.getJSON("/caisse/search_service/", { term: request.term }, function(data) {
+        source: function (request, response) {
+            $.getJSON("/caisse/search_service/", { term: request.term }, function (data) {
                 response(data);
             });
         },
         minLength: 3,
-        select: function(event, ui) {
+        select: function (event, ui) {
             $("#id_search_service").val(ui.item.label);
             $('#id_serv_name').val(ui.item.serv_name);
             $('#id_serv_price').val(ui.item.serv_price);
@@ -39,3 +38,287 @@ $(document).ready(function() {
     });
 }
 );
+$(document).ready(function () {
+    $('.check-balance-btn').click(function (e) {
+        e.preventDefault();
+
+        var giftcardCode = $('#giftcard-code-input').val();
+        var csrfToken = $('[name="csrfmiddlewaretoken"]').val();
+
+        $.ajax({
+            url: '/caisse/check_giftcard_balance/',
+            type: 'POST',
+            data: {
+                'giftcard_code': giftcardCode,
+                'csrfmiddlewaretoken': csrfToken
+            },
+            success: function (response) {
+
+                $('#giftcard-balance-display').val(response.balance);
+            },
+            error: function (xhr, errmsg, err) {
+
+                alert(xhr.responseJSON.error || 'Erreur lors de la vérification du solde.');
+            }
+        });
+    });
+});
+
+
+$(document).ready(function () {
+
+    $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', true);
+
+
+    $("#giftcard_checkbox").change(function () {
+
+        if ($(this).is(":checked")) {
+
+            $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', false);
+        } else {
+
+            $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', true);
+        }
+    });
+});
+
+$(document).ready(function () {
+    $("button[name='newcustomer_btn']").prop('disabled', true);
+    $("#customer_checkbox").change(function () {
+        if ($(this).is(":checked")) {
+            $("button[name='newcustomer_btn']").prop('disabled', false);
+        } else {
+            $("button[name='newcustomer_btn']").prop('disabled', true);
+        }
+    });
+}
+);
+$(document).ready(function () {
+    $('th[data-sort]').on('click', function () {
+        var sortField = $(this).data('sort');
+        var sortOrder = $(this).attr('data-sort-order') === 'asc' ? 'desc' : 'asc';
+
+
+        $(this).attr('data-sort-order', sortOrder);
+
+
+        ChangeHeaderArrow($(this), sortOrder);
+        fetchFilteredProducts(sortField, sortOrder);
+
+    });
+});
+
+
+function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
+
+    const catSelectValue = $('select[name="cat_select"]').val();
+    const vendorSelectValue = $('select[name="vendor_select"]').val();
+    const productQuery = $('input[name="product_search"]').val();
+
+
+
+    $.ajax({
+
+        url: filterProductsUrl,
+        data: {
+            'cat_select': catSelectValue,
+            'vendor_select': vendorSelectValue,
+            'product_search': productQuery,
+            'sort_field': sortField,
+            'sort_order': sortOrder
+        },
+        dataType: 'json',
+        success: function (response) {
+            const tbody = $('table tbody');
+            tbody.empty();
+
+            response.products.forEach(function (product) {
+                tbody.append(
+                    `<tr class="align-middle product-row table-light">
+                            <th scope="row" hidden>${product.prod_id}</th>
+                            <td title='${product.prod_name}' class="table-overflow-field">${product.prod_name}</td>
+                            <td>${product.fk_category__cat_name}</td>
+                            <td>${product.fk_company__sup_companyname}</td>
+                            <td>${product.prod_price}$</td>
+                            <td>${product.prod_stock}</td>
+                     
+                            <td>
+                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
+                          </td>
+                            <td>
+                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="{{ product.prod_id }}" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
+                          </td>
+
+              
+
+                        </tr>`
+                );
+            });
+        }
+    });
+}
+
+$('select[name="cat_select"], select[name="vendor_select"], input[name="product_search"]').on('change keyup', function () {
+    fetchFilteredProducts();
+}
+);
+
+function ChangeHeaderArrow(clickedHeader, sortOrder) {
+    $('th[data-sort] i').remove();
+
+
+    if (sortOrder === 'asc') {
+        clickedHeader.append('<i class="bi bi-arrow-down"></i>');
+    } else {
+        clickedHeader.append('<i class="bi bi-arrow-up"></i>');
+    }
+}
+
+
+$(document).ready(function () {
+    $('#select_service').change(function () {
+
+        var price = $(this).find('option:selected').data('price');
+
+
+        $('input[name="serv_price"]').val(price + ' $');
+    });
+});
+
+$(document).ready(function () {
+    var cartItems = [];
+
+
+    function updateCartDisplay() {
+        var subtotal = 0;
+        $('.cart-items').empty();
+
+        cartItems.forEach(function (item, index) {
+            subtotal += item.price * item.quantity;
+            $('.cart-items').append(`
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>${item.name}: $${(item.price * item.quantity).toFixed(2)}</span>
+                    <input type="number" class="form-control quantity-input" data-index="${index}" value="${item.quantity}" style="width: 60px;">
+                    <button class="btn btn-danger btn-extra-sm remove-item" data-index="${index}"><i class="bi bi-trash"></i></button>
+                </div>
+            `);
+        });
+
+
+        var tps = subtotal * 0.05;
+        var tvq = subtotal * 0.09975;
+        var total = subtotal + tps + tvq;
+
+
+        $('.cart-subtotal').text(`$${subtotal.toFixed(2)}`);
+        $('.cart-tps').text(`$${tps.toFixed(2)}`);
+        $('.cart-tvq').text(`$${tvq.toFixed(2)}`);
+        $('.cart-total').text(`$${total.toFixed(2)}`);
+    }
+    $(document).on('input', '.quantity-input', function () {
+        var index = $(this).data('index');
+        var newQuantity = parseInt($(this).val()) || 0;
+
+
+        if (cartItems[index]) {
+            cartItems[index].quantity = newQuantity;
+            updateCartDisplay();
+        }
+    });
+
+    $(document).on('click', '.remove-item', function () {
+        var indexToRemove = $(this).data('index');
+        cartItems.splice(indexToRemove, 1);
+        updateCartDisplay();
+    });
+
+    $(document).ready(function () {
+
+        $(document).on('click', '.add-to-cart', function () {
+            var id = $(this).data('id');
+            var name = $(this).data('name');
+            var price = parseFloat($(this).data('price'));
+            var quantityInput = $(`input.quantity-input[data-id='${id}']`);
+            var quantity = parseInt(quantityInput.val(), 10);
+
+
+            var productExists = cartItems.find(item => item.id === id);
+            if (productExists) {
+                productExists.quantity += quantity;
+            } else {
+                cartItems.push({ id: id, name: name, price: price, quantity: quantity });
+            }
+
+            updateCartDisplay();
+        });
+    });
+
+
+
+    $('#add-service-btn').click(function () {
+
+        var selectedServiceId = $('#select_service').val();
+        var selectedServiceName = $('#select_service option:selected').text();
+        var selectedServicePrice = parseFloat($('#select_service option:selected').data('price'));
+        console.log(selectedServiceId, selectedServiceName, selectedServicePrice);
+
+        if (selectedServiceId) {
+
+            var existingService = cartItems.find(item => item.id === selectedServiceId);
+            if (existingService) {
+                existingService.quantity += 1;
+            } else {
+                cartItems.push({
+                    id: selectedServiceId,
+                    name: selectedServiceName,
+                    price: selectedServicePrice,
+                    quantity: 1
+                });
+            }
+
+            updateCartDisplay();
+        } else {
+            alert("Veuillez sélectionner un service avant de l'ajouter.");
+        }
+    });
+
+});
+
+$(document).ready(function () {
+    $('#client-form').submit(function (event) {
+        event.preventDefault();  
+
+        
+        var action = $('button[name="action"]:focus').val(); 
+        var url;
+        if (action === 'add') {
+            url = $('#add-url').val();
+        } else if (action === 'save') {
+            url = $('#save-url').val();
+        }
+
+        
+        $(this).attr('action', url);
+
+        
+        $.ajax({
+            url: url,
+            type: $(this).attr('method'),
+            data: $(this).serialize(),
+            success: function (response) {
+                alert(response.message);  
+
+                
+                if (response.customer_id) {
+                    $('#id_selected_customer_id').val(response.customer_id);
+                }
+
+                
+                console.log(response);
+            },
+            error: function (xhr, errmsg, err) {
+                alert(xhr.responseJSON.error || 'Erreur lors de la sauvegarde des informations client.');
+            }
+        });
+    });
+});
