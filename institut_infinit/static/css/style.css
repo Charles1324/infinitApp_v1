@@ -95,6 +95,15 @@ div.alert-error{
   border-color: #f5c6cb!important;
 }
 
+.test {
+  height: 100%;
+  width: 10%;
+  position: absolute;
+  top: 60%;
+  right: -0%;
+  transform: translate(-0%, -60%);
+}
+
 .box-alert{
   min-width: 50%!important;
 }
@@ -330,14 +339,6 @@ div.alert-error{
   padding: 12px;
   border-radius: 5px;
   max-width: 260px!important;
-}
-
-.header_slogan {
-  position: absolute;
-  top: 60%;
-  left: 50%;
-  width: 100%;
-  transform: translate(-50%, -66.66%);
 }
 
 .image_carousel_header{
