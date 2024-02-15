@@ -243,8 +243,13 @@ class InfosImgAcceuil(models.Model):
         db_table = 'infos_img_acceuil'
 
 class Cart(models.Model):
-    fk_user = models.OneToOneField(AuthUser, on_delete=models.CASCADE)
-    orders = models.ManyToManyField(Invoices)
-    ordered = models.BooleanField(default=False)
-    ordered_date = models.DateField(blank=True, null=True)
-    
+    cart_id = models.AutoField(primary_key=True)
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user', blank=True, null=True)
+    fk_product = models.ForeignKey('Products', models.DO_NOTHING, db_column='fk_product', blank=True, null=True)
+    fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
+    cart_quantity = models.FloatField(blank=True, null=True)
+    cart_unitprice = models.FloatField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'cart'

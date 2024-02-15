@@ -6,6 +6,7 @@ urlpatterns = [
     path('', views.index, name="boutique-index"),
     path('produits/', views.produits, name="produits"),
     path('produits/<str:productId>', views.produitInfo, name="produit-info"),
+    path('produits/<str:productId>/add_to_cart', views.add_to_cart, name="add_to_cart"),
     path('services/', views.services, name="services"),
     path('faq/', views.faq, name="faq"),
     path('apropos/', views.apropos, name="apropos"),

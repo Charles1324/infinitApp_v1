@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, render, redirect
+from django.urls import reverse
 from .models import *
 from .forms import *
 
@@ -89,7 +90,7 @@ def produits(request):
 
 def produitInfo(request, productId):
     treatments = Treatments.objects.all()
-    product = Products.objects.get(prod_id=productId)
+    product = get_object_or_404(Products, prod_id=productId)
     promotions = Promotions.objects.all()
     currentDay = datetime.now()
 
@@ -112,6 +113,51 @@ def produitInfo(request, productId):
         inStock = "disabled"
 
     return render(request, "boutique/produit-info.html", {"product" : product, "newPrice" : newPrice, "isPromo" : isPromo, "inStock" : inStock, "userIsLogin" : userIsLogin, "treatments" : treatments})
+
+def add_to_cart(request, productId):
+
+    if request.method == "POST":
+        userId = request.user.pk
+        myuser = AuthUser.objects.get(id=userId)
+        quantity = request.POST["qty"]
+        product = get_object_or_404(Products, prod_id=productId)
+        cart, created = Cart.objects.get_or_create(fk_user=myuser, fk_product=product)
+
+        promotions = Promotions.objects.all()
+        currentDay = datetime.now()
+
+        isPromo = False
+
+        for promo in promotions:
+            if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and (product.fk_category == promo.fk_category or product.fk_company == promo.fk_company):
+
+                promoDiscount = promo.promo_discount / 100
+                priceDiscount = product.prod_price * promoDiscount
+                newPrice = product.prod_price - priceDiscount
+
+                promoId = Promotions.objects.get(promo_id=promo.promo_id)
+                isPromo = True
+
+
+        cart.cart_quantity = quantity
+
+        if isPromo:
+            cart.fk_promo = promoId
+            cart.cart_unitprice = round(newPrice, 2)
+        else:
+            cart.cart_unitprice = round(product.prod_price, 2)
+
+        cart.save()
+
+                
+        
+
+        if int(quantity) < 1:
+            messages.error(request, "Vous ne pouvez pas entrer une valeur négative à la quantité!")
+            return redirect(reverse('produit-info', kwargs={"productId" : productId}))
+
+
+    return redirect(reverse('produit-info', kwargs={"productId" : productId}))
 
 def services(request):
     treatments = Treatments.objects.all()
@@ -357,7 +403,7 @@ def custom_logout(request):
 
 def problematiques(request, probId):
     treatments = Treatments.objects.all()
-    selectedTreatment = Treatments.objects.get(treat_id=probId)
+    selectedTreatment = get_object_or_404(Treatments, treat_id=probId)
     treatmentsPlans = TreatmentsPlans.objects.all()
     treatmentsOptions = TreatmentsOptions.objects.all()
 
