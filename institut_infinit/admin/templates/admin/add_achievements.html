@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Ajouter un accomplissement{% endblock %}
+
+{% block content %}
+<h1 class="ms-4">Ajouter un image</h1>
+<form method="post" enctype="multipart/form-data" onsubmit="return AskUserConfirmation('effectuer l\'ajout ?');">
+    {% csrf_token %}
+
+    <div class="mb-3 d-flex mt-4">
+        <div class="d-flow">
+            <div class="d-flex">
+                <div class="d-flex">
+                    <div class="d-flex row text-black">
+                        <input type="file" class="form-control rounded mb-2 mt-1" name="fileinput_achiev_image" id="fileinput_achiev_image" accept="image/*" ></input> 
+                        <button type="submit" class="btn btn-success mt-1">Ajouter l'image</button>
+                        <a href="#" class="btn btn-primary mt-1 col-md-12 mb-3 mt-3">Retour en arriere</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-floating mb-1 col-md-4 hidden" id="politique-textarea">
+        {{ form.fk_service }}
+        <label for="id_fk_service">Choisir un achievement (obligatoire)</label>
+    </div> 
+    <div class="form-floating mb-1 text-black ">
+        {{ form.achiev_image }}     
+    </div>
+</form>
+
+{% endblock %}

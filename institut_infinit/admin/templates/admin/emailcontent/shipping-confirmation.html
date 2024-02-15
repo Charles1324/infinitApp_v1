@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confirmation d'expédition de commande</title>
+    <title>Confirmation d'expédition de la commande</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -29,24 +29,27 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Confirmation d'expédition de commande</h1>
+            <h1>Confirmation d'expédition de la commande</h1>
         </div>
         <div class="content">
             <p>Cher(e) {{ customer_name }},</p>
             <p>Votre commande est en route!</p>
             <p>Détails de la Commande :</p>
             <ul>
-                <li>Numero de commande : {{ invoice_id }}</li>
-                <li>Date de commande : {{ invoice_date|date:"d/m/Y h:m" }}</li>
+                <li>Numero de la commande : {{ invoice_id }}</li>
+                <li>Date de la commande : {{ invoice_date|date:"d/m/Y h:m" }}</li>
                 <li>Votre commande : </li>
                 <ul>
                     {% for product in related_products %}
-                        <li>{{ product.fk_product.prod_name }} | Qté: {{ product.invdet_quantity|floatformat:0 }} | Prix Unitaire: {{ product.invdet_unitprice|floatformat:2 }}$</li>
+                    <li>
+                        <span style="width: 275px; display: inline-block;">({{ product.invdet_quantity|floatformat:0 }}) {{ product.fk_product.prod_name }}</span>  
+                        <span>Prix Unitaire: {{ product.invdet_unitprice|floatformat:2 }}$</span>
+                    </li>
                     {% endfor %}
                 </ul>
-                <li>TPS ({{ infos.info_tps }}%) : {{ tpstotal|floatformat:2 }}$</li>
-                <li>TVQ ({{ infos.info_tvq }}%) : {{ tvqtotal|floatformat:2 }}$ </li>
-                <li>Total de la commande : {{ prixtotal|floatformat:2 }}$</li>
+                <li>TPS ({{ infos.info_tps }}%)  {{ tpstotal|floatformat:2 }}$</li>
+                <li>TVQ ({{ infos.info_tvq }}%)  {{ tvqtotal|floatformat:2 }}$ </li>
+                <li>Total de la commande  {{ prixtotal|floatformat:2 }}$</li>
             </ul>
             <p>Merci d'avoir choisi {{ infos.info_name }}!</p>
         </div>

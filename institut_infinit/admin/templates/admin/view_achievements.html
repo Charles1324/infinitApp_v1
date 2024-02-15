@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Voir les accomplissements{% endblock %}
+
+{% block content %}
+
+<h1 class="ms-5">Voir les accomplissements</h1>
+<div class="adminpage-content mt-3">
+    <div class="d-flex mt-4">
+        <div class="d-flex row col-md-12 justify-content-center" id="displayservachievementsimg" data-get-url="{% url 'getAchievementsImg' fk_service=fk_service %}">
+        </div>
+    </div>
+    <a href="{% url 'add_service_achievements' fk_service=fk_service %}" class="btn btn-success mt-1 col-md-12 mt-3">Ajouter un image</a>
+    <a href="{% url 'edit_service' serv_id=fk_service %}" class="btn btn-primary mt-1 col-md-12 mb-3 mt-1">Retour en arriere</a>
+</div>    
+
+
+
+{% endblock %}

@@ -353,6 +353,9 @@ class Services(models.Model):
     serv_homepage = models.IntegerField(blank=True, null=True)
     serv_visible = models.IntegerField(default=1)
 
+    def __str__(self):
+        return self.serv_name
+
     class Meta:
         managed = False
         db_table = 'services'

@@ -49,7 +49,6 @@ class TreatmentPlanForm(forms.ModelForm):
         fields = ['treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price', 'fk_treatment']
         widgets = {  
             'treatplan_name': forms.Select(attrs={'class': 'form-control' }),
-            'treatplan_name': forms.TextInput(attrs={'class': 'form-control' }), 
             'treatplan_description': forms.Textarea(attrs={'class': 'form-control'}),     
             'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control', 'max': '5', 'min': '1'}),   
             'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),
@@ -176,6 +175,15 @@ class HomeImagesForm(forms.ModelForm):
         widgets = {     
             'img_path': forms.TextInput(attrs={'class': 'form-control'}),    
         }
+
+class AchievementsForm(forms.ModelForm):
+    class Meta:
+        model = Achievements
+        fields = ['fk_service', 'achiev_image']
+        widgets = {     
+            'fk_service': forms.Select(attrs={'class': 'form-control'}),
+            'achiev_image': forms.TextInput(attrs={'class': 'form-control'}),    
+        }   
 
 class FileUploadForm(forms.Form):
     file1 = forms.FileField(label='Image 1', required=False)
