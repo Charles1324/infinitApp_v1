@@ -94,7 +94,7 @@
               
               <!-- Bouton -->
               <div class="mb-2">
-                  <button type="submit" class="btn btn-dark w-100" value="add" name="action">Ajouter le client</button>
+                  <button type="submit" class="btn btn-dark w-100" value="add" name="newcustomer_btn">Ajouter le client</button>
               </div>
           </form>
     
@@ -295,39 +295,29 @@
         
         <!-- Troisième section : 15% de la hauteur -->
         <div class="card bg-dark text-light">
-            <div class="card-body mx-2">
+          <div class="card-body mx-2">
               <h6 class="card-title">Payé par :</h6>
-              <div class="d-flex align-items-center mb-1">
-                <input class="form-check-input" type="checkbox" id="creditCard">
-                <label class="form-check-label flex-grow-1" for="creditCard">
-                  Carte de crédit
-                </label>
-              </div>
-              <div class="d-flex align-items-center mb-1">
-                <input class="form-check-input" type="checkbox" id="cash">
-                <label class="form-check-label flex-grow-1" for="cash">
-                  Argent
-                </label>
-                <input type="text" class="form-control form-control-sm w-50" placeholder="Montant">
-              </div>
-              <div class="d-flex align-items-center mb-1">
-                <input class="form-check-input" type="checkbox" id="giftCard">
-                <label class="form-check-label flex-grow-1" for="giftCard">
-                  Carte-cadeaux
-                </label>
-              </div>
-              <div class="d-flex align-items-center">
-                <input class="form-check-input" type="checkbox" id="points">
-                <label class="form-check-label flex-grow-1" for="points">
-                  Points
-                </label>
-                <input type="text" class="form-control form-control-sm w-50" placeholder="Montant">
-              </div>
+              <div class="d-flex flex-column align-items-start mb-1">
+                <div>
+                    <input type="radio" id="cash_radio" name="payment_method" value="cash">
+                    <label for="cash_radio">Argent</label>
+                </div>
+                <div>
+                    <input type="radio" id="credit_radio" name="payment_method" value="creditcard">
+                    <label for="credit_radio">Carte de crédit</label>
+                </div>
             </div>
           </div>
-        </div>
+      </div>
+      </div>
+
+      {% endblock %}
+
       
-        {% endblock %}
+      
+      
+      
+      
 
 
         

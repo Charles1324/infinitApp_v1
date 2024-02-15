@@ -74,10 +74,10 @@ $(document).ready(function () {
 
         if ($(this).is(":checked")) {
 
-            $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', false);
+            $("input[name='giftcard_code']").prop('disabled', false);
         } else {
 
-            $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', true);
+            $("input[name='giftcard_code']").prop('disabled', true);
         }
     });
 });
@@ -126,6 +126,7 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
             'product_search': productQuery,
             'sort_field': sortField,
             'sort_order': sortOrder
+            
         },
         dataType: 'json',
         success: function (response) {
@@ -139,17 +140,16 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
                             <td title='${product.prod_name}' class="table-overflow-field">${product.prod_name}</td>
                             <td>${product.fk_category__cat_name}</td>
                             <td>${product.fk_company__sup_companyname}</td>
-                            <td>${product.prod_price}$</td>
+                            <td>${product.prod_price.toFixed(2)}$</td>
                             <td>${product.prod_stock}</td>
                      
                             <td>
-                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
+                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="${ product.prod_id }"> 
                           </td>
                             <td>
-                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="{{ product.prod_id }}" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
+                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
                           </td>
 
-              
 
                         </tr>`
                 );
@@ -248,7 +248,7 @@ $(document).ready(function () {
             } else {
                 cartItems.push({ id: id, name: name, price: price, quantity: quantity });
             }
-
+            
             updateCartDisplay();
         });
     });
@@ -260,7 +260,7 @@ $(document).ready(function () {
         var selectedServiceId = $('#select_service').val();
         var selectedServiceName = $('#select_service option:selected').text();
         var selectedServicePrice = parseFloat($('#select_service option:selected').data('price'));
-        console.log(selectedServiceId, selectedServiceName, selectedServicePrice);
+       
 
         if (selectedServiceId) {
 

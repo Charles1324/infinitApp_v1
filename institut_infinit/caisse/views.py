@@ -91,7 +91,7 @@ def search_customer(request):
 
         } for user in qs]
 
-        print(results)
+  
 
         return JsonResponse(results, safe=False)
     return JsonResponse([], safe=False)
