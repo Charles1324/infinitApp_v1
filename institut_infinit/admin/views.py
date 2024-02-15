@@ -1,5 +1,9 @@
-import datetime
-import os, uuid
+import os, uuid, datetime
+from django.conf import settings
+from django.core.mail import send_mail
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
@@ -11,6 +15,31 @@ from .forms import *
 def is_superuser(user):
     return user.is_superuser
 superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)
+
+# SECTION EMAIL
+def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prixtotal, tpstotal, tvqtotal):
+    infos = get_object_or_404(Infos, info_id=1)
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    subject = "Confirmation d'expédition"
+    from_email = settings.EMAIL_HOST_USER
+    to_email = [customer_email]
+
+    html_content = render_to_string('admin/emailcontent/shipping-confirmation.html', {
+        'invoice_id': invoice_id,
+        'invoice_date': invoice_date,
+        'customer_name': customer_name,
+        'related_products': related_products,
+        'prixtotal': prixtotal, 
+        'tpstotal': tpstotal, 
+        'tvqtotal': tvqtotal,
+        'infos': infos,
+    })
+
+    email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
+    email.attach_alternative(html_content, "text/html")  # Attach HTML content
+
+    # Send the email
+    email.send(fail_silently=True)
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -251,6 +280,9 @@ def complete_invoice(request, invoice_id):
     invoice.invoice_status = 'Completé'
     invoice.invoice_expe_date = now
     invoice.save()
+    if invoice.invoice_status == 'Completé':
+        user_fname_lname = invoice.fk_user.first_name.capitalize() + " " + invoice.fk_user.last_name.capitalize()
+        email_shipping(invoice.fk_user.email, invoice_id, invoice.invoice_date, user_fname_lname, invoice.invoice_total, invoice.invoice_tps, invoice.invoice_tvq)
     return HttpResponse(status=204) #retourne rien!!! <3
 
 @superuser_required
