@@ -265,12 +265,12 @@ def ForgettenPassword(request):
                 "token" : generate_token.make_token(myuser)
             })
 
-            email = EmailMessage(
-                email_subject,
-                message2,
-                settings.EMAIL_HOST_USER,
-                [myuser.email]
-            )
+            # email = EmailMessage(
+            #     email_subject,
+            #     message2,
+            #     settings.EMAIL_HOST_USER,
+            #     [myuser.email]
+            # )
 
             send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
             return redirect("confirmationEnvoie")
