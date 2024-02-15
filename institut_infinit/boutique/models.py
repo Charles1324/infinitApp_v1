@@ -241,3 +241,10 @@ class InfosImgAcceuil(models.Model):
     class Meta:
         managed = False
         db_table = 'infos_img_acceuil'
+
+class Cart(models.Model):
+    fk_user = models.OneToOneField(AuthUser, on_delete=models.CASCADE)
+    orders = models.ManyToManyField(Invoices)
+    ordered = models.BooleanField(default=False)
+    ordered_date = models.DateField(blank=True, null=True)
+    
