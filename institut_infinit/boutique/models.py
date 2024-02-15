@@ -233,3 +233,11 @@ class Promotions(models.Model):
     class Meta:
         managed = False
         db_table = 'promotions'
+
+class InfosImgAcceuil(models.Model):
+    img_id = models.AutoField(primary_key=True)
+    img_path = models.CharField(max_length=5000)
+
+    class Meta:
+        managed = False
+        db_table = 'infos_img_acceuil'

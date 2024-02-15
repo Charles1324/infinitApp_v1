@@ -95,14 +95,23 @@ div.alert-error{
   border-color: #f5c6cb!important;
 }
 
-.test {
-  height: 100%;
+.btnShowPassword {
+  height: 102%;
   width: 10%;
   position: absolute;
   top: 60%;
   right: -0%;
   transform: translate(-0%, -60%);
+  transition: all 0.5s ease-in-out;
+  background-color: var(--black-color)!important;
+  border-radius: 5px!important;
 }
+
+  button.btnShowPassword:hover {
+    font-weight: 600;
+    color:  var(--black-color)!important;
+    background-color: #d4b111!important;
+  }
 
 .box-alert{
   min-width: 50%!important;
@@ -127,12 +136,21 @@ div.alert-error{
 }
 
 .border-services{
-  border: 3px solid var(--gold-dark);
+  border: 3px solid var(--gold-light);
   border-radius: 5px;
   padding: 30px;
   margin-left: 15px;
   margin-bottom: 15px;
   max-width: 512px!important;
+}
+
+.service_name{
+  color: var(--white-color)!important;
+}
+
+.service_text{
+  color: var(--white-color)!important;
+  opacity: 0.7;
 }
 
 .feedback-card{
@@ -368,7 +386,7 @@ button.btn-home-produit{
   button.btn-home-produit:hover{
     border: 2px solid #d4b111!important;
     font-weight: 600;
-    color:  var(--background-dark)!important;
+    color:  var(--black-color)!important;
     background-color: #d4b111!important;
   }
 
@@ -389,13 +407,14 @@ button.btn-gradient{
   }
 
 .btnRegisterLogin {
-  background-color: var(--background-dark)!important;
+  background-color: var(--white-color)!important;
+  color: var(--background-dark)!important;
   transition: all 0.5s ease-in-out;
 }
 
   button.btnRegisterLogin:hover {
     font-weight: 600;
-    color:  var(--background-dark)!important;
+    color:  var(--black-color)!important;
     background-color: #d4b111!important;
   }
 
@@ -626,6 +645,7 @@ body {
   line-height: 26px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  background-color: var(--background-dark)!important;
 }
 
 iframe {

@@ -27,7 +27,7 @@
         <div class="d-flex justify-content-center align-items-center">
             <div class="text-center">
 
-                <h3 class="mb-4">Inscription</h3>
+                <h3 class="mb-4" style="color: var(--gold-light);">Inscription</h3>
 
                 <form class="mb-3" method="post">
                     {% csrf_token %}
@@ -58,11 +58,11 @@
                     <div class="mb-2">
                         <button id="inscription" type="submit" class="btn btnRegisterLogin mt-2" onclick="validationForm()">Inscription</button>
                     </div>
-                    <a style="color: black;" href="/connexion">Se connecter</a>
+                    <a style="color: var(--gold-light)" href="/connexion">Se connecter</a>
 
                     
                 </form>
-                <p>En vous inscrivant, vous acceptez de respecter les <a style="color: black;" href="/politique">conditions d'utilisation de notre site.</a></p>
+                <p>En vous inscrivant, vous acceptez de respecter les <a style="color: var(--gold-dark);" href="/politique">conditions d'utilisation de notre site.</a></p>
             </div>
 
         </div>

@@ -17,30 +17,49 @@
         
                     <ul class="glide__slides m-0">
         
-                        <li class="glide__slide d-flex justify-content-center m-0">
+                        {% for img in imgAccueil %}
 
-                            <!-- Image Accueil de base -->
-                            <div class="w-100 h-100vh image_carousel_header" style="background-image:url('{% static 'media/img/infos/img_accueil.png' %}');">
-                                <div class="container" style="height: 100%;">
-                                    <div class="intro-text d-flex align-items-center" style="height: 100%;">
-                                        <div>
-                                            <div class="intro-heading text-uppercase mb-2"><span>SLOGAN</span></div>
-                                            <div class="mb-4">
-                                                <span style="font-weight: 600;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere rem tempore labore unde mollitia perspiciatis minima, architecto magni ea hic sequi harum, quam nostrum iste suscipit dolorum molestiae molestias aliquid.</span>
+                            {% if forloop.counter0 == 0 %}
+
+                                <li class="glide__slide d-flex justify-content-center">
+
+                                    <!-- Image Accueil de base -->
+                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ img.img_path }}');">
+                                        <div class="container" style="height: 100%;">
+                                            <div class="intro-text d-flex align-items-center" style="height: 100%;">
+                                                <div>
+                                                    <div class="intro-heading text-uppercase mb-2"><span>SLOGAN</span></div>
+                                                    <div class="mb-4">
+                                                        <span style="font-weight: 600;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere rem tempore labore unde mollitia perspiciatis minima, architecto magni ea hic sequi harum, quam nostrum iste suscipit dolorum molestiae molestias aliquid.</span>
+                                                    </div>
+                                                    <a href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">Contacter nous</button></a>
+                                                </div>
+                                                
                                             </div>
-                                            <a href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">Contacter nous</button></a>
                                         </div>
-                                        
                                     </div>
-                                </div>
-                            </div>
 
-                        </li>
+                                </li>
+                            
+                            {% else %}
+
+                                <li class="glide__slide">
+
+                                    <!-- Image Accueil de base -->
+                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ img.img_path }}');">
+
+                                    </div>
+
+                                </li>
+
+                            {% endif %}
+
+                        {% endfor %}
 
                         <!-- Boucle for pour les images de promotions -->
                         {% for promo in promotions %}
 
-                            <li class="glide__slide m-0">
+                            <li class="glide__slide">
     
                                 <!-- Image promotion accueil -->
                                 <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ promo.promo_picture }}');">
@@ -48,8 +67,6 @@
                                 </div>
     
                             </li>
-
-                            {{ forloop.counter0 }}
 
                         {% endfor %}
                         <!-- Fin boucle for -->
@@ -72,8 +89,8 @@
         <div class="container">
 
             <div class="text-center mb-5">
-                <h5 class="mb-0" style="color: var(--brown-light);">NOS SERVICES QUE</h5>
-                <h2 style="font-size: 4rem; color: var(--brown-dark);">Nous Proposons</h2>
+                <h5 class="mb-0" style="color: var(--gold-light);">NOS SERVICES QUE</h5>
+                <h2 style="font-size: 4rem; color: var(--brown-light);">Nous Proposons</h2>
             </div>
  
             <div class="row justify-content-center">
@@ -86,8 +103,8 @@
                         <div class="col-md-5 d-flex align-items-center mx-2 mb-3 border-services">
                             <img class="icone-services me-4" src="/{{ service.serv_image }}" alt="">
                             <div class="text-start">
-                                <h4 class="section-heading mb-0">E-Commerce</h4>
-                                <p class="text-muted mb-0">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
+                                <h4 class="section-heading mb-0 service_name">E-Commerce</h4>
+                                <p class="mb-0 service_text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima maxime quam architecto quo inventore harum ex magni, dicta impedit.</p>
                             </div>
                         </div>
 
@@ -100,7 +117,7 @@
         </div>
     </section>
 
-    <section class="pt-1 pb-5" style="background-color: var(--background-dark);">
+    <section class="pt-1 pb-5" style="background-color: var(--black-color);">
         <div class="container mt-5">
     
     

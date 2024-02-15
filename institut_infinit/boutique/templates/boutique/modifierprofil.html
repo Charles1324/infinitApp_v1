@@ -11,7 +11,7 @@
 
 {% block content %}
 
-<section class="space-top space-extra-bottom" style="height: 83vh;">
+<section class="space-top space-extra-bottom mt-5" style="height: 83vh;">
     <div id="errorRegisterDj" class="d-flex justify-content-center">
         {% for message in messages %}
         <div class="alert box-alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-0 d-flex align-items-center justify-content-between" role="alert">
@@ -28,7 +28,7 @@
         <div class="d-flex justify-content-center align-items-center h-100">
             <div class="text-center">
 
-                <h3 class="mb-4">Modifier mot de passe</h3>
+                <h3 class="mb-4" style="color: var(--white-color);">Modifier mon profil</h3>
 
                 <form method="post">
                     {% csrf_token %}
@@ -80,7 +80,7 @@
 
                     <div class="mb-2">
                         <a id="changepw" href="/profil" class="btn btn-danger mt-2">Annuler</a>
-                        <button id="modif" type="submit" class="btn btnRegisterLogin mt-2">Confirmer</button>
+                        <button id="modif" type="submit" class="btn btn-success mt-2">Confirmer</button>
                     </div>
                 </form>
 

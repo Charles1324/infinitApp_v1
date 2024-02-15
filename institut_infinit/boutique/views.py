@@ -21,8 +21,7 @@ from datetime import datetime
 def index(request):
     treatments = Treatments.objects.all()
     infos = Infos.objects.get()
-
-    
+    imgAccueil = InfosImgAcceuil.objects.all()
 
     servicesOnHome = Services.objects.filter(serv_homepage=1)
     productsOnHome = Products.objects.filter(prod_homepage=1)
@@ -54,7 +53,7 @@ def index(request):
         if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and promo.promo_picture != "":
             promoIsActive.append(promo)
 
-    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos}
+    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos, "imgAccueil" : imgAccueil}
     return render(request, "boutique/index.html", data)
 
 def produits(request):
@@ -271,6 +270,10 @@ def ForgettenPassword(request):
         if User.objects.filter(username=username).exists():
     
             myuser = User.objects.get(username=username)
+
+            if myuser.is_active == 0:
+                messages.error(request, "Vous devez avoir confirmer votre courriel avant de pouvoir réinitialisé votre mot de passe!")
+                return redirect('ResetMotDePasse')
 
             from_email = settings.EMAIL_HOST_USER
             to_list = [myuser.email]
