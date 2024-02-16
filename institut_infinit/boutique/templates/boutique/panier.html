@@ -1,1 +1,9 @@
 {% extends "boutique/base.html" %}
+
+{% block content %}
+
+    {% for product in cart %}
+        {{product.fk_product.prod_name}}
+    {% endfor %}
+
+{% endblock %}

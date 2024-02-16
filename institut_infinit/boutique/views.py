@@ -114,6 +114,7 @@ def produitInfo(request, productId):
 
     return render(request, "boutique/produit-info.html", {"product" : product, "newPrice" : newPrice, "isPromo" : isPromo, "inStock" : inStock, "userIsLogin" : userIsLogin, "treatments" : treatments})
 
+@login_required
 def add_to_cart(request, productId):
 
     if request.method == "POST":
@@ -121,7 +122,7 @@ def add_to_cart(request, productId):
         myuser = AuthUser.objects.get(id=userId)
         quantity = request.POST["qty"]
         product = get_object_or_404(Products, prod_id=productId)
-        cart, created = Cart.objects.get_or_create(fk_user=myuser, fk_product=product)
+        cart, _ = Cart.objects.get_or_create(fk_user=myuser, fk_product=product)
 
         promotions = Promotions.objects.all()
         currentDay = datetime.now()
@@ -552,7 +553,19 @@ def changepw(request):
 @login_required
 def panier(request):
     treatments = Treatments.objects.all()
+    userId = request.user.pk
+    cart = Cart.objects.filter(fk_user=userId)
 
-    data = {"treatments" : treatments}
+    total = 0
+
+    for product in cart:
+        productUnitePrice = product.fk_product.prod_price
+        productPriceQty = productUnitePrice * product.cart_quantity
+        total += productPriceQty
+
+    print(total)
+
+
+    data = {"treatments" : treatments, "cart" : cart, "total" : total}
     return render(request, "boutique/panier.html", data)
 
