@@ -44,12 +44,21 @@ def check_giftcard_balance(request):
             giftcard = Giftcards.objects.get(gift_code=code)
             total_transactions = GiftcardsTransactions.objects.filter(fk_giftcard=giftcard.giftcard_id).aggregate(
                 Sum('giftt_event'))
-            balance = giftcard.gift_initial_value - (total_transactions.get('giftt_event__sum') or 0)
+            total_event_sum = total_transactions.get('giftt_event__sum')
+
+            if total_event_sum is None:
+                balance = giftcard.gift_initial_value
+
+            elif total_event_sum >= giftcard.gift_initial_value:
+                 balance = 0
+
+            else:
+                balance = giftcard.gift_initial_value - total_event_sum
+            
             return JsonResponse({'balance': balance})
         except Giftcards.DoesNotExist:
             return JsonResponse({'error': 'Carte cadeau non trouvée.'}, status=404)
     else:
-        
         return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
 
 
@@ -66,10 +75,15 @@ def caisse(request):
     productssuppliers = Suppliers.objects.all()
     services = Services.objects.all()
     users = AuthUser.objects.all()
+    infos = Infos.objects.first()
+
+    
+
+   
 
     return render(request, "caisse/caisse.html", {'customer': customer, 'service': service, 'products': products,
                                                   'productscategories': productscategories, 'services': services,
-                                                  'productssuppliers': productssuppliers, 'users': users})
+                                                  'productssuppliers': productssuppliers, 'users': users , 'infos': infos})
 
 
 def search_customer(request):
@@ -147,6 +161,7 @@ def save_infos_customer(request):
         if form.is_valid():
             
             selected_customer_id = request.POST.get('selected_customer_id')
+    
             
             
             user_instance = AuthUser.objects.get(pk=selected_customer_id)
@@ -171,20 +186,27 @@ def save_infos_customer(request):
     
 
 
+    
 
 def add_new_customer(request):
     if request.method == 'POST':
+  
         form = CaisseClientForms(request.POST)
         if form.is_valid():
+            form.instance.username = form.cleaned_data['email']
+            form.instance.is_superuser = 0
+            form.instance.is_staff = 0
+            form.instance.is_active = 1
+            form.instance.date_joined = timezone.now()
+            form.instance.rappelrdv = 0
+            form.instance.lastminuteoffer = 0
+            form.instance.newpromo = 0          
+
+            form.save()
             
-            new_customer = form.save(commit=False)  
-            new_customer.save()  
-            print("Nouveau client ajouté :", new_customer.pk, new_customer.first_name, new_customer.last_name)
-            
-            return JsonResponse({'message': 'Nouveau client ajouté avec succès.', 'customer_id': new_customer.pk})
+            return JsonResponse({'message': 'Le client a été ajouté avec succès.'})
         else:
-            
-            return JsonResponse({'errors': form.errors}, status=400)
-    else:
-        
-        return JsonResponse({'error': 'La requête doit être de type POST.'}, status=405)
+                
+            return JsonResponse({'errormsg': 'Erreur lors de l\'ajout du client.'}, status=400)
+
+    

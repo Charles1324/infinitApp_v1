@@ -54,7 +54,9 @@ $(document).ready(function () {
             },
             success: function (response) {
 
-                $('#giftcard-balance-display').val(response.balance);
+                $('#giftcard-balance-display').val('$' + response.balance.toFixed(2)) ;
+                $('#use-giftcard-btn').prop('disabled', false);
+                $('check-balance-btn').prop('disabled', true);
             },
             error: function (xhr, errmsg, err) {
 
@@ -64,10 +66,87 @@ $(document).ready(function () {
     });
 });
 
+$(document).ready(function() {
+    $('#use-giftcard-btn').click(function() {
+      // Récupérer le montant disponible de la carte-cadeau
+      var giftBalance = $('#giftcard-balance-display').val();
+      var giftUsable = parseFloat(giftBalance.replace('$', ''));
+      var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
+      var leftAmount = cartTotal - giftUsable;
+
+       
+
+        if (cartTotal === leftAmount) {
+            $('.cart-total').text('$' + leftAmount.toFixed(2));
+            giftBalance = 0;
+            $('#giftcard-balance-display').val('$' + giftBalance.toFixed(2));
+            $(('#use-giftcard-btn')).prop('disabled', true);
+            $(('.check-balance-btn')).prop('disabled', true);
+
+        } else if (cartTotal > giftUsable) {
+            leftAmount = cartTotal - giftUsable;
+            usedGift = giftUsable;
+            giftBalance = 0;
+            $('.cart-total').text('$' + leftAmount.toFixed(2));
+            $('.gift-balance').text(usedGift.toFixed(2) + '$');
+            $('#giftcard-balance-display').val('$' + giftBalance.toFixed(2));
+            $(('#use-giftcard-btn')).prop('disabled', true);
+            $(('.check-balance-btn')).prop('disabled', true);
+
+        }
+        else if (cartTotal < giftUsable) {
+            leftAmount = 0;
+            giftBalance = giftUsable - cartTotal;
+            usedGift = cartTotal;
+            $('.cart-total').text('$' + leftAmount.toFixed(2));
+            $('.gift-balance').text(usedGift.toFixed(2) + '$');
+            $('#giftcard-balance-display').val('$' + giftBalance.toFixed(2));
+            $(('#use-giftcard-btn')).prop('disabled', true);
+            $(('.check-balance-btn')).prop('disabled', true);
+
+
+           
+        }
+
+
+
+        
+
+        return leftAmount,giftUsable
+
+    
+           
+
+
+        
+
+
+ 
+
+
+
+    });
+    });
+
+ 
+
+
+        
+
+      
+    
+
+      
+      
+      
+   
+
+      
 
 $(document).ready(function () {
 
     $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', true);
+    $('#use-giftcard-btn').prop('disabled', true);
 
 
     $("#giftcard_checkbox").change(function () {
@@ -203,11 +282,15 @@ $(document).ready(function () {
                 </div>
             `);
         });
+        
 
-
-        var tps = subtotal * 0.05;
-        var tvq = subtotal * 0.09975;
+      
+        var tps = (parseFloat($('#tps_value').data('value')) / 100) * subtotal;
+        var tvq = (parseFloat($('#tvq_value').data('value')) / 100) * subtotal;
         var total = subtotal + tps + tvq;
+
+ 
+        
 
 
         $('.cart-subtotal').text(`$${subtotal.toFixed(2)}`);
@@ -288,33 +371,23 @@ $(document).ready(function () {
     $('#client-form').submit(function (event) {
         event.preventDefault();  
 
-        
-        var action = $('button[name="action"]:focus').val(); 
-        var url;
-        if (action === 'add') {
-            url = $('#add-url').val();
-        } else if (action === 'save') {
-            url = $('#save-url').val();
-        }
 
-        
+        var url = '/caisse/save_infos_customer/';
+
+    
         $(this).attr('action', url);
 
-        
+      
         $.ajax({
             url: url,
             type: $(this).attr('method'),
             data: $(this).serialize(),
             success: function (response) {
                 alert(response.message);  
-
-                
-                if (response.customer_id) {
-                    $('#id_selected_customer_id').val(response.customer_id);
+                if (response.selected_customer_id) {
+                    $('#id_selected_customer_id').val(response.selected_customer_id);
                 }
-
-                
-                console.log(response);
+              
             },
             error: function (xhr, errmsg, err) {
                 alert(xhr.responseJSON.error || 'Erreur lors de la sauvegarde des informations client.');
@@ -322,3 +395,54 @@ $(document).ready(function () {
         });
     });
 });
+$(document).ready(function () {
+    $('#addCustomerModal').on('hidden.bs.modal', function (e) {
+        // Réinitialiser les champs du formulaire en supprimant les valeurs saisies précédemment
+        $('#add-customer-form')[0].reset();
+    });
+    // Lorsque le bouton avec l'attribut name="newcustomer_btn" est cliqué
+    $('button[name="newcustomer_btn"]').click(function () {
+        // Ouvrir la modale avec l'ID "addCustomerModal"
+        $('#addCustomerModal').modal('show');
+    });
+});
+
+$(document).ready(function () {
+    $('#save-new-customer').click(function () {
+        var formData = $('#add-customer-form').serialize();
+        $.ajax({
+            type: "POST",
+            url: "/caisse/add_new_customer/",
+            data: formData, 
+            success: function (response) {
+                ShowToast('Succès', response.message, 'bg-success');
+                $('#addCustomerModal').modal('hide');
+            },
+            error: function (xhr, errmsg, err) {
+                ShowToast('Erreur', 'Erreur lors de l\'ajout du client.', 'bg-danger');
+            }
+        });
+    });
+});
+
+   
+
+
+function ShowToast(customHeader, customBody, headerClass) {
+    const header = customHeader;
+    const body = customBody;
+
+    const toastLive = document.getElementById('liveToast');
+    const toastHeader = toastLive.querySelector('.toast-header strong');
+    const toastHeaderContainer = toastLive.querySelector('.toast-header');
+    const toastBody = toastLive.querySelector('.toast-body');
+
+    toastHeader.textContent = header;
+    toastHeaderContainer.className = 'toast-header ' + headerClass; 
+    toastBody.textContent = body;
+
+    const toastBootstrap = new bootstrap.Toast(toastLive);
+    toastBootstrap.show();
+}
+
+

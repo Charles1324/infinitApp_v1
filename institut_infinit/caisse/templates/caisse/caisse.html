@@ -44,11 +44,10 @@
         <div class="form">
           <form id="client-form" method="POST" action="">
               {% csrf_token %}
-              {% if customer_id %}
-              <input type="hidden" name="selected_customer_id" id="id_selected_customer_id" value="{{ customer_id }}">
-              {% endif %}
-              <input type="hidden" id="save-url" value="{% url 'save_infos_customer' %}">
-              <input type="hidden" id="add-url" value="{% url 'add_new_customer' %}">
+           
+              <input type="hidden" name="selected_customer_id" id="id_selected_customer_id" value="{{ selected_customer_id }}">
+           
+
       
               <div class="row">
                   <div class="col-12">
@@ -91,12 +90,12 @@
                       </label>
                   </div>
               </div>
+            </form>
               
               <!-- Bouton -->
               <div class="mb-2">
-                  <button type="submit" class="btn btn-dark w-100" value="add" name="newcustomer_btn">Ajouter le client</button>
-              </div>
-          </form>
+                <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter le client</button>
+            </div>
     
           
 
@@ -133,7 +132,7 @@
 
                 </div>
                 <div class="col-4">
-                  <button type="button" class="btn btn-dark">Utiliser</button>
+                  <button type="button" class="btn btn-dark" id="use-giftcard-btn">Utiliser</button>
                 </div>
               </div>
               
@@ -231,7 +230,7 @@
             <select class="form-control" name="services" id="select_service">
               <option value="">Sélectionnez un service</option>
               {% for service in services %}
-              <option value="{{ service.serv_id }}" data-price="{{ service.serv_price }}">{{ service.serv_name }}</option>
+              <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
               {% endfor %}
               
             </select>
@@ -267,31 +266,36 @@
         
         <!-- Deuxième section : 20% de la hauteur -->
         <div class="card mb-2 bg-dark text-light" style="height: 21vh;">
-            <div class="card-body">
-              
+          <div class="card-body">
               <div class="d-flex justify-content-between mb-1">
-                <span>Sous-total</span>
-                <span class="cart-subtotal">$0.00</span>
+                  <span>Sous-total</span>
+                  <span class="cart-subtotal">$0.00</span>
+              </div>
+ 
+              <div class="d-flex justify-content-between mb-1">
+                  <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
+                  <span class="cart-tps">$0.00</span>
               </div>
               <div class="d-flex justify-content-between mb-1">
-                <span>Réduction</span>
-                <span>0$ (temporaire) </span>
-              </div>
-              <div class="d-flex justify-content-between mb-1">
-                <span>TPS</span>
-                <span class="cart-tps">$0.00</span>
-              </div>
-              <div class="d-flex justify-content-between mb-1">
-                <span>TVQ</span>
-                <span class="cart-tvq">$0.00</span>
+                  <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
+                  <span class="cart-tvq">$0.00</span>
               </div>
               <hr>
-              <div class="d-flex justify-content-between">
-                <span><strong>Total</strong></span>
-              <span><strong class="cart-total">$0.00</strong></span>
-              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span>Réduction:</span>
+                <span class="gift-balance"></span>
             </div>
+              <div class="d-flex justify-content-between">
+                  <span><strong>Total</strong></span>
+                  <span><strong class="cart-total">$0.00</strong></span>
+              </div>
+              <!-- Condition pour afficher la réduction uniquement si elle n'est pas de zéro -->
+             
+     
+              
           </div>
+      </div>
+      
         
         <!-- Troisième section : 15% de la hauteur -->
         <div class="card bg-dark text-light">
@@ -310,6 +314,48 @@
           </div>
       </div>
       </div>
+
+
+
+<!-- Modale pour ajouter un nouveau client -->
+<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerModalLabel" aria-hidden="true">
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="addCustomerModalLabel">Ajouter un nouveau client</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+ 
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="add-customer-form">
+        <!-- Assurez-vous d'inclure le CSRF token dans le formulaire -->
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+        <div class="form-group">
+          <label for="first-name">Prénom</label>
+          <input type="text" class="form-control" id="first-name" name="first_name" required>
+        </div>
+        <div class="form-group">
+          <label for="last-name">Nom</label>
+          <input type="text" class="form-control" id="last-name" name="last_name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Numéro de téléphone</label>
+          <input type="text" class="form-control" id="phone" name="phone" required>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      <button type="button" class="btn btn-primary" id="save-new-customer">Sauvegarder</button>
+    </div>
+  </div>
+</div>
+</div>
 
       {% endblock %}
 

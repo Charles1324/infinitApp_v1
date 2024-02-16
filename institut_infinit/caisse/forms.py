@@ -3,7 +3,7 @@ from .models import *
 
 class CaisseClientForms(forms.ModelForm):
     total_credits = forms.IntegerField(label='Crédits', required=False, disabled=True, widget=forms.TextInput(attrs={'class': 'form-control'}))
-    selected_customer_id = forms.IntegerField(widget=forms.HiddenInput())
+    selected_customer_id = forms.IntegerField(widget=forms.HiddenInput() , required=False) 
   
     
     class Meta:

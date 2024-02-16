@@ -13,6 +13,7 @@ urlpatterns = [
     path('save_infos_customer/', save_infos_customer, name='save_infos_customer'),
     path('add_new_customer/', add_new_customer, name='add_new_customer'),
    
+   
     
 
 
