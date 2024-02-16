@@ -110,7 +110,7 @@ div.alert-error{
   button.btnShowPassword:hover {
     font-weight: 600;
     color:  var(--black-color)!important;
-    background-color: #d4b111!important;
+    background-color: #f0c714!important;
   }
 
 .box-alert{
@@ -415,7 +415,7 @@ button.btn-gradient{
   button.btnRegisterLogin:hover {
     font-weight: 600;
     color:  var(--black-color)!important;
-    background-color: #d4b111!important;
+    background-color: #f0c714!important;
   }
 
 /* Template pour filtre */

@@ -124,6 +124,11 @@ def add_to_cart(request, productId):
         product = get_object_or_404(Products, prod_id=productId)
         cart, _ = Cart.objects.get_or_create(fk_user=myuser, fk_product=product)
 
+        if int(quantity) < 1:
+            messages.error(request, "Vous ne pouvez pas entrer une valeur négative à la quantité!")
+            return redirect(reverse('produit-info', kwargs={"productId" : productId}))
+
+
         promotions = Promotions.objects.all()
         currentDay = datetime.now()
 
@@ -153,9 +158,6 @@ def add_to_cart(request, productId):
                 
         
 
-        if int(quantity) < 1:
-            messages.error(request, "Vous ne pouvez pas entrer une valeur négative à la quantité!")
-            return redirect(reverse('produit-info', kwargs={"productId" : productId}))
 
 
     return redirect(reverse('produit-info', kwargs={"productId" : productId}))
