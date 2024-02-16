@@ -1000,7 +1000,7 @@ function refreshManagementTable(area) {
                             "<td>" + formattedDate.replace('24:00', '00:00') + "</td>" +
                             "<td>" + onlineorders.invoice_status + "</td>" +
                             "<td>" + onlineorders.fk_user__first_name + " " + onlineorders.fk_user__last_name + "</td>" +
-                            "<td title='" + onlineorders.invoice_delivery_address + "' data-toggle='toggletip' class='table-overflow-field'>" + onlineorders.invoice_delivery_address + "$</td>" +
+                            "<td title='" + onlineorders.invoice_delivery_address + "' data-toggle='toggletip' class='table-overflow-field'>" + onlineorders.invoice_delivery_address + "</td>" +
                             "<td class='text-center'>" + onlineorders.invoice_total.toFixed(2) + "$</td>" +
                             "<td class='text-center'>" +
                                 "<div class='d-flex'>" +

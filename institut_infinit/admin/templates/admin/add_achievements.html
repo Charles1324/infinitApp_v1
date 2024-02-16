@@ -8,7 +8,7 @@
 <form method="post" enctype="multipart/form-data" onsubmit="return AskUserConfirmation('effectuer l\'ajout ?');">
     {% csrf_token %}
 
-    <div class="mb-3 d-flex mt-4">
+    <div class="mb-3 d-flex mt-4 ms-5">
         <div class="d-flow">
             <div class="d-flex">
                 <div class="d-flex">
@@ -25,7 +25,7 @@
         {{ form.fk_service }}
         <label for="id_fk_service">Choisir un achievement (obligatoire)</label>
     </div> 
-    <div class="form-floating mb-1 text-black ">
+    <div class="form-floating mb-1 text-black hidden">
         {{ form.achiev_image }}     
     </div>
 </form>

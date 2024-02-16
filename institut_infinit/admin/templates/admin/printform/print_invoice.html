@@ -65,11 +65,11 @@
                     <td class="text-center">{{ subtotal|floatformat:2 }}$</td>
                 </tr>
                 <tr>
-                    <td colspan="3" class="right-align no-border">TPS ({{infos.info_tps }}%)</td>
+                    <td colspan="3" class="right-align no-border">TPS ({{infos.info_tps|floatformat:2 }}%)</td>
                     <td class="text-center">{{ invoice.invoice_tps|floatformat:2 }}$</td>
                 </tr>
                 <tr>
-                    <td colspan="3" class="right-align no-border">TVQ ({{infos.info_tvq }}%)</td>
+                    <td colspan="3" class="right-align no-border">TVQ ({{infos.info_tvq|floatformat:3 }}%)</td>
                     <td class="text-center">{{ invoice.invoice_tvq|floatformat:2 }}$</td>
                 </tr>
                 <tr>
