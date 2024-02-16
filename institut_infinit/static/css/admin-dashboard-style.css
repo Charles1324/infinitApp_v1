@@ -260,8 +260,8 @@ body {
 
 .online-orders-table{
   font-size: 14px;
-  height: 40vh;
-  max-height: 40vh;
+  height: 70vh;
+  max-height: 70vh;
   overflow: auto;
 }
 

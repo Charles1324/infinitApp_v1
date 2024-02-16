@@ -19,12 +19,12 @@
                 </div>
             </div>
             <div class="d-flex text-black ">
-                <div class="col-md-12">
-                    <div class="d-flex row col-md-8">
-                        <div class="form-floating mb-1 col-md-6" id="politique-textarea">
-                            {{ form.fk_treatment }}
-                            <label for="id_fk_treatment">Choisir un traitement (obligatoire)</label>
-                        </div> 
+                <div class="col-md-12">               
+                    <div class="form-floating mb-1 col-md-8" id="politique-textarea">
+                        {{ form.fk_treatment }}
+                        <label for="id_fk_treatment">Choisir un traitement (obligatoire)</label>
+                    </div> 
+                    <div class="d-flex row col-md-12">
                         <div class="form-floating mb-1 col-md-3" id="politique-textarea">
                             {{ form.treatplan_efficacity }}
                             <label for="id_treatplan_efficacity">Efficacité du plan 1 a 5 {% if form.treatplan_efficacity.field.required %}(obligatoire){% endif %}</label>

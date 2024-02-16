@@ -50,9 +50,22 @@ document.addEventListener('DOMContentLoaded', function () {
         refreshManagementTable('homeimg');
     }
 
+    let displayOnlineOrdersExpeditionTable = this.getElementById('displayonlineordersexpedition');
+    if (displayOnlineOrdersExpeditionTable){
+        refreshManagementTable('onlineordersexpedition');
+    }
+    
+    let displayOnlineOrdersRamassageTable = this.getElementById('displayonlineordersramassage');
+    if (displayOnlineOrdersRamassageTable){
+        refreshManagementTable('onlineordersramassage');
+    }
+    let displayServAchievementsTable = this.getElementById('displayservachievementsimg');
+    if (displayServAchievementsTable){
+        refreshManagementTable('achievementimg');
+    }
     
     
-
+    
     var dataId, dataName, modalDescription, dataBgColor, dataTitle;
     $('#confirmationModal').on('show.bs.modal', function (event) {
         var button = $(event.relatedTarget);
@@ -404,6 +417,7 @@ var fileInputImgProduct = document.getElementById('fileinput_prod_image');
 var fileInputImgPromo = document.getElementById('fileinput_promo_picture');
 var fileInputImgService = document.getElementById('fileinput_serv_image');
 var fileInputImgAcceuil = document.getElementById('fileinput_img_path');
+var fileInputImgAchiev = document.getElementById('fileinput_achiev_image');
 
 var formInfoImgMenu = document.getElementById('id_info_img_menu');
 var formInfoImgFavicon = document.getElementById('id_info_img_favicon');
@@ -412,6 +426,13 @@ var formImgProduct = document.getElementById('id_prod_image');
 var formImgPromo = document.getElementById('id_promo_picture');
 var formImgService = document.getElementById('id_serv_image');
 var formImgAcceuil = document.getElementById('id_img_path');
+var formImgAchiev = document.getElementById('id_achiev_image');
+
+if (fileInputImgAchiev) {
+    fileInputImgAchiev.addEventListener('change', function () {
+        updateFormFields(fileInputImgAchiev, formImgAchiev);
+    });
+}
 
 if (fileInputImgMenu) {
     fileInputImgMenu.addEventListener('change', function () {
@@ -890,6 +911,36 @@ function refreshManagementTable(area) {
             });
         }, 300);       
     }
+    
+    if (area === "achievementimg"){
+        var count = 0
+        setTimeout(function() {
+            var url = $("#displayservachievementsimg").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayservachievementsimg").empty();               
+                    for (var key in response.achievements) {
+                        var achievements = response.achievements[key];
+                        var showToast = "ShowToast(\"Image éffacé!\", \"Image #" + achievements.id + " est maintenant éffacé!\", \"bg-danger\",\"" + achievements.id + "\",\"" + achievements.id + "\");'>"
+                        var permanent_remove_achievimg = "/admin/services/permanent_remove_achievimg/" + achievements.id + "/"
+                        temp= "<div class='card col-md-3 bg-dark m-1'>" +
+                                "<img class='card-img-top col-md-3 emp-preview-image mt-3' src='/" + achievements.achiev_image + "' alt='Card image cap'>" +
+                                "<div class='d-flex justify-content-center card-body'>" +
+                                    "<a href='" + permanent_remove_achievimg + "' class='text-danger text-decoration-none' title='Supprimer l\'image?' data-toggle='tooltip' onclick='refreshManagementTable(\"achievementimg\");" + showToast + "Effacer</a>" +
+                                "</div>" +
+                            "</div>";
+                        $("#displayservachievementsimg").append(temp);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300); 
+    }
+
 
     if (area === "homeimg"){
         var count = 0
@@ -907,7 +958,7 @@ function refreshManagementTable(area) {
                         temp= "<div class='card col-md-3 bg-dark m-1'>" +
                                 "<img class='card-img-top col-md-3 emp-preview-image mt-3' src='/" + homeimgs.img_path + "' alt='Card image cap'>" +
                                 "<div class='d-flex justify-content-center card-body'>" +
-                                    "<a href='" + permanent_remove_homeimg + "' class='text-danger text-decoration-none' title=\"Supprimer l\'image?\" data-toggle='tooltip' onclick='refreshManagementTable(\"homeimg\");" + showToast + "Effacer</a>" +
+                                    "<a href='" + permanent_remove_homeimg + "' class='text-danger text-decoration-none' title='Supprimer l\'image?' data-toggle='tooltip' onclick='refreshManagementTable(\"homeimg\");" + showToast + "Effacer</a>" +
                                 "</div>" +
                             "</div>";
                         $("#displayhomeimg").append(temp);
@@ -918,6 +969,120 @@ function refreshManagementTable(area) {
                 }
             });
         }, 300); 
+    }
+
+    if (area === "onlineordersexpedition") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displayonlineordersexpedition").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayonlineordersexpedition tbody").empty(); 
+                    for (var key in response.onlineorders) {
+                        var onlineorders = response.onlineorders[key];
+                        var invoiceDate = new Date(onlineorders.invoice_date);
+                        var formattedDate = invoiceDate.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false
+                          })
+                          
+
+                        urlViewInvoice = "/admin/invoices/view/" + onlineorders.invoice_id +"/" 
+    
+                        var row = "<tr class='user-row align-middle bg-white table-warning'>" +
+                            "<th scope='row' hidden>" + onlineorders.invoice_id + "</th>" +
+                            "<td>" + formattedDate.replace('24:00', '00:00') + "</td>" +
+                            "<td>" + onlineorders.invoice_status + "</td>" +
+                            "<td>" + onlineorders.fk_user__first_name + " " + onlineorders.fk_user__last_name + "</td>" +
+                            "<td title='" + onlineorders.invoice_delivery_address + "' data-toggle='toggletip' class='table-overflow-field'>" + onlineorders.invoice_delivery_address + "</td>" +
+                            "<td class='text-center'>" + onlineorders.invoice_total.toFixed(2) + "$</td>" +
+                            "<td class='text-center'>" +
+                                "<div class='d-flex'>" +
+                                    "<div class='col-action'>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" +
+                                    "<a href='" + urlViewInvoice + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" + 
+                                    "<a href='#' title='Completé la commande # " + onlineorders.invoice_id + "?' data-toggle='tooltip' data-bs-toggle='modal' data-bs-target='#confirmationModal'" +
+                                    "data-id='" + onlineorders.invoice_id + "' data-name='commande # " + onlineorders.invoice_id + "'data-delete-url='/admin/invoices/update/" + onlineorders.invoice_id + "/true/'" +
+                                    "data-bgcolor='bg-success' data-description=' est maintenant completé!' onclick='refreshManagementTable(\"onlineordersexpedition\")'><i class='bi bi-send text-success'></i></a>" +
+                                    "</div>" +
+                                "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displayonlineordersexpedition tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 1000);       
+    }
+
+    if (area === "onlineordersramassage") {
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displayonlineordersramassage").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displayonlineordersramassage tbody").empty(); 
+                    for (var key in response.onlineorders) {
+                        var onlineorders = response.onlineorders[key];
+                        var invoiceDate = new Date(onlineorders.invoice_date);
+                        var formattedDate = invoiceDate.toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false
+                          })
+                          
+
+                        urlViewInvoice = "/admin/invoices/view/" + onlineorders.invoice_id +"/" 
+    
+                        var row = "<tr class='user-row align-middle bg-white table-warning'>" +
+                            "<th scope='row' hidden>" + onlineorders.invoice_id + "</th>" +
+                            "<td>" + formattedDate.replace('24:00', '00:00') + "</td>" +
+                            "<td>" + onlineorders.invoice_status + "</td>" +
+                            "<td class='text-center'>" + onlineorders.fk_user__first_name + " " + onlineorders.fk_user__last_name + "</td>" +
+                            "<td title='" + onlineorders.invoice_delivery_address + "' data-toggle='toggletip' class='table-overflow-field'>" + onlineorders.invoice_delivery_address + "$</td>" +
+                            "<td class='text-center'>" + onlineorders.invoice_total.toFixed(2) + "$</td>" +
+                            "<td class='text-center'>" +
+                                "<div class='d-flex'>" +
+                                    "<div class='col-action'>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" +
+                                    "<a href='" + urlViewInvoice + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" + 
+                                    "<a href='#' title='Completé la commande # " + onlineorders.invoice_id + "?' data-toggle='tooltip' data-bs-toggle='modal' data-bs-target='#confirmationModal'" +
+                                    "data-id='" + onlineorders.invoice_id + "' data-name='commande # " + onlineorders.invoice_id + "'data-delete-url='/admin/invoices/update/" + onlineorders.invoice_id + "/false/'" +
+                                    "data-bgcolor='bg-success' data-description=' est maintenant completé!' onclick='refreshManagementTable(\"onlineordersramassage\")'><i class='bi bi-send text-success'></i></a>" +
+                                    "</div>" +
+                                "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displayonlineordersramassage tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 1000);       
     }
     
 

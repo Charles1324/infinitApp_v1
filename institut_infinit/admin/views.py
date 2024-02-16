@@ -1,5 +1,9 @@
-import datetime
-import os, uuid
+import os, uuid, datetime
+from django.conf import settings
+from django.core.mail import send_mail
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
@@ -11,6 +15,31 @@ from .forms import *
 def is_superuser(user):
     return user.is_superuser
 superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)
+
+# SECTION EMAIL
+def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prixtotal, tpstotal, tvqtotal):
+    infos = get_object_or_404(Infos, info_id=1)
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    subject = "Confirmation d'expédition"
+    from_email = settings.EMAIL_HOST_USER
+    to_email = [customer_email]
+
+    html_content = render_to_string('admin/emailcontent/shipping-confirmation.html', {
+        'invoice_id': invoice_id,
+        'invoice_date': invoice_date,
+        'customer_name': customer_name,
+        'related_products': related_products,
+        'prixtotal': prixtotal, 
+        'tpstotal': tpstotal, 
+        'tvqtotal': tvqtotal,
+        'infos': infos,
+    })
+
+    email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
+    email.attach_alternative(html_content, "text/html")  # Attach HTML content
+
+    # Send the email
+    email.send(fail_silently=True)
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -145,7 +174,6 @@ def edit_sitemanagement_homeimages(request):
             homeimg = form.save(commit=False)
             homeimg.img_path = f'{filepath}{filename}'
             homeimg.save()
-            print(form.is_valid())
         if form.is_valid():
             form.save()
             return redirect('view_sitemanagement_homeimages')
@@ -245,12 +273,15 @@ def invoices(request):
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
 
 @superuser_required
-def complete_invoice(request, invoice_id):
+def complete_invoice(request, invoice_id, sendmail):
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     invoice.invoice_status = 'Completé'
     invoice.invoice_expe_date = now
     invoice.save()
+    if invoice.invoice_status == 'Completé' and sendmail.lower() == 'true':
+        user_fname_lname = invoice.fk_user.first_name.capitalize() + " " + invoice.fk_user.last_name.capitalize()
+        email_shipping(invoice.fk_user.email, invoice_id, invoice.invoice_date, user_fname_lname, invoice.invoice_total, invoice.invoice_tps, invoice.invoice_tvq)
     return HttpResponse(status=204) #retourne rien!!! <3
 
 @superuser_required
@@ -467,6 +498,39 @@ def edit_service(request, serv_id=None):
         form = ServiceForm(instance=service)
 
     return render(request, 'admin/edit_service.html', {'service': service, 'form': form, 'new_reviewcount': new_reviewcount})
+
+@superuser_required
+def add_service_achievements(request, fk_service):
+    if request.method == 'POST':
+        form = AchievementsForm(request.POST, request.FILES)
+        if request.FILES.get('fileinput_achiev_image'):
+            random_str = str(uuid.uuid4())
+            filename = f'{random_str}_{request.FILES["fileinput_achiev_image"].name}'
+            filepath = 'static/media/img/achievements/'
+            handle_uploaded_files(request.FILES['fileinput_achiev_image'], filename, filepath)
+            achievement = form.save(commit=False)
+            achievement.achiev_image = f'{filepath}{filename}'
+            achievement.save()
+            print(form.is_valid())
+        if form.is_valid():
+            form.save()
+            return redirect('view_service_achievements', fk_service=fk_service)
+    else:
+        form = AchievementsForm(initial={'fk_service': fk_service}) 
+    return render(request, 'admin/add_achievements.html', {'form': form})
+
+@superuser_required
+def view_service_achievements(request, fk_service):
+    homeimgs = Achievements.objects.filter(fk_service=fk_service) 
+    return render(request, "admin/view_achievements.html", {'homeimgs': homeimgs, 'fk_service': fk_service})
+
+
+@superuser_required
+def permanent_remove_achievimg(request, id):
+    achievements = get_object_or_404(Achievements, id=id)
+    handle_remove_files(achievements.achiev_image)
+    achievements.delete()
+    return HttpResponse(status=204) #retourne rien!!! <3
 
 
 @superuser_required
@@ -710,8 +774,8 @@ def onlineorders(request):
     now = datetime.date.today()
     thirty_days_ago = now - datetime.timedelta(days=30)
     invoices = Invoices.objects.all()
-    invoice_waiting_pickup = Invoices.objects.filter(invoice_status='En attente d\'expédition')
-    invoice_waiting_ship = Invoices.objects.filter(invoice_status='En attente de ramassage')
+    invoice_waiting_ship = Invoices.objects.filter(invoice_status='En attente d\'expédition')
+    invoice_waiting_pickup = Invoices.objects.filter(invoice_status='En attente de ramassage')
     invoice_sent_past30days = Invoices.objects.filter(invoice_status='Completé', invoice_expe_date__range=[thirty_days_ago, now])
     invoicedetails = InvoiceDetails.objects.all()
     authuser = AuthUser.objects.all()
@@ -870,14 +934,15 @@ def getHomeImg(request):
     homeimgs = InfoImgAcceuil.objects.all()
     return JsonResponse({"homeimgs": list(homeimgs.values())})
 
+@superuser_required
+def getAchievementsImg(request, fk_service):
+    achievements = Achievements.objects.filter(fk_service=fk_service)
+    return JsonResponse({"achievements": list(achievements.values())})
 
-
-
-
-
-
-
-
+@superuser_required
+def getOnlineOrders(request, area):
+    onlineorders = Invoices.objects.filter(invoice_status=area).values('invoice_id', 'invoice_date', 'fk_user__first_name', 'fk_user__last_name', 'invoice_status', 'invoice_delivery_address', 'invoice_total')
+    return JsonResponse({"onlineorders": list(onlineorders)})
 
 
 

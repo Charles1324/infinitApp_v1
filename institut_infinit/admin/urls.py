@@ -47,7 +47,7 @@ urlpatterns = [
     path('invoices/perm_remove/<int:invoice_id>/', permanent_remove_invoice, name='permanent_remove_invoice'),
     path('invoices/print/<int:invoice_id>/', print_invoice, name='print_invoice'),
     path('invoices/viewprint/<int:invoice_id>/', view_print_invoice, name='view_print_invoice'),
-    path('invoices/update/<int:invoice_id>/', complete_invoice, name='complete_invoice'),
+    path('invoices/update/<int:invoice_id>/<str:sendmail>/', complete_invoice, name='complete_invoice'),
     path('invoices/cancel/<int:invoice_id>/', cancel_invoice, name='cancel_invoice'),
     # website management
     path('sitemanagement/', sitemanagement_home, name='admin-sitemanagementhome'),
@@ -60,6 +60,9 @@ urlpatterns = [
     path('services/add/', edit_service, name='add_service'),
     path('services/edit/<int:serv_id>/', edit_service, name='edit_service'),
     path('services/perm_remove/<int:serv_id>/', permanent_remove_service, name='permanent_remove_service'),
+    path('services/permanent_remove_achievimg/<int:id>/', permanent_remove_achievimg, name='permanent_remove_achievimg'),
+    path('services/add/achievements/<int:fk_service>/', add_service_achievements, name='add_service_achievements'),
+    path('services/view/achievements/<int:fk_service>/', view_service_achievements, name='view_service_achievements'),
     path('services/toggle_serv_visibility/<int:serv_id>/', toggle_service_visibility, name='toggle_service_visibility'),
     path('services/viewreviews/<int:fk_service>/', edit_serv_review, name='edit_serv_review'),
     path('services/toggle_servreview_visibility/<int:review_id>/', toggle_servreview_visibility, name='toggle_servreview_visibility'),
@@ -109,5 +112,6 @@ urlpatterns = [
     path('getTreatmentsPlans/<int:fk_treatment>/', getTreatmentsPlan, name='getTreatmentsPlan'),
     path('getTreatmentsOption/<int:fk_plan>/', getTreatmentsOption, name='getTreatmentsOption'),
     path('getHomeImg/', getHomeImg, name='getHomeImg'),
-    
+    path('getOnlineOrders/<str:area>/', getOnlineOrders, name='getOnlineOrders'),
+    path('getAchievementsImg/<int:fk_service>/', getAchievementsImg, name='getAchievementsImg'),
 ]
