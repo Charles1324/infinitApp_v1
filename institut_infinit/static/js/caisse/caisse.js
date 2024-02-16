@@ -68,51 +68,38 @@ $(document).ready(function () {
 
 $(document).ready(function() {
     $('#use-giftcard-btn').click(function() {
-      // Récupérer le montant disponible de la carte-cadeau
-      var giftBalance = $('#giftcard-balance-display').val();
-      var giftUsable = parseFloat(giftBalance.replace('$', ''));
-      var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
-      var leftAmount = cartTotal - giftUsable;
-
        
+        var giftBalance = parseFloat($('#giftcard-balance-display').val().replace('$', ''));
+        var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
 
-        if (cartTotal === leftAmount) {
-            $('.cart-total').text('$' + leftAmount.toFixed(2));
-            giftBalance = 0;
-            $('#giftcard-balance-display').val('$' + giftBalance.toFixed(2));
-            $(('#use-giftcard-btn')).prop('disabled', true);
-            $(('.check-balance-btn')).prop('disabled', true);
-
-        } else if (cartTotal > giftUsable) {
-            leftAmount = cartTotal - giftUsable;
-            usedGift = giftUsable;
-            giftBalance = 0;
-            $('.cart-total').text('$' + leftAmount.toFixed(2));
-            $('.gift-balance').text(usedGift.toFixed(2) + '$');
-            $('#giftcard-balance-display').val('$' + giftBalance.toFixed(2));
-            $(('#use-giftcard-btn')).prop('disabled', true);
-            $(('.check-balance-btn')).prop('disabled', true);
-
+     
+        if (cartTotal <= 0) {
+            ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant d\'utiliser la carte-cadeau.', 'bg-danger');
+            return; 
         }
-        else if (cartTotal < giftUsable) {
-            leftAmount = 0;
-            giftBalance = giftUsable - cartTotal;
-            usedGift = cartTotal;
-            $('.cart-total').text('$' + leftAmount.toFixed(2));
-            $('.gift-balance').text(usedGift.toFixed(2) + '$');
-            $('#giftcard-balance-display').val('$' + giftBalance.toFixed(2));
-            $(('#use-giftcard-btn')).prop('disabled', true);
-            $(('.check-balance-btn')).prop('disabled', true);
 
+      
+        var usedGift = Math.min(giftBalance, cartTotal);
+        var leftAmount = cartTotal - usedGift;
+        var remainingGiftBalance = Math.max(giftBalance - usedGift, 0);
 
-           
-        }
+    
+        $('.cart-total').text('$' + leftAmount.toFixed(2));
+        $('.gift-balance').text(usedGift.toFixed(2) + '$');
+        $('#giftcard-balance-display').val('$' + remainingGiftBalance.toFixed(2));
+
+      
+        $('#use-giftcard-btn, .check-balance-btn').prop('disabled', true);
+    });
+});
+
+        
 
 
 
         
 
-        return leftAmount,giftUsable
+        
 
     
            
@@ -124,9 +111,6 @@ $(document).ready(function() {
  
 
 
-
-    });
-    });
 
  
 
