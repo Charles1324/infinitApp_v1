@@ -22,7 +22,43 @@
                             <dt>Courriel</dt>
                             <dd> {{ user.email }}</dd>
                             <dt>Credits</dt>
-                            <dd> {{ sum_credit_events.credit_event__sum }}</dd>
+                            <div class="d-flex">
+                                <div>
+                                    <dd>{{ sum_credit_events.credit_event__sum }}</dd>
+                                </div>
+                                <div>
+                                    <!-- 10credits -->
+                                    <a href="#" class="btn-sm btn-success ms-1 text-decoration-none ms-2"
+                                        title="Donner 10 crédits?" data-toggle='tooltip' data-bs-toggle="modal"
+                                        data-bs-target="#confirmationModal" data-id="" data-name="10 credits"
+                                        data-delete-url="{% url 'add_credits' user.id 10 %}" data-bgcolor="bg-success"
+                                        data-description=" sont maintenant ajouté!" class="btn btn-danger col-md-12 mt-1 btn-addcredits">+10</a>
+                                    <!-- 25credits -->
+                                    <a href="#" class="btn-sm btn-success ms-1 text-decoration-none"
+                                        title="Donner 25 crédits?" data-toggle='tooltip' data-bs-toggle="modal"
+                                        data-bs-target="#confirmationModal" data-id="" data-name="25 credits"
+                                        data-delete-url="{% url 'add_credits' user.id 25 %}" data-bgcolor="bg-success"
+                                        data-description=" sont maintenant ajouté!" class="btn btn-danger col-md-12 mt-1 btn-addcredits">+25</a>
+                                    <!-- 50credits -->
+                                    <a href="#" class="btn-sm btn-success ms-1 text-decoration-none"
+                                        title="Donner 50 crédits?" data-toggle='tooltip' data-bs-toggle="modal"
+                                        data-bs-target="#confirmationModal" data-id="" data-name="50 credits"
+                                        data-delete-url="{% url 'add_credits' user.id 50 %}" data-bgcolor="bg-success"
+                                        data-description=" sont maintenant ajouté!" class="btn btn-danger col-md-12 mt-1 btn-addcredits">+50</a>
+                                    <!-- 75credits -->
+                                    <a href="#" class="btn-sm btn-success ms-1 text-decoration-none"
+                                        title="Donner 75 crédits?" data-toggle='tooltip' data-bs-toggle="modal"
+                                        data-bs-target="#confirmationModal" data-id="" data-name="75 credits"
+                                        data-delete-url="{% url 'add_credits' user.id 75 %}" data-bgcolor="bg-success"
+                                        data-description=" sont maintenant ajouté!" class="btn btn-danger col-md-12 mt-1 btn-addcredits">+75</a>
+                                    <!-- 100credits -->
+                                    <a href="#" class="btn-sm btn-success ms-1 text-decoration-none"
+                                        title="Donner 100 crédits?" data-toggle='tooltip' data-bs-toggle="modal"
+                                        data-bs-target="#confirmationModal" data-id="" data-name="100 credits"
+                                        data-delete-url="{% url 'add_credits' user.id 100 %}" data-bgcolor="bg-success"
+                                        data-description=" sont maintenant ajouté!" class="btn btn-danger col-md-12 mt-1 btn-addcredits">+100</a>
+                                </div>
+                            </div>
                             <dt >Dernière connexion</dt>
                             <dd> {{ user.last_login }}</dd>
                         </dl>

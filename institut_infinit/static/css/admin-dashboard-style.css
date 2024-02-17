@@ -17,7 +17,7 @@ body {
 }
 
 #sidebar {
-  width: 22rem;
+  width: 23rem;
   background-color: #1a1a1a;
   padding: 1rem;
   margin: 0;
@@ -49,7 +49,7 @@ body {
   text-decoration: none !important;
 }
 #sidebar ul {
-  margin-top: 5rem;
+  margin-top: 3rem;
 }
 
 #sidebar li:hover {
@@ -117,8 +117,8 @@ body {
 
 #giftcard-list{
   width: 80%;
-  height: 43%;
-  max-height: 43%;
+  height: 41%;
+  max-height: 41%;
 }
 
 #faq-list{
@@ -313,7 +313,7 @@ ul li:hover {
 }
 
 .giftcard-table{
-  height: 66vh;
+  height: 61vh;
   max-height: 66vh;
   overflow: auto;
 }

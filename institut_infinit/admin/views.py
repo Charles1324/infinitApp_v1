@@ -4,7 +4,7 @@ from django.core.mail import send_mail
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
 from django.http import Http404, HttpResponse, JsonResponse
@@ -388,6 +388,13 @@ def view_employee(request, id):
     invoicedets = InvoiceDetails.objects.filter(fk_order__in=invoices).select_related('fk_service')
     services = Services.objects.all()
     return render(request, "admin/view_employee.html", {'user': user,'invoices': invoices,'invoicedets': invoicedets,'services': services,})
+
+@superuser_required
+def add_credits(request, id, credit_events):
+    user = AuthUser.objects.get(id=id)
+    add_credits = Credits(fk_user=user, credit_event=credit_events)
+    add_credits.save()
+    return redirect(reverse('view_user', args=[id]))
 
 
 @superuser_required
@@ -876,14 +883,6 @@ def add_treatmentopt(request, fk_plan):
     else:
         form = TreatmentOptForm(initial={'fk_plan': fk_plan}) 
     return render(request, 'admin/edit_treatmentoption.html', {'form': form, 'fk_plan': fk_plan})
-
-
-
-
-
-
-
-
 
 
 

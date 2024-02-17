@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (displayServAchievementsTable){
         refreshManagementTable('achievementimg');
     }
+
     
     
     
@@ -94,7 +95,11 @@ document.addEventListener('DOMContentLoaded', function () {
             dataName
         );
     });
+
 });
+
+
+
 
 
 //Function de confirmation d'impression de facture
@@ -312,7 +317,7 @@ function productsRowVisibility() {
 
     //Function qui cache ou affiche la ligne
     function updateRowsVisibility() {
-        var productRows = document.querySelectorAll('.product-row');
+        var productRows = document.querySelectorAll('.producttable-row');
 
         productRows.forEach(function (row) {
             row.style.display = switchHideProducts.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';
@@ -560,7 +565,7 @@ function refreshManagementTable(area) {
                             var showVisToast = "ShowToast(\"Produit ajouté!\", \"" + product.prod_name + " est maintenant disponible\", \"bg-success\",\"" + product.prod_id + "\",\"" + product.prod_name + "\");'>"
                         
         
-                        var row = "<tr class='" + rowClass + " align-middle product-row'>" +
+                        var row = "<tr class='" + rowClass + " align-middle producttable-row'>" +
                             "<th scope='row' hidden>" + product.prod_id + "</th>" +
                             "<td><img src='/" + product.prod_image + "' alt='NoImage' class='list-image'></td>" +
                             "<td title='" + product.prod_name + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_name + "</td>" +

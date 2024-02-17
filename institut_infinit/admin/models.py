@@ -222,6 +222,7 @@ class Infos(models.Model):
     info_numerocommerce = models.CharField(max_length=50, null=True)
     info_politique = models.TextField(null=True)
     info_aboutus = models.TextField(null=True)
+    info_slogan = models.TextField(max_length=100, null=True)
 
     class Meta:
         managed = False

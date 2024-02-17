@@ -35,6 +35,7 @@ urlpatterns = [
     path('users/view/<int:id>/', view_user, name='view_user'),
     path('users/delete/<int:id>/', toggle_user_delete, name='toggle_user_delete'),
     path('users/active/<int:id>/', toggle_user_active, name='toggle_user_active'),
+    path('users/add_credits/<int:id>/<int:credit_events>/', add_credits, name='add_credits'),
     # employes
     path('employees/', employees, name='admin-employee'),
     path('employees/view/<int:id>/', view_employee, name='view_employee'),
