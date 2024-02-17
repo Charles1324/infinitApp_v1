@@ -30,6 +30,10 @@
                     <label for="id_last_name">Nom</label>
                 </div>
                 <div class="form-floating mb-1">
+                    {{ form.title }}
+                    <label for="id_title">Titre</label>
+                </div>
+                <div class="form-floating mb-1">
                     {{ form.address }}
                     <label for="id_address">Adresse</label>
                 </div>
@@ -63,14 +67,55 @@
         </div>
         <div class="ms-5 col-md-6">
             <div>
-                <div class="container-fluid">
+                <div class="tables-empimgsize ms-4 d-flex row">
                     {% for image in user_images %}
+                    <div class='card col-md-2 bg-dark m-1'>
                         {% if image in form.picture.value %}
-                            <img src="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}" class="img-emp mb-2 clickable-image emp-current-image" alt="..." name="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}">
+                            <img src="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}" class="img-emp mb-2 clickable-image emp-current-image mt-2" alt="..." name="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}">
+                            <div id="btn-effacerimg-emp" class='d-flex justify-content-center align-items-center card-body' aria-disabled="true">
+                                <p class="text-success">Sélectionnée</p>
+                            </div>  
                         {% else %}
-                            <img src="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}" class="img-emp mb-2 clickable-image" alt="..." name="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}">
-                        {% endif %}                           
+                            <img src="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}" class="img-emp mb-2 clickable-image mt-2" alt="..." name="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}">
+                            <div id="btn-effacerimg-emp" class='d-flex justify-content-center align-items-center card-body'>
+                                <a href="" class="text-danger text-decoration-none" title="Supprimer l'image?" data-toggle="tooltip" 
+                                data-id='{{ image.name }}' data-name='Image # {{ image.name }}'data-delete-url="{% url 'remove_emp_picture' image user.id  %}" data-bs-toggle='modal' data-bs-target='#confirmationModal'
+                                data-bgcolor='bg-danger' data-description=' est maintenant supprimé!'>Effacer</a>
+                            </div>  
+                        {% endif %}
+                    </div>                        
                     {% endfor %}               
+                </div>
+                <div class="col-md-12 ms-4 mt-3">
+                    <h2>Services offert</h2>
+                    <p class="bottom-white-line col-md-7"></p>
+                </div>
+                <div class="col-md-12 ms-4 mt-1">       
+                    <div class="form-group d-flex row">
+                        {% for service in services %}
+                        <div class="custom-control custom-checkbox">
+                            {% if service.serv_id in emp_service_ids %}
+                            <div class="d-flex mt-2 ">
+                                <span class="col-md-4">{{ service.serv_name }}</span>
+                                <a href="#" class="btn-sm btn-danger text-decoration-none ms-2 col-md-1"
+                                title="Enlever {{ service.serv_name }} des services de l'employé?" data-toggle='tooltip' data-bs-toggle="modal"
+                                data-bs-target="#confirmationModal" data-id="" data-name=" {{ service.serv_name }}"
+                                data-delete-url="{% url 'remove_serviceemployee' user.id service.serv_id %}" data-bgcolor="bg-danger"
+                                data-description=" est maintenant enlevé!" class="btn btn-danger col-md-12 mt-1 btn-addservicesemp">Enlever</a>
+                            </div>
+                            {% else %}
+                            <div class="d-flex mt-2 ">
+                                <span class="col-md-4">{{ service.serv_name }}</span>
+                                <a href="#" class="btn-sm btn-success text-decoration-none ms-2 col-md-1"
+                                title="Ajouter {{ service.serv_name }} aux services de l'employé?" data-toggle='tooltip' data-bs-toggle="modal"
+                                data-bs-target="#confirmationModal" data-id="" data-name=" {{ service.serv_name }}"
+                                data-delete-url="{% url 'add_serviceemployee' user.id service.serv_id %}" data-bgcolor="bg-success"
+                                data-description=" est maintenant ajouté!" class="btn btn-success col-md-12 mt-1 btn-addservicesemp">Ajouter</a>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}        
+                    </div>
                 </div>
             </div>
         </div>

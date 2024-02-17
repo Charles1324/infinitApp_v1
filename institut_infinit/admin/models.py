@@ -70,6 +70,7 @@ class AuthUser(models.Model):
     lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
     deleted_user = models.IntegerField(blank=True, null=True)
+    title = models.CharField(max_length=50, blank=True, null=True)
 
     class Meta:
         managed = False

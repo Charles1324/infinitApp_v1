@@ -42,6 +42,9 @@ urlpatterns = [
     path('employees/edit/<int:id>/', edit_employee, name='edit_employee'),
     path('employees/remove_employee/<int:id>/', remove_employee, name='remove_employee'),
     path('employees/add_employee/<int:id>/', add_employee, name='add_employee'),
+    path('employees/remove_emp_picture/<str:path>/<int:id>', remove_emp_picture, name='remove_emp_picture'),
+    path('employees/add_serviceemployee/<int:id>/<int:serv_id>/', add_serviceemployee, name='add_serviceemployee'),
+    path('employees/remove_serviceemployee/<int:id>/<int:serv_id>/', remove_serviceemployee, name='remove_serviceemployee'),
     # invoices
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/view/<int:invoice_id>/', view_invoice, name='view_invoice'),

@@ -77,7 +77,7 @@ class AboutusForm(forms.ModelForm):
 class EmployeeForm(forms.ModelForm):
     class Meta:
         model = AuthUser
-        fields = ['first_name', 'last_name', 'email', 'phone', 'address', 'region', 'country', 'city', 'postal_code', 'picture']
+        fields = ['first_name', 'last_name', 'email', 'phone', 'address', 'region', 'country', 'city', 'postal_code', 'picture', 'title']
         widgets = {
             'first_name': forms.TextInput(attrs={'class': 'form-control'}),
             'last_name': forms.TextInput(attrs={'class': 'form-control'}),
@@ -89,6 +89,7 @@ class EmployeeForm(forms.ModelForm):
             'city': forms.TextInput(attrs={'class': 'form-control'}),
             'postal_code': forms.TextInput(attrs={'class': 'form-control'}),
             'picture': forms.TextInput(attrs={'class': 'form-control'}),
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
         }
 
 
