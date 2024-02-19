@@ -64,6 +64,10 @@ document.addEventListener('DOMContentLoaded', function () {
         refreshManagementTable('achievementimg');
     }
 
+    let displaySuppliersTable = this.getElementById('displaysuppliers');
+    if (displaySuppliersTable){
+        refreshManagementTable('suppliers');
+    }
     
     
     
@@ -1088,6 +1092,63 @@ function refreshManagementTable(area) {
                 }
             });
         }, 1000);       
+    }
+
+    if (area === "suppliers"){
+        var count = 0;
+        setTimeout(function() {
+            var url = $("#displaysuppliers").data("get-url");
+            $.ajax({
+                type: 'GET',
+                url: url,
+                success: function(response) {
+                    $("#displaysuppliers tbody").empty(); 
+                    for (var key in response.suppliers) {
+                        var suppliers = response.suppliers[key];
+
+                        rowClass = (suppliers.sup_visible === 0) ? 'table-danger' : 'table-success';
+
+                        var visibilityIcon = (suppliers.sup_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
+                        var visibilityTitle = (suppliers.sup_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
+                        if (suppliers.sup_visible === 1) 
+                            var showVisToast = "ShowToast(\"Fournisseur retiré!\", \"" + suppliers.sup_companyname + " est maintenant non-disponible\", \"bg-danger\",\"" + suppliers.sup_id + "\",\"" + suppliers.sup_companyname + "\");'>"
+                        else
+                            var showVisToast = "ShowToast(\"Fournisseur ajouté!\", \"" + suppliers.sup_companyname + " est maintenant disponible\", \"bg-success\",\"" + suppliers.sup_id + "\",\"" + suppliers.sup_companyname + "\");'>"
+                        var urlToggleSupplierVisibility = "/admin/suppliers/toggle_supplier_visibility/" + suppliers.sup_id +"/"
+                        var urlSupplierPlanEdit = "/admin/suppliers/edit/" + suppliers.sup_id +"/" 
+                        
+                        if (suppliers.sup_id != 9595)
+                        var row = "<tr class='" + rowClass + " align-middle product-row text-black'>" +
+                            "<th scope='row' hidden>" + suppliers.sup_id + "</th>" +
+                            "<td title='" + suppliers.sup_companyname + "' data-toggle='toggletip' class='table-overflow-field'>" + suppliers.sup_companyname + "</td>" +
+                            "<td>" + suppliers.nbr_products + "</td>" +
+                            "<td>" + suppliers.sup_contactname + "</td>" +
+                            "<td>" + suppliers.sup_website + "</td>" +
+                            "<td>" + suppliers.sup_phone + "</td>" +
+                            "<td>" + suppliers.sup_email + "</td>" +
+                            "<td class='text-center'>" +
+                                "<div class='d-flex'>" +
+                                    "<div class='col-action'>" +
+                                        "<a href='" + urlToggleSupplierVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                        "onclick='refreshManagementTable(\"suppliers\");" + showVisToast + visibilityIcon + "</a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" +
+                                        "<a href='" + urlSupplierPlanEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" + 
+                                    "</div>" +
+                                "</div>" +
+                            "</td>" +
+                            "</tr>";     
+                        $("#displaysuppliers tbody").append(row);
+                        count++;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Ajax request error:", xhr, status, error);
+                }
+            });
+        }, 300);       
     }
     
 

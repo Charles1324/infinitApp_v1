@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exportations de vos informations</title>
+</head>
+<body>
+    <div class="container">
+        <div class="d-flex row text-center">
+            <h1>Mes informations ( CONFIDENTIEL )</h1><br><br>
+        </div>
+        <div>
+            <p>Cher(e) {{ client_info.first_name }} {{ client_info.last_name }},</p>
+            <p>Voici la liste de toutes les informations que nous avons à votre sujet :</p>
+            <p><strong>Numéro:</strong> {{ client_info.id }}</p>
+            <p><strong>Nom complet:</strong> {{ client_info.first_name }} {{ client_info.last_name }}</p>
+            <p><strong>Téléphone:</strong> {{ client_info.phone }}</p>
+            <p><strong>Courriel:</strong> {{ client_info.email }}</p>                   
+            <p><strong>Adresse:</strong> {{ client_info.address }}, {{ client_info.postal_code }},{{ client_info.city }}, {{ client_info.region }}, {{ client_info.country }}</p>
+            <p><strong>Date de création:</strong> {{ client_info.date_joined|date:"d/m/Y h:m" }}</p>
+            <p><strong>Dernière connexion:</strong> {{ client_info.last_login|date:"d/m/Y h:m" }}</p><br>
+            <p>Voici une liste de tout vos commandes :</p>
+            {% if invoices %}
+              {% for invoice in invoices %}
+              <p>Facture #: {{invoice.invoice_id }} | Date: {{ invoice.invoice_date|date:"d/m/Y h:m" }} | {% if invoice.invoice_delivery_address %} Livraison: {{ invoice.invoice_delivery_address }} {% endif %}</p>
+              <p>Total: {{ invoice.invoice_total }} | Méthode the paiement: {{ invoice.fk_paymentmethod.paymet_name }} | Statut: {{ invoice.invoice_status }} | {% if invoice.invoice_expe_date %} Date d'expédition: {{ invoice.invoice_expe_date|date:"d/m/Y h:m" }}{% endif %}</p><br><br>
+              {% endfor %}
+            {% else %}
+            <p>Aucune facture n'a été trouvé a votre nom</p><br>
+            {% endif %}
+            <br><p>Vous avez toujours la possibilité de supprimer vos données et votre compte sur notre site web. Cette action peut généralement être effectuée dans la section "Profil" de votre compte. Si vous avez des préoccupations concernant vos informations personnelles ou si vous souhaitez supprimer votre compte, n'hésitez pas à nous contacter pour obtenir de l'aide en écrivant un courriel à {{ infos.info_responsable_donnees }}(responsable des données et propriétaire) à l'adresse suivante : {{ infos.info_responsable_donnees_courriel }}.</p>
+            <p>Pour une réponse immédiate, vous pouvez nous contacter par téléphone au : {{ infos.info_phone }} et demander {{ infos.info_responsable_donnees }}.</p>
+          </div>
+    </div>
+</body>
+</html>

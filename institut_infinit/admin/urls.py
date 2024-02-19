@@ -118,4 +118,9 @@ urlpatterns = [
     path('getHomeImg/', getHomeImg, name='getHomeImg'),
     path('getOnlineOrders/<str:area>/', getOnlineOrders, name='getOnlineOrders'),
     path('getAchievementsImg/<int:fk_service>/', getAchievementsImg, name='getAchievementsImg'),
+    path('getSuppliers/', getSuppliers, name="getSuppliers"),
+
+
+    #Exportation de donnees pour le client -> courriel
+    path('exportationclient/<int:id>/', exportation_client, name='exportation_client'),
 ]

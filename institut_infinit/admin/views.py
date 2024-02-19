@@ -1,5 +1,6 @@
 import os, uuid, datetime
 from django.conf import settings
+from django.contrib import messages
 from django.core.mail import send_mail
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
@@ -8,7 +9,7 @@ from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
 from django.http import Http404, HttpResponse, JsonResponse
-from django.db.models import Sum
+from django.db.models import Sum, Count
 from .models import *
 from .forms import *
 
@@ -36,10 +37,36 @@ def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prix
     })
 
     email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
-    email.attach_alternative(html_content, "text/html")  # Attach HTML content
+    email.attach_alternative(html_content, "text/html")  
 
     # Send the email
     email.send(fail_silently=True)
+    return HttpResponse(status=204) #retourne rien!!! <3  -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
+
+def exportation_client(request, id):
+    messages = None
+    infos = get_object_or_404(Infos, info_id=1)
+    client_info = get_object_or_404(AuthUser, id=id)  
+    invoices = Invoices.objects.filter(fk_user=id)
+    subject = "Voici les détails que vous avez demandés ( CONFIDENTIEL )"
+    from_email = settings.EMAIL_HOST_USER
+    to_email = [client_info.email]  
+
+    html_content = render_to_string('admin/emailcontent/export_my_info.html', {
+        'client_info': client_info,
+        'invoices': invoices,
+        'infos': infos,
+    })
+
+    email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
+    email.attach_alternative(html_content, "text/html")  
+
+    # Send the email
+    email.send(fail_silently=True)
+    messages.success(request, "Le courriel a bien ete envoyé!")
+    messages.error(request, "Un erreur c'est produit lors de l'envoi!")
+    return redirect('view_user', id, messages) #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
+    
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -159,7 +186,7 @@ def toggle_promotion_visibility_homepage(request, promo_id):
 
 @superuser_required
 def view_sitemanagement_homeimages(request):
-    homeimgs = InfoImgAcceuil.objects.all()  
+    homeimgs = InfosImgAcceuil.objects.all()  
     return render(request, "admin/view_homepageimg.html", {'homeimgs': homeimgs})
 
 @superuser_required
@@ -183,7 +210,7 @@ def edit_sitemanagement_homeimages(request):
 
 @superuser_required
 def permanent_remove_homeimg(request, img_id):
-    homeimg = get_object_or_404(InfoImgAcceuil, img_id=img_id)
+    homeimg = get_object_or_404(InfosImgAcceuil, img_id=img_id)
     handle_remove_files(homeimg.img_path)
     homeimg.delete()
     return HttpResponse(status=204) #retourne rien!!! <3
@@ -939,6 +966,11 @@ def getServices(request):
     return JsonResponse({"services": list(services.values())})
 
 @superuser_required
+def getSuppliers(request):
+    suppliers = Suppliers.objects.annotate(nbr_products=Count('products')).values('sup_id', 'sup_companyname', 'sup_email', 'sup_phone', 'sup_website', 'sup_contactname', 'sup_visible', 'nbr_products')
+    return JsonResponse({"suppliers": list(suppliers)})
+
+@superuser_required
 def getServReviews(request, fk_service):
     reviews = ServicesReviews.objects.order_by('review_date').filter(fk_service=fk_service).values('review_id', 'fk_service__serv_name', 'fk_user__first_name', 'review_message', 'review_rating', 'review_date', 'review_visible', 'review_new')
     return JsonResponse({"reviews": list(reviews)})
@@ -960,7 +992,7 @@ def getTreatmentsOption(request, fk_plan):
 
 @superuser_required
 def getHomeImg(request):
-    homeimgs = InfoImgAcceuil.objects.all()
+    homeimgs = InfosImgAcceuil.objects.all()
     return JsonResponse({"homeimgs": list(homeimgs.values())})
 
 @superuser_required

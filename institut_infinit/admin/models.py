@@ -113,6 +113,18 @@ class Calendar(models.Model):
         managed = False
         db_table = 'calendar'
 
+class Cart(models.Model):
+    cart_id = models.AutoField(primary_key=True)
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user', blank=True, null=True)
+    fk_product = models.ForeignKey('Products', models.DO_NOTHING, db_column='fk_product', blank=True, null=True)
+    fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
+    cart_quantity = models.IntegerField(blank=True, null=True)
+    cart_unitprice = models.FloatField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'cart'
+
 
 class Credits(models.Model):
     credit_id = models.AutoField(primary_key=True)
@@ -206,6 +218,8 @@ class Infos(models.Model):
     info_id = models.AutoField(primary_key=True)
     info_name = models.CharField(max_length=150)
     info_description = models.CharField(max_length=150)
+    info_responsable_donnees = models.CharField(max_length=100)
+    info_responsable_donnees_courriel = models.CharField(max_length=100)
     info_adress = models.CharField(max_length=150)
     info_city = models.CharField(max_length=100)
     info_region = models.CharField(max_length=100)
@@ -445,9 +459,9 @@ class TreatmentsPlans(models.Model):
     def __str__(self):
         return self.treatplan_name
     
-class InfoImgAcceuil(models.Model):
+class InfosImgAcceuil(models.Model):
     img_id = models.AutoField(primary_key=True)
-    img_path = models.CharField(max_length=5000, null=False)
+    img_path = models.CharField(max_length=5000)
 
     class Meta:
         managed = False
