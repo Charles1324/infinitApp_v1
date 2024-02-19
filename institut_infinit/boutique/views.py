@@ -20,7 +20,6 @@ from datetime import datetime
 
 
 def index(request):
-    treatments = Treatments.objects.all()
     infos = Infos.objects.get()
     imgAccueil = InfosImgAcceuil.objects.all()
 
@@ -54,11 +53,10 @@ def index(request):
         if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and promo.promo_picture != "":
             promoIsActive.append(promo)
 
-    data = {"treatments" : treatments, "servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos, "imgAccueil" : imgAccueil}
+    data = {"servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos, "imgAccueil" : imgAccueil}
     return render(request, "boutique/index.html", data)
 
 def produits(request):
-    treatments = Treatments.objects.all()
     products = Products.objects.all()
     promotions = Promotions.objects.all()
     currentDay = datetime.now()
@@ -85,11 +83,10 @@ def produits(request):
     suppliers = Suppliers.objects.all()
     categorys = ProductsCategories.objects.all()
 
-    data = {"allProducts" : allProducts, "treatments" : treatments, "suppliers" : suppliers, "categorys" : categorys}
+    data = {"allProducts" : allProducts, "suppliers" : suppliers, "categorys" : categorys}
     return render(request, "boutique/produits.html", data)
 
 def produitInfo(request, productId):
-    treatments = Treatments.objects.all()
     product = get_object_or_404(Products, prod_id=productId)
     promotions = Promotions.objects.all()
     currentDay = datetime.now()
@@ -112,74 +109,23 @@ def produitInfo(request, productId):
     if product.prod_stock == 0:
         inStock = "disabled"
 
-    return render(request, "boutique/produit-info.html", {"product" : product, "newPrice" : newPrice, "isPromo" : isPromo, "inStock" : inStock, "userIsLogin" : userIsLogin, "treatments" : treatments})
-
-@login_required
-def add_to_cart(request, productId):
-
-    if request.method == "POST":
-        userId = request.user.pk
-        myuser = AuthUser.objects.get(id=userId)
-        quantity = request.POST["qty"]
-        product = get_object_or_404(Products, prod_id=productId)
-        cart, _ = Cart.objects.get_or_create(fk_user=myuser, fk_product=product)
-
-        if int(quantity) < 1:
-            messages.error(request, "Vous ne pouvez pas entrer une valeur négative à la quantité!")
-            return redirect(reverse('produit-info', kwargs={"productId" : productId}))
-
-
-        promotions = Promotions.objects.all()
-        currentDay = datetime.now()
-
-        isPromo = False
-
-        for promo in promotions:
-            if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and (product.fk_category == promo.fk_category or product.fk_company == promo.fk_company):
-
-                promoDiscount = promo.promo_discount / 100
-                priceDiscount = product.prod_price * promoDiscount
-                newPrice = product.prod_price - priceDiscount
-
-                promoId = Promotions.objects.get(promo_id=promo.promo_id)
-                isPromo = True
-
-
-        cart.cart_quantity = quantity
-
-        if isPromo:
-            cart.fk_promo = promoId
-            cart.cart_unitprice = round(newPrice, 2)
-        else:
-            cart.cart_unitprice = round(product.prod_price, 2)
-
-        cart.save()
-
-                
-        
-
-
-
-    return redirect(reverse('produit-info', kwargs={"productId" : productId}))
+    return render(request, "boutique/produit-info.html", {"product" : product, "newPrice" : newPrice, "isPromo" : isPromo, "inStock" : inStock, "userIsLogin" : userIsLogin})
 
 def services(request):
-    treatments = Treatments.objects.all()
     services = Services.objects.all()
     feedbacks = ServicesReviews.objects.all()
     nbPage = len(ServicesReviews.objects.all()) / 3
 
-    data = {"services" : services, "feedbacks" : feedbacks, "nbPage" : nbPage, "treatments" : treatments}
+    data = {"services" : services, "feedbacks" : feedbacks, "nbPage" : nbPage}
     return render(request, "boutique/services.html", data)
 
 def faq(request):
-    treatments = Treatments.objects.all()
     faqs = Faq.objects.all()
 
-    data = {"treatments" : treatments, "faqs" : faqs}
+    data = {"faqs" : faqs}
     return render(request, "boutique/faq.html", data)
 
 def apropos(request):
-    treatments = Treatments.objects.all()
     infos = Infos.objects.get()
     nbPage = len(AuthUser.objects.filter(is_staff=1)) / 4
 
@@ -199,11 +145,10 @@ def apropos(request):
         if imagesAchivements:
             sectionAchivements.append({"service" : service, "images" : imagesAchivements})
 
-    data = {"treatments" : treatments, "sectionEmployees" : sectionEmployees, "nbPage" : nbPage, "sectionAchivements" : sectionAchivements, "infos" : infos}
+    data = {"sectionEmployees" : sectionEmployees, "nbPage" : nbPage, "sectionAchivements" : sectionAchivements, "infos" : infos}
     return render(request, "boutique/apropos.html", data)
 
 def contact(request):
-    treatments = Treatments.objects.all()
 
     if request.method == "POST":
         contactEmail = request.POST["email"]
@@ -224,17 +169,12 @@ def contact(request):
 
         messages.success(request, "Votre message a été envoyer avec succès!")
 
-    data = {"treatments" : treatments}
-    return render(request, "boutique/contact.html", data)
+    return render(request, "boutique/contact.html")
 
 def connexion(request):
-    treatments = Treatments.objects.all()
-
-    data = {"treatments" : treatments}
-    return render(request, "boutique/connexion.html", data)
+    return render(request, "boutique/connexion.html")
 
 def inscription(request):
-    treatments = Treatments.objects.all()
 
     if request.method == "POST":
         username = request.POST["email"]
@@ -282,13 +222,6 @@ def inscription(request):
             "token" : generate_token.make_token(myuser)
         })
 
-        # email = EmailMessage(
-        #     email_subject,
-        #     message2,
-        #     settings.EMAIL_HOST_USER,
-        #     [myuser.email]
-        # )
-
         print(settings.EMAIL_HOST_USER)
         print(myuser.email)
 
@@ -296,7 +229,7 @@ def inscription(request):
         messages.success(request, "Votre compte a été créer avec succès.\nVeuillez vérifier vos courriel pour confirmer l'activation.")
         return redirect("connexion")
     
-    return render(request, "registration/inscription.html", {"treatments" : treatments})
+    return render(request, "registration/inscription.html")
 
 def activate(request, uidb64, token):
     try:
@@ -308,14 +241,13 @@ def activate(request, uidb64, token):
     if myuser is not None and generate_token.check_token(myuser, token):
         myuser.is_active = True
         myuser.save()
-        #login(request, myuser)
+
         messages.success(request, "Votre compte a été activé avec succès!")
         return redirect("connexion")
     else:
         return render(request, "activation_failed.html")
 
 def ForgettenPassword(request):
-    treatments = Treatments.objects.all()
     if request.method == "POST":
         username = request.POST["username"]
         
@@ -341,7 +273,7 @@ def ForgettenPassword(request):
             messages.error(request, "Ce courriel n'est associer à aucun compte!")
             return redirect('ResetMotDePasse')
     
-    return render(request, "registration/resetpassword.html", {"treatments" : treatments})
+    return render(request, "registration/resetpassword.html")
 
 def resetpw(request, uidb64, token):
     try:
@@ -373,11 +305,9 @@ def resetpw(request, uidb64, token):
         return render(request, "registration/resetpw.html", {"username" : username})
 
 def confirmation (request):
-    treatments = Treatments.objects.all()
-    return render(request, 'registration/confirmation.html', {"treatments" : treatments})
+    return render(request, 'registration/confirmation.html')
 
 def custom_login(request):
-    treatments = Treatments.objects.all()
     error_message = None
 
     if request.method == 'POST':
@@ -391,7 +321,7 @@ def custom_login(request):
         else:
             messages.error(request, "Nom d'utilisateur ou mot de passe invalide")
 
-    return render(request, 'registration/connexion.html', {'error_message': error_message, "treatments" : treatments})
+    return render(request, 'registration/connexion.html', {'error_message': error_message})
 
 def custom_logout(request):
     logout(request)
@@ -421,15 +351,11 @@ def problematiques(request, probId):
     return render(request, "boutique/problematiques.html", data)
 
 def politique(request):
-    treatments = Treatments.objects.all()
-
-    data = {"treatments" : treatments}
-    return render(request, "boutique/politique.html", data)
+    return render(request, "boutique/politique.html")
 
 
 @login_required
 def profil(request):
-    treatments = Treatments.objects.all()
     userId = request.user.pk
     myuser = AuthUser.objects.get(id=userId)
     sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
@@ -457,12 +383,11 @@ def profil(request):
             myuser.save()
 
 
-    data = {"treatments" : treatments, "user" : myuser, "sum_credit" : sum_credit_events, "factures" : factures}
+    data = {"user" : myuser, "sum_credit" : sum_credit_events, "factures" : factures}
     return render(request, "boutique/profil.html", data)
 
 @login_required
 def modifierprofil(request):
-    treatments = Treatments.objects.all()
     user = request.user
     myuser = AuthUser.objects.get(id=user.pk)
 
@@ -522,7 +447,7 @@ def modifierprofil(request):
             messages.error(request, "Une erreur est survenue lors de l'enregistrement!")
             return redirect("modifierprofil")
 
-    return render(request, "boutique/modifierprofil.html", {"treatments" : treatments, "user" : myuser})
+    return render(request, "boutique/modifierprofil.html", {"user" : myuser})
 
 @login_required
 def changepw(request):
@@ -575,3 +500,47 @@ def panier(request):
     data = {"treatments" : treatments, "cart" : cart, "total" : total}
     return render(request, "boutique/panier.html", data)
 
+@login_required
+def add_to_cart(request, productId):
+
+    if request.method == "POST":
+        userId = request.user.pk
+        myuser = AuthUser.objects.get(id=userId)
+        quantity = request.POST["qty"]
+        product = get_object_or_404(Products, prod_id=productId)
+        cart, created = Cart.objects.get_or_create(fk_user=myuser, fk_product=product)
+
+        if int(quantity) < 1:
+            messages.error(request, "Vous ne pouvez pas entrer une valeur négative à la quantité!")
+            return redirect(reverse('produit-info', kwargs={"productId" : productId}))
+
+
+        promotions = Promotions.objects.all()
+        currentDay = datetime.now()
+
+        isPromo = False
+
+        for promo in promotions:
+            if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and (product.fk_category == promo.fk_category or product.fk_company == promo.fk_company):
+
+                promoDiscount = promo.promo_discount / 100
+                priceDiscount = product.prod_price * promoDiscount
+                newPrice = product.prod_price - priceDiscount
+
+                promoId = Promotions.objects.get(promo_id=promo.promo_id)
+                isPromo = True
+
+        if created:
+            cart.cart_quantity = quantity
+        else:
+            cart.cart_quantity = int(cart.cart_quantity) + int(quantity)
+
+        if isPromo:
+            cart.fk_promo = promoId
+            cart.cart_unitprice = round(newPrice, 2)
+        else:
+            cart.cart_unitprice = round(product.prod_price, 2)
+
+        cart.save()
+
+    return redirect('produits')

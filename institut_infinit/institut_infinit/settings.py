@@ -79,6 +79,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'admin.context_processors.new_orders_count',
+                'boutique.context_processors.treatments',
             ],
         },
     },
