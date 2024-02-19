@@ -50,7 +50,7 @@ def exportation_client(request, id):
     from_email = settings.EMAIL_HOST_USER
     to_email = [client_info.email]  
 
-    html_content = render_to_string('admin/emailcontent/export_my_info.html', {
+    html_content = render_to_string('export_my_info.html', {
         'client_info': client_info,
         'invoices': invoices,
         'infos': infos,
@@ -366,7 +366,7 @@ def permanent_remove_invoice(request, invoice_id):
 # SECTION ACCOUNTS
 @superuser_required
 def users(request):
-    users = AuthUser.objects.all()
+    users = AuthUser.objects.filter(deleted_user=None)
     invoices = Invoices.objects.filter(fk_user__in=users)
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
 

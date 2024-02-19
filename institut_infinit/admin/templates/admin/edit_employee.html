@@ -69,11 +69,11 @@
             <div>
                 <div class="tables-empimgsize ms-4 d-flex row">
                     {% for image in user_images %}
-                    <div class='card col-md-2 bg-dark m-1'>
+                    <div class='card emp-card col-2 bg-dark m-1'>
                         {% if image in form.picture.value %}
                             <img src="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}" class="img-emp mb-2 clickable-image emp-current-image mt-2" alt="..." name="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}">
                             <div id="btn-effacerimg-emp" class='d-flex justify-content-center align-items-center card-body' aria-disabled="true">
-                                <p class="text-success">Sélectionnée</p>
+                                <p class="text-success mt-3">Sélectionnée</p>
                             </div>  
                         {% else %}
                             <img src="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}" class="img-emp mb-2 clickable-image mt-2" alt="..." name="{% static 'media/img/pictures/' %}{{ user.id }}/{{ image }}">

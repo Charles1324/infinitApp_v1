@@ -66,19 +66,21 @@
                 </div>
             </div>
         </div>
-        {% if user.is_active == 1 %}
-            <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} inactif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_active' user.id %}"
-            data-bgcolor="bg-danger" data-description=" est maintenant inactif!" class="btn btn-warning col-md-12 mt-1">Rendre le compte inactif</a>
-        {% elif user.is_active == 0 %}
-            <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} actif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_active' user.id %}"
-            data-bgcolor="bg-success" data-description=" est maintenant actif!" class="btn btn-success col-md-12 mt-1">Rendre le compte actif</a>
-        {% endif %}
-        {% if user.deleted_user is null %}
-            <a href="#" title="Effacer {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-            data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
-            data-bgcolor="bg-danger" data-description=" sera effacé!" class="btn btn-danger col-md-12 mt-1">Effacer le compte</a>
+        {% if user.is_superuser != 1 %}
+            {% if user.is_active == 1 %}
+                <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} inactif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_active' user.id %}"
+                data-bgcolor="bg-danger" data-description=" est maintenant inactif!" class="btn btn-warning col-md-12 mt-1">Rendre le compte inactif</a>
+            {% elif user.is_active == 0 %}
+                <a href="#" title="Rendre {{ user.first_name }} {{ user.last_name }} actif?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_active' user.id %}"
+                data-bgcolor="bg-success" data-description=" est maintenant actif!" class="btn btn-success col-md-12 mt-1">Rendre le compte actif</a>
+            {% endif %}
+            {% if user.deleted_user is null %}
+                <a href="#" title="Effacer {{ user.first_name }} {{ user.last_name }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'toggle_user_delete' user.id %}"
+                data-bgcolor="bg-danger" data-description=" sera effacé!" class="btn btn-danger col-md-12 mt-1">Effacer le compte</a>
+            {% endif %}
         {% endif %}
         <a href="{% url 'exportation_client' user.id %}" class="btn btn-secondary col-md-12 mt-1" onclick="ShowToast('Courriel envoyé!', 'Le courriel a bien été envoyé a l\'usager', '{% if messages == False %}bg-danger{% elif messages == True %}bg-success{% endif %}','','');">Envoyer les informations par courriel</a>
         <a href="{% url 'admin-users' %}" class="btn btn-primary col-md-12 mt-1">Retour en arrière</a>
