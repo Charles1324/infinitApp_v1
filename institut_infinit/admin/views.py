@@ -38,13 +38,11 @@ def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prix
 
     email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
     email.attach_alternative(html_content, "text/html")  
-
-    # Send the email
     email.send(fail_silently=True)
+
     return HttpResponse(status=204) #retourne rien!!! <3  -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
 
 def exportation_client(request, id):
-    messages = None
     infos = get_object_or_404(Infos, info_id=1)
     client_info = get_object_or_404(AuthUser, id=id)  
     invoices = Invoices.objects.filter(fk_user=id)
@@ -60,12 +58,8 @@ def exportation_client(request, id):
 
     email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
     email.attach_alternative(html_content, "text/html")  
-
-    # Send the email
     email.send(fail_silently=True)
-    messages.success(request, "Le courriel a bien ete envoyé!")
-    messages.error(request, "Un erreur c'est produit lors de l'envoi!")
-    return redirect('view_user', id, messages) #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
+    return HttpResponse(status=204) #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
     
 
 # SECTION LOGIN/LOGOUT
