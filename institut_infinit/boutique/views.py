@@ -289,6 +289,9 @@ def inscription(request):
         #     [myuser.email]
         # )
 
+        print(settings.EMAIL_HOST_USER)
+        print(myuser.email)
+
         send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
         messages.success(request, "Votre compte a été créer avec succès.\nVeuillez vérifier vos courriel pour confirmer l'activation.")
         return redirect("connexion")
@@ -320,29 +323,19 @@ def ForgettenPassword(request):
     
             myuser = User.objects.get(username=username)
 
-            if myuser.is_active == 0:
-                messages.error(request, "Vous devez avoir confirmer votre courriel avant de pouvoir réinitialisé votre mot de passe!")
-                return redirect('ResetMotDePasse')
+            if myuser.is_active != 0:
+                from_email = settings.EMAIL_HOST_USER
+                to_list = [myuser.email]
 
-            from_email = settings.EMAIL_HOST_USER
-            to_list = [myuser.email]
+                current_site = get_current_site(request)
+                email_subject = "Réinitialisation de mot de passe - Institut Infini-T"
+                message2 = render_to_string("email_resetpassword.html", {
+                    "domain" : current_site.domain,
+                    "uid" : urlsafe_base64_encode(force_bytes(myuser.pk)),
+                    "token" : generate_token.make_token(myuser)
+                })
+                send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
 
-            current_site = get_current_site(request)
-            email_subject = "Réinitialisation de mot de passe - Institut Infini-T"
-            message2 = render_to_string("email_resetpassword.html", {
-                "domain" : current_site.domain,
-                "uid" : urlsafe_base64_encode(force_bytes(myuser.pk)),
-                "token" : generate_token.make_token(myuser)
-            })
-
-            # email = EmailMessage(
-            #     email_subject,
-            #     message2,
-            #     settings.EMAIL_HOST_USER,
-            #     [myuser.email]
-            # )
-
-            send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
             return redirect("confirmationEnvoie")
         else:
             messages.error(request, "Ce courriel n'est associer à aucun compte!")
@@ -438,38 +431,40 @@ def politique(request):
 def profil(request):
     treatments = Treatments.objects.all()
     userId = request.user.pk
-    userActiver = AuthUser.objects.get(id=userId)
+    myuser = AuthUser.objects.get(id=userId)
     sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
     factures = Invoices.objects.filter(fk_user=userId)
-    creditsUses = Credits.objects.filter(fk_user=userId)
 
     for facture in factures:
         if facture.invoice_discount != None:
             facture.invoice_discount = facture.invoice_discount * 100
 
+    if myuser.phone == None:
+        myuser.lastminuteoffer = False
+        myuser.save()
 
     if request.method == "POST":
         actifAlert = request.POST["actifalert"]
         print(request.POST["actifalert"])
 
         if actifAlert == "activateAlert":
-            if userActiver.lastminuteoffer == 1:
+            if myuser.lastminuteoffer == 1:
                 messages.success(request, "Alerte a été désactivé.")
-                userActiver.lastminuteoffer = False
+                myuser.lastminuteoffer = False
             else:
                 messages.success(request, "L'alerte a été activé avec succès.")
-                userActiver.lastminuteoffer = True
-            userActiver.save()
+                myuser.lastminuteoffer = True
+            myuser.save()
 
 
-    data = {"treatments" : treatments, "user" : userActiver, "sum_credit" : sum_credit_events, "factures" : factures}
+    data = {"treatments" : treatments, "user" : myuser, "sum_credit" : sum_credit_events, "factures" : factures}
     return render(request, "boutique/profil.html", data)
 
 @login_required
 def modifierprofil(request):
     treatments = Treatments.objects.all()
     user = request.user
-    userActive = AuthUser.objects.get(id=user.pk)
+    myuser = AuthUser.objects.get(id=user.pk)
 
     if request.method == "POST":
         fname = request.POST["fname"]
@@ -483,9 +478,13 @@ def modifierprofil(request):
         country = request.POST["country"]
 
         if fname.strip() == "" or lname.strip() == "" or email.strip() == "":
-            fname = userActive.first_name
-            lname = userActive.last_name
-            email = userActive.email
+            fname = myuser.first_name
+            lname = myuser.last_name
+            email = myuser.email
+
+        if User.objects.filter(email=email).exists() and email != myuser.email:
+            messages.error(request, "Le courriel saisi est déjà utiliser!")
+            return redirect('modifierprofil')
 
         if phone == "000 000-0000" or phone == "":
             phone = None
@@ -505,24 +504,29 @@ def modifierprofil(request):
         if country == "":
             country = None
         
-        userActive.first_name = fname
-        userActive.last_name = lname
-        userActive.email = email
-        userActive.phone = phone
-        userActive.address = address
-        userActive.city = city
-        userActive.postal_code = postalCode
-        userActive.region = region
-        userActive.country = country
+        myuser.first_name = fname
+        myuser.last_name = lname
+        myuser.email = email
+        myuser.phone = phone
+        myuser.address = address
+        myuser.city = city
+        myuser.postal_code = postalCode
+        myuser.region = region
+        myuser.country = country
 
-        userActive.save()
-        messages.success(request, "Les modifications on été apporter a votre profil avec succès.")
-        return redirect("profil")
+        try:
+            myuser.save()
+            messages.success(request, "Les modifications on été apporter a votre profil avec succès.")
+            return redirect("profil")
+        except:
+            messages.error(request, "Une erreur est survenue lors de l'enregistrement!")
+            return redirect("modifierprofil")
 
-    return render(request, "boutique/modifierprofil.html", {"treatments" : treatments, "user" : userActive})
+    return render(request, "boutique/modifierprofil.html", {"treatments" : treatments, "user" : myuser})
 
 @login_required
 def changepw(request):
+    print("Bonjour")
     treatments = Treatments.objects.all()
     user = request.user
     username = user.username

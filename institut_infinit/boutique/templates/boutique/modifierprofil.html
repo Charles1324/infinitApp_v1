@@ -11,10 +11,10 @@
 
 {% block content %}
 
-<section class="space-top space-extra-bottom mt-5" style="height: 83vh;">
+<section class="space-top space-extra-bottom mt-5" style="height: 90vh;">
     <div id="errorRegisterDj" class="d-flex justify-content-center">
         {% for message in messages %}
-        <div class="alert box-alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-0 d-flex align-items-center justify-content-between" role="alert">
+        <div class="alert box-alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-3 d-flex align-items-center justify-content-between" role="alert">
             <div>
                 <strong>Message : </strong> {{ message }}
             </div>
@@ -24,7 +24,7 @@
         </div>
         {% endfor %}
     </div>
-    <div class="container mt-5 h-100">
+    <div class="container mt-4 h-100">
         <div class="d-flex justify-content-center align-items-center h-100">
             <div class="text-center">
 
