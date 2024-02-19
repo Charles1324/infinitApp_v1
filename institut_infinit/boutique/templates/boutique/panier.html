@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block content %}
-    <section class="space-top space-extra-bottom" style="height: 83vh;">
+    <section class="space-top space-extra-bottom pb-5" style="min-height: 83vh;">
         <div id="errorRegisterDj" class="d-flex justify-content-center">
             {% for message in messages %}
             <div class="alert box-alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-0 d-flex align-items-center justify-content-between" role="alert">
@@ -24,101 +24,159 @@
     
             {% endfor %}
         </div>
-        <div class="container mt-5 h-100">
-            <div class="d-flex row justify-content-center align-items-center h-100">
-                <div class="d-flex row justify-content-center align-items-center">
-                    <div class="d-flex flex-row-reverse justify-content-between align-items-center" style="width: 56%;">
-                        <h6 class="text-white">Prix</h6>
-                    </div>
-
-                    <!-- Affichage des produits dans le panier -->
-                    {% for product in cart %}
-    
-                        <div class="card_cart_product d-flex justify-content-between align-items-center mb-3">
-    
-                            <div class="img_prod_cart me-3" style="background-image:url('/{{ product.fk_product.prod_image }}');width: 15%;"></div>
-    
-                            <div style="width: 75%;">
-                                <h4 class="product-title text-white text-truncate m-0">{{ product.fk_product.prod_name }}</h4>
-
-                                <div class="mt-2">
-                                    <label for="qty" class="text-white m-0">Qty : </label>
-                                    <input id="qty" name="qty" type="number" value="{{ product.cart_quantity }}" max="{{ product.fk_product.prod_stock }}" min="1" class="quantity-input">
-                                    <a href="{% url 'removeprodcart' product.cart_id %}" class="ms-2" title="Enlever ce produit?" data-toggle='tooltip' data-id="{{ user.id }}"><i class="fa-regular fa-trash-can text-danger"></i></a> 
-                                </div>
-                            </div>
-
-                            <h4 class="text-white price_prod_cart" style="width: 10%;">{{ product.cart_unitprice }} $</h4>
-                        </div>
-    
-                    {% endfor %}
-
-                    <!-- Recommandation -->
-                    <div class="card_cart_product d-flex justify-content-between align-items-center mb-3">
-                        <div class="d-flex justify-content-center">
-                            <p class="me-2 mb-0">un employé vous a-t-il recommander un produit?</p>
-                            <input class="form-check-input" type="checkbox" id="recommandation" name="recommandation" value="yes">
-                        </div>
-                        <select class="form-select" style="width: 30%;" name="employee_name" id="employee_name" disabled>
-                            <option value="none" selected>...</option>
-                            {% for employee in employees %}
-                                <option value="{{ forloop.counter0 }}">{{ employee.first_name }} {{ employee.last_name }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-
-                    <!-- Si le produit dois être envoyer par la poste -->
-                    <div class="card_cart_product d-flex flex-row-reverse justify-content-between align-items-center mb-3">
-                        <div>
-
-                            <div class=" d-flex flex-row-reverse">
-                                <div class="d-flex justify-content-center">
-                                    <p class="me-2 mb-0">Livraison</p>
-                                    <input class="form-check-input" type="checkbox" id="recommandation" name="recommandation" value="yes">
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <!-- Adresse -->
-                    <div class="card_cart_product d-flex flex-row-reverse justify-content-between align-items-center mb-3">
-                        <div class="w-100">
-
-                            <div class="d-flex flex-row-reverse">
-                                <div class="d-flex justify-content-center">
-                                    <p class="me-2 mb-0">Utiliser l'adresse de facturation</p>
-                                    <input class="form-check-input" type="checkbox" checked="true" id="recommandation" name="recommandation" value="yes">
-                                </div>
-                            </div>
-
-                            <div id="addressShipping">
-
-                                <div class="form-floating mb-1 col-md-3 mt-1 w-100">
-                                    <input type="text" class="form-control" id="address" name="address" placeholder="Adresse complete" required>
-                                    <label for="address">Adresse complete</label>
-                                </div>
-
-                            </div>
-
-
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <form method="post" action="">
-                    {% csrf_token %}
         
+        <div class="container mt-5 h-100">
+            {% if cartIsEmpty %}
+                <h3 class="text-white text-center">Votre panier est vide.</h3>
+            {% else %}
+            <form method="post" action="">
+                {% csrf_token %}
+                <div class="d-flex row justify-content-center align-items-center h-100">
+                    <div id="cart" class="d-flex row justify-content-center align-items-center">
+                        
+                        <div class="d-flex flex-row-reverse justify-content-between align-items-center" style="width: 56%;">
+                            <h6 class="text-white">Prix</h6>
+                        </div>
+
+                        <!-- Affichage des produits dans le panier -->
+                        {% for product in cart %}
+        
+                            <div id="product_card" class="card_cart_product d-flex justify-content-between align-items-center mb-3">
+        
+                                <div class="img_prod_cart me-3" style="background-image:url('/{{ product.fk_product.prod_image }}');width: 15%;"></div>
+        
+                                <div style="width: 75%;">
+                                    <h4 class="product-title text-white text-truncate m-0">{{ product.fk_product.prod_name }}</h4>
+
+                                    <div class="mt-2 d-flex align-items-center">
+                                        <label for="qty" class="text-white m-0">Qty : </label>
+                                        <p class="quantity-input mb-0 ms-1 text-white">{{ product.cart_quantity }}</p>
+                                        
+                                        <a href="{% url 'addprodcart' product.cart_id %}" class="ms-4" title="Ajouter" data-toggle='tooltip' data-id="{{ user.id }}"><i class="fa-solid fa-plus text-success"></i></a> 
+                                        <a href="{% url 'reducprodcart' product.cart_id %}" class="ms-3" title="Enlever" data-toggle='tooltip' data-id="{{ user.id }}"><i class="fa-solid fa-minus text-warning"></i></i></a> 
+                                        <a href="{% url 'removeprodcart' product.cart_id %}" class="ms-3" title="Enlever ce produit?" data-toggle='tooltip' data-id="{{ user.id }}"><i class="fa-regular fa-trash-can text-danger"></i></a> 
+                                    </div>
+                                </div>
+
+                                <h4 class="text-white price_prod_cart" style="width: 10%;">{{ product.cart_unitprice }} $</h4>
+                            </div>
+        
+                        {% endfor %}
+
+                        <!-- Recommandation par employé -->
+                        <div id="recommByEmp" class="card_cart_product d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex justify-content-center">
+                                <p class="me-2 mb-0">un employé vous a-t-il recommander un produit?</p>
+                                <input class="form-check-input" type="checkbox" id="recommandation" name="recommandation" value="yes">
+                            </div>
+                            <select class="form-select" style="width: 30%;" name="employee_name" id="employee_name" disabled>
+                                <option value="none" selected>...</option>
+                                {% for employee in employees %}
+                                    <option value="{{ employee.first_name }} {{ employee.last_name }}">{{ employee.first_name }} {{ employee.last_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Si le produit dois être envoyer par la poste -->
+                        <div id="shippingCheck" class="card_cart_product d-flex flex-row-reverse justify-content-between align-items-center mb-3">
+                            <div>
+
+                                <div class=" d-flex flex-row-reverse">
+                                    <div class="d-flex justify-content-center">
+                                        <p class="me-2 mb-0">Livraison</p>
+                                        <input class="form-check-input" type="checkbox" id="shipping" name="shipping" value="yes">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Adresse -->
+                        <!-- Affichage faite par Javascript -->
+                        <!-- <div id="shippingTo" class="card_cart_product d-flex flex-row-reverse justify-content-between align-items-center mb-3">
+                            <div class="w-100">
+
+                                <div id="shippingToCheck" class="d-flex flex-row-reverse">
+                                    <div class="d-flex justify-content-center">
+                                        <p class="me-2 mb-0">Utiliser l'adresse de facturation</p>
+                                        <input class="form-check-input" type="checkbox" checked="true" id="useSameAddress" name="useSameAddress" value="yes">
+                                    </div>
+                                </div>
+
+                                <div id="addressShipping">
+
+                                    <div class="form-floating mb-1 col-md-3 mt-1 w-100">
+                                        <input type="text" class="form-control" id="shippingAddress" name="shippingAddress" placeholder="Adresse" required>
+                                        <label for="shippingAddress">Adresse</label>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <div class="form-floating mb-1 col-md-3 mt-1" style="width: 32%;">
+                                            <input type="text" class="form-control" id="postalCode" name="postalCode" placeholder="Code postal" required>
+                                            <label for="postalCode">Code postal</label>
+                                        </div>
+                                        <div class="form-floating mb-1 col-md-3 mt-1" style="width: 32%;">
+                                            <input type="text" class="form-control" id="region" name="region" placeholder="Région" required>
+                                            <label for="region">Région</label>
+                                        </div>
+                                        <div class="form-floating mb-1 col-md-3 mt-1" style="width: 32%;">
+                                            <input type="text" class="form-control" id="country" name="country" placeholder="Pays" required>
+                                            <label for="country">Pays</label>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div> -->
+
+                        <div id="billing" class="card_cart_product d-flex flex-row-reverse justify-content-between align-items-center mb-3">
+                            <div>
+                                <div class=" d-flex flex-row-reverse">
+                                    <div class="d-flex row justify-content-center">
+                                        <table class="text-white text-end table_cart mb-0">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="pt-1 pb-1">Sous-Total</td>
+                                                    <td class="pt-0 pb-0">{{ subTotal|floatformat:2 }} $</td>
+                                                </tr>
+                                                <!-- <tr>
+                                                    <td class="pt-1 pb-1">Livraison</td>
+                                                    <td class="pt-0 pb-0">{{ shippingPrice|floatformat:2 }} $</td>
+                                                </tr> -->
+                                                <tr>
+                                                    <td class="pt-1 pb-1">TPS ({{ tpsP }}%)</td>
+                                                    <td class="pt-0 pb-0">{{ tps|floatformat:2 }} $</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="pt-1 pb-1">TVQ ({{ tvqP }}%)</td>
+                                                    <td class="pt-0 pb-0">{{ tvq|floatformat:2 }} $</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="pt-0 pb-0">Total</td>
+                                                    <td class="pt-0 pb-0"><h5 class="mb-0" style="color: var(--gold-light);">{{ total|floatformat:2 }} $</h5></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-0">Adresse de facturation :</h6>
+                                <p class="mb-0">123 Rue rouge dwadwadwadwa</p>
+                                <!-- <h6 class="text-white mb-0">Adresse de Livraison :</h6>
+                                <p class="mb-0">123 Rue rouge dwadwadwadwa</p> -->
+                            </div>
+                        </div>
+
+                    </div>
 
 
-
-                    <div class="mb-2">
-                        <button id="connexion" type="submit" class="btn btnRegisterLogin mt-2">Envoyer</button>
+                    <div class="d-flex flex-row-reverse align-items-center mb-3" style="width: 60%">
+                        <button id="connexion" type="submit" class="btn btn-success">Confirmer</button>
                     </div>
                 </form>
-
+                {% endif %}
     
             </div>
             

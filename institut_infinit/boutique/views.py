@@ -507,24 +507,56 @@ def changepw(request):
 
 @login_required
 def panier(request):
+    infos = Infos.objects.get()
     employees = AuthUser.objects.filter(is_staff=1)
     userId = request.user.pk
     cart = Cart.objects.filter(fk_user=userId)
 
+    tpsP = infos.info_tps / 100
+    tps = 0
+    tvqP = infos.info_tvq / 100
+    tvq = 0
+
+    priceShipping = 10.00
+
+    subTotal = 0
     total = 0
 
     for product in cart:
         productUnitePrice = product.fk_product.prod_price
         productPriceQty = productUnitePrice * product.cart_quantity
-        total += productPriceQty
+        subTotal += productPriceQty
+
+        tps = subTotal * tpsP
+        tvq = subTotal * tvqP
+
+        total = subTotal + tps + tvq
+
 
     allEmployees = []
     for employee in employees:
         if employee.username != "CAISSE":
             allEmployees.append(employee)
 
+    cartIsEmpty = False
+    if len(cart) == 0:
+        cartIsEmpty = True
 
-    data = {"cart" : cart, "total" : total, "employees" : allEmployees}
+    print(len(cart))
+
+    data = {
+        "cart" : cart,
+        "cartIsEmpty" : cartIsEmpty,
+        "subTotal" : subTotal,
+        "tpsP" : infos.info_tps,
+        "tps" : tps,
+        "tvqP" : infos.info_tvq,
+        "tvq" : tvq,
+        "total" : total,
+        "shippingPrice" : priceShipping,
+        "employees" : allEmployees
+        }
+    
     return render(request, "boutique/panier.html", data)
 
 @login_required
@@ -576,4 +608,18 @@ def add_to_cart(request, productId):
 def removeprodcart(request, cartId):
     cart = get_object_or_404(Cart, cart_id=cartId)
     cart.delete()
+    return redirect('panier') 
+
+@login_required
+def addprodcart(request, cartId):
+    cart = get_object_or_404(Cart, cart_id=cartId)
+    cart.cart_quantity += 1
+    cart.save()
+    return redirect('panier')
+ 
+@login_required
+def reducprodcart(request, cartId):
+    cart = get_object_or_404(Cart, cart_id=cartId)
+    cart.cart_quantity -= 1
+    cart.save()
     return redirect('panier') 

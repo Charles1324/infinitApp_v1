@@ -26,6 +26,8 @@ urlpatterns = [
     path('changepw/', views.changepw, name='changepw'),
     path('panier/', views.panier, name="panier"),
     path('removeprodcart/<int:cartId>/', views.removeprodcart, name="removeprodcart"),
+    path('addprodcart/<int:cartId>/', views.addprodcart, name="addprodcart"),
+    path('reducprodcart/<int:cartId>/', views.reducprodcart, name="reducprodcart"),
     path('exportationclient/<int:id>/', views.exportation_client, name='exportation_client'),
 
     # Autre

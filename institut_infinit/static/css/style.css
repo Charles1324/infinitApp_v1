@@ -111,6 +111,10 @@ div.alert-error{
   border-radius: 5px;
 }
 
+.table_cart{
+  border: none;
+}
+
 option:focus{
   background-color: var(--gold-dark)!important;
 }
