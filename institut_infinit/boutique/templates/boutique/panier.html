@@ -1,9 +1,85 @@
 {% extends "boutique/base.html" %}
 
+{% block title %}Panier{% endblock %}
+
+{% block ajoutLink %}
+
+<script defer src="{% static 'js/script.js' %}"></script>
+
+{% endblock %}
+
 {% block content %}
+    <section class="space-top space-extra-bottom" style="height: 83vh;">
+        <div id="errorRegisterDj" class="d-flex justify-content-center">
+            {% for message in messages %}
+            <div class="alert box-alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-0 d-flex align-items-center justify-content-between" role="alert">
+                <div>
+                    <strong>Message : </strong> {{ message }}
+                </div>
+                <button type="button" class="close btn btn-{% if message.tags == 'error' %}danger{% else %}success{% endif %}" onclick="closeNotifRegister()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+    
+            {% endfor %}
+        </div>
+        <div class="container mt-5 h-100">
+            <div class="d-flex row justify-content-center align-items-center h-100">
+                <div class="d-flex row justify-content-center align-items-center">
+                    <div class="d-flex flex-row-reverse justify-content-between align-items-center" style="width: 56%;">
+                        <h6 class="text-white">Prix</h6>
+                    </div>
 
-    {% for product in cart %}
-        {{product.fk_product.prod_name}}
-    {% endfor %}
+                    {% for product in cart %}
+    
+                        <div class="card_cart_product d-flex justify-content-between align-items-center mb-3">
+    
+                            <div class="img_prod_cart me-3" style="background-image:url('/{{ product.fk_product.prod_image }}');width: 15%;"></div>
+    
+                            <div style="width: 75%;">
+                                <h4 class="product-title text-white text-truncate m-0">{{ product.fk_product.prod_name }}</h4>
 
+                                <div class="mt-2">
+                                    <label for="qty" class="text-white m-0">Qty : </label>
+                                    <input id="qty" name="qty" type="number" value="{{ product.cart_quantity }}" max="{{ product.fk_product.prod_stock }}" min="1" class="quantity-input">
+                                    <a href="{% url 'removeprodcart' product.cart_id %}" class="ms-2" title="Enlever ce produit?" data-toggle='tooltip' data-id="{{ user.id }}"><i class="fa-regular fa-trash-can text-danger"></i></a> 
+                                </div>
+                            </div>
+
+                            <h4 class="text-white price_prod_cart" style="width: 10%;">{{ product.cart_unitprice }} $</h4>
+                        </div>
+    
+                    {% endfor %}
+
+                    <div class="card_cart_product d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex justify-content-center">
+                            <p class="me-2 mb-0">un employé vous a-t-il recommander un produit?</p>
+                            <input class="form-check-input" type="checkbox" id="{{ category.cat_name }}" name="{{ category.cat_name }}" value="{{ category.cat_name }}">
+                        </div>
+                        <select class="form-select" style="width: 30%;" name="employee_name" id="employee_name">
+                            <option selected>...</option>
+                            {% for employee in employees %}
+                                <option value="{{ forloop.counter0 }}">{{ employee.first_name }} {{ employee.last_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+
+                <form method="post" action="">
+                    {% csrf_token %}
+        
+
+
+
+                    <div class="mb-2">
+                        <button id="connexion" type="submit" class="btn btnRegisterLogin mt-2">Envoyer</button>
+                    </div>
+                </form>
+
+    
+            </div>
+            
+        </div>
+    </section>
 {% endblock %}

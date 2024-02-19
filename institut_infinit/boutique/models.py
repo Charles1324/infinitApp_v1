@@ -247,7 +247,7 @@ class Cart(models.Model):
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user', blank=True, null=True)
     fk_product = models.ForeignKey('Products', models.DO_NOTHING, db_column='fk_product', blank=True, null=True)
     fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
-    cart_quantity = models.FloatField(blank=True, null=True)
+    cart_quantity = models.IntegerField(blank=True, null=True)
     cart_unitprice = models.FloatField(blank=True, null=True)
 
     class Meta:

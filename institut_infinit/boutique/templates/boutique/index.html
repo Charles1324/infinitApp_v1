@@ -76,8 +76,8 @@
                 
                 {% if promotions %}
                     <div class="glide__arrows" data-glide-el="controls">
-                        <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
-                        <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
+                        <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
+                        <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
                     </div>
                 {% endif %}
 
@@ -132,8 +132,8 @@
 
                             {% if forloop.counter0 < 10 %}
 
-                                <a class="col-xl-3 col-lg-4 col-sm-6 cart-size" href="/produits/{{ product.product.prod_id }}">
-                                    <div class="th-product product-grid cart-product">
+                                <a class="col-xl-3 col-lg-4 col-sm-6 card-size" href="/produits/{{ product.product.prod_id }}">
+                                    <div class="th-product product-grid card-product">
                                         <div class="product-img">
                                             <img src="/{{ product.product.prod_image }}" alt="{{ product.product.prod_name }}">
                                             

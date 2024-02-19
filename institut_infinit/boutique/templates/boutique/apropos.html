@@ -107,8 +107,8 @@
             {% if nbPage > 1.25 %}
 
                 <div class="glide__arrows" data-glide-el="controls">
-                    <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
-                    <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-cart-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
+                    <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
+                    <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
                 </div>
 
             
@@ -155,7 +155,7 @@
                 <!-- Boucle for pour afficher les images des achivements -->
                 {% for image in achivement.images %}
 
-                    <div class="col-xl-3 col-lg-4 col-sm-6 mx-3 mb-4 achivement-cart">        
+                    <div class="col-xl-3 col-lg-4 col-sm-6 mx-3 mb-4 achivement-card">        
                         <div class="achivement-img" style="background-image:url('{{ image.achiev_image }}');"></div>
                     </div>
 

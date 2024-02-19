@@ -60,7 +60,7 @@
                     <!-- Vérifie si l'utilisateur est connecter -->
                     {% if request.user.is_authenticated %}
                         <li class="nav-item"><a class="nav-link" href="/profil">PROFIL</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/panier">PANIER</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/panier">PANIER {% if cart_products_count > 0 %}<span style="color: var(--gold-light); font-weight: bold;">{{ cart_products_count }}{% endif %}</span></a></li>
                         <li class="nav-item"><a class="nav-link" href="/logout">DÉCONNEXION</a></li>
                     {% else %}
                         <li class="nav-item"><a class="nav-link" href="/connexion">CONNEXION</a></li>

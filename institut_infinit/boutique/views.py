@@ -452,7 +452,6 @@ def modifierprofil(request):
 @login_required
 def changepw(request):
     print("Bonjour")
-    treatments = Treatments.objects.all()
     user = request.user
     username = user.username
 
@@ -474,16 +473,16 @@ def changepw(request):
             request.user.set_password(nouveauPw1)
             request.user.save()
             messages.success(request, "Le mot de passe a été modifier avec succès.")
-            return render(request, "boutique/profil.html", {"treatments" : treatments, "user" : user})
+            return render(request, "boutique/profil.html", {"user" : user})
         else:
             messages.error(request, "L'ancien mot de passe entrer n'est pas valide!")
             return redirect("changepw")
     
-    return render(request, "registration/changepassword.html", {"treatments" : treatments, "username" : username})
+    return render(request, "registration/changepassword.html", {"username" : username})
 
 @login_required
 def panier(request):
-    treatments = Treatments.objects.all()
+    employees = AuthUser.objects.filter(is_staff=1)
     userId = request.user.pk
     cart = Cart.objects.filter(fk_user=userId)
 
@@ -494,10 +493,13 @@ def panier(request):
         productPriceQty = productUnitePrice * product.cart_quantity
         total += productPriceQty
 
-    print(total)
+    allEmployees = []
+    for employee in employees:
+        if employee.username != "CAISSE":
+            allEmployees.append(employee)
 
 
-    data = {"treatments" : treatments, "cart" : cart, "total" : total}
+    data = {"cart" : cart, "total" : total, "employees" : allEmployees}
     return render(request, "boutique/panier.html", data)
 
 @login_required
@@ -544,3 +546,9 @@ def add_to_cart(request, productId):
         cart.save()
 
     return redirect('produits')
+
+@login_required
+def removeprodcart(request, cartId):
+    cart = get_object_or_404(Cart, cart_id=cartId)
+    cart.delete()
+    return redirect('panier') 

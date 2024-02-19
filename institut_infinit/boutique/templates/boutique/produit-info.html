@@ -68,9 +68,9 @@
                             {% csrf_token %}
                             <!-- Condition IF si l'usagé n'est pas conecter dois être redirigé vers le form d'inscription -->
                             {% if userIsLogin %}
-                                <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Ajouter au panier <i class="fa-solid fa-cart-shopping"></i></button>
+                                <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-card-product)!important;">Ajouter au panier <i class="fa-solid fa-card-shopping"></i></button>
                             {% else %}
-                                <a href="{% url 'inscription' %}" {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Ajouter au panier <i class="fa-solid fa-cart-shopping"></i></a>
+                                <a href="{% url 'inscription' %}" {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-card-product)!important;">Ajouter au panier <i class="fa-solid fa-card-shopping"></i></a>
                             {% endif %}
                             <!-- Fin IF -->
 
@@ -79,7 +79,7 @@
                         </form>
 
                         <!-- Condition IF si l'usagé n'est pas conecter dois être redirigé vers le form d'inscription -->
-                        <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-cart-product)!important;">Me notifier si ce produit est en promotion</button>
+                        <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-card-product)!important;">Me notifier si ce produit est en promotion</button>
                         <!-- Fin IF -->
 
                     </div>
