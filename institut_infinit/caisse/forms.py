@@ -2,8 +2,10 @@ from django import forms
 from .models import *
 
 class CaisseClientForms(forms.ModelForm):
-    total_credits = forms.IntegerField(label='Crédits', required=False, disabled=True, widget=forms.TextInput(attrs={'class': 'form-control'}))
-    selected_customer_id = forms.IntegerField(widget=forms.HiddenInput() , required=False) 
+    total_credits = forms.IntegerField(label='Crédits', required=False, widget=forms.TextInput(attrs={'class': 'form-control', 'readonly': 'readonly'}))
+    selected_customer_id = forms.IntegerField(widget=forms.HiddenInput() , required=False)
+    
+    
   
     
     class Meta:
@@ -14,10 +16,6 @@ class CaisseClientForms(forms.ModelForm):
             'last_name': forms.TextInput(attrs={'class': 'form-control'}),
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
             'phone': forms.TextInput(attrs={'class': 'form-control'}),
-      
-           
-                      
-           
         }
 
 

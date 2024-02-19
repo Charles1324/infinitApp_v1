@@ -66,36 +66,40 @@
                   </div>
               </div>
               <div class="row">
-                  <div class="col-6">
-                      <label for="id_phone"># de téléphone</label>
-                      {{ customer.phone }}   
-                  </div>
-                  <div class="col-6">
-                      <label for="id_first_name">Points:</label>
-                      {{ customer.total_credits }}   
-                  </div>
-              </div>
+                <div class="col-6">
+                    <label for="id_phone"># de téléphone</label>
+                    {{ customer.phone }}   
+                </div>
+                <div class="col-6 d-flex justify-content-between align-items-center">
+                    <div>
+                      <label  >Points:</label>
+                      <input type="text" id="id_total_credits" class="form-control" readonly>
+
+
+                     
+                    </div>
+                    
+                    <button type="button" id="use-points-btn" class="btn btn-dark mt-auto">Utiliser</button>
+                </div>
+            </div>
+
       
               <div class="text-end mb-2">
-                  <button type="submit" class="btn btn-dark mt-2 mb-4" value="save" name="action">Sauvegarder</button>
+                  <button type="submit" class="btn btn-dark mt-3 mb-4" value="save" name="action">Sauvegarder</button>
               </div>
-      
-              <hr>
-              <!-- Checkbox avec texte à gauche -->
-              <div class="d-flex justify-content-around">
-                  <div class="form-check d-flex">
-                      <input class="form-check-input" type="checkbox" id="customer_checkbox">
-                      <label class="form-check-label" for="customer_checkbox">
-                          Nouveau client?
-                      </label>
-                  </div>
-              </div>
+              <div class="mb-2">
+                <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter un nouveau  client</button>
+            </div>
+          
+        
+             
+             
+
             </form>
+        
               
               <!-- Bouton -->
-              <div class="mb-2">
-                <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter le client</button>
-            </div>
+    
     
           
 
@@ -283,7 +287,7 @@
               <hr>
               <div class="d-flex justify-content-between mb-1">
                 <span>Réduction:</span>
-                <span class="gift-balance"></span>
+                <span class="gift-balance points-balance total-balance"></span>
             </div>
               <div class="d-flex justify-content-between">
                   <span><strong>Total</strong></span>
@@ -329,22 +333,22 @@
     </div>
     <div class="modal-body">
       <form id="add-customer-form">
-        <!-- Assurez-vous d'inclure le CSRF token dans le formulaire -->
+     
         <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
         <div class="form-group">
-          <label for="first-name">Prénom</label>
+          <label for="first-name">Prénom {% if customer.first_name.field.required %}(obligatoire){% endif %}</label>
           <input type="text" class="form-control" id="first-name" name="first_name" required>
         </div>
         <div class="form-group">
-          <label for="last-name">Nom</label>
+          <label for="last-name">Nom {% if customer.last_name.field.required %}(obligatoire){% endif %}</label>
           <input type="text" class="form-control" id="last-name" name="last_name" required>
         </div>
         <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" class="form-control" id="email" name="email" required>
+          <label for="email">Email {% if customer.email.field.required %}(obligatoire){% endif %}</label>
+          <input type="email" class="form-control" id="email" name="email">
         </div>
         <div class="form-group">
-          <label for="phone">Numéro de téléphone</label>
+          <label for="phone">Numéro de téléphone (obligatoire)</label>
           <input type="text" class="form-control" id="phone" name="phone" required>
         </div>
       </form>

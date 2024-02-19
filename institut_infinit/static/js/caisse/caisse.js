@@ -12,7 +12,7 @@ $('.autocomplete-customer').autocomplete({
         $('#id_last_name').val(ui.item.last_name);
         $('#id_email').val(ui.item.email);
         $('#id_phone').val(ui.item.phone);
-        $('#id_total_credits').val(ui.item.total_credits);
+        $('#id_total_credits').val(ui.item.total_credits).text(ui.item.total_credits);
         $('#id_selected_customer_id').val(ui.item.selected_customer_id);
 
         return false;
@@ -87,6 +87,7 @@ $(document).ready(function() {
         $('.cart-total').text('$' + leftAmount.toFixed(2));
         $('.gift-balance').text(usedGift.toFixed(2) + '$');
         $('#giftcard-balance-display').val('$' + remainingGiftBalance.toFixed(2));
+        $('.total-balance').text('(' + (parseFloat($('.points-balance').text().replace('$', '')) + parseFloat($('.gift-balance').text().replace('$', ''))).toFixed(2) + '$)');
 
       
         $('#use-giftcard-btn, .check-balance-btn').prop('disabled', true);
@@ -145,17 +146,6 @@ $(document).ready(function () {
     });
 });
 
-$(document).ready(function () {
-    $("button[name='newcustomer_btn']").prop('disabled', true);
-    $("#customer_checkbox").change(function () {
-        if ($(this).is(":checked")) {
-            $("button[name='newcustomer_btn']").prop('disabled', false);
-        } else {
-            $("button[name='newcustomer_btn']").prop('disabled', true);
-        }
-    });
-}
-);
 $(document).ready(function () {
     $('th[data-sort]').on('click', function () {
         var sortField = $(this).data('sort');
@@ -409,7 +399,52 @@ $(document).ready(function () {
     });
 });
 
-   
+$(document).ready(function() {
+    $('#use-points-btn').click(function() {
+        var pointsBalance = document.getElementById('id_total_credits').value;
+        ;
+        var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
+
+        if (cartTotal <= 0) {
+            ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant d\'utiliser les points.', 'bg-danger');
+            return; 
+        }
+
+       
+        var usablePointsValue = Math.floor(pointsBalance / 100);
+
+       
+
+        // Calculer le montant restant après la réduction
+        var leftCartAmount = cartTotal - usablePointsValue;
+
+        // Calculer le solde restant des points
+        var remainingPointsBalance = Math.max(pointsBalance - (usablePointsValue * 100), 0);
+
+        // Mettre à jour le montant total du panier
+        $('.cart-total').text(leftCartAmount);
+
+        // Mettre à jour le montant de la réduction
+        $('.points-balance').text(usablePointsValue.toFixed(2)  + '$');
+
+        // Mettre à jour le solde restant des points
+        $('#id_total_credits').val(remainingPointsBalance);
+        $('.total-balance').text('(' + (parseFloat($('.points-balance').text().replace('$', '')) + parseFloat($('.gift-balance').text().replace('$', ''))).toFixed(2) + '$)');
+       
+        $('#use-points-btn').prop('disabled', true);
+
+     
+
+     
+    
+    });
+});
+
+        
+
+      
+
+
 
 
 function ShowToast(customHeader, customBody, headerClass) {

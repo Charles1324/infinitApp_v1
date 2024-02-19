@@ -76,6 +76,7 @@ def caisse(request):
     services = Services.objects.all()
     users = AuthUser.objects.all()
     infos = Infos.objects.first()
+ 
 
     
 
@@ -94,6 +95,8 @@ def search_customer(request):
             models.Q(email__icontains=request.GET['term']) |
             models.Q(phone__icontains=request.GET['term'])
         ).annotate(total_credits=Sum('credits__credit_event'))
+
+     
         results = [{
             'label': f"{user.first_name} {user.last_name}",
             'first_name': user.first_name,
@@ -105,7 +108,9 @@ def search_customer(request):
 
         } for user in qs]
 
-  
+       
+
+            
 
         return JsonResponse(results, safe=False)
     return JsonResponse([], safe=False)
