@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
 from .models import *
@@ -15,6 +16,8 @@ from django.utils.encoding import force_bytes, force_str
 from django.contrib.auth import authenticate, login, logout
 from .tokens import generate_token
 from django.db.models import Sum
+from django.utils.html import strip_tags
+from django.core.mail import EmailMultiAlternatives
 
 from datetime import datetime
 
@@ -352,6 +355,28 @@ def problematiques(request, probId):
 
 def politique(request):
     return render(request, "boutique/politique.html")
+
+def exportation_client(request, id):
+    infos = get_object_or_404(Infos, info_id=1)
+    client_info = get_object_or_404(AuthUser, id=id)  
+    invoices = Invoices.objects.filter(fk_user=id)
+    subject = "Voici les détails que vous avez demandés ( CONFIDENTIEL )"
+    from_email = settings.EMAIL_HOST_USER
+    to_email = [client_info.email]  
+ 
+    html_content = render_to_string('export_my_info.html', {
+        'client_info': client_info,
+        'invoices': invoices,
+        'infos': infos,
+    })
+ 
+    email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
+    email.attach_alternative(html_content, "text/html")  
+ 
+    # Send the email
+    email.send(fail_silently=True)
+    messages.success(request, "Un courriel a été envoyer avec tout vos informations.")
+    return redirect("profil") #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
 
 
 @login_required

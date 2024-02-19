@@ -94,9 +94,9 @@
                     <div class="profil-margin">
     
                         <div class="row text-center">
-                            <a href="/modifierprofil">Modifier mon profil</a>
-                            <a href="/changepw">Changer mon mot de passe</a>
-                            <a href="#">Exporter mes informations</a>
+                            <a href="{% url 'modifierprofil' %}">Modifier mon profil</a>
+                            <a href="{% url 'changepw' %}">Changer mon mot de passe</a>
+                            <a href="{% url 'exportation_client' user.id %}">Exporter mes informations</a>
                         </div>
     
                     </div>
