@@ -354,7 +354,9 @@ def problematiques(request, probId):
     return render(request, "boutique/problematiques.html", data)
 
 def politique(request):
-    return render(request, "boutique/politique.html")
+    infos = Infos.objects.get()
+    politique = infos.info_politique
+    return render(request, "boutique/politique.html", {"politique" : politique})
 
 def exportation_client(request, id):
     infos = get_object_or_404(Infos, info_id=1)

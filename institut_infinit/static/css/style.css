@@ -95,6 +95,10 @@ div.alert-error{
   border-color: #f5c6cb!important;
 }
 
+li.list-inline-item a:hover{
+  color: var(--gold-light)!important;
+}
+
 .card_cart_product{
   width: 60%!important;
   padding: 10px 0;
