@@ -112,6 +112,7 @@ class AuthUser(models.Model):
     rappelrdv = models.IntegerField(default=0)
     lastminuteoffer = models.IntegerField(default=0)
     newpromo = models.IntegerField(default=0)
+    title = models.CharField(max_length=50, blank=True, null=True)
     deleted_user = models.IntegerField(blank=True, null=True)
 
     class Meta:
