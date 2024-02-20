@@ -457,6 +457,7 @@ def modifierprofil(request):
         myuser.first_name = fname
         myuser.last_name = lname
         myuser.email = email
+        myuser.username = email
         myuser.phone = phone
         myuser.address = address
         myuser.city = city
@@ -592,6 +593,10 @@ def confirmation_commande(request):
             recommandationEmp = request.POST["employee_name"]
         else:
             recommandationEmp = None
+
+        if myuser.address == None:
+            messages.error(request, "Vous devez avoir enregistrer une adresse de facturation pour confirmer votre commande!")
+            return redirect("panier")
 
         if shippingAddress == None:
             messages.error(request, "Vous devez saisir une adresse pour confirmer votre commande!")
