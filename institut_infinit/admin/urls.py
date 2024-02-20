@@ -35,12 +35,16 @@ urlpatterns = [
     path('users/view/<int:id>/', view_user, name='view_user'),
     path('users/delete/<int:id>/', toggle_user_delete, name='toggle_user_delete'),
     path('users/active/<int:id>/', toggle_user_active, name='toggle_user_active'),
+    path('users/add_credits/<int:id>/<int:credit_events>/', add_credits, name='add_credits'),
     # employes
     path('employees/', employees, name='admin-employee'),
     path('employees/view/<int:id>/', view_employee, name='view_employee'),
     path('employees/edit/<int:id>/', edit_employee, name='edit_employee'),
     path('employees/remove_employee/<int:id>/', remove_employee, name='remove_employee'),
     path('employees/add_employee/<int:id>/', add_employee, name='add_employee'),
+    path('employees/remove_emp_picture/<str:path>/<int:id>', remove_emp_picture, name='remove_emp_picture'),
+    path('employees/add_serviceemployee/<int:id>/<int:serv_id>/', add_serviceemployee, name='add_serviceemployee'),
+    path('employees/remove_serviceemployee/<int:id>/<int:serv_id>/', remove_serviceemployee, name='remove_serviceemployee'),
     # invoices
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/view/<int:invoice_id>/', view_invoice, name='view_invoice'),
@@ -114,4 +118,9 @@ urlpatterns = [
     path('getHomeImg/', getHomeImg, name='getHomeImg'),
     path('getOnlineOrders/<str:area>/', getOnlineOrders, name='getOnlineOrders'),
     path('getAchievementsImg/<int:fk_service>/', getAchievementsImg, name='getAchievementsImg'),
+    path('getSuppliers/', getSuppliers, name="getSuppliers"),
+
+
+    #Exportation de donnees pour le client -> courriel
+    path('exportationclient/<int:id>/', exportation_client, name='exportation_client'),
 ]

@@ -22,7 +22,7 @@
                         <th scope="col" style="width: 15%;">Courriel/Nom d'utilisateur</th>
                         <th scope="col" style="width: 10%;">Téléphone</th>
                         <th scope="col" style="width: 12%;">Dernière connexion</th>
-                        <th scope="col" class="text-center" style="width: 5%;">Actions</th>
+                        <th scope="col" class="text-center" style="width: 3%;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -36,12 +36,25 @@
                             <td>{{ user.email }}</td>
                             <td>{{ user.phone }}</td>
                             <td>{{ user.last_login }}</td>
-                            <td class="text-center">                           
-                                <a href="{% url 'view_employee' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
-                                <a href="#" title="Supprimer {{ user.first_name }} {{ user.last_name }} des employés?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
-                                data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'remove_employee' user.id %}"
-                                data-bgcolor="bg-danger" data-description=" n'est plus employé!">
-                                <i class="bi bi-dash-circle text-danger ms-2"></i> 
+                            <td class="text-center">
+                                <div class="d-flex">
+                                    <div class="col-action">  
+                                        <!-- Button #1 -->                      
+                                        <a href="{% url 'view_employee' id=user.id %}" title='Voir les détails' data-toggle='toggletip'><i class="bi bi-binoculars text-black"></i></a>
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #2 -->
+                                        {% if user.is_superuser != 1 %}
+                                        <a href="#" title="Supprimer {{ user.first_name }} {{ user.last_name }} des employés?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
+                                        data-id="{{ user.id }}" data-name="{{ user.first_name }} {{ user.last_name }}"data-delete-url="{% url 'remove_employee' user.id %}"
+                                        data-bgcolor="bg-danger" data-description=" n'est plus employé!">    
+                                        <i class="bi bi-dash-circle text-danger ms-2"></i> 
+                                    {% endif %}
+                                    </div> 
+                                    <div class="col-action">                        
+                                        <!-- Button #3 -->   
+                                    </div> 
+                                </div>
                             </td> 
                         </tr>
                         {% endif %}

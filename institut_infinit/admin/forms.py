@@ -5,11 +5,13 @@ from .models import *
 class InfosForm(forms.ModelForm):
     class Meta:
         model = Infos
-        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq', 'info_invoicemsg', 'info_numerocommerce']
+        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq', 'info_invoicemsg', 'info_numerocommerce', 'info_slogan', 'info_responsable_donnees', 'info_responsable_donnees_courriel']
         widgets = {
             'info_name': forms.TextInput(attrs={'class': 'form-control' }),
             'info_description': forms.TextInput(attrs={'class': 'form-control'}),
             'info_adress': forms.TextInput(attrs={'class': 'form-control'}),
+            'info_responsable_donnees': forms.TextInput(attrs={'class': 'form-control'}),
+            'info_responsable_donnees_courriel': forms.EmailInput(attrs={'class': 'form-control'}),
             'info_city': forms.TextInput(attrs={'class': 'form-control'}),
             'info_region': forms.TextInput(attrs={'class': 'form-control'}),
             'info_country': forms.TextInput(attrs={'class': 'form-control'}),
@@ -22,7 +24,8 @@ class InfosForm(forms.ModelForm):
             'info_img_rapport': forms.TextInput(attrs={'class': 'form-control'}),  
             'info_img_accueil': forms.TextInput(attrs={'class': 'form-control'}),  
             'info_invoicemsg': forms.TextInput(attrs={'class': 'form-control'}),             
-            'info_numerocommerce': forms.TextInput(attrs={'class': 'form-control'}),         
+            'info_numerocommerce': forms.TextInput(attrs={'class': 'form-control'}),
+            'info_slogan': forms.TextInput(attrs={'class': 'form-control'}),         
         }
 
 class PolitiqueForm(forms.ModelForm):
@@ -48,7 +51,7 @@ class TreatmentPlanForm(forms.ModelForm):
         model = TreatmentsPlans
         fields = ['treatplan_name', 'treatplan_description', 'treatplan_efficacity', 'treatplan_price', 'fk_treatment']
         widgets = {  
-            'treatplan_name': forms.Select(attrs={'class': 'form-control' }),
+            'treatplan_name': forms.Textarea(attrs={'class': 'form-control' }),
             'treatplan_description': forms.Textarea(attrs={'class': 'form-control'}),     
             'treatplan_efficacity': forms.NumberInput(attrs={'class': 'form-control', 'max': '5', 'min': '1'}),   
             'treatplan_price': forms.NumberInput(attrs={'class': 'form-control'}),
@@ -76,7 +79,7 @@ class AboutusForm(forms.ModelForm):
 class EmployeeForm(forms.ModelForm):
     class Meta:
         model = AuthUser
-        fields = ['first_name', 'last_name', 'email', 'phone', 'address', 'region', 'country', 'city', 'postal_code', 'picture']
+        fields = ['first_name', 'last_name', 'email', 'phone', 'address', 'region', 'country', 'city', 'postal_code', 'picture', 'title']
         widgets = {
             'first_name': forms.TextInput(attrs={'class': 'form-control'}),
             'last_name': forms.TextInput(attrs={'class': 'form-control'}),
@@ -88,6 +91,7 @@ class EmployeeForm(forms.ModelForm):
             'city': forms.TextInput(attrs={'class': 'form-control'}),
             'postal_code': forms.TextInput(attrs={'class': 'form-control'}),
             'picture': forms.TextInput(attrs={'class': 'form-control'}),
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
         }
 
 
@@ -170,7 +174,7 @@ class FAQForm(forms.ModelForm):
 
 class HomeImagesForm(forms.ModelForm):
     class Meta:
-        model = InfoImgAcceuil
+        model = InfosImgAcceuil
         fields = ['img_path']
         widgets = {     
             'img_path': forms.TextInput(attrs={'class': 'form-control'}),    

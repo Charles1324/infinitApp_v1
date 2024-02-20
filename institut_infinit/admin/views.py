@@ -1,14 +1,15 @@
 import os, uuid, datetime
 from django.conf import settings
+from django.contrib import messages
 from django.core.mail import send_mail
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
 from django.http import Http404, HttpResponse, JsonResponse
-from django.db.models import Sum
+from django.db.models import Sum, Count
 from .models import *
 from .forms import *
 
@@ -36,10 +37,30 @@ def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prix
     })
 
     email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
-    email.attach_alternative(html_content, "text/html")  # Attach HTML content
-
-    # Send the email
+    email.attach_alternative(html_content, "text/html")  
     email.send(fail_silently=True)
+
+    return HttpResponse(status=204) #retourne rien!!! <3  -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
+
+def exportation_client(request, id):
+    infos = get_object_or_404(Infos, info_id=1)
+    client_info = get_object_or_404(AuthUser, id=id)  
+    invoices = Invoices.objects.filter(fk_user=id)
+    subject = "Voici les détails que vous avez demandés ( CONFIDENTIEL )"
+    from_email = settings.EMAIL_HOST_USER
+    to_email = [client_info.email]  
+
+    html_content = render_to_string('export_my_info.html', {
+        'client_info': client_info,
+        'invoices': invoices,
+        'infos': infos,
+    })
+
+    email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
+    email.attach_alternative(html_content, "text/html")  
+    email.send(fail_silently=True)
+    return HttpResponse(status=204) #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
+    
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
@@ -159,7 +180,7 @@ def toggle_promotion_visibility_homepage(request, promo_id):
 
 @superuser_required
 def view_sitemanagement_homeimages(request):
-    homeimgs = InfoImgAcceuil.objects.all()  
+    homeimgs = InfosImgAcceuil.objects.all()  
     return render(request, "admin/view_homepageimg.html", {'homeimgs': homeimgs})
 
 @superuser_required
@@ -183,7 +204,7 @@ def edit_sitemanagement_homeimages(request):
 
 @superuser_required
 def permanent_remove_homeimg(request, img_id):
-    homeimg = get_object_or_404(InfoImgAcceuil, img_id=img_id)
+    homeimg = get_object_or_404(InfosImgAcceuil, img_id=img_id)
     handle_remove_files(homeimg.img_path)
     homeimg.delete()
     return HttpResponse(status=204) #retourne rien!!! <3
@@ -345,7 +366,7 @@ def permanent_remove_invoice(request, invoice_id):
 # SECTION ACCOUNTS
 @superuser_required
 def users(request):
-    users = AuthUser.objects.all()
+    users = AuthUser.objects.filter(deleted_user=None)
     invoices = Invoices.objects.filter(fk_user__in=users)
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
 
@@ -389,13 +410,23 @@ def view_employee(request, id):
     services = Services.objects.all()
     return render(request, "admin/view_employee.html", {'user': user,'invoices': invoices,'invoicedets': invoicedets,'services': services,})
 
+@superuser_required
+def add_credits(request, id, credit_events):
+    user = AuthUser.objects.get(id=id)
+    add_credits = Credits(fk_user=user, credit_event=credit_events)
+    add_credits.save()
+    return redirect(reverse('view_user', args=[id]))
+
 
 @superuser_required
 def edit_employee(request, id):
     # Si le dossier n'existe pas on va le creer
     user_folder_path = f"static/media/img/pictures/{id}/"
     os.makedirs(user_folder_path, exist_ok=True)
-    user = get_object_or_404(AuthUser, id=id) 
+    user = get_object_or_404(AuthUser, id=id)
+    services = Services.objects.all()
+    emp_services = ServicesByEmp.objects.filter(fk_user=id) 
+    emp_service_ids = [service.fk_service_id for service in emp_services]
     form = EmployeeForm(request.POST or None, instance=user)
     images_folder = f"static/media/img/pictures/{id}/"      
     user_images = [f for f in os.listdir(images_folder) if os.path.isfile(os.path.join(images_folder, f))] 
@@ -403,7 +434,24 @@ def edit_employee(request, id):
         if form.is_valid():
             form.save()
             return redirect('view_employee', id=id)
-    return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images})
+    return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images, 'emp_service_ids': emp_service_ids, 'services': services})
+
+@superuser_required
+def add_serviceemployee(request, id, serv_id):
+    userid = get_object_or_404(AuthUser, id=id)
+    serviceid = get_object_or_404(Services, serv_id=serv_id)
+    add_service_emp = ServicesByEmp(fk_user=userid, fk_service=serviceid)
+    add_service_emp.save()
+    return redirect('edit_employee', id=id)
+    
+
+@superuser_required
+def remove_serviceemployee(request, id, serv_id):
+    userid = get_object_or_404(AuthUser, id=id)
+    serviceid = get_object_or_404(Services, serv_id=serv_id)
+    rem_service_emp = ServicesByEmp.objects.filter(fk_user=userid, fk_service=serviceid)
+    rem_service_emp.delete()
+    return redirect('edit_employee', id=id)
 
 @superuser_required
 def add_employee(request, id):
@@ -418,6 +466,12 @@ def remove_employee(request, id):
     user.is_staff = 0 
     user.save()
     return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
+def remove_emp_picture(request, path, id):
+    filepath = f'static/media/img/pictures/{id}/{path}'
+    handle_remove_files(filepath)
+    return redirect('edit_employee', id=id)
 
 
 # SECTION CARTE CADEAU
@@ -511,7 +565,6 @@ def add_service_achievements(request, fk_service):
             achievement = form.save(commit=False)
             achievement.achiev_image = f'{filepath}{filename}'
             achievement.save()
-            print(form.is_valid())
         if form.is_valid():
             form.save()
             return redirect('view_service_achievements', fk_service=fk_service)
@@ -536,10 +589,16 @@ def permanent_remove_achievimg(request, id):
 @superuser_required
 def permanent_remove_service(request, serv_id):
     service = get_object_or_404(Services, serv_id=serv_id)
+    related_achievs = Achievements.objects.filter(fk_service=serv_id)
     related_reviews = ServicesReviews.objects.filter(fk_service=serv_id)
-    related_emp_service = ServicesByEmp.objects.filter(fk_service=serv_id)
-    related_emp_service.delete()
-    related_reviews.delete()
+    related_emp_services = ServicesByEmp.objects.filter(fk_service=serv_id)
+    for related_achiev in related_achievs:
+        handle_remove_files(related_achiev.achiev_image)
+        related_achiev.delete()
+    for related_emp_service in related_emp_services:
+        related_emp_service.delete()
+    for related_review in related_reviews:
+        related_review.delete()
     service.delete()
     return redirect('admin-products') 
 
@@ -713,7 +772,6 @@ def print_salereports(request):
     location = None
     if 'saleRadioOption' in request.GET:
         location = request.GET['saleRadioOption']
-    print(location)
     if datestart and dateend:
         if location != 'all':
             invoices = Invoices.objects.filter(invoice_date__range=[datestart, dateend], invoice_location=location, invoice_status__in=['En attente de ramassage', 'Completé', 'En attente d\'expédition', 'Suspendu'])
@@ -880,14 +938,6 @@ def add_treatmentopt(request, fk_plan):
 
 
 
-
-
-
-
-
-
-
-
 ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON #################
 @superuser_required
 def getProducts(request):
@@ -908,6 +958,11 @@ def getCategories(request):
 def getServices(request):
     services = Services.objects.all()
     return JsonResponse({"services": list(services.values())})
+
+@superuser_required
+def getSuppliers(request):
+    suppliers = Suppliers.objects.annotate(nbr_products=Count('products')).values('sup_id', 'sup_companyname', 'sup_email', 'sup_phone', 'sup_website', 'sup_contactname', 'sup_visible', 'nbr_products')
+    return JsonResponse({"suppliers": list(suppliers)})
 
 @superuser_required
 def getServReviews(request, fk_service):
@@ -931,7 +986,7 @@ def getTreatmentsOption(request, fk_plan):
 
 @superuser_required
 def getHomeImg(request):
-    homeimgs = InfoImgAcceuil.objects.all()
+    homeimgs = InfosImgAcceuil.objects.all()
     return JsonResponse({"homeimgs": list(homeimgs.values())})
 
 @superuser_required
@@ -964,7 +1019,7 @@ def handle_remove_files(path):
     try:
         path = os.remove(path)
     except Exception as e:
-        print(f"Error removing file {path}: {e}")
+        print(f"Error removing file {path}: {e}") #Doit trouver une meilleur solution que sa mais au moin sa catch!
 
 
 # SEULEMENT UTILISER DANS LES PHOTOS EMPLOYEE

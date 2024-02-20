@@ -68,7 +68,9 @@
           <div id="header" class="text-white">
             <div id="user-info" class="d-flex align-items-end ms-auto">
                 <h3 class="mt-4">Bienvenue, {{ user.first_name }} {{ user.last_name }}!</p></h3>
-                <a href="#" id="logout" class="text-white mb-3 ms-5" data-logout-url="{% url 'admin-logout' %}" onclick="return AskUserConfirmation('vous déconnecter?')"><h4>Déconnexion</h4></a>
+                <a href="#" title="Se déconnecter?" data-toggle="tooltip" id="logout" class="text-white mb-3 ms-5" data-delete-url="{% url 'admin-logout' %}" 
+                data-id='{{ user.id }}' data-name='Déconnexion de {{ user.first_name }} {{ user.last_name }}' data-bs-toggle='modal' data-bs-target='#confirmationModal'
+                data-bgcolor='bg-danger' data-description=' est maintenant déconnecté!'><h4>Déconnexion</h4></a>
             </div>
         </div>
         {% endwith %}

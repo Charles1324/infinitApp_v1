@@ -8,7 +8,7 @@
 <form method="post" enctype="multipart/form-data" class="mt-4 ms-4" action="{% url 'upload_files' id=selected_user.id %}">
     {% csrf_token %}
     <input type="file" name="file1" accept="image/*">
-    <button type="submit" class="btn btn-success mt-1">Envoyer</button>
+    <button type="submit" class="btn btn-success mt-1">Ajouter</button>
 </form>
 
 {% endblock %}
