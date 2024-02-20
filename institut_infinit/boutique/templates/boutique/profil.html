@@ -7,6 +7,15 @@
 
 <script defer src="{% static 'js/script_register.js' %}"></script>
 
+<script defet>
+    var myModal = document.getElementById('myModal')
+    var myInput = document.getElementById('myInput')
+
+    myModal.addEventListener('shown.bs.modal', function () {
+        myInput.focus()
+    })
+</script>
+
 {% endblock %}
 
 {% block content %}
@@ -105,7 +114,27 @@
     
                     <div class="profil-margin text-center">
       
-                        <a class="text-danger" href="#">Supprimer mon compte</a>
+                        <!-- Button trigger modal -->
+                        <a class="text-danger" data-bs-toggle="modal" data-bs-target="#exampleModal" href="#">Supprimer mon compte</a>
+                        
+                        <!-- Modal -->
+                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                            <div class="modal-content" style="background-color: var(--background-card-product);">
+                                <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">Supprimer mon compte</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                Etes-vous sur de vouloir supprimer votre compte.<br />Tout vos informations et les points qui ne sont pas utiliser seront également perdu!
+                                </div>
+                                <div class="modal-footer">
+                                <a href="{% url 'profil' %}" class="btn btn-success" data-bs-dismiss="modal">Annuler</a>
+                                <a href="{% url 'deleteaccount' %}" class="btn btn-danger">Supprimer</a>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
     
                     </div>
                 </div>

@@ -170,6 +170,7 @@ option:checked{
   margin-left: 15px;
   margin-bottom: 15px;
   max-width: 512px!important;
+  min-height: 150px;
 }
 
 .service_name{

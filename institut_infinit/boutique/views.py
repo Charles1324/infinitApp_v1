@@ -386,6 +386,11 @@ def profil(request):
     sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
     factures = Invoices.objects.filter(fk_user=userId)
 
+    if myuser.deleted_user == 1:
+        logout(request)
+        messages.error(request, "Nom d'utilisateur ou mot de passe invalide")
+        return render(request, 'registration/connexion.html')
+
     for facture in factures:
         if facture.invoice_discount != None:
             facture.invoice_discount = facture.invoice_discount * 100
@@ -714,4 +719,14 @@ def reducprodcart(request, cartId):
     cart = get_object_or_404(Cart, cart_id=cartId)
     cart.cart_quantity -= 1
     cart.save()
-    return redirect('panier') 
+    return redirect('panier')
+
+@login_required
+def deleteaccount(request):
+    userId = request.user.pk
+    myuser = AuthUser.objects.get(id=userId)
+    myuser.deleted_user = 1
+    myuser.save()
+
+    logout(request)
+    return redirect('boutique-index')

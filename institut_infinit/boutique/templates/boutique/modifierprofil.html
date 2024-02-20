@@ -1,7 +1,7 @@
 {% extends "boutique/base.html" %}
 {% load static %}
 
-{% block title %}Modifier Mot de Passe{% endblock %}
+{% block title %}Modifier mon Profil{% endblock %}
 
 {% block ajoutLink %}
 
@@ -33,42 +33,42 @@
                 <form method="post">
                     {% csrf_token %}
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input maxlength="150" type="text" class="form-control" id="fname" name="fname" placeholder="Prénom" value="{{ user.first_name|capfirst }}" required>
                         <label for="fname">Prénom</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input maxlength="150" type="text" class="form-control" id="lname" name="lname" placeholder="Nom" value="{{ user.last_name|capfirst }}" required>
                         <label for="lname">Nom</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input maxlength="150" type="text" class="form-control" id="email" name="email" placeholder="Courriel" value="{{ user.email }}" required>
                         <label for="email">Courriel</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input maxlength="12" type="tel" pattern="[0-9]{3} [0-9]{3}-[0-9]{4}" class="form-control" id="phone" name="phone" placeholder="Téléphone" value="{% if user.phone %}{{ user.phone }}{% else %}000 000-0000{% endif %}">
                         <label for="phone">Téléphone</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input maxlength="200" type="text" class="form-control" id="address" name="address" placeholder="Adresse" {% if user.address %}value="{{ user.address }}"{% endif %}>
                         <label for="address">Adresse</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input maxlength="50" type="text" class="form-control" id="city" name="city" placeholder="Ville" {% if user.address %}value="{{ user.city }}"{% endif %}>
                         <label for="city">Ville</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input maxlength="7" id="codePostal" pattern="[A-Z][0-9][A-Z] [0-9][A-Z][0-9]" type="text" class="form-control" id="postalCode" name="postalCode" placeholder="Code Postal" {% if user.postal_code %}value="{{ user.postal_code }}"{% endif %}>
                         <label for="postalCode">Code Postal</label>
                     </div>
 
-                    <div class="form-floating mb-1 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
                         <input type="text" class="form-control" id="region" name="region" placeholder="Région" {% if user.region %}value="{{ user.region }}"{% endif %}>
                         <label for="region">Région</label>
                     </div>

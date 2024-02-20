@@ -30,6 +30,7 @@ urlpatterns = [
     path('addprodcart/<int:cartId>/', views.addprodcart, name="addprodcart"),
     path('reducprodcart/<int:cartId>/', views.reducprodcart, name="reducprodcart"),
     path('exportationclient/<int:id>/', views.exportation_client, name='exportation_client'),
+    path('deleteaccount/', views.deleteaccount, name='deleteaccount'),
 
     # Autre
     path('activate/<str:uidb64>/<str:token>', views.activate, name='activate'),

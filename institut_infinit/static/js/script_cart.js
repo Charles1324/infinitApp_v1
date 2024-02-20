@@ -45,14 +45,7 @@ document.addEventListener('DOMContentLoaded', function ()
         }
         else
         {
-            // document.getElementById("addressShipping").remove();
             document.getElementById("shippingTo").remove();
-            // document.getElementById("shippingCheck").insertAdjacentHTML("afterend", "<div id='addressShipping' class='d-none'>"
-            // + "<input type='text' class='form-control' id='shippingAddress' name='shippingAddress' placeholder='Adresse' value='None'>"
-            // + "<input type='text' class='form-control' id='postalCode' name='postalCode' placeholder='Code postal' value='None'>"
-            // + "<input type='text' class='form-control' id='region' name='region' placeholder='Région' value='None'>"
-            // + "<input type='text' class='form-control' id='country' name='country' placeholder='Pays' value='None'>"
-            // + "</div>");
         }
     }
 
@@ -60,7 +53,6 @@ document.addEventListener('DOMContentLoaded', function ()
     {
         if(useSameAddressCheck.checked == false)
         {
-            // document.getElementById("addressShipping").remove();
             document.getElementById("shippingToCheck").insertAdjacentHTML("beforeend", "<div id='addressShipping'>"
             + "<div class='form-floating mb-1 col-md-3 mt-1 w-100'>"
             + "<input type='text' class='form-control' id='shippingAddress' name='shippingAddress' placeholder='Adresse complete' required>"
@@ -89,12 +81,6 @@ document.addEventListener('DOMContentLoaded', function ()
         else
         {
             document.getElementById("addressShipping").remove();
-            // document.getElementById("shippingToCheck").insertAdjacentHTML("beforeend", "<div id='addressShipping' class='d-none'>"
-            // + "<input type='text' class='form-control' id='shippingAddress' name='shippingAddress' placeholder='Adresse' value='None'>"
-            // + "<input type='text' class='form-control' id='postalCode' name='postalCode' placeholder='Code postal' value='None'>"
-            // + "<input type='text' class='form-control' id='region' name='region' placeholder='Région' value='None'>"
-            // + "<input type='text' class='form-control' id='country' name='country' placeholder='Pays' value='None'>"
-            // + "</div>");
         }
     }
 });
