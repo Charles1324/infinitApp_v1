@@ -1,4 +1,6 @@
-
+function resetPage() {
+    location.reload();
+}
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
         $.getJSON("/caisse/search_customer/", { term: request.term }, function (data) {
@@ -7,13 +9,18 @@ $('.autocomplete-customer').autocomplete({
     },
     minLength: 3,
     select: function (event, ui) {
+
+       
+      
         $("#id_search_customer").val(ui.item.label);
         $('#id_first_name').val(ui.item.first_name);
         $('#id_last_name').val(ui.item.last_name);
         $('#id_email').val(ui.item.email);
         $('#id_phone').val(ui.item.phone);
-        $('#id_total_credits').val(ui.item.total_credits);
+        $('#id_total_credits').val(ui.item.total_credits).text(ui.item.total_credits);
         $('#id_selected_customer_id').val(ui.item.selected_customer_id);
+
+        
 
         return false;
     }
@@ -54,7 +61,9 @@ $(document).ready(function () {
             },
             success: function (response) {
 
-                $('#giftcard-balance-display').val(response.balance);
+                $('#giftcard-balance-display').val('$' + response.balance.toFixed(2)) ;
+                $('#use-giftcard-btn').prop('disabled', false);
+                $('check-balance-btn').prop('disabled', true);
             },
             error: function (xhr, errmsg, err) {
 
@@ -64,35 +73,90 @@ $(document).ready(function () {
     });
 });
 
+$(document).ready(function() {
+    $('#use-giftcard-btn').click(function() {
+        var giftBalance = parseFloat($('#giftcard-balance-display').val().replace('$', ''));
+        var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
+        var totalDiscount = parseFloat(document.getElementById('total-balance').textContent.replace('(', '').replace(')', '')) || 0;
+
+
+
+        if (cartTotal <= 0) {
+            ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant d\'utiliser la carte-cadeau.', 'bg-danger');
+            return; 
+        }
+
+        var usedGift = Math.min(giftBalance, cartTotal);
+
+        // Ajouter la réduction de la carte-cadeau au total des réductions
+        totalDiscount += usedGift;
+
+        var leftAmount = cartTotal - usedGift;
+        var remainingGiftBalance = Math.max(giftBalance - usedGift, 0);
+
+        $('.cart-total').text('$' + leftAmount.toFixed(2));
+        $('#giftcard-balance-display').val('$' + remainingGiftBalance.toFixed(2));
+
+        $('#gift-balance').text('$' + usedGift.toFixed(2));
+        // Mettre à jour le montant total de la réduction
+        $('.total-balance').text('(' + totalDiscount.toFixed(2) + '$)').show();
+
+        $('#use-giftcard-btn, .check-balance-btn').prop('disabled', true);
+    });
+});
+
+        
+
+
+
+        
+
+        
+
+    
+           
+
+
+        
+
+
+ 
+
+
+
+ 
+
+
+        
+
+      
+    
+
+      
+      
+      
+   
+
+      
 
 $(document).ready(function () {
 
     $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', true);
+    $('#use-giftcard-btn').prop('disabled', true);
 
 
     $("#giftcard_checkbox").change(function () {
 
         if ($(this).is(":checked")) {
 
-            $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', false);
+            $("input[name='giftcard_code']").prop('disabled', false);
         } else {
 
-            $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', true);
+            $("input[name='giftcard_code']").prop('disabled', true);
         }
     });
 });
 
-$(document).ready(function () {
-    $("button[name='newcustomer_btn']").prop('disabled', true);
-    $("#customer_checkbox").change(function () {
-        if ($(this).is(":checked")) {
-            $("button[name='newcustomer_btn']").prop('disabled', false);
-        } else {
-            $("button[name='newcustomer_btn']").prop('disabled', true);
-        }
-    });
-}
-);
 $(document).ready(function () {
     $('th[data-sort]').on('click', function () {
         var sortField = $(this).data('sort');
@@ -126,6 +190,7 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
             'product_search': productQuery,
             'sort_field': sortField,
             'sort_order': sortOrder
+            
         },
         dataType: 'json',
         success: function (response) {
@@ -139,17 +204,16 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
                             <td title='${product.prod_name}' class="table-overflow-field">${product.prod_name}</td>
                             <td>${product.fk_category__cat_name}</td>
                             <td>${product.fk_company__sup_companyname}</td>
-                            <td>${product.prod_price}$</td>
+                            <td>${product.prod_price.toFixed(2)}$</td>
                             <td>${product.prod_stock}</td>
                      
                             <td>
-                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
+                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="${ product.prod_id }"> 
                           </td>
                             <td>
-                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="{{ product.prod_id }}" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
+                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
                           </td>
 
-              
 
                         </tr>`
                 );
@@ -203,11 +267,15 @@ $(document).ready(function () {
                 </div>
             `);
         });
+        
 
-
-        var tps = subtotal * 0.05;
-        var tvq = subtotal * 0.09975;
+      
+        var tps = (parseFloat($('#tps_value').data('value')) / 100) * subtotal;
+        var tvq = (parseFloat($('#tvq_value').data('value')) / 100) * subtotal;
         var total = subtotal + tps + tvq;
+
+ 
+        
 
 
         $('.cart-subtotal').text(`$${subtotal.toFixed(2)}`);
@@ -248,7 +316,7 @@ $(document).ready(function () {
             } else {
                 cartItems.push({ id: id, name: name, price: price, quantity: quantity });
             }
-
+            
             updateCartDisplay();
         });
     });
@@ -260,7 +328,7 @@ $(document).ready(function () {
         var selectedServiceId = $('#select_service').val();
         var selectedServiceName = $('#select_service option:selected').text();
         var selectedServicePrice = parseFloat($('#select_service option:selected').data('price'));
-        console.log(selectedServiceId, selectedServiceName, selectedServicePrice);
+       
 
         if (selectedServiceId) {
 
@@ -288,33 +356,23 @@ $(document).ready(function () {
     $('#client-form').submit(function (event) {
         event.preventDefault();  
 
-        
-        var action = $('button[name="action"]:focus').val(); 
-        var url;
-        if (action === 'add') {
-            url = $('#add-url').val();
-        } else if (action === 'save') {
-            url = $('#save-url').val();
-        }
 
-        
+        var url = '/caisse/save_infos_customer/';
+
+    
         $(this).attr('action', url);
 
-        
+      
         $.ajax({
             url: url,
             type: $(this).attr('method'),
             data: $(this).serialize(),
             success: function (response) {
                 alert(response.message);  
-
-                
-                if (response.customer_id) {
-                    $('#id_selected_customer_id').val(response.customer_id);
+                if (response.selected_customer_id) {
+                    $('#id_selected_customer_id').val(response.selected_customer_id);
                 }
-
-                
-                console.log(response);
+              
             },
             error: function (xhr, errmsg, err) {
                 alert(xhr.responseJSON.error || 'Erreur lors de la sauvegarde des informations client.');
@@ -322,3 +380,124 @@ $(document).ready(function () {
         });
     });
 });
+$(document).ready(function () {
+    $('#addCustomerModal').on('hidden.bs.modal', function (e) {
+        // Réinitialiser les champs du formulaire en supprimant les valeurs saisies précédemment
+        $('#add-customer-form')[0].reset();
+    });
+    // Lorsque le bouton avec l'attribut name="newcustomer_btn" est cliqué
+    $('button[name="newcustomer_btn"]').click(function () {
+        // Ouvrir la modale avec l'ID "addCustomerModal"
+        $('#addCustomerModal').modal('show');
+    });
+});
+
+$(document).ready(function () {
+    $('#save-new-customer').click(function () {
+        var formData = $('#add-customer-form').serialize();
+        $.ajax({
+            type: "POST",
+            url: "/caisse/add_new_customer/",
+            data: formData, 
+            success: function (response) {
+                ShowToast('Succès', response.message, 'bg-success');
+                $('#addCustomerModal').modal('hide');
+            },
+            error: function (xhr, errmsg, err) {
+                ShowToast('Erreur', 'Erreur lors de l\'ajout du client.', 'bg-danger');
+            }
+        });
+    });
+});
+
+$(document).ready(function() {
+    $('#use-points-btn').click(function() {
+        var pointsBalance = parseFloat($('#id_total_credits').val());
+        var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
+        var totalDiscount = parseFloat(document.getElementById('total-balance').textContent.replace('(', '').replace(')', '')) || 0;
+
+
+
+        if (cartTotal <= 0) {
+            ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant d\'utiliser les points.', 'bg-danger');
+            return; 
+        }
+
+        var usablePointsValue = Math.floor(pointsBalance / 100);
+        var pointsDiscount = Math.min(usablePointsValue, cartTotal); // S'assurer que la réduction ne dépasse pas le total du panier
+
+        // Ajouter la réduction des points au total des réductions
+        totalDiscount += pointsDiscount;
+
+        // Calculer le montant restant après la réduction
+        var leftCartAmount = cartTotal - pointsDiscount;
+
+        // Calculer le solde restant des points
+        var remainingPointsBalance = Math.max(pointsBalance - (pointsDiscount * 100), 0);
+
+        // Mettre à jour le montant total du panier
+        $('.cart-total').text('$' + leftCartAmount.toFixed(2));
+
+        // Mettre à jour le solde restant des points
+        $('#id_total_credits').val(remainingPointsBalance);
+
+        // Mettre à jour le montant total de la réduction
+        $('.total-balance').text('(' + totalDiscount.toFixed(2) + '$)').show();
+
+        $('#use-points-btn').prop('disabled', true);
+    });
+});
+
+
+window.onload = function() {
+    paypal.Buttons({
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    description: 'Liste des produits et services de votre panier.',
+                    //montant de la transaction 
+                    amount: {
+                        value: parseFloat($('.cart-total').text().replace('$', '')),
+                    }
+                }]
+            });
+        },
+        //fonction et action de la transaction si elle est approuvée
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                console.log(details);
+                alert('Transaction complétée par ' + details.payer.name.given_name);
+            });
+        },
+        //fonction et action de la transaction si elle est refusée
+        onError: function(err) {
+            console.error('Erreur Paiement :',err);
+        }
+    }).render('#paypal-button-container');
+};
+
+        
+
+      
+
+
+
+
+function ShowToast(customHeader, customBody, headerClass) {
+    const header = customHeader;
+    const body = customBody;
+
+    const toastLive = document.getElementById('liveToast');
+    const toastHeader = toastLive.querySelector('.toast-header strong');
+    const toastHeaderContainer = toastLive.querySelector('.toast-header');
+    const toastBody = toastLive.querySelector('.toast-body');
+
+    toastHeader.textContent = header;
+    toastHeaderContainer.className = 'toast-header ' + headerClass; 
+    toastBody.textContent = body;
+
+    const toastBootstrap = new bootstrap.Toast(toastLive);
+    toastBootstrap.show();
+}
+
+

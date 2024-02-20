@@ -7,7 +7,15 @@
 {% block content %}
 <script type="text/javascript">
   var filterProductsUrl = "{% url 'filter_products' %}";
+
+
+
 </script>
+<script src="https://unpkg.com/@popperjs/core@2"></script> 
+<script src="https://unpkg.com/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=AX_x_PvU5z_W_hw5nI8zxOXEGAqR8n2-OT-1-OLv1nOg3DXBQkiy8QLIl5x0m2j-GEoatWdqtvhxmOmu&currency=CAD"></script>
+
+
 
 
   
@@ -44,11 +52,10 @@
         <div class="form">
           <form id="client-form" method="POST" action="">
               {% csrf_token %}
-              {% if customer_id %}
-              <input type="hidden" name="selected_customer_id" id="id_selected_customer_id" value="{{ customer_id }}">
-              {% endif %}
-              <input type="hidden" id="save-url" value="{% url 'save_infos_customer' %}">
-              <input type="hidden" id="add-url" value="{% url 'add_new_customer' %}">
+           
+              <input type="hidden" name="selected_customer_id" id="id_selected_customer_id" value="{{ selected_customer_id }}">
+           
+
       
               <div class="row">
                   <div class="col-12">
@@ -67,36 +74,40 @@
                   </div>
               </div>
               <div class="row">
-                  <div class="col-6">
-                      <label for="id_phone"># de téléphone</label>
-                      {{ customer.phone }}   
-                  </div>
-                  <div class="col-6">
-                      <label for="id_first_name">Points:</label>
-                      {{ customer.total_credits }}   
-                  </div>
-              </div>
+                <div class="col-6">
+                    <label for="id_phone"># de téléphone</label>
+                    {{ customer.phone }}   
+                </div>
+                <div class="col-6 d-flex justify-content-between align-items-center">
+                    <div>
+                      <label  >Points:</label>
+                      <input type="text" id="id_total_credits" class="form-control" readonly>
+
+
+                     
+                    </div>
+                    
+                    <button type="button" id="use-points-btn" class="btn btn-dark mt-auto">Utiliser</button>
+                </div>
+            </div>
+
       
               <div class="text-end mb-2">
-                  <button type="submit" class="btn btn-dark mt-2 mb-4" value="save" name="action">Sauvegarder</button>
+                  <button type="submit" class="btn btn-dark mt-3 mb-4" value="save" name="action">Sauvegarder</button>
               </div>
-      
-              <hr>
-              <!-- Checkbox avec texte à gauche -->
-              <div class="d-flex justify-content-around">
-                  <div class="form-check d-flex">
-                      <input class="form-check-input" type="checkbox" id="customer_checkbox">
-                      <label class="form-check-label" for="customer_checkbox">
-                          Nouveau client?
-                      </label>
-                  </div>
-              </div>
+              <div class="mb-2">
+                <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter un nouveau  client</button>
+            </div>
+          
+        
+             
+             
+
+            </form>
+        
               
               <!-- Bouton -->
-              <div class="mb-2">
-                  <button type="submit" class="btn btn-dark w-100" value="add" name="action">Ajouter le client</button>
-              </div>
-          </form>
+    
     
           
 
@@ -133,9 +144,10 @@
 
                 </div>
                 <div class="col-4">
-                  <button type="button" class="btn btn-dark">Utiliser</button>
+                  <button type="button" class="btn btn-dark" id="use-giftcard-btn">Utiliser</button>
                 </div>
               </div>
+              <div id="paypal-button-container"></div>
               
               <!-- Ligne 4 : Autre Bouton -->
               <div class="text-center">
@@ -213,7 +225,7 @@
                             <td>
                               <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
                             <td>
-                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">+</button>
+                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">+</button>
                           </td>
                         </tr>
                     {% endfor %}
@@ -231,7 +243,7 @@
             <select class="form-control" name="services" id="select_service">
               <option value="">Sélectionnez un service</option>
               {% for service in services %}
-              <option value="{{ service.serv_id }}" data-price="{{ service.serv_price }}">{{ service.serv_name }}</option>
+              <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
               {% endfor %}
               
             </select>
@@ -267,67 +279,148 @@
         
         <!-- Deuxième section : 20% de la hauteur -->
         <div class="card mb-2 bg-dark text-light" style="height: 21vh;">
-            <div class="card-body">
-              
+          <div class="card-body">
               <div class="d-flex justify-content-between mb-1">
-                <span>Sous-total</span>
-                <span class="cart-subtotal">$0.00</span>
+                  <span>Sous-total</span>
+                  <span class="cart-subtotal">$0.00</span>
+              </div>
+ 
+              <div class="d-flex justify-content-between mb-1">
+                  <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
+                  <span class="cart-tps">$0.00</span>
               </div>
               <div class="d-flex justify-content-between mb-1">
-                <span>Réduction</span>
-                <span>0$ (temporaire) </span>
-              </div>
-              <div class="d-flex justify-content-between mb-1">
-                <span>TPS</span>
-                <span class="cart-tps">$0.00</span>
-              </div>
-              <div class="d-flex justify-content-between mb-1">
-                <span>TVQ</span>
-                <span class="cart-tvq">$0.00</span>
+                  <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
+                  <span class="cart-tvq">$0.00</span>
               </div>
               <hr>
+<div class="card bg-dark">
+  
+    <div class="d-flex flex-column">
+    
+      <div class="d-flex justify-content-between">
+        <span>Réduction</span>  
+        <span id="total-balance"></span>
+        
+        <a class="dropdown-toggle" data-bs-toggle="collapse" href="#discountDetails">
+          <i class="fas fa-chevron-down"></i>
+        </a>
+      </div>
+
+      <div id="discountDetails" class="collapse">
+
+        <div class="d-flex justify-content-between text-light">
+          <span>Carte cadeau :</span>
+          <span id="gift-balance">$0.00</span>
+        </div>
+
+        <div class="d-flex justify-content-between text-light">
+           <span>Points :</span>
+           <span id="points-balance">0 pts</span> 
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+              
+              
+              
+              
+
+
+
+
+
+
+                  
+            <hr>
+    
               <div class="d-flex justify-content-between">
-                <span><strong>Total</strong></span>
-              <span><strong class="cart-total">$0.00</strong></span>
+                  <span><strong>Total</strong></span>
+                  <span><strong class="cart-total">$0.00</strong></span>
               </div>
-            </div>
+
+              <!-- Condition pour afficher la réduction uniquement si elle n'est pas de zéro -->
+             
+     
+              
           </div>
+          
+   
+      
         
         <!-- Troisième section : 15% de la hauteur -->
         <div class="card bg-dark text-light">
-            <div class="card-body mx-2">
+          <div class="card-body mx-2">
               <h6 class="card-title">Payé par :</h6>
-              <div class="d-flex align-items-center mb-1">
-                <input class="form-check-input" type="checkbox" id="creditCard">
-                <label class="form-check-label flex-grow-1" for="creditCard">
-                  Carte de crédit
-                </label>
-              </div>
-              <div class="d-flex align-items-center mb-1">
-                <input class="form-check-input" type="checkbox" id="cash">
-                <label class="form-check-label flex-grow-1" for="cash">
-                  Argent
-                </label>
-                <input type="text" class="form-control form-control-sm w-50" placeholder="Montant">
-              </div>
-              <div class="d-flex align-items-center mb-1">
-                <input class="form-check-input" type="checkbox" id="giftCard">
-                <label class="form-check-label flex-grow-1" for="giftCard">
-                  Carte-cadeaux
-                </label>
-              </div>
-              <div class="d-flex align-items-center">
-                <input class="form-check-input" type="checkbox" id="points">
-                <label class="form-check-label flex-grow-1" for="points">
-                  Points
-                </label>
-                <input type="text" class="form-control form-control-sm w-50" placeholder="Montant">
-              </div>
+              <div class="d-flex flex-column align-items-start mb-1">
+                <div>
+                    <input type="radio" id="cash_radio" name="payment_method" value="cash">
+                    <label for="cash_radio">Argent</label>
+                </div>
+                <div>
+                    <input type="radio" id="credit_radio" name="payment_method" value="creditcard">
+                    <label for="credit_radio">Carte de crédit</label>
+                </div>
             </div>
           </div>
         </div>
+
+
+
+ 
+
+
+
+<!-- Modale pour ajouter un nouveau client -->
+<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerModalLabel" aria-hidden="true">
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="addCustomerModalLabel">Ajouter un nouveau client</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+ 
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="add-customer-form">
+     
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+        <div class="form-group">
+          <label for="first-name">Prénom {% if customer.first_name.field.required %}(obligatoire){% endif %}</label>
+          <input type="text" class="form-control" id="first-name" name="first_name" required>
+        </div>
+        <div class="form-group">
+          <label for="last-name">Nom {% if customer.last_name.field.required %}(obligatoire){% endif %}</label>
+          <input type="text" class="form-control" id="last-name" name="last_name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email {% if customer.email.field.required %}(obligatoire){% endif %}</label>
+          <input type="email" class="form-control" id="email" name="email">
+        </div>
+        <div class="form-group">
+          <label for="phone">Numéro de téléphone (obligatoire)</label>
+          <input type="text" class="form-control" id="phone" name="phone" required>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      <button type="button" class="btn btn-primary" id="save-new-customer">Sauvegarder</button>
       
-        {% endblock %}
+    </div>
+  </div>
+</div>
+</div>
+
+      {% endblock %}
+
+      
+      
+      
+      
+      
 
 
         
