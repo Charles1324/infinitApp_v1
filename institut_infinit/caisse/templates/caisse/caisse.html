@@ -7,7 +7,15 @@
 {% block content %}
 <script type="text/javascript">
   var filterProductsUrl = "{% url 'filter_products' %}";
+
+
+
 </script>
+<script src="https://unpkg.com/@popperjs/core@2"></script> 
+<script src="https://unpkg.com/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=AX_x_PvU5z_W_hw5nI8zxOXEGAqR8n2-OT-1-OLv1nOg3DXBQkiy8QLIl5x0m2j-GEoatWdqtvhxmOmu&currency=CAD"></script>
+
+
 
 
   
@@ -139,6 +147,7 @@
                   <button type="button" class="btn btn-dark" id="use-giftcard-btn">Utiliser</button>
                 </div>
               </div>
+              <div id="paypal-button-container"></div>
               
               <!-- Ligne 4 : Autre Bouton -->
               <div class="text-center">
@@ -216,7 +225,7 @@
                             <td>
                               <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
                             <td>
-                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">+</button>
+                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">+</button>
                           </td>
                         </tr>
                     {% endfor %}
@@ -285,20 +294,60 @@
                   <span class="cart-tvq">$0.00</span>
               </div>
               <hr>
-              <div class="d-flex justify-content-between mb-1">
-                <span>Réduction:</span>
-                <span class="gift-balance points-balance total-balance"></span>
-            </div>
+<div class="card bg-dark">
+  
+    <div class="d-flex flex-column">
+    
+      <div class="d-flex justify-content-between">
+        <span>Réduction</span>  
+        <span id="total-balance"></span>
+        
+        <a class="dropdown-toggle" data-bs-toggle="collapse" href="#discountDetails">
+          <i class="fas fa-chevron-down"></i>
+        </a>
+      </div>
+
+      <div id="discountDetails" class="collapse">
+
+        <div class="d-flex justify-content-between text-light">
+          <span>Carte cadeau :</span>
+          <span id="gift-balance">$0.00</span>
+        </div>
+
+        <div class="d-flex justify-content-between text-light">
+           <span>Points :</span>
+           <span id="points-balance">0 pts</span> 
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+              
+              
+              
+              
+
+
+
+
+
+
+                  
+            <hr>
+    
               <div class="d-flex justify-content-between">
                   <span><strong>Total</strong></span>
                   <span><strong class="cart-total">$0.00</strong></span>
               </div>
+
               <!-- Condition pour afficher la réduction uniquement si elle n'est pas de zéro -->
              
      
               
           </div>
-      </div>
+          
+   
       
         
         <!-- Troisième section : 15% de la hauteur -->
@@ -316,8 +365,11 @@
                 </div>
             </div>
           </div>
-      </div>
-      </div>
+        </div>
+
+
+
+ 
 
 
 
@@ -356,6 +408,7 @@
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
       <button type="button" class="btn btn-primary" id="save-new-customer">Sauvegarder</button>
+      
     </div>
   </div>
 </div>

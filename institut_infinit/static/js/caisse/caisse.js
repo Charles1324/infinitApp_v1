@@ -1,4 +1,6 @@
-
+function resetPage() {
+    location.reload();
+}
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
         $.getJSON("/caisse/search_customer/", { term: request.term }, function (data) {
@@ -7,6 +9,9 @@ $('.autocomplete-customer').autocomplete({
     },
     minLength: 3,
     select: function (event, ui) {
+
+       
+      
         $("#id_search_customer").val(ui.item.label);
         $('#id_first_name').val(ui.item.first_name);
         $('#id_last_name').val(ui.item.last_name);
@@ -14,6 +19,8 @@ $('.autocomplete-customer').autocomplete({
         $('#id_phone').val(ui.item.phone);
         $('#id_total_credits').val(ui.item.total_credits).text(ui.item.total_credits);
         $('#id_selected_customer_id').val(ui.item.selected_customer_id);
+
+        
 
         return false;
     }
@@ -68,28 +75,32 @@ $(document).ready(function () {
 
 $(document).ready(function() {
     $('#use-giftcard-btn').click(function() {
-       
         var giftBalance = parseFloat($('#giftcard-balance-display').val().replace('$', ''));
         var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
+        var totalDiscount = parseFloat(document.getElementById('total-balance').textContent.replace('(', '').replace(')', '')) || 0;
 
-     
+
+
         if (cartTotal <= 0) {
             ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant d\'utiliser la carte-cadeau.', 'bg-danger');
             return; 
         }
 
-      
         var usedGift = Math.min(giftBalance, cartTotal);
+
+        // Ajouter la réduction de la carte-cadeau au total des réductions
+        totalDiscount += usedGift;
+
         var leftAmount = cartTotal - usedGift;
         var remainingGiftBalance = Math.max(giftBalance - usedGift, 0);
 
-    
         $('.cart-total').text('$' + leftAmount.toFixed(2));
-        $('.gift-balance').text(usedGift.toFixed(2) + '$');
         $('#giftcard-balance-display').val('$' + remainingGiftBalance.toFixed(2));
-        $('.total-balance').text('(' + (parseFloat($('.points-balance').text().replace('$', '')) + parseFloat($('.gift-balance').text().replace('$', ''))).toFixed(2) + '$)');
 
-      
+        $('#gift-balance').text('$' + usedGift.toFixed(2));
+        // Mettre à jour le montant total de la réduction
+        $('.total-balance').text('(' + totalDiscount.toFixed(2) + '$)').show();
+
         $('#use-giftcard-btn, .check-balance-btn').prop('disabled', true);
     });
 });
@@ -200,7 +211,7 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
                               <input type="number" class="form-control quantity-input" value="1" min="1" data-id="${ product.prod_id }"> 
                           </td>
                             <td>
-                              <button class="btn btn-extra-sm btn-danger add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
+                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
                           </td>
 
 
@@ -401,44 +412,69 @@ $(document).ready(function () {
 
 $(document).ready(function() {
     $('#use-points-btn').click(function() {
-        var pointsBalance = document.getElementById('id_total_credits').value;
-        ;
+        var pointsBalance = parseFloat($('#id_total_credits').val());
         var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
+        var totalDiscount = parseFloat(document.getElementById('total-balance').textContent.replace('(', '').replace(')', '')) || 0;
+
+
 
         if (cartTotal <= 0) {
             ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant d\'utiliser les points.', 'bg-danger');
             return; 
         }
 
-       
         var usablePointsValue = Math.floor(pointsBalance / 100);
+        var pointsDiscount = Math.min(usablePointsValue, cartTotal); // S'assurer que la réduction ne dépasse pas le total du panier
 
-       
+        // Ajouter la réduction des points au total des réductions
+        totalDiscount += pointsDiscount;
 
         // Calculer le montant restant après la réduction
-        var leftCartAmount = cartTotal - usablePointsValue;
+        var leftCartAmount = cartTotal - pointsDiscount;
 
         // Calculer le solde restant des points
-        var remainingPointsBalance = Math.max(pointsBalance - (usablePointsValue * 100), 0);
+        var remainingPointsBalance = Math.max(pointsBalance - (pointsDiscount * 100), 0);
 
         // Mettre à jour le montant total du panier
-        $('.cart-total').text(leftCartAmount);
-
-        // Mettre à jour le montant de la réduction
-        $('.points-balance').text(usablePointsValue.toFixed(2)  + '$');
+        $('.cart-total').text('$' + leftCartAmount.toFixed(2));
 
         // Mettre à jour le solde restant des points
         $('#id_total_credits').val(remainingPointsBalance);
-        $('.total-balance').text('(' + (parseFloat($('.points-balance').text().replace('$', '')) + parseFloat($('.gift-balance').text().replace('$', ''))).toFixed(2) + '$)');
-       
+
+        // Mettre à jour le montant total de la réduction
+        $('.total-balance').text('(' + totalDiscount.toFixed(2) + '$)').show();
+
         $('#use-points-btn').prop('disabled', true);
-
-     
-
-     
-    
     });
 });
+
+
+window.onload = function() {
+    paypal.Buttons({
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    description: 'Liste des produits et services de votre panier.',
+                    //montant de la transaction 
+                    amount: {
+                        value: parseFloat($('.cart-total').text().replace('$', '')),
+                    }
+                }]
+            });
+        },
+        //fonction et action de la transaction si elle est approuvée
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                console.log(details);
+                alert('Transaction complétée par ' + details.payer.name.given_name);
+            });
+        },
+        //fonction et action de la transaction si elle est refusée
+        onError: function(err) {
+            console.error('Erreur Paiement :',err);
+        }
+    }).render('#paypal-button-container');
+};
 
         
 

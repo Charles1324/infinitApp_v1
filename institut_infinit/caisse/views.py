@@ -68,6 +68,7 @@ def giftcards(request):
 
 
 def caisse(request):
+    
     customer = CaisseClientForms()
     service = CaisseServiceForms()
     products = Products.objects.all()
@@ -98,7 +99,7 @@ def search_customer(request):
 
      
         results = [{
-            'label': f"{user.first_name} {user.last_name}",
+            'label': f"{user.first_name} {user.last_name}  ({user.phone})",
             'first_name': user.first_name,
             'last_name': user.last_name,
             'email': user.email,
@@ -107,6 +108,8 @@ def search_customer(request):
             'selected_customer_id': user.id
 
         } for user in qs]
+
+    
 
        
 
