@@ -45,7 +45,14 @@ document.addEventListener('DOMContentLoaded', function ()
         }
         else
         {
+            // document.getElementById("addressShipping").remove();
             document.getElementById("shippingTo").remove();
+            // document.getElementById("shippingCheck").insertAdjacentHTML("afterend", "<div id='addressShipping' class='d-none'>"
+            // + "<input type='text' class='form-control' id='shippingAddress' name='shippingAddress' placeholder='Adresse' value='None'>"
+            // + "<input type='text' class='form-control' id='postalCode' name='postalCode' placeholder='Code postal' value='None'>"
+            // + "<input type='text' class='form-control' id='region' name='region' placeholder='Région' value='None'>"
+            // + "<input type='text' class='form-control' id='country' name='country' placeholder='Pays' value='None'>"
+            // + "</div>");
         }
     }
 
@@ -53,21 +60,26 @@ document.addEventListener('DOMContentLoaded', function ()
     {
         if(useSameAddressCheck.checked == false)
         {
+            // document.getElementById("addressShipping").remove();
             document.getElementById("shippingToCheck").insertAdjacentHTML("beforeend", "<div id='addressShipping'>"
             + "<div class='form-floating mb-1 col-md-3 mt-1 w-100'>"
             + "<input type='text' class='form-control' id='shippingAddress' name='shippingAddress' placeholder='Adresse complete' required>"
             + "<label for='shippingAddress'>Adresse complete</label>"
             + "</div>"
             + "<div class='d-flex justify-content-between'>"
-            + "<div class='form-floating mb-1 col-md-3 mt-1' style='width: 32%;'>"
+            + "<div class='form-floating mb-1 col-md-3 mt-1' style='width: 24%;'>"
             + "<input type='text' class='form-control' id='postalCode' name='postalCode' placeholder='Code postal' required>"
             + "<label for='postalCode'>Code postal</label>"
             + "</div>"
-            + "<div class='form-floating mb-1 col-md-3 mt-1' style='width: 32%;'>"
+            + "<div class='form-floating mb-1 col-md-3 mt-1' style='width: 24%;'>"
+            + "<input type='text' class='form-control' id='city' name='city' placeholder='Ville' required>"
+            + "<label for='city'>Ville</label>"
+            + "</div>"
+            + "<div class='form-floating mb-1 col-md-3 mt-1' style='width: 24%;'>"
             + "<input type='text' class='form-control' id='region' name='region' placeholder='Région' required>"
             + "<label for='region'>Région</label>"
             + "</div>"
-            + "<div class='form-floating mb-1 col-md-3 mt-1' style='width: 32%;'>"
+            + "<div class='form-floating mb-1 col-md-3 mt-1' style='width: 24%;'>"
             + "<input type='text' class='form-control' id='country' name='country' placeholder='Pays' required>"
             + "<label for='country'>Pays</label>"
             + "</div>"
@@ -77,6 +89,12 @@ document.addEventListener('DOMContentLoaded', function ()
         else
         {
             document.getElementById("addressShipping").remove();
+            // document.getElementById("shippingToCheck").insertAdjacentHTML("beforeend", "<div id='addressShipping' class='d-none'>"
+            // + "<input type='text' class='form-control' id='shippingAddress' name='shippingAddress' placeholder='Adresse' value='None'>"
+            // + "<input type='text' class='form-control' id='postalCode' name='postalCode' placeholder='Code postal' value='None'>"
+            // + "<input type='text' class='form-control' id='region' name='region' placeholder='Région' value='None'>"
+            // + "<input type='text' class='form-control' id='country' name='country' placeholder='Pays' value='None'>"
+            // + "</div>");
         }
     }
 });

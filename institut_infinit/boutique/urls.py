@@ -25,6 +25,7 @@ urlpatterns = [
     path('modifierprofil/', views.modifierprofil, name="modifierprofil"),
     path('changepw/', views.changepw, name='changepw'),
     path('panier/', views.panier, name="panier"),
+    path('confirmationcommande/', views.confirmation_commande, name="confirmcommande"),
     path('removeprodcart/<int:cartId>/', views.removeprodcart, name="removeprodcart"),
     path('addprodcart/<int:cartId>/', views.addprodcart, name="addprodcart"),
     path('reducprodcart/<int:cartId>/', views.reducprodcart, name="reducprodcart"),

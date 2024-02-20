@@ -510,6 +510,7 @@ def panier(request):
     infos = Infos.objects.get()
     employees = AuthUser.objects.filter(is_staff=1)
     userId = request.user.pk
+    myuser = AuthUser.objects.get(id=userId)
     cart = Cart.objects.filter(fk_user=userId)
 
     tpsP = infos.info_tps / 100
@@ -545,6 +546,7 @@ def panier(request):
     print(len(cart))
 
     data = {
+        "userInfo" : myuser,
         "cart" : cart,
         "cartIsEmpty" : cartIsEmpty,
         "subTotal" : subTotal,
@@ -558,6 +560,91 @@ def panier(request):
         }
     
     return render(request, "boutique/panier.html", data)
+
+@login_required
+def confirmation_commande(request):
+    if request.method == "POST":
+        infos = Infos.objects.get()
+        userId = request.user.pk
+        myuser = AuthUser.objects.get(id=userId)
+        cart = Cart.objects.filter(fk_user=userId)
+
+        shippingPrice = 10
+
+        isShipping = False
+        if "shipping" in request.POST:
+            isShipping = True
+
+        if "useSameAddress" not in request.POST and isShipping:
+            shippingAddress = request.POST["shippingAddress"]
+            shippingCity = request.POST["city"]
+            shippingPostalCode = request.POST["postalCode"]
+            shippingRegion = request.POST["region"]
+            shippingCountry = request.POST["country"]
+        else:
+            shippingAddress = myuser.address
+            shippingCity = myuser.city
+            shippingPostalCode = myuser.postal_code
+            shippingRegion = myuser.region
+            shippingCountry = myuser.country
+
+        if "recommandation" in request.POST:
+            recommandationEmp = request.POST["employee_name"]
+        else:
+            recommandationEmp = None
+
+        if shippingAddress == None:
+            messages.error(request, "Vous devez saisir une adresse pour confirmer votre commande!")
+            return redirect("panier")
+        
+        regionAvalaible = ["québec", "quebec", "qc"]
+        countryAvalaible = ["canada", "ca"]
+
+        if shippingRegion.lower() not in regionAvalaible or shippingCountry.lower() not in countryAvalaible:
+            messages.error(request, "Aucune livraison ou commande ne peux être effectuer à l'extérieur du Québec!")
+            return redirect("panier")
+        
+        tpsP = infos.info_tps / 100
+        tps = 0
+        tvqP = infos.info_tvq / 100
+        tvq = 0
+
+        subTotal = 0
+        total = 0
+
+        for product in cart:
+            productUnitePrice = product.fk_product.prod_price
+            productPriceQty = productUnitePrice * product.cart_quantity
+            subTotal += productPriceQty
+
+            tps = subTotal * tpsP
+            tvq = subTotal * tvqP
+
+            total = subTotal + tps + tvq
+
+            if isShipping:
+                total += shippingPrice
+
+        data = {
+            "isShipping" : isShipping,
+            "shippingAddress" : shippingAddress,
+            "shippingCity" : shippingCity,
+            "shippingPostalCode" : shippingPostalCode,
+            "shippingRegion" : shippingRegion,
+            "shippingCountry" : shippingCountry,
+            "recommandationEmp" : recommandationEmp,
+            "cart" : cart,
+            "userInfo" : myuser,
+            "subTotal" : subTotal,
+            "tpsP" : infos.info_tps,
+            "tps" : tps,
+            "tvqP" : infos.info_tvq,
+            "tvq" : tvq,
+            "total" : total,
+            "shippingPrice" : shippingPrice
+            }
+
+    return render(request, "boutique/confirm-commande.html", data)
 
 @login_required
 def add_to_cart(request, productId):
