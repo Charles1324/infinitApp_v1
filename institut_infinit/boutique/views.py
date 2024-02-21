@@ -1,11 +1,8 @@
 from django.contrib.auth.decorators import login_required
-from django.contrib.admin.views.decorators import user_passes_test
-from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
 from .models import *
 from .forms import *
-import requests
 
 from django.conf import settings
 from django.contrib.auth.models import User
@@ -23,13 +20,9 @@ from django.core.mail import EmailMultiAlternatives
 
 from datetime import datetime
 
-def is_superuser(user):
-    return user.is_superuser
-superuser_required = user_passes_test(is_superuser, login_url='/', redirect_field_name=None)
-
 def index(request):
     infos = Infos.objects.get()
-    imgAccueil = InfosImgAcceuil.objects.all()
+    imgHome = InfosImgAcceuil.objects.all()
 
     servicesOnHome = Services.objects.filter(serv_homepage=1)
     productsOnHome = Products.objects.filter(prod_homepage=1)
@@ -61,10 +54,10 @@ def index(request):
         if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and promo.promo_picture != "":
             promoIsActive.append(promo)
 
-    data = {"servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos, "imgAccueil" : imgAccueil}
+    data = {"servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos, "imgAccueil" : imgHome}
     return render(request, "boutique/index.html", data)
 
-def produits(request):
+def products(request):
     products = Products.objects.all()
     promotions = Promotions.objects.all()
     currentDay = datetime.now()
@@ -94,7 +87,7 @@ def produits(request):
     data = {"allProducts" : allProducts, "suppliers" : suppliers, "categorys" : categorys}
     return render(request, "boutique/produits.html", data)
 
-def produitInfo(request, productId):
+def productInfo(request, productId):
     product = get_object_or_404(Products, prod_id=productId)
     promotions = Promotions.objects.all()
     currentDay = datetime.now()
@@ -133,7 +126,7 @@ def faq(request):
     data = {"faqs" : faqs}
     return render(request, "boutique/faq.html", data)
 
-def apropos(request):
+def about(request):
     infos = Infos.objects.get()
     nbPage = len(AuthUser.objects.filter(is_staff=1)) / 4
 
@@ -179,10 +172,7 @@ def contact(request):
 
     return render(request, "boutique/contact.html")
 
-def connexion(request):
-    return render(request, "boutique/connexion.html")
-
-def inscription(request):
+def register(request):
 
     if request.method == "POST":
         username = request.POST["email"]
@@ -229,9 +219,6 @@ def inscription(request):
             "uid" : urlsafe_base64_encode(force_bytes(myuser.pk)),
             "token" : generate_token.make_token(myuser)
         })
-
-        print(settings.EMAIL_HOST_USER)
-        print(myuser.email)
 
         send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
         messages.success(request, "Votre compte a été créer avec succès.\nVeuillez vérifier vos courriel pour confirmer l'activation.")
@@ -335,26 +322,26 @@ def custom_logout(request):
     logout(request)
     return redirect('boutique-index')
 
-def problematiques(request, probId):
+def treatments(request, probId):
     treatments = Treatments.objects.all()
     selectedTreatment = get_object_or_404(Treatments, treat_id=probId)
     treatmentsPlans = TreatmentsPlans.objects.all()
     treatmentsOptions = TreatmentsOptions.objects.all()
 
-    probName = selectedTreatment.treat_name.split()
+    treatName = selectedTreatment.treat_name.split()
     letters = ["e", "a", "o", "u", "h", "i"]
 
-    if probName[-1][0].lower() in letters:
-        probName = "d'" + probName[-1].capitalize()
+    if treatName[-1][0].lower() in letters:
+        treatName = "d'" + treatName[-1].capitalize()
     else:
-        probName = "de " + probName[-1].capitalize()
+        treatName = "de " + treatName[-1].capitalize()
 
     data = {
         "treatments" : treatments,
         "selectedTreatment" : selectedTreatment,
         "treatmentsPlans" : treatmentsPlans,
         "treatmentsOptions" : treatmentsOptions,
-        "probName" : probName
+        "probName" : treatName
         }
     return render(request, "boutique/problematiques.html", data)
 
@@ -419,7 +406,7 @@ def profil(request):
     return render(request, "boutique/profil.html", data)
 
 @login_required
-def modifierprofil(request):
+def editprofil(request):
     user = request.user
     myuser = AuthUser.objects.get(id=user.pk)
 
@@ -661,41 +648,39 @@ def confirmation_commande(request):
 @login_required
 def finalizePayment(request):
     userId = request.user.pk
-    infos = Infos.objects.get()
     myuser = AuthUser.objects.get(id=userId)
     paymentMethod = PaymentMethod.objects.get(paymet_id=7)
-    cart = Cart.objects.filter(fk_user=userId)
 
     if request.method == "POST":
+        tps = request.POST["tps"]
+        tvq = request.POST["tvq"]
         total = request.POST["total"]
         shippingFullAddress = request.POST["shippingFullAddress"]
         recommandationEmp = request.POST["recommandationEmp"]
 
         if recommandationEmp == "None":
             recommandationEmp = None
+        else:
+            empName = recommandationEmp.split()
+            recommandationEmp = AuthUser.objects.get(first_name=empName[0], last_name=empName[1])
 
         isShipping = False
-
-        print(total)
-        print(shippingFullAddress)
-        print(recommandationEmp)
 
         if "shipping" in request.POST:
             isShipping = True
 
-        print(isShipping)
-
         if isShipping:
             status = "En attente d'expédition"
         else:
+            shippingFullAddress = None
             status = "En attente de ramassage"
 
         invoice = Invoices(
             fk_user = myuser,
             invoice_delivery_address = shippingFullAddress,
             invoice_total = total,
-            invoice_tps = infos.info_tps,
-            invoice_tvq = infos.info_tvq,
+            invoice_tps = tps,
+            invoice_tvq = tvq,
             invoice_status = status,
             invoice_location = "En ligne",
             fk_paymentmethod = paymentMethod,

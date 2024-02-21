@@ -68,7 +68,7 @@
                                 <div class=" d-flex flex-row-reverse">
                                     <div class="d-flex justify-content-center">
                                         <p class="me-2 mb-0">Livraison</p>
-                                        <input class="form-check-input" type="checkbox" {% if isShipping %}checked{% endif %} id="shipping" name="shipping" value="yes" disabled>
+                                        <input class="form-check-input" type="checkbox" {% if isShipping %}checked{% endif %} id="shippings" name="shippings" value="yes" disabled>
                                     </div>
                                 </div>
 
@@ -129,9 +129,12 @@
 
                     </div>
 
+                    <input class="d-none" type="text" id="tps" name="tps" value="{{ tps|floatformat:2 }}">
+                    <input class="d-none" type="text" id="tvq" name="tvq" value="{{ tvq|floatformat:2 }}">
                     <input class="d-none" type="text" id="total" name="total" value="{{ total|floatformat:2 }}">
                     <input class="d-none" type="text" id="shippingFullAddress" name="shippingFullAddress" value="{{ shippingAddress }}, {{ shippingCity }}, {{ shippingRegion}}, {{ shippingPostalCode }}, {{ shippingCountry }}">
                     <input class="d-none" type="text" id="recommandationEmp" name="recommandationEmp" value="{{ recommandationEmp }}">
+                    <input class="d-none" type="checkbox" {% if isShipping %}checked{% endif %} id="shipping" name="shipping" value="yes">
 
 
                     <div class="d-flex row justify-content-center align-items-center mb-3" style="width: 30%">
