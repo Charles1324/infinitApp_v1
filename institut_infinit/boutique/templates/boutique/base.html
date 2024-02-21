@@ -8,6 +8,9 @@
 
     <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
 
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="{% static 'media/img/infos/img_favicon.ico' %}">
+
     <!-- Development version -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
 
@@ -45,11 +48,13 @@
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             PROBLÉMATIQUES
                         </a>
-                        <ul class="dropdown-menu dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <ul class="dropdown-menu dropdown-menu bg-dark" aria-labelledby="navbarDropdownMenuLink">
 
                             <!-- Boucle for pour afficher les problèmatiques -->
                             {% for treatment in treatments %}
-                                <li><a class="dropdown-item" href="/problematiques/{{ treatment.treat_id }}">{{ treatment.treat_name }}</a></li>
+                                {% if treatment.treat_visibility == 1 %}
+                                    <li><a class="dropdown-item dropdown-treatlink m-1" href="/problematiques/{{ treatment.treat_id }}">{{ treatment.treat_name }}</a></li>
+                                {% endif %}
                             {% endfor %}
                             <!-- Fin boucle for -->
                             

@@ -3,17 +3,17 @@
 {% block title %}Conditions d'utilisateur{% endblock %}
 
 {% block content %}
-<section class="space-top space-extra-bottom" style="height: 83vh;">
+<section class="space-top space-extra-bottom">
 
     <div class="container mt-5 h-100">
         <div class="d-flex justify-content-center align-items-center h-100">
-            <div class="text-center">
+            <div >
 
-                <h3 style="color: var(--gold-light);">Conditions d'utilisateur</h3>
-
-                <p>{{ politique }}</p>
-
-        </div>
+                <h3 class="text-center"  style="color: var(--gold-light);">Conditions d'utilisateur</h3><br><br>
+                <div>
+                    {{ politique|safe }}
+                </div>
+            </div>
         
     </div>
 </section>

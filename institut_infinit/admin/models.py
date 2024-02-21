@@ -238,6 +238,7 @@ class Infos(models.Model):
     info_politique = models.TextField(null=True)
     info_aboutus = models.TextField(null=True)
     info_slogan = models.TextField(max_length=100, null=True)
+    info_credits_ponderation = models.FloatField()
 
     class Meta:
         managed = False
@@ -449,7 +450,7 @@ class TreatmentsPlans(models.Model):
     treatplan_name = models.CharField(max_length=150)
     treatplan_description = models.CharField(max_length=500, blank=True, null=True)
     treatplan_efficacity = models.IntegerField(db_comment='efficacitee de 1 a 5')
-    treatplan_price = models.IntegerField()
+    treatplan_price = models.FloatField()
     fk_treatment = models.ForeignKey(Treatments, models.DO_NOTHING, db_column='fk_treatment', blank=True, null=True)
 
     class Meta:

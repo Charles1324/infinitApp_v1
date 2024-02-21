@@ -301,6 +301,9 @@ option:checked{
 .profil-margin{
   margin: 10px 0;
 }
+.dropdown-treatlink{
+  background-color: #343a40 !important;
+}
 
 .bg-header{
   background-color: var(--background-card-product);
@@ -497,6 +500,11 @@ li a:hover{
 
 .price-min-max{
   margin-right: 5px;
+}
+.dark-bg {
+  background-color: rgba(0, 0, 0, 0.5); 
+  padding: 20px; 
+  color: white; 
 }
 
 @media(min-width:991px){
@@ -5853,7 +5861,7 @@ ol.wp-block-rss {
 }
 
 .dropdown-menu a {
-  color: var(--black-color) !important;
+  color: var(--white-color) !important;
 }
 
 .dropdown-menu a:hover {

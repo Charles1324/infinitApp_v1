@@ -120,7 +120,6 @@ def edit_infos(request, info_id=None):
     return render(request, 'admin/infos.html', {'info': info, 'form': form})
 
 
-
 #SECTION POLITIQUE
 @superuser_required
 def edit_politique(request):
@@ -340,7 +339,7 @@ def print_invoice(request, invoice_id):
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
     sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
-    subtotal = invoice.invoice_total - (invoice.invoice_tps * invoice.invoice_tvq)
+    subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
     printconfirmation = True
     return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
 
@@ -433,6 +432,8 @@ def edit_employee(request, id):
     if request.method == 'POST':
         if form.is_valid():
             form.save()
+            user.username = form.cleaned_data.get('email')
+            user.save()
             return redirect('view_employee', id=id)
     return render(request, 'admin/edit_employee.html', {'user': user, 'form': form, 'user_images': user_images, 'emp_service_ids': emp_service_ids, 'services': services})
 
@@ -619,6 +620,13 @@ def toggle_product_visibility(request, product_id):
     return HttpResponse(status=204) #retourne rien!!! <3
 
 @superuser_required
+def toggle_product_visibility_home(request, product_id):
+    product = get_object_or_404(Products, prod_id=product_id)
+    product.prod_homepage = 1 if product.prod_homepage == None else None
+    product.save()
+    return HttpResponse(status=204) #retourne rien!!! <3
+
+@superuser_required
 def toggle_service_visibility(request, serv_id):
     service = get_object_or_404(Services, serv_id=serv_id)
     service.serv_visible = 1 if service.serv_visible == 0 else 0
@@ -697,6 +705,8 @@ def toggle_prodreview_visibility(request, review_id):
     review.review_visible = 1 if review.review_visible == None else None
     review.save()
     return HttpResponse(status=204) #retourne rien!!! <3
+
+
 
 #SECTION REVIEWS
 @superuser_required
@@ -941,8 +951,9 @@ def add_treatmentopt(request, fk_plan):
 ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON ################# JSON #################
 @superuser_required
 def getProducts(request):
-    products = Products.objects.all().order_by('prod_name').values('prod_id', 'prod_name', 'prod_description', 'prod_image', 'prod_price', 'prod_stock', 'prod_visible', 'fk_category__cat_name', 'fk_company__sup_companyname')
-    return JsonResponse({"products": list(products)})
+    products = Products.objects.all().order_by('prod_name').values('prod_id', 'prod_name', 'prod_description', 'prod_image', 'prod_price', 'prod_stock', 'prod_visible', 'fk_category__cat_name', 'fk_company__sup_companyname', 'prod_homepage')
+    num_products_on_homepage = Products.objects.filter(prod_homepage=1).count()
+    return JsonResponse({"products": list(products), "num_products_on_homepage": num_products_on_homepage})
 
 @superuser_required
 def getProdReviews(request, fk_product):

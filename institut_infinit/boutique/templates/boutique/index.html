@@ -24,17 +24,16 @@
                                 <li class="glide__slide d-flex justify-content-center">
 
                                     <!-- Image Accueil de base -->
-                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ img.img_path }}');">
-                                        <div class="container" style="height: 100%;">
-                                            <div class="intro-text d-flex align-items-center" style="height: 100%;">
-                                                <div>
+                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ img.img_path }}'); display: flex; align-items: center;">
+                                        <div class="container ">
+                                            <div class="intro-text text-center">
+                                                <div class="dark-bg" style="width: 40rem; margin: auto;">
                                                     <div class="intro-heading text-uppercase mb-2"><span>SLOGAN</span></div>
                                                     <div class="mb-4">
-                                                        <span style="font-weight: 600;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere rem tempore labore unde mollitia perspiciatis minima, architecto magni ea hic sequi harum, quam nostrum iste suscipit dolorum molestiae molestias aliquid.</span>
+                                                        <span style="font-weight: 600;">{{ infos.info_slogan }}</span>
                                                     </div>
                                                     <a href="/contact"><button type="button" class="btn btn-gradient btn-xl text-uppercase">Contacter nous</button></a>
                                                 </div>
-                                                
                                             </div>
                                         </div>
                                     </div>

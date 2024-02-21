@@ -215,6 +215,7 @@ class Infos(models.Model):
     info_aboutus = models.TextField(blank=True, null=True)
     info_responsable_donnees = models.CharField(max_length=100)
     info_responsable_donnees_courriel = models.CharField(max_length=100)
+    info_slogan = models.CharField(max_length=100)
 
     class Meta:
         managed = False
