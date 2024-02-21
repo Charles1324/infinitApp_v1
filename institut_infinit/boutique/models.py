@@ -168,7 +168,7 @@ class Credits(models.Model):
 class Invoices(models.Model):
     invoice_id = models.AutoField(primary_key=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    invoice_date = models.DateTimeField()
+    invoice_date = models.DateTimeField(auto_now_add=True)
     invoice_delivery_address = models.CharField(max_length=250, blank=True, null=True)
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()

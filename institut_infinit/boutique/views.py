@@ -1,9 +1,11 @@
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
+from django.contrib.admin.views.decorators import user_passes_test
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
 from .models import *
 from .forms import *
+import requests
 
 from django.conf import settings
 from django.contrib.auth.models import User
@@ -21,6 +23,9 @@ from django.core.mail import EmailMultiAlternatives
 
 from datetime import datetime
 
+def is_superuser(user):
+    return user.is_superuser
+superuser_required = user_passes_test(is_superuser, login_url='/', redirect_field_name=None)
 
 def index(request):
     infos = Infos.objects.get()
@@ -652,6 +657,54 @@ def confirmation_commande(request):
             }
 
     return render(request, "boutique/confirm-commande.html", data)
+
+@login_required
+def finalizePayment(request):
+    userId = request.user.pk
+    infos = Infos.objects.get()
+    myuser = AuthUser.objects.get(id=userId)
+    paymentMethod = PaymentMethod.objects.get(paymet_id=7)
+    cart = Cart.objects.filter(fk_user=userId)
+
+    if request.method == "POST":
+        total = request.POST["total"]
+        shippingFullAddress = request.POST["shippingFullAddress"]
+        recommandationEmp = request.POST["recommandationEmp"]
+
+        if recommandationEmp == "None":
+            recommandationEmp = None
+
+        isShipping = False
+
+        print(total)
+        print(shippingFullAddress)
+        print(recommandationEmp)
+
+        if "shipping" in request.POST:
+            isShipping = True
+
+        print(isShipping)
+
+        if isShipping:
+            status = "En attente d'expédition"
+        else:
+            status = "En attente de ramassage"
+
+        invoice = Invoices(
+            fk_user = myuser,
+            invoice_delivery_address = shippingFullAddress,
+            invoice_total = total,
+            invoice_tps = infos.info_tps,
+            invoice_tvq = infos.info_tvq,
+            invoice_status = status,
+            invoice_location = "En ligne",
+            fk_paymentmethod = paymentMethod,
+            fk_emp = recommandationEmp
+        )
+
+        invoice.save()
+
+    return redirect("boutique-index")
 
 @login_required
 def add_to_cart(request, productId):

@@ -14,7 +14,9 @@ window.onload = function() {
         //fonction et action de la transaction si elle est approuvée
         onApprove: function(data, actions) {
             return actions.order.capture().then(function(details) {
-                
+                let form = document.getElementById('form_confirm_payment');
+                form.submit();
+                // window.location.href = "/finalizepayment";
             });
         },
         //fonction et action de la transaction si elle est refusée
