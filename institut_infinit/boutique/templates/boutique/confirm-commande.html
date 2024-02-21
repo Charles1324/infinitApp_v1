@@ -7,6 +7,9 @@
 
 <script defer src="{% static 'js/script_cart.js' %}"></script>
 
+<!-- ajout sdk paypal  et de l'API client id  et option de la monnaie -->
+<script src="https://www.paypal.com/sdk/js?client-id=AbMPoPkDMPyWAWHx3iH0ehK5u2twX_NVaCK6KPcnGsZEgq8uyUjp1NUxYCxyCLRc4u0zBfK08YFDhCU0&currency=CAD"></script>
+
 {% endblock %}
 
 {% block content %}
@@ -101,7 +104,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td class="pt-0 pb-0">Total</td>
-                                                    <td class="pt-0 pb-0"><h5 class="mb-0" style="color: var(--gold-light);">{{ total|floatformat:2 }} $</h5></td>
+                                                    <td class="pt-0 pb-0"><h5 id="cart-total" class="mb-0" style="color: var(--gold-light);">{{ total|floatformat:2 }} $</h5></td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -127,9 +130,17 @@
                     </div>
 
 
-                    <div class="d-flex flex-row-reverse align-items-center mb-3" style="width: 60%">
-                        <button type="submit" class="btn btn-success">Procéder au Paiement</button>
-                        <a href="{% url 'panier' %}" class="btn btn-danger me-3">Annuler</a>
+                    <div class="d-flex row justify-content-center align-items-center mb-3" style="width: 30%">
+                        <!-- <button type="submit" class="btn btn-success">Procéder au Paiement</button> -->
+
+                        <div id="paypal-button-container" class="mt-2"></div>
+
+                        <div class="d-flex row justify-content-center">
+                            <a href="{% url 'panier' %}" class="btn btn-danger">Annuler</a>
+                        </div>
+ 
+
+
                     </div>
                 </form>
     

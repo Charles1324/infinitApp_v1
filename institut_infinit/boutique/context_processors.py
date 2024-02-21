@@ -1,7 +1,7 @@
 from boutique.models import *
 
 def treatments(request):
-    treatments = Treatments.objects.all()
+    treatments = Treatments.objects.filter(treat_visibility=1)
     return {"treatments": treatments}
 
 def cart_products_count(request):

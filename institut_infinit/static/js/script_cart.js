@@ -1,3 +1,29 @@
+window.onload = function() {
+    paypal.Buttons({
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    description: 'Liste des produits et services de votre panier.',
+                    //montant de la transaction
+                    amount: {
+                        value: parseFloat(document.getElementById("cart-total").innerHTML.replace('$', '')),
+                    }
+                }]
+            });
+        },
+        //fonction et action de la transaction si elle est approuvée
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                
+            });
+        },
+        //fonction et action de la transaction si elle est refusée
+        onError: function(err) {
+            console.error('Erreur Paiement :',err);
+        }
+    }).render('#paypal-button-container');
+};
+
 document.addEventListener('DOMContentLoaded', function ()
 {
     let recommandationProdCheck = document.getElementById("recommandation");
@@ -84,3 +110,6 @@ document.addEventListener('DOMContentLoaded', function ()
         }
     }
 });
+
+ 
+ 
