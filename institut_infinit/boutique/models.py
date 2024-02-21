@@ -210,6 +210,8 @@ class Infos(models.Model):
     info_id = models.AutoField(primary_key=True)
     info_name = models.CharField(max_length=150)
     info_description = models.CharField(max_length=150)
+    info_responsable_donnees = models.CharField(max_length=100, blank=True, null=True)
+    info_responsable_donnees_courriel = models.CharField(max_length=100, blank=True, null=True)
     info_adress = models.CharField(max_length=150)
     info_city = models.CharField(max_length=100)
     info_region = models.CharField(max_length=100)
@@ -227,9 +229,8 @@ class Infos(models.Model):
     info_numerocommerce = models.CharField(max_length=50, blank=True, null=True)
     info_politique = models.TextField(blank=True, null=True)
     info_aboutus = models.TextField(blank=True, null=True)
-    info_responsable_donnees = models.CharField(max_length=100)
-    info_responsable_donnees_courriel = models.CharField(max_length=100)
-    info_slogan = models.CharField(max_length=100)
+    info_slogan = models.CharField(max_length=100, blank=True, null=True)
+    info_credits_ponderation = models.FloatField()
 
     class Meta:
         managed = False
