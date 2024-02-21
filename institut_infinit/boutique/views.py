@@ -350,13 +350,15 @@ def politique(request):
     politique = infos.info_politique
     return render(request, "boutique/politique.html", {"politique" : politique})
 
+
+@login_required
 def exportation_client(request, id):
     infos = get_object_or_404(Infos, info_id=1)
-    client_info = get_object_or_404(AuthUser, id=id)  
+    client_info = get_object_or_404(AuthUser, id=id)
     invoices = Invoices.objects.filter(fk_user=id)
     subject = "Voici les détails que vous avez demandés ( CONFIDENTIEL )"
     from_email = settings.EMAIL_HOST_USER
-    to_email = [client_info.email]  
+    to_email = [client_info.email]
  
     html_content = render_to_string('export_my_info.html', {
         'client_info': client_info,
@@ -365,13 +367,12 @@ def exportation_client(request, id):
     })
  
     email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
-    email.attach_alternative(html_content, "text/html")  
+    email.attach_alternative(html_content, "text/html")
  
     # Send the email
     email.send(fail_silently=True)
     messages.success(request, "Un courriel a été envoyer avec tout vos informations.")
     return redirect("profil") #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
-
 
 @login_required
 def profil(request):
@@ -519,7 +520,7 @@ def panier(request):
     total = 0
 
     for product in cart:
-        productUnitePrice = product.fk_product.prod_price
+        productUnitePrice = product.cart_unitprice
         productPriceQty = productUnitePrice * product.cart_quantity
         subTotal += productPriceQty
 
@@ -537,8 +538,6 @@ def panier(request):
     cartIsEmpty = False
     if len(cart) == 0:
         cartIsEmpty = True
-
-    print(len(cart))
 
     data = {
         "userInfo" : myuser,
@@ -612,7 +611,7 @@ def confirmation_commande(request):
         total = 0
 
         for product in cart:
-            productUnitePrice = product.fk_product.prod_price
+            productUnitePrice = product.cart_unitprice
             productPriceQty = productUnitePrice * product.cart_quantity
             subTotal += productPriceQty
 
@@ -643,15 +642,19 @@ def confirmation_commande(request):
             "shippingPrice" : shippingPrice
             }
 
-    return render(request, "boutique/confirm-commande.html", data)
+        return render(request, "boutique/confirm-commande.html", data)
+    
+    return redirect("panier")
 
 @login_required
 def finalizePayment(request):
     userId = request.user.pk
     myuser = AuthUser.objects.get(id=userId)
     paymentMethod = PaymentMethod.objects.get(paymet_id=7)
+    cart = Cart.objects.filter(fk_user=userId)
 
     if request.method == "POST":
+        subtotal = request.POST["subtotal"]
         tps = request.POST["tps"]
         tvq = request.POST["tvq"]
         total = request.POST["total"]
@@ -689,7 +692,81 @@ def finalizePayment(request):
 
         invoice.save()
 
+        for product in cart:
+            invdet = InvoiceDetails(
+                fk_order = invoice,
+                fk_product = product.fk_product,
+                fk_promo = product.fk_promo,
+                invdet_quantity = product.cart_quantity,
+                invdet_unitprice = product.cart_unitprice
+            )
+
+            invdet.save()
+
+        for productInCart in cart:
+            product = Products.objects.get(prod_id=productInCart.fk_product.prod_id)
+            product.prod_stock = product.prod_stock - productInCart.cart_quantity
+            product.save()
+            productInCart.delete()
+
+        info = Infos.objects.get()
+        creditPond = info.info_credits_ponderation
+        creditsToAdd = float(subtotal) * (creditPond / 100)
+        creditsToAdd = creditsToAdd * 100
+
+        credit = Credits(
+            fk_invoice = invoice,
+            fk_user = myuser,
+            credit_event = creditsToAdd
+        )
+
+        credit.save()
+
+
+        return redirect("sendinvoice", invoice.invoice_id)
+
     return redirect("boutique-index")
+
+@login_required
+def sendinvoice(request, invoice_id):
+    now = datetime.now()
+    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
+    infos = get_object_or_404(Infos, info_id=1)
+    credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
+    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
+    sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
+    subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
+
+    if invoice.invoice_delivery_address != None:
+        subtotal -= 10
+
+    id = request.user.pk
+    client_info = get_object_or_404(AuthUser, id=id)
+    subject = f"Confirmation de commmande - Facture #{invoice.invoice_id}"
+    from_email = settings.EMAIL_HOST_USER
+    to_email = [client_info.email]
+
+ 
+    html_content = render_to_string('print_invoice.html', {
+        "invoice": invoice,
+        "related_products": related_products,
+        "related_services": related_services,
+        "infos": infos,
+        "credits" : credits,
+        'sum_credit_events': sum_credit_events,
+        'now': now,
+        "subtotal": subtotal 
+    })
+ 
+    email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
+    email.attach_alternative(html_content, "text/html")  
+ 
+    # Send the email
+    email.send(fail_silently=True)
+
+    messages.success(request, "Paiement effectuer avec succès. Une confirmation par courriel vous a été envoyer.")
+    return redirect("profil")
 
 @login_required
 def add_to_cart(request, productId):

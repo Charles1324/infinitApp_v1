@@ -10,7 +10,7 @@ urlpatterns = [
     path('services/', views.services, name="services"),
     path('faq/', views.faq, name="faq"),
     path('apropos/', views.about, name="apropos"),
-    path('problematiques/<int:probId>', views.treatments, name="panier"),
+    path('problematiques/<str:probId>', views.treatments, name="panier"),
     path('politique/', views.politique, name='politique'),
 
     # Formulaire
@@ -32,6 +32,7 @@ urlpatterns = [
     path('exportationclient/<int:id>/', views.exportation_client, name='exportation_client'),
     path('deleteaccount/', views.deleteaccount, name='deleteaccount'),
     path('finalizepayment/', views.finalizePayment, name='finalizepayment'),
+    path('sendinvoice/<int:invoice_id>', views.sendinvoice, name='sendinvoice'),
 
     # Autre
     path('activate/<str:uidb64>/<str:token>', views.activate, name='activate'),

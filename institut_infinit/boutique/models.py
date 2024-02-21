@@ -159,11 +159,25 @@ class Credits(models.Model):
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     credit_event = models.IntegerField()
-    credit_date = models.DateTimeField()
+    credit_date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         managed = False
         db_table = 'credits'
+
+class InvoiceDetails(models.Model):
+    invdet_id = models.AutoField(primary_key=True)
+    invdet_other = models.CharField(max_length=50, blank=True, null=True)
+    fk_order = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_order')
+    fk_product = models.ForeignKey('Products', models.DO_NOTHING, db_column='fk_product', blank=True, null=True)
+    fk_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='fk_service', blank=True, null=True)
+    fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
+    invdet_quantity = models.FloatField()
+    invdet_unitprice = models.FloatField()
+
+    class Meta:
+        managed = False
+        db_table = 'invoice_details'
 
 class Invoices(models.Model):
     invoice_id = models.AutoField(primary_key=True)
@@ -215,6 +229,7 @@ class Infos(models.Model):
     info_aboutus = models.TextField(blank=True, null=True)
     info_responsable_donnees = models.CharField(max_length=100)
     info_responsable_donnees_courriel = models.CharField(max_length=100)
+    info_credits_ponderation = models.FloatField()
 
     class Meta:
         managed = False
