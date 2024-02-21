@@ -237,7 +237,7 @@ var productSearchBox = document.getElementById('productSearchBox');
 if (productSearchBox) {
     productSearchBox.addEventListener('input', function () {
         let searchQuery = this.value.toLowerCase();
-        let rows = document.querySelectorAll('#product-list tbody tr.product-row');
+        let rows = document.querySelectorAll('#product-list tbody tr.producttable-row');
 
         rows.forEach(function (row) {
             let productName = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
@@ -548,6 +548,7 @@ function refreshManagementTable(area) {
                 success: function(response) {
                     $("#displayproducts tbody").empty(); 
                     for (var key in response.products) {
+                        var num_products_on_homepage = response.num_products_on_homepage;
                         var product = response.products[key];
                         var rowClass;
 
@@ -557,41 +558,64 @@ function refreshManagementTable(area) {
                         }else{
                             rowClass = (product.prod_visible === 0) ? 'table-danger' : 'table-success';
                         }
-
+6
                         var visibilityIcon = (product.prod_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
                         var visibilityTitle = (product.prod_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
                         var urlToggleProductVisibility = "/admin/products/toggle_prod_visibility/" + product.prod_id +"/"
+
+
+                        var urlToggleProductVisibilityHomepage = "/admin/products/toggle_prod_visibility_home/" + product.prod_id +"/"
+
                         var urlProductEdit = "/admin/products/edit/" + product.prod_id +"/"
 
-                        if (product.prod_visible === 1) 
+                        if (product.prod_visible === 1){
                             var showVisToast = "ShowToast(\"Produit retiré!\", \"" + product.prod_name + " est maintenant non-disponible\", \"bg-danger\",\"" + product.prod_id + "\",\"" + product.prod_name + "\");'>"
-                        else
+                        }else{
                             var showVisToast = "ShowToast(\"Produit ajouté!\", \"" + product.prod_name + " est maintenant disponible\", \"bg-success\",\"" + product.prod_id + "\",\"" + product.prod_name + "\");'>"
+                        }
+
+                        if (product.prod_homepage === 1 ) {
+                            var visibilityHomeIcon = '<i class="bi bi-house-dash text-danger"></i>';
+                            var visibilityHomeTitle = 'Cacher de la page d\'acceuil';
+                            var showVisHomeToast = "ShowToast(\"Produit retiré!\", \"" + product.prod_name + " est maintenant enlevé de votre acceuil\", \"bg-danger\",\"" + product.prod_id + "\",\"" + product.prod_name + "\");'>"
+                        }else{
+                            if (num_products_on_homepage < 10){
+                                var visibilityHomeIcon = '<i class="bi bi-house-add text-success"></i>';
+                                var visibilityHomeTitle = 'Afficher sur la page d\'acceuil';
+                                var showVisHomeToast = "ShowToast(\"Produit ajouté!\", \"" + product.prod_name + " est maintenant visible sur votre acceuil\", \"bg-success\",\"" + product.prod_id + "\",\"" + product.prod_name + "\");'>"
+                            }else{
+                                var visibilityHomeIcon = '';
+                                var visibilityHomeTitle = '';
+                                var showVisHomeToast = "'>"
+                            }
+                        }
                         
-        
-                        var row = "<tr class='" + rowClass + " align-middle producttable-row'>" +
-                            "<th scope='row' hidden>" + product.prod_id + "</th>" +
-                            "<td><img src='/" + product.prod_image + "' alt='NoImage' class='list-image'></td>" +
-                            "<td title='" + product.prod_name + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_name + "</td>" +
-                            "<td>" + product.fk_category__cat_name + "</td>" +
-                            "<td>" + product.fk_company__sup_companyname + "</td>" +
-                            "<td title='" + product.prod_description + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_description + "</td>" +
-                            "<td>" + product.prod_price.toFixed(2) + "$</td>" +
-                            "<td>" + product.prod_stock + "</td>" +
-                            "<td class='text-center'>" +
-                            "<div class='d-flex'>" +
-                                "<div class='col-action'>" +
-                                    "<a href='" + urlToggleProductVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
-                                    "onclick='refreshManagementTable(\"products\");" + showVisToast + visibilityIcon + "</a>" +
+                        
+                            var row = "<tr class='" + rowClass + " align-middle producttable-row'>" +
+                                "<th scope='row' hidden>" + product.prod_id + "</th>" +
+                                "<td><img src='/" + product.prod_image + "' alt='NoImage' class='list-image'></td>" +
+                                "<td title='" + product.prod_name + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_name + "</td>" +
+                                "<td>" + product.fk_category__cat_name + "</td>" +
+                                "<td>" + product.fk_company__sup_companyname + "</td>" +
+                                "<td title='" + product.prod_description + "' data-toggle='tooltip' class='table-overflow-field'>" + product.prod_description + "</td>" +
+                                "<td>" + product.prod_price.toFixed(2) + "$</td>" +
+                                "<td>" + product.prod_stock + "</td>" +
+                                "<td class='text-center'>" +
+                                "<div class='d-flex'>" +
+                                    "<div class='col-action'>" +
+                                        "<a href='" + urlToggleProductVisibility + "' title='" + visibilityTitle + "' data-toggle='tooltip'" +
+                                        "onclick='refreshManagementTable(\"products\");" + showVisToast + visibilityIcon + "</a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" +
+                                        "<a href='" + urlProductEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
+                                    "</div>" +
+                                    "<div class='col-action'>" + 
+                                        "<a href='" + urlToggleProductVisibilityHomepage + "' title='" + visibilityHomeTitle + "' data-toggle='tooltip'" +
+                                        "onclick='refreshManagementTable(\"products\");" + showVisHomeToast + visibilityHomeIcon + "</a>" +
+                                    "</div>" +
                                 "</div>" +
-                                "<div class='col-action'>" +
-                                    "<a href='" + urlProductEdit + "' title='Éditer' data-toggle='tooltip'><i class='bi bi-pencil text-blue'></i></a>" +
-                                "</div>" +
-                                "<div class='col-action'>" + 
-                                "</div>" +
-                            "</div>" +
-                            "</td>" +
-                            "</tr>";     
+                                "</td>" +
+                                "</tr>";    
                         $("#displayproducts tbody").append(row);
                         count++;
                     }

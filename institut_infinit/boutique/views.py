@@ -21,9 +21,8 @@ from django.core.mail import EmailMultiAlternatives
 from datetime import datetime
 
 def index(request):
-    infos = Infos.objects.get()
-    imgHome = InfosImgAcceuil.objects.all()
-
+    infos = get_object_or_404(Infos, info_id=1)
+    imgAccueil = InfosImgAcceuil.objects.all()
     servicesOnHome = Services.objects.filter(serv_homepage=1)
     productsOnHome = Products.objects.filter(prod_homepage=1)
     promotions = Promotions.objects.all()
@@ -126,9 +125,16 @@ def faq(request):
     data = {"faqs" : faqs}
     return render(request, "boutique/faq.html", data)
 
-def about(request):
+import random
+from .models import InfosImgAcceuil  # Import your model
+
+
+def apropos(request):
     infos = Infos.objects.get()
     nbPage = len(AuthUser.objects.filter(is_staff=1)) / 4
+
+    random_image = InfosImgAcceuil.objects.order_by('?').first() 
+    random_image_path = random_image.img_path
 
     # Organisation des employé et des services pour la section employé
     employees = AuthUser.objects.filter(is_staff=1)
@@ -146,8 +152,15 @@ def about(request):
         if imagesAchivements:
             sectionAchivements.append({"service" : service, "images" : imagesAchivements})
 
-    data = {"sectionEmployees" : sectionEmployees, "nbPage" : nbPage, "sectionAchivements" : sectionAchivements, "infos" : infos}
+    data = {
+        "sectionEmployees" : sectionEmployees, 
+        "nbPage" : nbPage, 
+        "sectionAchivements" : sectionAchivements, 
+        "infos" : infos,
+        "random_image_path": random_image_path 
+    }
     return render(request, "boutique/apropos.html", data)
+
 
 def contact(request):
 
@@ -472,7 +485,6 @@ def editprofil(request):
 
 @login_required
 def changepw(request):
-    print("Bonjour")
     user = request.user
     username = user.username
 
@@ -487,9 +499,6 @@ def changepw(request):
             if nouveauPw1 != nouveauPw2:
                 messages.error(request, "Le nouveau mot de passe ne conresponde pas!")
                 return redirect("changepw")
-            # elif len(nouveauPw1) < 10:
-            #     messages.error(request, "Le nouveau mot de passe saisi est trop court!")
-            #     return redirect("changepw")
             
             request.user.set_password(nouveauPw1)
             request.user.save()

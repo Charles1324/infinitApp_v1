@@ -261,6 +261,12 @@ body {
   overflow: auto;
   position: relative;
 }
+.supplierstables-size{
+  height: 70vh;
+  max-height: 70vh;
+  overflow: auto;
+  position: relative;
+}
 .treatplan-table{
   height: 12rem;
   max-height: 12rem;

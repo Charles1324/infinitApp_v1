@@ -25,6 +25,7 @@ urlpatterns = [
     path('products/add/', edit_product, name='add_product'),
     path('products/perm_remove/<int:prod_id>/', permanent_remove_product, name='permanent_remove_product'),
     path('products/toggle_prod_visibility/<int:product_id>/', toggle_product_visibility, name='toggle_product_visibility'),
+    path('products/toggle_prod_visibility_home/<int:product_id>/', toggle_product_visibility_home, name='toggle_product_visibility_home'),
     path('products/viewreviews/<int:fk_product>/', edit_prod_review, name='edit_prod_review'),
     path('products/toggle_prodreview_visibility/<int:review_id>/', toggle_prodreview_visibility, name='toggle_prodreview_visibility'),
     # giftcards
