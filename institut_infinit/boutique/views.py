@@ -730,8 +730,6 @@ def finalizePayment(request):
         )
 
         credit.save()
-
-
         return redirect("sendinvoice", invoice.invoice_id)
 
     return redirect("boutique-index")
