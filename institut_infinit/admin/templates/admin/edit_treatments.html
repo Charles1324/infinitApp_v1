@@ -35,7 +35,7 @@
                                 {{ form.treat_description }}
                                 <label for="id_treat_description">Description du traitement {% if form.treat_description.field.required %}(obligatoire){% endif %}</label>
                             </div>
-                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_treat_image" id="fileinput_treat_image" value="{{ treatment.treat_image }}" accept="image/png" ></input>
+                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_treat_image" id="fileinput_treat_image" value="{{ treatment.treat_image }}" accept="image/*" ></input>
                             {% if treatment.treat_id is not None %}
                             <div class="col-md-12">
                                 <div class="d-flex ">

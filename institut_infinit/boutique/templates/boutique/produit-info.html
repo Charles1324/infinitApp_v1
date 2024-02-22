@@ -29,7 +29,9 @@
 
         <div class="row d-flex justify-content-center align-items-center" style="min-height: 55vh;">
 
-            <img src="/{{ product.prod_image }}" alt="{{ product.prod_name }}" class="info-img-product">
+            <div style="background-image:url('/{{ product.prod_image }}'); background-position: center; background-repeat: no-repeat; background-size: cover;" class="info-img-product"></div>
+
+
 
             <div class="col-md-2 product-card-info w-25">
                 <div class="text-start w-100 h-100">
@@ -79,7 +81,7 @@
                         </form>
 
                         <!-- Condition IF si l'usagé n'est pas conecter dois être redirigé vers le form d'inscription -->
-                        <button {{ inStock }} class="btn btn-info-produit fw-normal" style="color: var(--background-card-product)!important;">Me notifier si ce produit est en promotion</button>
+                        <button {{ inStock }} class="btn btn-info-produit fw-normal d-none" style="color: var(--background-card-product)!important;">Me notifier si ce produit est en promotion</button>
                         <!-- Fin IF -->
 
                     </div>

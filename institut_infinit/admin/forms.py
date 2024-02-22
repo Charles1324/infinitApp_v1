@@ -1,11 +1,12 @@
 from django import forms
 from .models import *
+from django.contrib.auth.forms import PasswordChangeForm
 
 
 class InfosForm(forms.ModelForm):
     class Meta:
         model = Infos
-        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq', 'info_invoicemsg', 'info_numerocommerce', 'info_slogan', 'info_responsable_donnees', 'info_responsable_donnees_courriel']
+        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq', 'info_invoicemsg', 'info_numerocommerce', 'info_slogan', 'info_responsable_donnees', 'info_responsable_donnees_courriel', 'info_credits_ponderation']
         widgets = {
             'info_name': forms.TextInput(attrs={'class': 'form-control' }),
             'info_description': forms.TextInput(attrs={'class': 'form-control'}),
@@ -25,7 +26,8 @@ class InfosForm(forms.ModelForm):
             'info_img_accueil': forms.TextInput(attrs={'class': 'form-control'}),  
             'info_invoicemsg': forms.TextInput(attrs={'class': 'form-control'}),             
             'info_numerocommerce': forms.TextInput(attrs={'class': 'form-control'}),
-            'info_slogan': forms.TextInput(attrs={'class': 'form-control'}),         
+            'info_slogan': forms.TextInput(attrs={'class': 'form-control'}),    
+            'info_credits_ponderation': forms.NumberInput(attrs={'class': 'form-control'}),      
         }
 
 class PolitiqueForm(forms.ModelForm):
@@ -144,7 +146,7 @@ class PromotionForm(forms.ModelForm):
             'promo_code': forms.NumberInput(attrs={'class': 'form-control'}),
             'promo_title': forms.TextInput(attrs={'class': 'form-control'}),
             'promo_description': forms.Textarea(attrs={'class': 'form-control'}),
-            'promo_discount': forms.NumberInput(attrs={'class': 'form-control'}),
+            'promo_discount': forms.NumberInput(attrs={'class': 'form-control', 'max': '100', 'min': '1'}),
             'fk_company': forms.Select(attrs={'class': 'form-control'}),
             'fk_category': forms.Select(attrs={'class': 'form-control'}),
             'promo_datestart': forms.SelectDateWidget(attrs={'class': 'form-control'}),       

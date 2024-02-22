@@ -40,7 +40,13 @@
                                 <td>{{ user.first_name }}</td>
                                 <td>{{ user.email }}</td>
                                 <td>{{ user.phone }}</td>
-                                <td>{{ user.last_login }}</td>
+                                <td>
+                                {% if user.last_login != None %}
+                                    {{ user.last_login }}
+                                {% else %}
+                                    ---
+                                {% endif %}
+                                </td>
                                 {% if user.deleted_user == 1 %}
                                     <td>Désactivé</td>
                                 {% elif user.is_active == 1 %}

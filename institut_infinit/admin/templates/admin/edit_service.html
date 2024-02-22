@@ -32,7 +32,7 @@
                             {{ form.serv_price }}
                             <label for="id_serv_price">Prix du service ($) {% if form.serv_price.field.required %}(obligatoire){% endif %}</label>
                         </div>
-                        <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_serv_image" id="fileinput_serv_image" value="{{ service.serv_image }}" accept="image/png"></input>
+                        <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_serv_image" id="fileinput_serv_image" value="{{ service.serv_image }}" accept="image/*"></input>
                         <button type="submit" class="btn btn-success mt-1">{% if service.serv_id is not None %}Enregistrer{% else %}Ajouter le service{% endif %}</button>
                         {% if service.serv_id != None %}
                         <a href="#" title="Éffacer {{ service.serv_name }} des services?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"

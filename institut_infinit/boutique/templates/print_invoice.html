@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture #{{ invoice.invoice_id }}</title>
+
+        <style>
+            .d-flex{
+                display: flex;
+            }
+
+            .row{
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .justify-content-center{
+                justify-content: center;
+            }
+
+            .align-items-center{
+                align-items: center;
+            }
+
+            .pt-5{
+                padding-top: 5rem;
+            }
+
+            .pb-0{
+                padding-bottom: 0;
+            }
+
+            .mt-0{
+                margin-top: 0;
+            }
+
+            .mb-0{
+                margin-bottom: 0;
+            }
+
+            .mb-3{
+                margin-bottom: 3rem;
+            }
+
+            .table{
+                border-color: white;
+                border-collapse: collapse;
+            }
+
+            .text-center{
+                text-align: center;
+            }
+
+            .right-align{
+                text-align: end;
+            }
+        </style>
+</head>
+
+<body class="pt-5 text-center">
+
+
+    <section style="width: 40%;">
+        <div>
+            <div>
+                <h2 class="mb-0">{{ infos.info_name }}</h2>
+                <p class="mb-0 mt-0">{{ infos.info_adress }}, {{ infos.info_postal_code }}</p>
+                <p class="mb-0 mt-0">{{ infos.info_city }}, {{ infos.info_region }}, {{ infos.info_country }}</p>
+                <p class="mb-0 mt-0">{{ infos.info_numerocommerce }}</p>
+                <p class="mb-0 mt-0">{{ infos.info_email }}</p>
+                <p class="mb-0 mt-0">{{ infos.info_phone }} </p>
+            </div>
+    
+            <p class="mb-0"><strong>Adresse de facturation : </strong>{{ invoice.fk_user.address }}, {{ invoice.fk_user.city }}, {{ invoice.fk_user.region }}, {{ invoice.fk_user.postal_code }}, {{ invoice.fk_user.country }}</p>
+    
+            {% if invoice.invoice_delivery_address != None %}
+                <p class="mt-0"><strong>Adresse de livraison : </strong>{{ invoice.invoice_delivery_address }}</p>
+            {% endif %}
+        </div>
+
+        <div>
+            <h4 class="mb-0">Détails de la facture</h4>
+            <div class="d-flex justify-content-center align-items-center">
+                <table class="table table-striped mb-3" style="border: 1px solid gray;">
+                    <thead style="background-color: darkgray;">
+                        <tr>
+                            <th scope="col" class="text-center" style="padding: 0 5px;">Nom de l'article</th>
+                            <th scope="col" class="text-center" style="padding: 0 5px;">Quantité</th>
+                            <th scope="col" class="text-center" style="padding: 0 5px;">Prix unitaire</th>
+                          </tr>
+                    </thead>
+                    <tbody style="border: 1px solid gray;">
+                        {% for invoicedetail in related_products %}
+                        <tr >
+                            <th scope="row" style="padding: 0 5px;" >{{ invoicedetail.fk_product.prod_name }}</td> 
+                            <td class="text-center">{{ invoicedetail.invdet_quantity|floatformat:0 }}</td> 
+                            <td class="text-center">{{ invoicedetail.invdet_unitprice }}$</td>
+        
+                        </tr>
+                        {% endfor %}
+                        {% for invoicedetail in related_services %}
+                        <tr >
+                            <th scope="row" >{{ invoicedetail.fk_service.serv_name }}</td> 
+                            <td class="text-center">{{ invoicedetail.invdet_quantity|floatformat:0 }}</td> 
+                            <td class="text-center">{{ invoicedetail.invdet_unitprice }}$</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2" class="right-align no-border" style="padding-right: 10px;">Sous-total</td>
+                            <td class="text-center">{{ subtotal|floatformat:2 }}$</td>
+                        </tr>
+                        {% if invoice.invoice_delivery_address != None %}
+                            <tr>
+                                <td colspan="2" class="right-align no-border" style="padding-right: 10px;">Livraison</td>
+                                <td class="text-center">10.00$</td>
+                            </tr>
+                        {% endif %}
+                        <tr>
+                            <td colspan="2" class="right-align no-border" style="padding-right: 10px;">TPS ({{infos.info_tps|floatformat:2 }}%)</td>
+                            <td class="text-center">{{ invoice.invoice_tps|floatformat:2 }}$</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="right-align no-border" style="padding-right: 10px;">TVQ ({{infos.info_tvq|floatformat:3 }}%)</td>
+                            <td class="text-center">{{ invoice.invoice_tvq|floatformat:2 }}$</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="right-align no-border" style="padding-right: 10px;">Total</td>
+                            <td class="text-center">{{ invoice.invoice_total|floatformat:2 }}$</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        
+        <div id="footer">
+            <div class="text-center">
+                <p class="mb-0 mt-0">{{ infos.info_invoicemsg }}</p>
+                <p class="mb-0 mt-0">Facture #{{ invoice.invoice_id }} pour {{ invoice.fk_user.first_name|capfirst }} {{ invoice.fk_user.last_name|capfirst }} ({{ invoice.fk_user.email }})</p>
+                <p class="mb-0 mt-0">Aujourd'hui vous avez accumulé {{ credits.credit_event }} points</p>
+                <p class="mb-0 mt-0">Vous avez un total de {{ sum_credit_events.credit_event__sum }} points en date du {{ now }}</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

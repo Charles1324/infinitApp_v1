@@ -34,11 +34,11 @@
                     </div>
                     <div class="form-floating mb-1 col-md-8">
                         {{ form.info_responsable_donnees }}
-                        <label for="id_info_description">Nom du responsable des données</label>
+                        <label for="id_info_description">Nom du responsable des données/Propriétaire</label>
                     </div>
                     <div class="form-floating mb-1 col-md-8">
                         {{ form.info_responsable_donnees_courriel }}
-                        <label for="id_info_description">Courriel du responsable des données</label>
+                        <label for="id_info_description">Courriel du responsable des données/Propriétaire</label>
                     </div>
                     <div class="form-floating mb-1 col-md-8">
                         {{ form.info_adress }}
@@ -89,7 +89,17 @@
                             {{ form.info_tvq }}
                             <label for="id_info_tvq">TVQ(%)</label>
                         </div> 
-                    </div>    
+                    </div>  
+                    <div class="form-group col-md-6 mt-2">
+                        <h2 class="text-white">Les Crédits</h2>
+                        <p class="bottom-white-line"></p>
+                    </div> 
+                    <div class="form-group col-md-4 d-flex">
+                        <div class="form-floating mb-1 col-8">
+                            {{ form.info_credits_ponderation }}
+                            <label for="id_info_credits_ponderation">Remise(%)</label>
+                        </div> 
+                    </div>
                     <button type="submit" id="btnSendModification" class="btn btn-success col-md-8 mt-3 mb-5">Sauvegarder</button>           
                 </div>
                 <div class="col-md-4">
@@ -123,7 +133,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>

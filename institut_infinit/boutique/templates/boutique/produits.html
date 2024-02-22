@@ -72,7 +72,7 @@ Product Area
             <section id="sidebar" class="bg-filter">
                 <!-- Filtre "Price" -->
                 <div class="d-flex align-items-center justify-content-between filter-margin">
-                    <h6 class="m-0 me-2">Price</h6>
+                    <h6 class="m-0 me-2">Prix</h6>
                     <div id="price_filter_enter">
                         <input id="min_price_filter" type="text" placeholder="min">
                         <span>-</span>
@@ -84,15 +84,15 @@ Product Area
 
                 <!-- Filtre "Filter by availability" -->
                 <div class="filter-margin">
-                    <h6 class="m-0 me-2 mb-3">Filter by availability</h6>
+                    <h6 class="m-0 me-2 mb-3">Filtrez par disponibilité</h6>
                     <div id="avlb_filter">
                         <div>
                             <input class="form-check-input" type="checkbox" id="inStock" name="inStock" value="inStock">
-                            <label class="form-check-label" for="inStock">In Stock</label>
+                            <label class="form-check-label" for="inStock">Disponible</label>
                         </div>
                         <div>
                             <input class="form-check-input" type="checkbox" id="outOfStock" name="outOfStock" value="outOfStock">
-                            <label class="form-check-label" for="outOfStock">Out of Stock</label>
+                            <label class="form-check-label" for="outOfStock">Non Disponible</label>
                         </div>
                     </div>
                 </div>
@@ -101,15 +101,15 @@ Product Area
 
                 <!-- Filtre "Sort by" -->
                 <div class="filter-margin">
-                    <h6>Sort by</h6>
+                    <h6>Afficher par</h6>
                     <form class="ml-md-2">
                         <div>
                             <input class="form-check-input" type="radio" id="lowToHigh" name="sortBy" value="lowToHigh">
-                            <label class="form-check-label" for="lowToHigh">Price (low to high)</label><br>
+                            <label class="form-check-label" for="lowToHigh">Prix (plus bas au plus haut)</label><br>
                         </div>
                         <div>
                             <input class="form-check-input" type="radio" id="highToLow" name="sortBy" value="highToLow">
-                            <label class="form-check-label" for="highToLow">Price (high to low)</label><br>
+                            <label class="form-check-label" for="highToLow">Prix (plus haut au plus bas)</label><br>
                         </div>
                     </form>
                 </div>
@@ -124,10 +124,12 @@ Product Area
                         <!-- Boucle for pour afficher tout les Suppliers -->
                         {% for supplier in suppliers %}
 
-                            <div>
-                                <input class="form-check-input" type="checkbox" id="{{ supplier.sup_companyname }}" name="{{ supplier.sup_companyname }}" value="{{ supplier.sup_companyname }}">
-                                <label class="form-check-label" for="{{ supplier.sup_companyname }}">{{ supplier.sup_companyname }}</label>
-                            </div>
+                            {% if supplier.sup_visible == 1 %}
+                                <div>
+                                    <input class="form-check-input" type="checkbox" id="{{ supplier.sup_companyname }}" name="{{ supplier.sup_companyname }}" value="{{ supplier.sup_companyname }}">
+                                    <label class="form-check-label" for="{{ supplier.sup_companyname }}">{{ supplier.sup_companyname }}</label>
+                                </div>
+                            {% endif %}
 
                         {% endfor %}
                         <!-- Fin boucle for -->
@@ -145,10 +147,14 @@ Product Area
                         <!-- Boucle for pour afficher tout les Catégories -->
                         {% for category in categorys %}
 
-                            <div>
-                                <input class="form-check-input" type="checkbox" id="{{ category.cat_name }}" name="{{ category.cat_name }}" value="{{ category.cat_name }}">
-                                <label class="form-check-label" for="{{ category.cat_name }}">{{ category.cat_name }}</label>
-                            </div>
+                            {% if category.cat_visible == 1 %}
+
+                                <div>
+                                    <input class="form-check-input" type="checkbox" id="{{ category.cat_name }}" name="{{ category.cat_name }}" value="{{ category.cat_name }}">
+                                    <label class="form-check-label" for="{{ category.cat_name }}">{{ category.cat_name }}</label>
+                                </div>
+
+                            {% endif %}
 
                         {% endfor %}
                         <!-- Fin boucle for -->
@@ -169,10 +175,9 @@ Product Area
 
                         <a data-stock="{% if product.product.prod_stock > 0 %}inStock{% else %}outOfStock{% endif %}" data-price="{% if product.isPromo %}{{ product.newPrice|floatformat:2 }}{% else %}{{ product.product.prod_price }}{% endif %}" data-category="{{ product.product.fk_category.cat_name }}" data-supplier="{{ product.product.fk_company.sup_companyname }}" class="col-xl-3 col-lg-4 col-sm-6 card-size" href="/produits/{{ product.product.prod_id }}">
                             <div class="th-product product-grid card-product">
-                                <div class="product-img">
-                                    <img src="/{{ product.product.prod_image }}" alt="{{ product.product.prod_name }}">
-                                    
-                                </div>
+
+                                <div class="product-img" style="background-image:url('/{{ product.product.prod_image }}'); background-position: center; background-repeat: no-repeat; background-size: cover;"></div>
+
                                 <div class="product-content">
                                     <h3 title="{{ product.product.prod_name }}" data-toggle="toggletip" class="product-title text-white text-truncate m-0">{{ product.product.prod_name }}</h3>
                                     <p class="m-0">{{ product.product.fk_company.sup_companyname }}</p>

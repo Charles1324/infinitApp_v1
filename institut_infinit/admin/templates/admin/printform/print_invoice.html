@@ -45,8 +45,8 @@
                 <tr >
                     <th scope="row" >{{ invoicedetail.fk_product.prod_name }}</td> 
                     <td class="text-center">{{ invoicedetail.invdet_quantity|floatformat:0 }}</td> 
-                    <td class="text-center">{{ invoicedetail.invdet_unitprice }}$</td>
-                    <td class="text-center">{{ invoicedetail.row_total }}$</td>
+                    <td class="text-center">{{ invoicedetail.invdet_unitprice|floatformat:2 }}$</td>
+                    <td class="text-center">{{ invoicedetail.row_total|floatformat:2 }}$</td>
 
                 </tr>
                 {% endfor %}
@@ -54,8 +54,8 @@
                 <tr >
                     <th scope="row" >{{ invoicedetail.fk_service.serv_name }}</td> 
                     <td class="text-center">{{ invoicedetail.invdet_quantity|floatformat:0 }}</td> 
-                    <td class="text-center">{{ invoicedetail.invdet_unitprice }}$</td>
-                    <td class="text-center">{{ invoicedetail.row_total }}$</td>
+                    <td class="text-center">{{ invoicedetail.invdet_unitprice|floatformat:2 }}$</td>
+                    <td class="text-center">{{ invoicedetail.row_total|floatformat:2 }}$</td>
                 </tr>
                 {% endfor %}
             </tbody>

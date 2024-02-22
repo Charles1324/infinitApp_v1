@@ -13,32 +13,44 @@
         </div>
         <div class="card-body">
             <dl>
-                <div class="d-flex col-md-12">
-                    <div class="">
-                        <dd class="col-md-12">Code de la carte cadeau</dd>
-                        <dd class="col-md-12">{{ giftcard.gift_code }}</dd>
+            <div class="d-flex">
+                <div class="d-flex row">
+                    <div class="d-flex">
+                        <p class="col-7">Code de la carte cadeau</p>
+                        <p class="">{{ giftcard.gift_code }}</p>
                     </div>
-                    <div class="ms-5">
-                        <dd class="col-md-12">Date de création</dd>
-                        <dd class="col-md-12">{{ giftcard.gift_creationdate|date:"d/m/Y H:i" }}</dd>
+                    <div class="d-flex">
+                        <p class="col-7">Date de création</p>
+                        <p class="col-md-12">{{ giftcard.gift_creationdate|date:"d/m/Y H:i" }}</p>
                     </div>
                 </div>
-                <dd class="col-md-12 mt-3">Balance de la carte cadeau</dd>
-                {% if total_gift_balance <= 0 %}  
-                    <dd class="col-md-12 text-danger">{{ total_gift_balance|floatformat:2 }}$</dd>
-                {% else %}
-                    <dd class="col-md-12 text-success">{{ total_gift_balance|floatformat:2 }}$</dd>
-                {% endif %}
+            </div>
+            <div class="d-flex">
+                <div class="d-flex row">
+                    <div class="d-flex">
+                        <p class="col-7">Valeur initial </p>
+                        <p class="">{{ giftcard.gift_initial_value|floatformat:2 }}$</p>
+                    </div>
+                    <div class="d-flex">
+                        <p class="col-7">Balance de la carte cadeau</p>
+                        {% if total_gift_balance <= 0 %}  
+                            <p class="text-danger">{{ total_gift_balance|floatformat:2 }}$</p>
+                        {% else %}
+                            <p class="text-success">{{ total_gift_balance|floatformat:2 }}$</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
             </dl>
         </div>
     </div>
+</div>
 
 <!-- Transactions de la carte -->
-<div class="mt-3 col-md-9">
-    <div class="card">
+<div class="mt-3 col-8 mb-3">
+    <div class="card ms-5">
         <div class="card-header">
-            Transactions effectuées ({{ giftcardtransactions.count }})
-        </div>
+            <p class="text-black">Transactions effectuées ({{ giftcardtransactions.count }})</p>
         <div class="card-body">
             <div class="giftcardtrans-table">
                 {% if giftcardtransactions.count != 0 %}
@@ -69,8 +81,8 @@
                 {% endif %}
             </div>
         </div>
+        </div>
     </div>
 </div>
-
-</div>
+<a href="{% url 'admin-giftcards' %}" class="btn btn-primary col-8 ms-5 mb-5">Retour en arrière</a>
 {% endblock %}
