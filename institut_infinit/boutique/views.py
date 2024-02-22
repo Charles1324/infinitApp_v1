@@ -23,7 +23,6 @@ from datetime import datetime
 def index(request):
     infos = get_object_or_404(Infos, info_id=1)
     imgHome = InfosImgAcceuil.objects.all()
-    imgHome = InfosImgAcceuil.objects.all()
     servicesOnHome = Services.objects.filter(serv_homepage=1)
     productsOnHome = Products.objects.filter(prod_homepage=1)
     promotions = Promotions.objects.all()
@@ -126,7 +125,6 @@ def faq(request):
     data = {"faqs" : faqs}
     return render(request, "boutique/faq.html", data)
 
-
 def about(request):
     infos = Infos.objects.get()
     nbPage = len(AuthUser.objects.filter(is_staff=1)) / 4
@@ -158,7 +156,6 @@ def about(request):
         "random_image_path": random_image_path 
     }
     return render(request, "boutique/apropos.html", data)
-
 
 def contact(request):
 
@@ -276,8 +273,7 @@ def ForgettenPassword(request):
 
             return redirect("confirmationEnvoie")
         else:
-            messages.error(request, "Ce courriel n'est associer à aucun compte!")
-            return redirect('ResetMotDePasse')
+            return redirect("confirmationEnvoie")
     
     return render(request, "registration/resetpassword.html")
 
