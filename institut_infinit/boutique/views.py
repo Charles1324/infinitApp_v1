@@ -197,9 +197,9 @@ def register(request):
         if pass1 != pass2:
             messages.error(request, "Le mot de passe saisi ne correspond pas!")
             return redirect('inscription')
-        # elif len(pass1) < 10:
-        #     messages.error(request, "Le mot de passe saisi est trop cours")
-        #     return redirect('inscription')
+        elif len(pass1) < 10:
+            messages.error(request, "Le mot de passe saisi est trop cours")
+            return redirect('inscription')
         
         
         if fname.strip() == "" or lname.strip() == "" or email.strip() == "":
@@ -294,6 +294,9 @@ def resetpw(request, uidb64, token):
         if pass1 != pass2:
             messages.error(request, "Le mot de passe saisi ne correspond pas!")
             return redirect('resetpw', uidb64, token)
+        elif len(pass1) < 10:
+            messages.error(request, "Le mot de passe saisi est trop cours")
+            return redirect('changepw')
         
         if myuser is not None and generate_token.check_token(myuser, token):
             myuser.set_password(pass1)
@@ -493,6 +496,9 @@ def changepw(request):
             if nouveauPw1 != nouveauPw2:
                 messages.error(request, "Le nouveau mot de passe ne conresponde pas!")
                 return redirect("changepw")
+            elif len(nouveauPw1) < 10:
+                messages.error(request, "Le mot de passe saisi est trop cours")
+                return redirect('changepw')
             
             request.user.set_password(nouveauPw1)
             request.user.save()
