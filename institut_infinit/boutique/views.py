@@ -23,6 +23,7 @@ from datetime import datetime
 def index(request):
     infos = get_object_or_404(Infos, info_id=1)
     imgHome = InfosImgAcceuil.objects.all()
+    imgHome = InfosImgAcceuil.objects.all()
     servicesOnHome = Services.objects.filter(serv_homepage=1)
     productsOnHome = Products.objects.filter(prod_homepage=1)
     promotions = Promotions.objects.all()
