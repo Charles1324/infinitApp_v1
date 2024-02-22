@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% endblock %}</title>
 
+    <!-- TinyMCE -->
+    <script src="https://cdn.tiny.cloud/1/z3vxy4njwvhiytxcyyrv68skxv8mp1jvtw9bm51aj6i7semx/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    
     <!-- FAVICON -->
     <link rel="icon" type="image/x-icon" href="{% static 'media/img/infos/img_favicon.ico' %}">
 
@@ -41,7 +44,7 @@
             {% if user.is_superuser %}
               <a href="{% url 'admin-aboutus' %}"><li class="nav-item"><i class="bi bi-body-text"></i></i>A propos</li></a>
             {% endif %} 
-            <a href="#"><li class="nav-item"><i class="bi bi-calendar4-week"></i>Calendrier</li></a>
+            <a href="#" class="hidden"><li class="nav-item"><i class="bi bi-calendar4-week"></i>Calendrier</li></a>
             <a href="{% url 'admin-onlineorders' %}"><li class="nav-item"><i class="bi bi-truck"></i></i>Commandes en ligne {% if new_orders_count >= 1 %}({{ new_orders_count }}){% endif %} </p></li></a>
             {% if user.is_superuser %}
               <a href="{% url 'admin-giftcards' %}"><li class="nav-item"><i class="bi bi-gift"></i>Carte-Cadeaux</li></a>
