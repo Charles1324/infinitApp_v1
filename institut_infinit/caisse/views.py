@@ -319,7 +319,7 @@ def create_invoice(request):
             giftcard = Giftcards.objects.get(gift_code=giftcardCode)
             giftcardID = giftcard.giftcard_id
             giftcard_event = giftcardused
-            GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcard_event)
+            GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcard_event, fk_invoice=invoice)
 
             giftcardused = 0
             print(giftcardID)
