@@ -151,11 +151,4 @@ STATIC_ROOT = os.path.join(BASE_DIR)
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-<<<<<<< HEAD
 SECURE_CROSS_ORIGIN_OPENER_POLICY='None'
-
-
-
-=======
-SECURE_CROSS_ORIGIN_OPENER_POLICY='None'
->>>>>>> e271d6ef6c5e3fae7d4ed4d964236056a324c314
