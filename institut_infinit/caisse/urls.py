@@ -12,6 +12,15 @@ urlpatterns = [
     path('filter_products/', filter_products, name='filter_products'),
     path('save_infos_customer/', save_infos_customer, name='save_infos_customer'),
     path('add_new_customer/', add_new_customer, name='add_new_customer'),
+    path('create_invoice/', create_invoice, name='create_invoice'),
+    path('view_invoice/<int:invoice_id>/', view_invoice, name='view_invoice'),
+    path('print_invoice/<int:invoice_id>/', print_invoice, name='print_invoice'),
+
+   
+]
+
+    
+    
    
    
     
@@ -19,4 +28,3 @@ urlpatterns = [
 
 
    
-]

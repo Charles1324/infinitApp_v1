@@ -1,6 +1,10 @@
 function resetPage() {
     location.reload();
 }
+
+
+
+
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
         $.getJSON("/caisse/search_customer/", { term: request.term }, function (data) {
@@ -97,9 +101,9 @@ $(document).ready(function() {
         $('.cart-total').text('$' + leftAmount.toFixed(2));
         $('#giftcard-balance-display').val('$' + remainingGiftBalance.toFixed(2));
 
-        $('#gift-balance').text('$' + usedGift.toFixed(2));
+        $('#gift-balance').text('- ' + '$' + usedGift.toFixed(2));
         // Mettre à jour le montant total de la réduction
-        $('.total-balance').text('(' + totalDiscount.toFixed(2) + '$)').show();
+        $('#total-balance').text('(' + totalDiscount.toFixed(2) + '$)');
 
         $('#use-giftcard-btn, .check-balance-btn').prop('disabled', true);
     });
@@ -140,6 +144,7 @@ $(document).ready(function() {
       
 
 $(document).ready(function () {
+    
 
     $("input[name='giftcard_code'], input[name='montantDisponible']").prop('disabled', true);
     $('#use-giftcard-btn').prop('disabled', true);
@@ -218,6 +223,20 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
                         </tr>`
                 );
             });
+
+        
+        },
+
+        error: function (xhr, errmsg, err) {
+            const tbody = $('table tbody');
+            tbody.empty(); // Vide la table avant d'afficher le message d'erreur
+            tbody.append(
+                `<tr>
+                    <td colspan="8" class="text-center h1">Aucun produit trouvé</td>
+                </tr>`
+            );
+           
+         
         }
     });
 }
@@ -272,11 +291,9 @@ $(document).ready(function () {
       
         var tps = (parseFloat($('#tps_value').data('value')) / 100) * subtotal;
         var tvq = (parseFloat($('#tvq_value').data('value')) / 100) * subtotal;
-        var total = subtotal + tps + tvq;
-
- 
         
-
+        var total = subtotal + tps + tvq;
+       
 
         $('.cart-subtotal').text(`$${subtotal.toFixed(2)}`);
         $('.cart-tps').text(`$${tps.toFixed(2)}`);
@@ -299,6 +316,29 @@ $(document).ready(function () {
         cartItems.splice(indexToRemove, 1);
         updateCartDisplay();
     });
+    $(document).on('click', '.reduce-quantity', function () {
+        var id = $(this).data('id');
+        var name = $(this).data('name');
+        var price = parseFloat($(this).data('price'));
+        var quantityInput = $(`input.quantity-input[data-id='${id}']`);
+        var quantity = parseInt(quantityInput.val(), 10);
+        
+
+
+        var productExists = cartItems.find(item => item.id === id);
+        if (productExists) {
+            productExists.quantity -= quantity;
+            if (productExists.quantity <= 0) {
+                cartItems = cartItems.filter(item => item.id !== id);
+            }
+
+    
+        }
+        
+        
+        updateCartDisplay();
+    
+    });
 
     $(document).ready(function () {
 
@@ -309,13 +349,16 @@ $(document).ready(function () {
             var quantityInput = $(`input.quantity-input[data-id='${id}']`);
             var quantity = parseInt(quantityInput.val(), 10);
 
-
+            
+            var type = "product";
             var productExists = cartItems.find(item => item.id === id);
             if (productExists) {
                 productExists.quantity += quantity;
             } else {
-                cartItems.push({ id: id, name: name, price: price, quantity: quantity });
+                cartItems.push({ id: id, name: name, price: price, quantity: quantity, type: type});
             }
+            quantityInput.val(1);
+            
             
             updateCartDisplay();
         });
@@ -340,7 +383,8 @@ $(document).ready(function () {
                     id: selectedServiceId,
                     name: selectedServiceName,
                     price: selectedServicePrice,
-                    quantity: 1
+                    quantity: 1,
+                    type: "service"
                 });
             }
 
@@ -350,9 +394,9 @@ $(document).ready(function () {
         }
     });
 
-});
 
-$(document).ready(function () {
+
+
     $('#client-form').submit(function (event) {
         event.preventDefault();  
 
@@ -379,8 +423,7 @@ $(document).ready(function () {
             }
         });
     });
-});
-$(document).ready(function () {
+
     $('#addCustomerModal').on('hidden.bs.modal', function (e) {
         // Réinitialiser les champs du formulaire en supprimant les valeurs saisies précédemment
         $('#add-customer-form')[0].reset();
@@ -390,9 +433,7 @@ $(document).ready(function () {
         // Ouvrir la modale avec l'ID "addCustomerModal"
         $('#addCustomerModal').modal('show');
     });
-});
 
-$(document).ready(function () {
     $('#save-new-customer').click(function () {
         var formData = $('#add-customer-form').serialize();
         $.ajax({
@@ -408,9 +449,7 @@ $(document).ready(function () {
             }
         });
     });
-});
 
-$(document).ready(function() {
     $('#use-points-btn').click(function() {
         var pointsBalance = parseFloat($('#id_total_credits').val());
         var cartTotal = parseFloat($('.cart-total').text().replace('$', ''));
@@ -438,47 +477,125 @@ $(document).ready(function() {
         // Mettre à jour le montant total du panier
         $('.cart-total').text('$' + leftCartAmount.toFixed(2));
 
+        $('#points-balance').text('- ' + '$' + pointsDiscount.toFixed(2));
+
         // Mettre à jour le solde restant des points
         $('#id_total_credits').val(remainingPointsBalance);
 
         // Mettre à jour le montant total de la réduction
-        $('.total-balance').text('(' + totalDiscount.toFixed(2) + '$)').show();
+        $('#total-balance').text('(' + totalDiscount.toFixed(2) + '$)');
 
         $('#use-points-btn').prop('disabled', true);
     });
-});
+
+    
 
 
-window.onload = function() {
-    paypal.Buttons({
-        createOrder: function(data, actions) {
-            return actions.order.create({
-                purchase_units: [{
-                    description: 'Liste des produits et services de votre panier.',
-                    //montant de la transaction 
-                    amount: {
-                        value: parseFloat($('.cart-total').text().replace('$', '')),
-                    }
-                }]
-            });
-        },
-        //fonction et action de la transaction si elle est approuvée
-        onApprove: function(data, actions) {
-            return actions.order.capture().then(function(details) {
-                console.log(details);
-                alert('Transaction complétée par ' + details.payer.name.given_name);
-            });
-        },
-        //fonction et action de la transaction si elle est refusée
-        onError: function(err) {
-            console.error('Erreur Paiement :',err);
-        }
-    }).render('#paypal-button-container');
-};
+
+
+
+    $('#pay-btn').click(function() {
+    if (cartItems.length === 0) {
+        ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant de payer.', 'bg-danger');
+        return;
+    }
+    if ($('#id_selected_customer_id').val() === '') {
+        ShowToast('Erreur', 'Veuillez sélectionner un client avant de payer.', 'bg-danger');
+        return;
+    }
+    if ($('#payment-method').val() === '') {
+        ShowToast('Erreur', 'Veuillez sélectionner un mode de paiement.', 'bg-danger');
+        return;
+    }
+    if (parseFloat($('.cart-total').text().replace('$', '')) <= 0) {
+
+        ShowToast('Erreur', 'Le montant total de la facture doit être supérieur à 0.', 'bg-danger');
+        return;
+    }
 
         
 
+
+
+
+        $('#paymentConfirmationModal').modal('show');
+       
+    });
+
+    $('#confirm-payment').click(function() {
+
+        
+        
+       
+       
+        var giftcardUsed = $('#gift-balance').text().replace('$', '').replace('-', '').trim().replace(' ', '');
+        var pointsUsed = $('#points-balance').text().replace('$', '').replace('-', '').trim().replace(' ', '');
+        var dataToSend = {
+            cartTotal: $('.cart-total').text().replace('$', ''),
+            userID: parseInt($('#id_selected_customer_id').val()),
+            tps: $('.cart-tps').text().replace('$', ''),
+            tvq: $('.cart-tvq').text().replace('$', ''),
+            totalDiscount: parseFloat(document.getElementById('total-balance').textContent.replace('(', '').replace(')', '')) || 0,
+            location: "En boutique",
+            paymentMethod: $('#payment-method').val(),
+            status: "Complété",
+            cartItems: cartItems,
+            pointsUsed: pointsUsed,
+            giftcardUsed: giftcardUsed || 0,
+            giftcardCode: $('#giftcard-code-input').val(),
+            pointsRatio: (parseFloat($('#points-ratio').val()) / 100) || 0,
+           
+        
+
+            
+        };
+
+        console.log(dataToSend);
+        $.ajax({
+            url: '/caisse/create_invoice/', // Remplacez par l'URL configurée dans urls.py
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(dataToSend),
+            success: function(response) {
+                // Gérez la réponse en cas de succès
+       
+             
+         
+     
+                console.log(response.message);
+                $('#invoice_id').val(response.invoice_id);
+                $('#paymentConfirmationModal').modal('show');
+            },
+            error: function(error) {
+                // Gérez les erreurs
+                console.error("Error creating invoice: ", error);
+            }
+        });
+        $('#paymentConfirmationModal').modal('hide');
+        $('#printInvoiceModal').modal('show');
       
+    
+    });
+});
+
+$('#print_invoice_confirm').click(function() {
+    var invoiceId = $('#invoice_id').val(); 
+    if (invoiceId) {
+        window.location.href = '/caisse/print_invoice/' + invoiceId; 
+    }
+
+   
+    
+});
+
+$('#reset-btn').click(function() {
+    location.reload();
+});
+
+
+
+        
+
 
 
 
