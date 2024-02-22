@@ -3,6 +3,8 @@ function resetPage() {
 }
 
 
+
+
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
         $.getJSON("/caisse/search_customer/", { term: request.term }, function (data) {
@@ -347,12 +349,13 @@ $(document).ready(function () {
             var quantityInput = $(`input.quantity-input[data-id='${id}']`);
             var quantity = parseInt(quantityInput.val(), 10);
 
-
+            
+            var type = "product";
             var productExists = cartItems.find(item => item.id === id);
             if (productExists) {
                 productExists.quantity += quantity;
             } else {
-                cartItems.push({ id: id, name: name, price: price, quantity: quantity });
+                cartItems.push({ id: id, name: name, price: price, quantity: quantity, type: type});
             }
             quantityInput.val(1);
             
@@ -380,7 +383,8 @@ $(document).ready(function () {
                     id: selectedServiceId,
                     name: selectedServiceName,
                     price: selectedServicePrice,
-                    quantity: 1
+                    quantity: 1,
+                    type: "service"
                 });
             }
 
@@ -491,6 +495,23 @@ $(document).ready(function () {
 
 
     $('#pay-btn').click(function() {
+    if (cartItems.length === 0) {
+        ShowToast('Erreur', 'Votre panier est vide. Ajoutez des produits ou des services avant de payer.', 'bg-danger');
+        return;
+    }
+    if ($('#id_selected_customer_id').val() === '') {
+        ShowToast('Erreur', 'Veuillez sélectionner un client avant de payer.', 'bg-danger');
+        return;
+    }
+    if ($('#payment-method').val() === '') {
+        ShowToast('Erreur', 'Veuillez sélectionner un mode de paiement.', 'bg-danger');
+        return;
+    }
+    if (parseFloat($('.cart-total').text().replace('$', '')) <= 0) {
+
+        ShowToast('Erreur', 'Le montant total de la facture doit être supérieur à 0.', 'bg-danger');
+        return;
+    }
 
         
 
@@ -498,6 +519,7 @@ $(document).ready(function () {
 
 
         $('#paymentConfirmationModal').modal('show');
+       
     });
 
     $('#confirm-payment').click(function() {
@@ -518,13 +540,16 @@ $(document).ready(function () {
             status: "Complété",
             cartItems: cartItems,
             pointsUsed: parseFloat($('#points-balance').text().replace('$', '')) || 0,
-            giftcardUsed: parseFloat($('#gift-balance').text().replace('$', '')) || 0,
+            giftcardUsed: ($('#gift-balance').text().replace('$', '')).replace(' ', '') || 0,
+            giftcardCode: $('#giftcard-code-input').val(),
             pointsRatio: (parseFloat($('#points-ratio').val()) / 100) || 0,
            
         
 
             
         };
+
+        console.log(dataToSend);
         $.ajax({
             url: '/caisse/create_invoice/', // Remplacez par l'URL configurée dans urls.py
             type: 'POST',
@@ -532,6 +557,7 @@ $(document).ready(function () {
             data: JSON.stringify(dataToSend),
             success: function(response) {
                 // Gérez la réponse en cas de succès
+       
              
          
      
@@ -554,11 +580,15 @@ $(document).ready(function () {
 $('#print_invoice_confirm').click(function() {
     var invoiceId = $('#invoice_id').val(); 
     if (invoiceId) {
-        window.location.href = '/caisse/c_invoice/' + invoiceId; 
+        window.location.href = '/caisse/print_invoice/' + invoiceId; 
     }
 
    
     
+});
+
+$('#reset-btn').click(function() {
+    location.reload();
 });
 
 

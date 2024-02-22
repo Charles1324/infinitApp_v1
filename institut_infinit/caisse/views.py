@@ -239,6 +239,7 @@ def create_invoice(request):
         # Parse les données JSON reçues
         data = json.loads(request.body)
         
+        
         # Extrait les données nécessaires
         cart_total = data['cartTotal']
         user_id = data['userID']
@@ -251,6 +252,13 @@ def create_invoice(request):
         paymentmethodID = PaymentMethod.objects.get(paymet_id=payment_method)
         cartItems = data['cartItems']
         status = data['status']
+        giftcardused = data['giftcardUsed']
+        giftcardused = float(giftcardused)
+        pointsused = data['pointsUsed']
+        giftcardCode = data['giftcardCode']
+
+
+        
        
         
         
@@ -269,25 +277,64 @@ def create_invoice(request):
         )
          
         for product in cartItems:
-           
-             productSelect = Products.objects.get(prod_id=product['id'])
-             productInstock = productSelect.prod_stock - product['quantity']
-             Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
              
-        
+             if product['type'] == "product":
+                 
+                 productSelect = Products.objects.get(prod_id=product['id'])
+                 productInstock = productSelect.prod_stock - product['quantity']
+                 Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
+                 
+                 if productSelect.fk_category_id == 9595:
+                     generate_giftcode(productSelect.prod_price)
+                     giftcard_code, giftcard_balance, creation_date = generate_giftcode(productSelect.prod_price)
+                     Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=productSelect.prod_price, gift_creationdate=creation_date)
 
-             InvoiceDetails.objects.create(
-                fk_order=invoice,
-                fk_product=productSelect,
-                invdet_quantity=product['quantity'],
-                invdet_unitprice=product['price'],
+
+                 
+                     
+                     
+
+                 InvoiceDetails.objects.create(
+                     
+                    fk_order=invoice,
+                    fk_product=productSelect,
+                    invdet_quantity=product['quantity'],
+                    invdet_unitprice=product['price'],
+                    
+                )
+           
+             elif product['type'] == "service":
+                 serviceSelect = Services.objects.get(serv_id=product['id'])
+                 InvoiceDetails.objects.create(
+                    fk_order=invoice,
+                    fk_service=serviceSelect,
+                    invdet_quantity=product['quantity'],
+                    invdet_unitprice=product['price'],
                 
 
             )
-   
-        
-     
-        
+        print(giftcardused)         
+        if giftcardused != 0:
+                     
+            giftcard = Giftcards.objects.get(gift_code=giftcardCode)
+            giftcardID = giftcard.giftcard_id
+            giftcard_event = giftcardused
+            GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcard_event)
+
+            giftcardused = 0
+            print(giftcardID)
+            print(giftcard_event)
+            print(giftcardused)
+        if pointsused > 0:
+            user_points = user.credits
+            user_points = user_points - pointsused
+            AuthUser.objects.filter(id=user_id).update(credits=user_points)
+            pointsused = 0
+
+
+
+       
+        print(giftcardused)
         return JsonResponse({"success": True, "message": "Facture Crée avec succès.", "invoice_id": invoice.invoice_id})
     
     except Exception as e:
