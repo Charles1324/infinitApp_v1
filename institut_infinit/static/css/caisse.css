@@ -28,7 +28,7 @@
     cursor: pointer;
 }
 
-/* classes pour les boutons add to cart custom*/
+
 .btn-extra-sm {
   padding: 0.33rem 0.33rem; 
   font-size: 0.75rem; 
@@ -36,9 +36,17 @@
   border-radius: 0.2rem; 
 }
 .form-control.quantity-input {
-  width: 3.8rem; /* Réduire la largeur */
-  height: 1.5rem; /* Réduire la hauteur si nécessaire */
-  padding: 0.3rem 0.8rem; /* Ajuster le padding pour réduire la taille globale */
+  width: 3.8rem;
+  height: 1.5rem;
+  padding: 0.3rem 0.8rem;
 }
-
-
+.fs-7 {
+  font-size: 0.75rem; 
+}
+.tables-productsize{
+  height: 58vh;
+  max-height: 58vh;
+  overflow: auto;
+  position: relative;
+  font-size: 15px;
+}

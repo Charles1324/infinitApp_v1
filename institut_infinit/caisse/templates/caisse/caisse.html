@@ -147,7 +147,7 @@
                   <button type="button" class="btn btn-dark" id="use-giftcard-btn">Utiliser</button>
                 </div>
               </div>
-              <div id="paypal-button-container"></div>
+             {% comment %} <div id="paypal-button-container"></div> {% endcomment %}
               
               <!-- Ligne 4 : Autre Bouton -->
               <div class="text-center">
@@ -184,7 +184,7 @@
           </div>
         </div>
         
-        <div class="tables-productsize table-scroll">
+        <div class="tables-productsize table-scroll" >
             <table class="table table-sm">
                 <thead class="thead-static table-dark">
                     <tr>
@@ -199,12 +199,12 @@
                           <i></i></th>
                         <th class="cursor-pointer" scope="col" style="width: 2%;" data-sort="prod_price" data-sort-order="desc">Prix
                           <i></i></th>
-                        <th class="cursor-pointer" scope="col" style="width: 1%;">Inventaire
+                        <th class="cursor-pointer" scope="col" style="width: 0.6%;">Inventaire
                           <i></i></th>
                           <th scope="col" style="width: 0.6%;">Quantité
                           <i></i></th>
 
-                        <th scope="col" style="width: 1%;">Ajouter
+                        <th scope="col" style="width: 1%;">Actions
                           <i></i></th>
 
                     
@@ -225,7 +225,9 @@
                             <td>
                               <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
                             <td>
+                              <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">-</button>
                               <button class="btn btn-extra-sm btn-success add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">+</button>
+                             
                           </td>
                         </tr>
                     {% endfor %}
@@ -278,48 +280,53 @@
         </div>
         
         <!-- Deuxième section : 20% de la hauteur -->
-        <div class="card mb-2 bg-dark text-light" style="height: 21vh;">
+        <div class="card mb-2 bg-dark text-light" style="height: 22vh;">
           <div class="card-body">
               <div class="d-flex justify-content-between mb-1">
                   <span>Sous-total</span>
                   <span class="cart-subtotal">$0.00</span>
               </div>
  
-              <div class="d-flex justify-content-between mb-1">
+              <div class="d-flex justify-content-between mb-1 fs-7">
                   <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
                   <span class="cart-tps">$0.00</span>
               </div>
-              <div class="d-flex justify-content-between mb-1">
+              <div class="d-flex justify-content-between mb-1 fs-7">
                   <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
                   <span class="cart-tvq">$0.00</span>
               </div>
-              <hr>
+
+              <div class="d-flex justify-content-between mb-1">
+                  <span>Total</span>
+                  <span class="cart-pretotal">$0.00</span>
+                  <input type="hidden" id="points-ratio" value="{{ infos.info_credits_ponderation }}">
+              </div>
+              
 <div class="card bg-dark">
   
     <div class="d-flex flex-column">
     
       <div class="d-flex justify-content-between">
-        <span>Réduction</span>  
-        <span id="total-balance"></span>
-        
-        <a class="dropdown-toggle" data-bs-toggle="collapse" href="#discountDetails">
-          <i class="fas fa-chevron-down"></i>
-        </a>
+   
+        <span id="total-balance" class="d-none"></span>
+
       </div>
 
-      <div id="discountDetails" class="collapse">
+      <div >
 
-        <div class="d-flex justify-content-between text-light">
+        <div class="d-flex justify-content-between text-light fs-7">
           <span>Carte cadeau :</span>
           <span id="gift-balance">$0.00</span>
         </div>
 
-        <div class="d-flex justify-content-between text-light">
+        <div class="d-flex justify-content-between text-light fs-7 ">
            <span>Points :</span>
-           <span id="points-balance">0 pts</span> 
+           <span id="points-balance">$0.00</span> 
         </div>
+        
 
       </div>
+      
 
     </div>
   </div>
@@ -334,10 +341,10 @@
 
 
                   
-            <hr>
+            <hr class="my-1">
     
               <div class="d-flex justify-content-between">
-                  <span><strong>Total</strong></span>
+                  <span><strong>Montant à payé : </strong></span>
                   <span><strong class="cart-total">$0.00</strong></span>
               </div>
 
@@ -347,25 +354,32 @@
               
           </div>
           
+        </div>
+          
    
       
         
         <!-- Troisième section : 15% de la hauteur -->
-        <div class="card bg-dark text-light">
+        <div class="card bg-dark text-light mb-1 " style="height: 10vh;">
           <div class="card-body mx-2">
               <h6 class="card-title">Payé par :</h6>
-              <div class="d-flex flex-column align-items-start mb-1">
-                <div>
-                    <input type="radio" id="cash_radio" name="payment_method" value="cash">
-                    <label for="cash_radio">Argent</label>
-                </div>
-                <div>
-                    <input type="radio" id="credit_radio" name="payment_method" value="creditcard">
-                    <label for="credit_radio">Carte de crédit</label>
-                </div>
-            </div>
+              <select id="payment-method" class="fs-6 " name="payment_method" aria-label="Méthode de paiement">
+                  <option selected>Choisir une option</option>
+                  <option value="1">Argent</option>
+                  <option value="2">Débit</option>
+                  <option value="3">Mastercard</option>
+                  <option value="4">Visa</option>
+                  <option value="5">American Express</option>
+                  <option value="6">Chèque</option>
+              </select>
           </div>
-        </div>
+      </div>
+      <div class="text-center">
+        <button id="pay-btn" type="button" class="btn btn-lg btn-dark mt-4 text-center px-5 ">Payer</button>
+
+      
+      </div>
+      
 
 
 
@@ -413,6 +427,52 @@
   </div>
 </div>
 </div>
+
+
+
+<!-- Modale de confirmation de paiement -->
+<div class="modal fade" id="paymentConfirmationModal" tabindex="-1" aria-labelledby="paymentConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="paymentConfirmationModalLabel">Confirmation de paiement</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+     
+        </button>
+      </div>
+      <div class="modal-body">
+        Le paiement s'est-il bien effectué ?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
+        <button type="button" class="btn btn-primary" id="confirm-payment">Oui</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modale d'impression de facture -->
+<div class="modal fade" id="printInvoiceModal" tabindex="-1" aria-labelledby="printInvoiceModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="printInvoiceModalLabel">Impression de facture</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+    
+        </button>
+      </div>
+      <div class="modal-body">
+        Souhaitez-vous imprimer la facture ?
+      </div>
+      <input type="hidden" id="invoice_id">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
+        <button type="button" class="btn btn-primary" id="print_invoice_confirm" >Oui</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
       {% endblock %}
 

@@ -199,6 +199,7 @@ class Infos(models.Model):
     info_img_rapport = models.CharField(max_length=5000, blank=True, null=True)
     info_tps = models.FloatField()
     info_tvq = models.FloatField()
+    info_credits_ponderation = models.FloatField()
 
     class Meta:
         managed = False
@@ -210,6 +211,7 @@ class InvoiceDetails(models.Model):
     fk_order = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_order')
     fk_product = models.ForeignKey('Products', models.DO_NOTHING, db_column='fk_product', blank=True, null=True)
     fk_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='fk_service', blank=True, null=True)
+    fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
     invdet_quantity = models.FloatField()
     invdet_unitprice = models.FloatField()
 
@@ -221,12 +223,11 @@ class InvoiceDetails(models.Model):
 class Invoices(models.Model):
     invoice_id = models.AutoField(primary_key=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
-    invoice_date = models.DateTimeField()
+    invoice_date = models.DateTimeField(auto_now_add=True)
     invoice_delivery_address = models.CharField(max_length=250, blank=True, null=True)
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()
-    invoice_tvq = models.FloatField()
-    fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
+    invoice_tvq = models.FloatField()    
     invoice_discount = models.IntegerField(blank=True, null=True)
     invoice_status = models.CharField(max_length=23)
     invoice_location = models.CharField(max_length=15)
