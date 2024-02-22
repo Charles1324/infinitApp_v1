@@ -255,6 +255,7 @@ def create_invoice(request):
         giftcardused = data['giftcardUsed']
         giftcardused = float(giftcardused)
         pointsused = data['pointsUsed']
+        pointsused = float(pointsused)
         giftcardCode = data['giftcardCode']
 
 
@@ -319,16 +320,16 @@ def create_invoice(request):
             giftcard = Giftcards.objects.get(gift_code=giftcardCode)
             giftcardID = giftcard.giftcard_id
             giftcard_event = giftcardused
+
+            gifteventDate 
             GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcard_event, fk_invoice=invoice)
 
             giftcardused = 0
-            print(giftcardID)
-            print(giftcard_event)
-            print(giftcardused)
+       
         if pointsused > 0:
-            user_points = user.credits
-            user_points = user_points - pointsused
-            AuthUser.objects.filter(id=user_id).update(credits=user_points)
+            Credits.objects.create(fk_user=user, credit_event=pointsused, fk_invoice=invoice, credit_date=gifteventDate)
+           
+            
             pointsused = 0
 
 

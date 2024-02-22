@@ -109,7 +109,7 @@ class Credits(models.Model):
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user' , related_name='credits')
     credit_event = models.IntegerField()
-    credit_date = models.DateTimeField()
+    credit_date = models.DateTimeField
 
     class Meta:
         managed = False

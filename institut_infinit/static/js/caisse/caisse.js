@@ -529,6 +529,7 @@ $(document).ready(function () {
        
        
         var giftcardUsed = $('#gift-balance').text().replace('$', '').replace('-', '').trim().replace(' ', '');
+        var pointsUsed = $('#points-balance').text().replace('$', '').replace('-', '').trim().replace(' ', '');
         var dataToSend = {
             cartTotal: $('.cart-total').text().replace('$', ''),
             userID: parseInt($('#id_selected_customer_id').val()),
@@ -539,7 +540,7 @@ $(document).ready(function () {
             paymentMethod: $('#payment-method').val(),
             status: "Complété",
             cartItems: cartItems,
-            pointsUsed: parseFloat($('#points-balance').text().replace('$', '')) || 0,
+            pointsUsed: pointsUsed,
             giftcardUsed: giftcardUsed || 0,
             giftcardCode: $('#giftcard-code-input').val(),
             pointsRatio: (parseFloat($('#points-ratio').val()) / 100) || 0,
