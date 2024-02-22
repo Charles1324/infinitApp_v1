@@ -1089,9 +1089,8 @@ function refreshManagementTable(area) {
                             "<th scope='row' hidden>" + onlineorders.invoice_id + "</th>" +
                             "<td>" + formattedDate.replace('24:00', '00:00') + "</td>" +
                             "<td>" + onlineorders.invoice_status + "</td>" +
-                            "<td class='text-center'>" + onlineorders.fk_user__first_name + " " + onlineorders.fk_user__last_name + "</td>" +
-                            "<td title='" + onlineorders.invoice_delivery_address + "' data-toggle='toggletip' class='table-overflow-field'>" + onlineorders.invoice_delivery_address + "</td>" +
-                            "<td class='text-center'>" + onlineorders.invoice_total.toFixed(2) + "$</td>" +
+                            "<td>" + onlineorders.fk_user__first_name + " " + onlineorders.fk_user__last_name + "</td>" +
+                            "<td>" + onlineorders.invoice_total.toFixed(2) + "$</td>" +
                             "<td class='text-center'>" +
                                 "<div class='d-flex'>" +
                                     "<div class='col-action'>" +
@@ -1130,7 +1129,7 @@ function refreshManagementTable(area) {
                     for (var key in response.suppliers) {
                         var suppliers = response.suppliers[key];
 
-                        rowClass = (suppliers.sup_visible === 0) ? 'table-danger' : 'table-success';
+                        rowClass = (suppliers.sup_visible === 1) ? 'table-success' : 'table-danger';
 
                         var visibilityIcon = (suppliers.sup_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
                         var visibilityTitle = (suppliers.sup_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';

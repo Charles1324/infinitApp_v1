@@ -136,7 +136,7 @@
 
 <!-- Section Achivements -->
 
-<section class="pt-3" style="background-color: var(--black-color);>
+<section class="pt-3" style="background-color: var(--black-color)";>
     <div class="container mt-5">
 
         <div class="text-center mb-5">
@@ -155,7 +155,7 @@
                 {% for image in achivement.images %}
 
                     <div class="col-xl-3 col-lg-4 col-sm-6 mx-3 mb-4 achivement-card">        
-                        <div class="achivement-img" style="background-image:url('{{ image.achiev_image }}');"></div>
+                        <div class="achivement-img" style="background-image:url('/{{ image.achiev_image }}');"></div>
                     </div>
 
                 {% endfor %}

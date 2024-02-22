@@ -352,7 +352,7 @@ def view_print_invoice(request, invoice_id):
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
     sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
-    subtotal = invoice.invoice_total - (invoice.invoice_tps * invoice.invoice_tvq)
+    subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
     printconfirmation = False
     return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
 
@@ -558,20 +558,20 @@ def edit_service(request, serv_id=None):
 def add_service_achievements(request, fk_service):
     if request.method == 'POST':
         form = AchievementsForm(request.POST, request.FILES)
-        if request.FILES.get('fileinput_achiev_image'):
-            random_str = str(uuid.uuid4())
-            filename = f'{random_str}_{request.FILES["fileinput_achiev_image"].name}'
-            filepath = 'static/media/img/achievements/'
-            handle_uploaded_files(request.FILES['fileinput_achiev_image'], filename, filepath)
-            achievement = form.save(commit=False)
-            achievement.achiev_image = f'{filepath}{filename}'
-            achievement.save()
         if form.is_valid():
-            form.save()
-            return redirect('view_service_achievements', fk_service=fk_service)
+            achievement = form.save(commit=False)
+            if 'fileinput_achiev_image' in request.FILES:
+                random_str = str(uuid.uuid4())
+                filename = f'{random_str}_{request.FILES["fileinput_achiev_image"].name}'
+                filepath = 'static/media/img/achievements/'
+                handle_uploaded_files(request.FILES['fileinput_achiev_image'], filename, filepath)
+                achievement.achiev_image = f'{filepath}{filename}'
+                achievement.fk_service_id = fk_service
+                achievement.save()
+                return redirect('view_service_achievements', fk_service=fk_service)
     else:
         form = AchievementsForm(initial={'fk_service': fk_service}) 
-    return render(request, 'admin/add_achievements.html', {'form': form})
+    return render(request, 'admin/add_achievements.html', {'form': form, 'fk_service': fk_service})
 
 @superuser_required
 def view_service_achievements(request, fk_service):

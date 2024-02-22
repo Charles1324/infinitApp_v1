@@ -50,7 +50,11 @@
                             <th scope="row">{{ invoice.invoice_id }}</th>
                             <td title='{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }}</td>
                             <td>{{ invoice.invoice_date|date:"d/m/Y h:m" }}</td>
-                            <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip'  class="table-overflow-field">{{ invoice.invoice_delivery_address }}</td>
+                            <td title='{{ invoice.invoice_delivery_address }}' data-toggle='toggletip' class="table-overflow-field">
+                            {% if invoice.invoice_delivery_address != None %}
+                                {{ invoice.invoice_delivery_address }}
+                            {% endif %}
+                            </td>
                             <td>{{ invoice.invoice_total|floatformat:2 }}$</td>
                             <td>{{ invoice.invoice_tps|floatformat:2 }}$</td>
                             <td>{{ invoice.invoice_tvq|floatformat:2 }}$</td>                           

@@ -27,8 +27,13 @@
                         <dd class="col-sm-8">{{ invoice.invoice_date|date:"d/m/Y h:m" }}</dd>
 
                         <dd class="col-sm-3">Adresse de livraison</dd>
-                        <dd class="col-sm-8">{{ invoice.invoice_delivery_address }}</dd>
-
+                        <dd class="col-sm-8">
+                        {% if invoice.invoice_delivery_address != None %}
+                            {{ invoice.invoice_delivery_address }}
+                        {% else %}
+                            ---
+                        {% endif %}
+                        </dd>
                         <dd class="col-sm-3">Vendu par</dd>
                         <dd class="col-sm-8">{{ invoice.fk_emp.first_name }} {{ invoice.fk_emp.last_name }}</dd>
                     </dl>
@@ -97,9 +102,9 @@
                                     <span class="col-md-4">{{ invoicedetail.fk_product.prod_name }}</span> 
                                     <span class="col-md-2"></span>Qte:{{ invoicedetail.invdet_quantity|floatformat:0 }}</span> 
                                     <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice|floatformat:2 }}$</span>
-                                    <div class="text-center">
+                                    <div>
                                         {% if invoicedetail.fk_promo %}
-                                            <span>Promotion: {{ invoicedetail.fk_promo.promo_name }} - {{ invoicedetail.fk_promo.promo_discount }}%</span>                                                     
+                                            <span class="text-success">Promotion: {{ invoicedetail.fk_promo.promo_name }} - {{ invoicedetail.fk_promo.promo_discount }}%</span>                                                     
                                         {% endif %}
                                     </div>
                                 </li>
@@ -116,7 +121,7 @@
                                     <span class="ms-5 col-md-3">Prix unitaire: {{ invoicedetail.invdet_unitprice|floatformat:2 }}$</span>
                                     <div class="text-center">
                                         {% if invoicedetail.fk_promo %}
-                                            <span>Promotion: {{ invoicedetail.fk_promo.promo_name }} - {{ invoicedetail.fk_promo.promo_discount }}%</span>                                                     
+                                            <span class="text-success">Promotion: {{ invoicedetail.fk_promo.promo_name }} - {{ invoicedetail.fk_promo.promo_discount }}%</span>                                                     
                                         {% endif %}
                                     </div>
                                 </li>

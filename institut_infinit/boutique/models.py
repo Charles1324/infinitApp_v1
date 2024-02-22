@@ -230,6 +230,7 @@ class Infos(models.Model):
     info_responsable_donnees = models.CharField(max_length=100)
     info_responsable_donnees_courriel = models.CharField(max_length=100)
     info_slogan = models.CharField(max_length=100)
+    info_credits_ponderation = models.FloatField()
 
     class Meta:
         managed = False

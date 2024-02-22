@@ -146,7 +146,7 @@ class PromotionForm(forms.ModelForm):
             'promo_code': forms.NumberInput(attrs={'class': 'form-control'}),
             'promo_title': forms.TextInput(attrs={'class': 'form-control'}),
             'promo_description': forms.Textarea(attrs={'class': 'form-control'}),
-            'promo_discount': forms.NumberInput(attrs={'class': 'form-control'}),
+            'promo_discount': forms.NumberInput(attrs={'class': 'form-control', 'max': '100', 'min': '1'}),
             'fk_company': forms.Select(attrs={'class': 'form-control'}),
             'fk_category': forms.Select(attrs={'class': 'form-control'}),
             'promo_datestart': forms.SelectDateWidget(attrs={'class': 'form-control'}),       
