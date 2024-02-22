@@ -132,10 +132,9 @@
 
                                 <a class="col-xl-3 col-lg-4 col-sm-6 card-size" href="/produits/{{ product.product.prod_id }}">
                                     <div class="th-product product-grid card-product">
-                                        <div class="product-img">
-                                            <img src="/{{ product.product.prod_image }}" alt="{{ product.product.prod_name }}">
-                                            
-                                        </div>
+
+                                        <div class="product-img" style="background-image:url('/{{ product.product.prod_image }}'); background-position: center; background-repeat: no-repeat; background-size: cover;"></div>
+                                        
                                         <div class="product-content">
                                             <h3 title="{{ product.product.prod_name }}" data-toggle="toggletip" class="product-title text-white text-truncate m-0">{{ product.product.prod_name }}</h3>
                                             <p class="m-0">{{ product.product.fk_company.sup_companyname }}</p>
