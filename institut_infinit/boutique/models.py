@@ -24,6 +24,7 @@ class ProductsCategories(models.Model):
     category_id = models.AutoField(primary_key=True)
     cat_name = models.CharField(max_length=150)
     cat_desc = models.CharField(max_length=1500, blank=True, null=True)
+    cat_visible = models.IntegerField()
 
     class Meta:
         managed = False
@@ -36,6 +37,7 @@ class Suppliers(models.Model):
     sup_phone = models.CharField(max_length=12, blank=True, null=True)
     sup_website = models.CharField(max_length=250, blank=True, null=True)
     sup_contactname = models.CharField(max_length=150, blank=True, null=True)
+    sup_visible = models.IntegerField(blank=True, null=True)
     sup_deleted = models.IntegerField(blank=True, null=True)
 
     class Meta:

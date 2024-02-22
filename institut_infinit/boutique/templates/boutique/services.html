@@ -19,12 +19,16 @@
                 <!-- Boucle for pour affiches tout les services -->
                 {% for service in services %}
 
-                <div class="col-md-4 d-flex align-items-center border-services">
-                    <div class="text-start px-3">
-                        <h4 class="section-heading mb-0 service_name">{{ service.serv_name }}</h4>
-                        <p class="mb-0 service_text">{{ service.serv_description }}</p>
-                    </div>
-                </div>
+                    {% if service.serv_visible == 1 %}
+
+                        <div class="col-md-4 d-flex align-items-center border-services">
+                            <div class="text-start px-3">
+                                <h4 class="section-heading mb-0 service_name">{{ service.serv_name }}</h4>
+                                <p class="mb-0 service_text">{{ service.serv_description }}</p>
+                            </div>
+                        </div>
+
+                    {% endif%}
 
                 {% endfor %}
                 <!-- Fin boucle for -->
