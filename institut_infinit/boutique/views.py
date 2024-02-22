@@ -157,7 +157,6 @@ def about(request):
     }
     return render(request, "boutique/apropos.html", data)
 
-
 def contact(request):
 
     if request.method == "POST":
@@ -274,8 +273,7 @@ def ForgettenPassword(request):
 
             return redirect("confirmationEnvoie")
         else:
-            messages.error(request, "Ce courriel n'est associer à aucun compte!")
-            return redirect('ResetMotDePasse')
+            return redirect("confirmationEnvoie")
     
     return render(request, "registration/resetpassword.html")
 

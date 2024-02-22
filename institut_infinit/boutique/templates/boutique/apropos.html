@@ -12,7 +12,7 @@
 <header class="masthead h-85vh" style="background-image:url('/{{ random_image_path }}');">
     <div class="container">
         <div class="masthead h-85vh about d-flex justify-content-center align-items-center" style="min-height: 100%!important;">
-            <div class="d-flex dark-bg">
+            <div class="d-flex dark-bg" style="border-radius: 5px;">
                 <div>
                     <img src="{% static 'img/logo.png' %}" alt="">
                 </div>
@@ -33,7 +33,7 @@
     <div class="container-fluid mt-5">
         <div class="text-center mb-5">
             <h5 class="mb-0" style="color: var(--gold-light);">NOS EXPERT EN</h5>
-            <h2 style="font-size: 4rem; color: var(--brown-light);">Santé Du Corps</h2>
+            <h2 style="font-size: 4rem; color: var(--white-color);">Santé Du Corps</h2>
         </div>
         <div class="glide">
             <div class="glide__track" data-glide-el="track">
@@ -155,7 +155,7 @@
                 {% for image in achivement.images %}
 
                     <div class="col-xl-3 col-lg-4 col-sm-6 mx-3 mb-4 achivement-card">        
-                        <div class="achivement-img" style="background-image:url('{{ image.achiev_image }}');"></div>
+                        <div class="achivement-img" style="background-image:url('/{{ image.achiev_image }}');"></div>
                     </div>
 
                 {% endfor %}
