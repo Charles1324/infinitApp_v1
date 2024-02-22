@@ -170,10 +170,10 @@
                         <table class="table" style="min-width: 700px;">
                             <thead class="thead-static table-light">
                                 <tr>
-                                    <th scope="col" style="width: 7%;"># facture</th>
+                                    <th scope="col" style="width: 7%;"># Facture</th>
                                     <th scope="col" style="width: 10%;">Date</th>
                                     <th scope="col" style="width: 21%;">Statut</th>
-                                    <th scope="col" style="width: 13%;">Points utiliser</th>
+                                    <th scope="col" style="width: 13%;">Escompte ($)</th>
                                     <th scope="col" style="width: 8%;">Total</th>
                                 </tr>
                             </thead>
@@ -184,7 +184,7 @@
                                         <td title="{{ facture.invoice_id }}" data-toggle="toggletip" class="table-overflow-field"># {{ facture.invoice_id }}</td>
                                         <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_date|date:'Y-m-d' }}</td>
                                         <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_status }}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{% if facture.invoice_discount != None%}{{ facture.invoice_discount }}{% else %}0{% endif %}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{% if facture.invoice_discount != None%}{{ facture.invoice_discount|floatformat:2 }} ${% else %}0{% endif %}</td>
                                         <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_total }} $</td>
                                     </tr>
                                 {% endfor %}

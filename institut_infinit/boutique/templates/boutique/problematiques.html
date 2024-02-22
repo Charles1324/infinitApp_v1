@@ -23,7 +23,7 @@
                         <div class="text-start text-center w-100 h-100">
 
                             <h4 class="section-heading mb-0 me-2 text-white">{{ treatmentPlan.treatplan_name }}</h4>
-                            <h2 class="mb-0" style="font-size: 3rem;">{{ treatmentPlan.treatplan_price }} $</h2>
+                            <h2 class="mb-0" style="font-size: 3rem;">{{ treatmentPlan.treatplan_price|floatformat:2 }} $</h2>
 
                             <div class="border-bottom mt-3 mb-4"></div>
 
