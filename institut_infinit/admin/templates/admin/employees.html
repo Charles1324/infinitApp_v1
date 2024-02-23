@@ -35,7 +35,12 @@
                             <td>{{ user.first_name }}</td>
                             <td>{{ user.email }}</td>
                             <td>{{ user.phone }}</td>
-                            <td>{{ user.last_login }}</td>
+                            <td>{% if user.last_login != None %}
+                                    {{ user.last_login }}
+                                {% else %}
+                                    ---
+                                {% endif %}
+                            </td>
                             <td class="text-center">
                                 <div class="d-flex">
                                     <div class="col-action">  

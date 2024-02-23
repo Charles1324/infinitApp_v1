@@ -558,7 +558,6 @@ function refreshManagementTable(area) {
                         }else{
                             rowClass = (product.prod_visible === 0) ? 'table-danger' : 'table-success';
                         }
-6
                         var visibilityIcon = (product.prod_visible === 1) ? '<i class="bi bi-eye-slash text-black"></i>' : '<i class="bi bi-eye text-black"></i>';
                         var visibilityTitle = (product.prod_visible === 1) ? 'Cacher sur le site web' : 'Afficher sur le site web';
                         var urlToggleProductVisibility = "/admin/products/toggle_prod_visibility/" + product.prod_id +"/"
@@ -871,6 +870,10 @@ function refreshManagementTable(area) {
                         var urlOptRemove = "/admin/treatments/permanent_remove_treatopt/" + treatmentopt.treatopt_id + "/"
                         var showVisToast = "ShowToast(\"Option éffacé!\", \"" + treatmentopt.treatopt_name + " est maintenant éffacé!\", \"bg-danger\",\"" + treatmentopt.treatopt_id + "\",\"" + treatmentopt.treatopt_id + "\");'>"
 
+                        if (treatmentopt.treatopt_description === null){
+                            treatmentopt.treatopt_description = "";
+                        }
+
                         var row = "<tr class='table-success align-middle product-row'>" +
                             "<th scope='row' hidden>" + treatmentopt.treatopt_id + "</th>" +
                             "<td title='" + treatmentopt.treatopt_name + "' data-toggle='toggletip' class='table-overflow-field'>" + treatmentopt.treatopt_name + "</td>" +
@@ -956,12 +959,13 @@ function refreshManagementTable(area) {
                     $("#displayservachievementsimg").empty();               
                     for (var key in response.achievements) {
                         var achievements = response.achievements[key];
+                        var trashIcon = '<i class="bi bi-trash3 text-danger"></i>'
                         var showToast = "ShowToast(\"Image éffacé!\", \"Image #" + achievements.id + " est maintenant éffacé!\", \"bg-danger\",\"" + achievements.id + "\",\"" + achievements.id + "\");'>"
                         var permanent_remove_achievimg = "/admin/services/permanent_remove_achievimg/" + achievements.id + "/"
                         temp= "<div class='card col-md-3 bg-dark m-1'>" +
                                 "<img class='card-img-top col-md-3 emp-preview-image mt-3' src='/" + achievements.achiev_image + "' alt='Card image cap'>" +
                                 "<div class='d-flex justify-content-center card-body'>" +
-                                    "<a href='" + permanent_remove_achievimg + "' class='text-danger text-decoration-none' title='Supprimer l\'image?' data-toggle='tooltip' onclick='refreshManagementTable(\"achievementimg\");" + showToast + "Effacer</a>" +
+                                    "<a href='" + permanent_remove_achievimg + "' class='text-danger text-decoration-none' title='Supprimer cette image?' data-toggle='tooltip' onclick='refreshManagementTable(\"achievementimg\");" + showToast + trashIcon + "</a>" +
                                 "</div>" +
                             "</div>";
                         $("#displayservachievementsimg").append(temp);
@@ -986,12 +990,13 @@ function refreshManagementTable(area) {
                     $("#displayhomeimg").empty();               
                     for (var key in response.homeimgs) {
                         var homeimgs = response.homeimgs[key];
+                        var trashIcon = '<i class="bi bi-trash3 text-danger h2"></i>'
                         var showToast = "ShowToast(\"Image éffacé!\", \"Image #" + homeimgs.img_id + " est maintenant éffacé!\", \"bg-danger\",\"" + homeimgs.img_id + "\",\"" + homeimgs.img_id + "\");'>"
                         var permanent_remove_homeimg = "/admin/sitemanagement/perm_removehomeimg/" + homeimgs.img_id + "/"
                         temp= "<div class='card col-md-3 bg-dark m-1'>" +
                                 "<img class='card-img-top col-md-3 emp-preview-image mt-3' src='/" + homeimgs.img_path + "' alt='Card image cap'>" +
                                 "<div class='d-flex justify-content-center card-body'>" +
-                                    "<a href='" + permanent_remove_homeimg + "' class='text-danger text-decoration-none' title='Supprimer l\'image?' data-toggle='tooltip' onclick='refreshManagementTable(\"homeimg\");" + showToast + "Effacer</a>" +
+                                    "<a href='" + permanent_remove_homeimg + "' class='text-danger text-decoration-none' title='Supprimer cette image?' data-toggle='tooltip' onclick='refreshManagementTable(\"homeimg\");" + showToast +  trashIcon + "</a>" +
                                 "</div>" +
                             "</div>";
                         $("#displayhomeimg").append(temp);
