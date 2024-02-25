@@ -103,6 +103,53 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+function cacherSection(section) {
+    let titre = document.getElementById('titre-pageproduit');
+    
+    let productssection = document.getElementById('products-section');
+    let categoriessection = document.getElementById('categories-section');
+    let servicessection = document.getElementById('services-section');
+
+    let btnshowproducts = document.getElementById('btn-showproducts')
+    let btnshowcategories = document.getElementById('btn-showcategories')
+    let btnshowservices = document.getElementById('btn-showservices')
+
+    if (section == 'products-section'){
+        titre.textContent = 'Les produits';
+        if (productssection.classList.contains('hidden')){
+            productssection.classList.remove('hidden');
+            categoriessection.classList.add('hidden');
+            servicessection.classList.add('hidden');
+            btnshowproducts.classList.add('border-success','text-decoration-underline');
+            btnshowcategories.classList.remove('border-success','text-decoration-underline');
+            btnshowservices.classList.remove('border-success','text-decoration-underline');
+        }
+    }
+    if (section == 'categories-section'){
+        titre.textContent = 'Les catégories';
+        if (categoriessection.classList.contains('hidden')){
+            categoriessection.classList.remove('hidden');
+            servicessection.classList.add('hidden');
+            productssection.classList.add('hidden');
+            btnshowcategories.classList.add('border-success','text-decoration-underline');
+            btnshowproducts.classList.remove('border-success','text-decoration-underline');
+            btnshowservices.classList.remove('border-success','text-decoration-underline');      
+        }
+    }
+    if (section == 'services-section'){
+        titre.textContent = 'Les services';
+        if (servicessection.classList.contains('hidden')){
+            servicessection.classList.remove('hidden');
+            categoriessection.classList.add('hidden');
+            productssection.classList.add('hidden');
+            btnshowservices.classList.add('border-success','text-decoration-underline');
+            btnshowproducts.classList.remove('border-success','text-decoration-underline');
+            btnshowcategories.classList.remove('border-success','text-decoration-underline');
+        }
+    }
+}
+
+
 
 
 
