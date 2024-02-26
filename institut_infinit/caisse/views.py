@@ -14,25 +14,32 @@ from django.db import models
 from django.utils import timezone
 from django.contrib.auth.decorators import user_passes_test
 from django.contrib.auth import authenticate, login, logout
+from functools import wraps
+from django.contrib.admin.views.decorators import staff_member_required
 
 
 
-
-
-
-def add_giftcard(request):
+def caisse_login(request):
+    error_message = None
     if request.method == 'POST':
-        form = GiftcardForm(request.POST)
-        if form.is_valid():
-            gift_initial_value = form.cleaned_data['gift_initial_value']
-            generate_giftcode(gift_initial_value)
-            giftcard_code, giftcard_balance, creation_date = generate_giftcode(gift_initial_value)
-            context = {'giftcard_code': giftcard_code, 'giftcard_balance': giftcard_balance,
-                       'creation_date': creation_date}
-            return render(request, 'caisse/giftcard.html', context)
-    else:
-        form = GiftcardForm()
-    return render(request, 'caisse/add_giftcard.html', {'form': form})
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('caisse') 
+        else:
+            error_message = "Nom d'utilisateur ou mot de passe incorrect."
+    return render(request, 'caisse/login.html', {'error_message': error_message})
+
+
+def caisse_logout(request):
+    logout(request)
+    return redirect('caisse_login')
+
+
+
+
 
 
 def generate_giftcode(giftcard_balance):
@@ -42,12 +49,12 @@ def generate_giftcode(giftcard_balance):
 
     while Giftcards.objects.filter(gift_code=giftcard_code).exists():
         giftcard_code = ''.join(random.choice(charset) for _ in range(6))
-        giftcard = Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=giftcard_balance,
+    giftcard = Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=giftcard_balance,
                                             gift_creationdate=creation_date)
-        giftcard.save()
+       
     return giftcard_code, giftcard_balance, creation_date
 
-
+@staff_member_required
 def check_giftcard_balance(request):
     if request.method == "POST":
         code = request.POST.get('giftcard_code')
@@ -72,12 +79,12 @@ def check_giftcard_balance(request):
     else:
         return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
 
-
+@staff_member_required
 def giftcards(request):
     giftcard_code = generate_giftcode()
     return HttpResponse(giftcard_code)
 
-
+@staff_member_required
 def caisse(request):
     
     customer = CaisseClientForms()
@@ -95,7 +102,7 @@ def caisse(request):
                                                   'productscategories': productscategories, 'services': services,
                                                   'productssuppliers': productssuppliers, 'users': users , 'infos': infos})
 
-
+@staff_member_required
 def search_customer(request):
     if 'term' in request.GET:
         qs = AuthUser.objects.filter(
@@ -125,7 +132,7 @@ def search_customer(request):
 
         return JsonResponse(results, safe=False)
     return JsonResponse([], safe=False)
-
+@staff_member_required
 def set_anonymous_customer(request):
     CaisseUser = AuthUser.objects.get(username='CAISSE')
     data = {
@@ -140,7 +147,7 @@ def set_anonymous_customer(request):
     return JsonResponse(data, safe=False)
 
 
-
+@staff_member_required
 def search_service(request):
     if 'term' in request.GET:
         qs = Services.objects.filter(
@@ -155,7 +162,7 @@ def search_service(request):
         return JsonResponse(results, safe=False)
     return JsonResponse([], safe=False)
 
-
+@staff_member_required
 def filter_products(request):
     cat_select_value = request.GET.get('cat_select', None)
     vendor_select_value = request.GET.get('vendor_select', None)
@@ -188,7 +195,7 @@ def filter_products(request):
                         'prod_stock'))
 
     return JsonResponse({'products': products_data})
-
+@staff_member_required
 def save_infos_customer(request):
     if request.method == 'POST':
         form = CaisseClientForms(request.POST)
@@ -219,7 +226,7 @@ def save_infos_customer(request):
 
 
     
-
+@staff_member_required
 def add_new_customer(request):
     if request.method == 'POST':
   
@@ -244,12 +251,16 @@ def add_new_customer(request):
 @csrf_exempt 
 @require_http_methods(["POST"])
 @transaction.atomic
-
+@staff_member_required
 def create_invoice(request):
     try:
+
+        giftcard_code = None
         # Parse les données JSON reçues
         data = json.loads(request.body)
-
+        
+        
+       
         # Extrait les données nécessaires
         cart_total = data['cartTotal']
         subtotal = float(data['subtotal'])
@@ -268,6 +279,10 @@ def create_invoice(request):
         pointsRatio = data['pointsRatio']
         pointEarned = int(subtotal * pointsRatio)
         giftcardCode = data['giftcardCode']
+
+        
+    
+
 
         # Création de la facture
         invoice = Invoices.objects.create(
@@ -289,8 +304,15 @@ def create_invoice(request):
                 Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
 
                 if productSelect.fk_category_id == 9595:
+                    
+                                    
                     giftcard_code, giftcard_balance, creation_date = generate_giftcode(productSelect.prod_price)
-                    Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=productSelect.prod_price, gift_creationdate=creation_date)
+                   
+                    Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=giftcard_balance, gift_creationdate=creation_date)
+                 
+
+                    
+
 
                 InvoiceDetails.objects.create(
                     fk_order=invoice,
@@ -325,13 +347,23 @@ def create_invoice(request):
         else:
             Credits.objects.create(fk_user=user, credit_event=pointEarned, fk_invoice=invoice)
 
-        
+        data_to_return = {
+            "success": True,
+            "message": "Facture créée avec succès.",
+            "invoice_id": invoice.invoice_id,
+            
+        }
 
-        return JsonResponse({"success": True, "message": "Facture créée avec succès.", "invoice_id": invoice.invoice_id})
+        if giftcard_code:
+            data_to_return["giftcard_code"] = giftcard_code
+
+        
+        
+        return JsonResponse(data_to_return)
 
     except Exception as e:
         return JsonResponse({"success": False, "message": str(e)})
-
+@staff_member_required
 def invoices(request):
     invoices = Invoices.objects.all()
     invoicedetails = InvoiceDetails.objects.all()
@@ -340,7 +372,7 @@ def invoices(request):
     promotions = Promotions.objects.all()
     products = Products.objects.all()
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
-
+@staff_member_required
 def print_invoice(request, invoice_id):
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)

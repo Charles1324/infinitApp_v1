@@ -7,8 +7,9 @@ from .views import *
 
 urlpatterns = [
     path('caisse/', caisse, name='caisse'),
-    path('add_giftcard/', add_giftcard, name='add_giftcard'),
+   
     path('check_giftcard_balance/', check_giftcard_balance, name='check_giftcard_balance'),
+    path('generate_giftcode/', generate_giftcode, name='generate_giftcode'),
     path('search_customer/', search_customer, name='search_customer'),
     path('search_service/', search_service, name='search_service'),
     path('filter_products/', filter_products, name='filter_products'),
@@ -17,6 +18,8 @@ urlpatterns = [
     path('create_invoice/', create_invoice, name='create_invoice'),
     path('print_invoice/<int:invoice_id>/', print_invoice, name='print_invoice'),
     path('set_anonymous_customer/', set_anonymous_customer, name='set_anonymous_customer'),
+    path('caisse_login/', caisse_login, name='caisse_login'),
+    path('caisse_logout/', caisse_logout, name='caisse_logout'),
 
 ]
 

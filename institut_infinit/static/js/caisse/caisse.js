@@ -564,18 +564,23 @@ $(document).ready(function () {
 
     
         $.ajax({
-            url: '/caisse/create_invoice/', // Remplacez par l'URL configurée dans urls.py
+            url: '/caisse/create_invoice/', 
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(dataToSend),
             success: function(response) {
-                // Gérez la réponse en cas de succès
-       
-             
-         
-     
+      
                 console.log(response.message);
                 $('#invoice_id').val(response.invoice_id);
+
+                if (response.giftcard_code) {
+                    alert('La carte-cadeau a étéé créer avec succès. Le code de la carte-cadeau est: ' + response.giftcard_code);
+                }
+                
+
+
+
+                else
                 $('#paymentConfirmationModal').modal('show');
             },
             error: function(error) {
