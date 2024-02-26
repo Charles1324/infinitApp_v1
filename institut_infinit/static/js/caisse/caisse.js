@@ -2,35 +2,27 @@ function resetPage() {
     location.reload();
 }
 
-
-
-
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
         $.getJSON("/caisse/search_customer/", { term: request.term }, function (data) {
             response(data);
         });
     },
-    minLength: 3,
-    select: function (event, ui) {
 
-       
-      
+    minLength: 3,
+    select: function (event, ui) {   
+
         $("#id_search_customer").val(ui.item.label);
         $('#id_first_name').val(ui.item.first_name);
         $('#id_last_name').val(ui.item.last_name);
         $('#id_email').val(ui.item.email);
         $('#id_phone').val(ui.item.phone);
         $('#id_total_credits').val(ui.item.total_credits).text(ui.item.total_credits);
-        $('#id_selected_customer_id').val(ui.item.selected_customer_id);
-
+        $('#id_selected_customer_id').val(ui.item.selected_customer_id);       
         
-
         return false;
     }
 });
-
-
 
 $(document).ready(function () {
     $(".autocomplete-service").autocomplete({
@@ -49,6 +41,7 @@ $(document).ready(function () {
     });
 }
 );
+
 $(document).ready(function () {
     $('.check-balance-btn').click(function (e) {
         e.preventDefault();
@@ -112,35 +105,6 @@ $(document).ready(function() {
         
 
 
-
-        
-
-        
-
-    
-           
-
-
-        
-
-
- 
-
-
-
- 
-
-
-        
-
-      
-    
-
-      
-      
-      
-   
-
       
 
 $(document).ready(function () {
@@ -166,17 +130,12 @@ $(document).ready(function () {
     $('th[data-sort]').on('click', function () {
         var sortField = $(this).data('sort');
         var sortOrder = $(this).attr('data-sort-order') === 'asc' ? 'desc' : 'asc';
-
-
         $(this).attr('data-sort-order', sortOrder);
-
-
         ChangeHeaderArrow($(this), sortOrder);
         fetchFilteredProducts(sortField, sortOrder);
 
     });
 });
-
 
 function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
 
@@ -216,7 +175,8 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
                               <input type="number" class="form-control quantity-input" value="1" min="1" data-id="${ product.prod_id }"> 
                           </td>
                             <td>
-                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
+                            <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="${ product.prod_id }" data-name="${ product.prod_name }" data-price="${ product.prod_price }">-</button>
+                            <button class="btn btn-extra-sm btn-success add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
                           </td>
 
 
@@ -259,21 +219,29 @@ function ChangeHeaderArrow(clickedHeader, sortOrder) {
 
 
 $(document).ready(function () {
-    $('#select_service').change(function () {
+    $('#select_service').change(function() {
+        var selected = $(this).find('option:selected');
+        var priceInput = $('input[name="serv_price"]'); // Sélecteur pour votre champ de saisie du prix
 
-        var price = $(this).find('option:selected').data('price');
-
-
-        $('input[name="serv_price"]').val(price + ' $');
+        if(selected.val() === 'other') {
+            // Si "Autre service" est sélectionné, permettre à l'utilisateur de saisir un prix
+            priceInput.prop('readonly', false); // Débloquer le champ
+            priceInput.val(''); // Effacer le contenu existant
+            
+        } else {
+            // Sinon, afficher le prix du service sélectionné et verrouiller le champ
+            priceInput.prop('readonly', true); // Bloquer le champ
+            var price = selected.data('price'); // Récupérer le prix depuis l'attribut data-price
+            priceInput.val(price); // Définir le prix comme valeur du champ
+        }
     });
 });
 
 $(document).ready(function () {
     var cartItems = [];
 
-
     function updateCartDisplay() {
-        var subtotal = 0;
+        var subtotal =  0;
         $('.cart-items').empty();
 
         cartItems.forEach(function (item, index) {
@@ -281,24 +249,32 @@ $(document).ready(function () {
             $('.cart-items').append(`
                 <div class="d-flex justify-content-between align-items-center">
                     <span>${item.name}: $${(item.price * item.quantity).toFixed(2)}</span>
-                    <input type="number" class="form-control quantity-input" data-index="${index}" value="${item.quantity}" style="width: 60px;">
+                    <input type="number" class="form-control quantity-input" data-index="${index}" value="${item.quantity}" style="width:  60px;">
                     <button class="btn btn-danger btn-extra-sm remove-item" data-index="${index}"><i class="bi bi-trash"></i></button>
                 </div>
             `);
         });
-        
 
-      
-        var tps = (parseFloat($('#tps_value').data('value')) / 100) * subtotal;
-        var tvq = (parseFloat($('#tvq_value').data('value')) / 100) * subtotal;
-        
-        var total = subtotal + tps + tvq;
-       
+        if (cartItems.length ===  0) {
+            $('.cart-items').append('<p class="text-center">Votre panier est vide</p>');
+            $('#gift-balance').text('0.00$');
+            $('#points-balance').text('0.00$');
+            $('#total-balance').text('0.00$');
+            $('.cart-subtotal').text('$0.00');
+            $('.cart-tps').text('$0.00');
+            $('.cart-tvq').text('$0.00');
+            $('.cart-total').text('$0.00');
 
-        $('.cart-subtotal').text(`$${subtotal.toFixed(2)}`);
-        $('.cart-tps').text(`$${tps.toFixed(2)}`);
-        $('.cart-tvq').text(`$${tvq.toFixed(2)}`);
-        $('.cart-total').text(`$${total.toFixed(2)}`);
+        } else {
+            var tps = (parseFloat($('#tps_value').data('value')) /  100) * subtotal;
+            var tvq = (parseFloat($('#tvq_value').data('value')) /  100) * subtotal;
+            var total = subtotal + tps + tvq;
+
+            $('.cart-subtotal').text(`$${subtotal.toFixed(2)}`);
+            $('.cart-tps').text(`$${tps.toFixed(2)}`);
+            $('.cart-tvq').text(`$${tvq.toFixed(2)}`);
+            $('.cart-total').text(`$${total.toFixed(2)}`);
+        }
     }
     $(document).on('input', '.quantity-input', function () {
         var index = $(this).data('index');
@@ -313,7 +289,7 @@ $(document).ready(function () {
 
     $(document).on('click', '.remove-item', function () {
         var indexToRemove = $(this).data('index');
-        cartItems.splice(indexToRemove, 1);
+        cartItems.splice(indexToRemove, 1);    
         updateCartDisplay();
     });
     $(document).on('click', '.reduce-quantity', function () {
@@ -322,8 +298,7 @@ $(document).ready(function () {
         var price = parseFloat($(this).data('price'));
         var quantityInput = $(`input.quantity-input[data-id='${id}']`);
         var quantity = parseInt(quantityInput.val(), 10);
-        
-
+       
 
         var productExists = cartItems.find(item => item.id === id);
         if (productExists) {
@@ -331,6 +306,7 @@ $(document).ready(function () {
             if (productExists.quantity <= 0) {
                 cartItems = cartItems.filter(item => item.id !== id);
             }
+           
 
     
         }
@@ -341,6 +317,7 @@ $(document).ready(function () {
     });
 
     $(document).ready(function () {
+       
 
         $(document).on('click', '.add-to-cart', function () {
             var id = $(this).data('id');
@@ -348,51 +325,80 @@ $(document).ready(function () {
             var price = parseFloat($(this).data('price'));
             var quantityInput = $(`input.quantity-input[data-id='${id}']`);
             var quantity = parseInt(quantityInput.val(), 10);
+            var instock = $(this).data('stock');
+            
+
 
             
             var type = "product";
             var productExists = cartItems.find(item => item.id === id);
-            if (productExists) {
-                productExists.quantity += quantity;
-            } else {
-                cartItems.push({ id: id, name: name, price: price, quantity: quantity, type: type});
+            if (instock <= 0 || instock < quantity) {
+                ShowToast('Erreur', 'Le produit est en rupture de stock ou en quantité inférieur a celle demandé.', 'bg-danger');
+                return;
             }
-            quantityInput.val(1);
+
+                if (productExists) {
+                productExists.quantity += quantity;
+                }else {
+                cartItems.push({ id: id, name: name, price: price, quantity: quantity, type: type});
+                }
+                quantityInput.val(1);
             
             
             updateCartDisplay();
         });
-    });
 
+        $('#clear-cart').click(function () {
+            cartItems = []; 
+            updateCartDisplay(); 
+        });
+    });
 
 
     $('#add-service-btn').click(function () {
-
         var selectedServiceId = $('#select_service').val();
         var selectedServiceName = $('#select_service option:selected').text();
-        var selectedServicePrice = parseFloat($('#select_service option:selected').data('price'));
-       
-
-        if (selectedServiceId) {
-
-            var existingService = cartItems.find(item => item.id === selectedServiceId);
-            if (existingService) {
-                existingService.quantity += 1;
-            } else {
-                cartItems.push({
-                    id: selectedServiceId,
-                    name: selectedServiceName,
-                    price: selectedServicePrice,
-                    quantity: 1,
-                    type: "service"
-                });
-            }
-
-            updateCartDisplay();
+        var selectedServicePrice;
+    
+        // Gestion de l'option "Autre service"
+        if (selectedServiceId === 'other') {
+            // Permettre à l'utilisateur d'entrer manuellement le nom et le prix du service
+            // Ici, vous pouvez demander à l'utilisateur de saisir le nom du service ou utiliser une valeur par défaut
+            selectedServiceName = prompt("Entrez le nom du service", "Service personnalisé");
+            
+            selectedServicePrice = parseFloat($('input[name="serv_price"]').val()); // Prix saisi manuellement
+            selectedServiceId = 999 // Générer un ID unique pour le service personnalisé
         } else {
-            alert("Veuillez sélectionner un service avant de l'ajouter.");
+            // Services prédéfinis
+            selectedServicePrice = parseFloat($('#select_service option:selected').data('price'));
         }
+    
+        // Vérification pour s'assurer que le prix est un nombre valide
+        if (!selectedServiceId || isNaN(selectedServicePrice) || selectedServicePrice <= 0) {
+            alert("Veuillez sélectionner un service et/ou entrer un prix valide.");
+            return; // Arrêter l'exécution si aucun service n'est sélectionné ou si le prix n'est pas valide
+        }
+    
+        // Vérifier si le service existe déjà dans le panier
+        var existingService = cartItems.find(item => item.id === selectedServiceId);
+        if (existingService) {
+            existingService.quantity += 1; // Augmenter la quantité si le service existe déjà
+        } else {
+            // Ajouter le nouveau service au panier
+            cartItems.push({
+                id: selectedServiceId,
+                name: selectedServiceName,
+                price: selectedServicePrice,
+                quantity: 1,
+                type: "service",
+                
+            });
+            
+        }
+    
+        updateCartDisplay(); // Mettre à jour l'affichage du panier
     });
+    
 
 
 
@@ -412,7 +418,7 @@ $(document).ready(function () {
             type: $(this).attr('method'),
             data: $(this).serialize(),
             success: function (response) {
-                alert(response.message);  
+                ShowToast('Succès', response.message, 'bg-success');  
                 if (response.selected_customer_id) {
                     $('#id_selected_customer_id').val(response.selected_customer_id);
                 }
@@ -507,11 +513,11 @@ $(document).ready(function () {
         ShowToast('Erreur', 'Veuillez sélectionner un mode de paiement.', 'bg-danger');
         return;
     }
-    if (parseFloat($('.cart-total').text().replace('$', '')) <= 0) {
+    // if (parseFloat($('.cart-total').text().replace('$', '')) <= 0) {
 
-        ShowToast('Erreur', 'Le montant total de la facture doit être supérieur à 0.', 'bg-danger');
-        return;
-    }
+    //     ShowToast('Erreur', 'Le montant total de la facture doit être supérieur à 0.', 'bg-danger');
+    //     return;
+    // }
 
         
 
@@ -532,6 +538,7 @@ $(document).ready(function () {
         var pointsUsed = $('#points-balance').text().replace('$', '').replace('-', '').trim().replace(' ', '');
         var dataToSend = {
             cartTotal: $('.cart-total').text().replace('$', ''),
+            subtotal: $('.cart-subtotal').text().replace('$', ''),
             userID: parseInt($('#id_selected_customer_id').val()),
             tps: $('.cart-tps').text().replace('$', ''),
             tvq: $('.cart-tvq').text().replace('$', ''),
@@ -543,14 +550,15 @@ $(document).ready(function () {
             pointsUsed: pointsUsed,
             giftcardUsed: giftcardUsed || 0,
             giftcardCode: $('#giftcard-code-input').val(),
-            pointsRatio: (parseFloat($('#points-ratio').val()) / 100) || 0,
+            pointsRatio: (parseFloat($('#points-ratio').val())) || 0,
+            
            
         
 
             
         };
 
-        console.log(dataToSend);
+    
         $.ajax({
             url: '/caisse/create_invoice/', // Remplacez par l'URL configurée dans urls.py
             type: 'POST',
@@ -580,8 +588,12 @@ $(document).ready(function () {
 
 $('#print_invoice_confirm').click(function() {
     var invoiceId = $('#invoice_id').val(); 
+    
     if (invoiceId) {
-        window.location.href = '/caisse/print_invoice/' + invoiceId; 
+        var printURL = '/caisse/print_invoice/' + invoiceId; 
+        window.open(printURL, '_blank');
+        location.reload();
+        
     }
 
    

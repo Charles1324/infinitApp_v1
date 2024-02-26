@@ -12,6 +12,11 @@ from django.views.decorators.csrf import csrf_exempt
 from .models import *
 from django.db import models
 from django.utils import timezone
+from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth import authenticate, login, logout
+
+
+
 
 
 
@@ -84,11 +89,7 @@ def caisse(request):
     users = AuthUser.objects.all()
     infos = Infos.objects.first()
 
- 
 
-    
-
-   
 
     return render(request, "caisse/caisse.html", {'customer': customer, 'service': service, 'products': products,
                                                   'productscategories': productscategories, 'services': services,
@@ -189,9 +190,7 @@ def save_infos_customer(request):
             user_instance.first_name = form.cleaned_data['first_name']
             user_instance.last_name = form.cleaned_data['last_name']
             user_instance.email = form.cleaned_data['email']
-            user_instance.phone = form.cleaned_data['phone']
-            
-            
+            user_instance.phone = form.cleaned_data['phone'] 
             user_instance.save()
             
             
@@ -242,6 +241,8 @@ def create_invoice(request):
         
         # Extrait les données nécessaires
         cart_total = data['cartTotal']
+        subtotal = data['subtotal']
+        subtotal = float(subtotal) 
         user_id = data['userID']
         user = AuthUser.objects.get(id=user_id)
         tps = data['tps']
@@ -256,6 +257,11 @@ def create_invoice(request):
         giftcardused = float(giftcardused)
         pointsused = data['pointsUsed']
         pointsused = float(pointsused)
+        pointsused = int(pointsused) * -100
+        pointsRatio = data['pointsRatio']
+        pointEarned = subtotal * pointsRatio
+        pointEarned = int(pointEarned)
+        
         giftcardCode = data['giftcardCode']
 
 
@@ -311,31 +317,29 @@ def create_invoice(request):
                     fk_service=serviceSelect,
                     invdet_quantity=product['quantity'],
                     invdet_unitprice=product['price'],
+                )
+        if serviceSelect.serv_name == "custom":
+                    serviceSelect.serv_name = product['name']
+                    serviceSelect.serv_price = product['price']
+                    serviceSelect.save()
+          
+                
+                
+                    
                 
 
-            )
-        print(giftcardused)         
-        if giftcardused != 0:
-                     
+            
+        
+        if giftcardused != 0:                   
             giftcard = Giftcards.objects.get(gift_code=giftcardCode)
             giftcardID = giftcard.giftcard_id
             giftcard_event = giftcardused
-
-            gifteventDate 
             GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcard_event, fk_invoice=invoice)
-
-            giftcardused = 0
-       
-        if pointsused > 0:
-            Credits.objects.create(fk_user=user, credit_event=pointsused, fk_invoice=invoice, credit_date=gifteventDate)
-           
-            
+            giftcardused = 0       
+        if pointsused != 0:
+            Credits.objects.create(fk_user=user, credit_event=pointsused, fk_invoice=invoice)  
             pointsused = 0
-
-
-
-       
-        print(giftcardused)
+        Credits.objects.create(fk_user=user, credit_event=pointEarned, fk_invoice=invoice)
         return JsonResponse({"success": True, "message": "Facture Crée avec succès.", "invoice_id": invoice.invoice_id})
     
     except Exception as e:
@@ -349,19 +353,17 @@ def invoices(request):
     products = Products.objects.all()
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
 
-    
 def print_invoice(request, invoice_id):
-
-    
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     infos = get_object_or_404(Infos, info_id=1)
-    # credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
+    credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
     related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
-    # sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
+    sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
     subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
-    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos,  'now': now,  'subtotal': subtotal})
+    printconfirmation = True
+    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
 
     
 def view_invoice(request, invoice_id):

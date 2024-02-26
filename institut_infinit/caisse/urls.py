@@ -1,5 +1,7 @@
 from django.urls import include, path
 
+
+
 from .views import *
 
 
@@ -15,6 +17,7 @@ urlpatterns = [
     path('create_invoice/', create_invoice, name='create_invoice'),
     path('view_invoice/<int:invoice_id>/', view_invoice, name='view_invoice'),
     path('print_invoice/<int:invoice_id>/', print_invoice, name='print_invoice'),
+
 
    
 ]

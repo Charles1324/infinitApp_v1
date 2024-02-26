@@ -44,9 +44,10 @@
   font-size: 0.75rem; 
 }
 .tables-productsize{
-  height: 58vh;
-  max-height: 58vh;
-  overflow: auto;
-  position: relative;
-  font-size: 15px;
+  width: 100%;
+table-layout: fixed;
 }
+
+
+
+

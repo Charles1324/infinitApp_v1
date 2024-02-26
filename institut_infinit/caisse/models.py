@@ -109,7 +109,7 @@ class Credits(models.Model):
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice', blank=True, null=True)
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user' , related_name='credits')
     credit_event = models.IntegerField()
-    credit_date = models.DateTimeField
+    credit_date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         managed = False
@@ -214,6 +214,9 @@ class InvoiceDetails(models.Model):
     fk_promo = models.ForeignKey('Promotions', models.DO_NOTHING, db_column='fk_promo', blank=True, null=True)
     invdet_quantity = models.FloatField()
     invdet_unitprice = models.FloatField()
+
+    def row_total(self):
+        return self.invdet_quantity * self.invdet_unitprice
 
     class Meta:
         managed = False
