@@ -126,6 +126,20 @@ def search_customer(request):
         return JsonResponse(results, safe=False)
     return JsonResponse([], safe=False)
 
+def set_anonymous_customer(request):
+    CaisseUser = AuthUser.objects.get(username='CAISSE')
+    data = {
+           
+            'first_name': CaisseUser.first_name,
+            'last_name': CaisseUser.last_name,
+            'email': CaisseUser.email,
+            'phone': CaisseUser.phone,
+            'total_credits': 0,
+            'selected_customer_id': CaisseUser.id
+    }
+    return JsonResponse(data, safe=False)
+
+
 
 def search_service(request):
     if 'term' in request.GET:
@@ -232,17 +246,13 @@ def add_new_customer(request):
 @transaction.atomic
 
 def create_invoice(request):
-   
-    
     try:
         # Parse les données JSON reçues
         data = json.loads(request.body)
-        
-        
+
         # Extrait les données nécessaires
         cart_total = data['cartTotal']
-        subtotal = data['subtotal']
-        subtotal = float(subtotal) 
+        subtotal = float(data['subtotal'])
         user_id = data['userID']
         user = AuthUser.objects.get(id=user_id)
         tps = data['tps']
@@ -253,23 +263,13 @@ def create_invoice(request):
         paymentmethodID = PaymentMethod.objects.get(paymet_id=payment_method)
         cartItems = data['cartItems']
         status = data['status']
-        giftcardused = data['giftcardUsed']
-        giftcardused = float(giftcardused)
-        pointsused = data['pointsUsed']
-        pointsused = float(pointsused)
-        pointsused = int(pointsused) * -100
+        giftcardused = float(data['giftcardUsed'])
+        pointsused = float(data['pointsUsed']) * -100
         pointsRatio = data['pointsRatio']
-        pointEarned = subtotal * pointsRatio
-        pointEarned = int(pointEarned)
-        
+        pointEarned = int(subtotal * pointsRatio)
         giftcardCode = data['giftcardCode']
 
-
-        
-       
-        
-        
-       
+        # Création de la facture
         invoice = Invoices.objects.create(
             fk_user=user,
             invoice_total=cart_total,
@@ -277,73 +277,61 @@ def create_invoice(request):
             invoice_tvq=tvq,
             invoice_discount=total_discount,
             invoice_location=location,
-            fk_paymentmethod=paymentmethodID,           
+            fk_paymentmethod=paymentmethodID,
             invoice_date=timezone.now(),
             invoice_status=status
-
         )
-         
+
         for product in cartItems:
-             
-             if product['type'] == "product":
-                 
-                 productSelect = Products.objects.get(prod_id=product['id'])
-                 productInstock = productSelect.prod_stock - product['quantity']
-                 Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
-                 
-                 if productSelect.fk_category_id == 9595:
-                     generate_giftcode(productSelect.prod_price)
-                     giftcard_code, giftcard_balance, creation_date = generate_giftcode(productSelect.prod_price)
-                     Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=productSelect.prod_price, gift_creationdate=creation_date)
+            if product['type'] == "product":
+                productSelect = Products.objects.get(prod_id=product['id'])
+                productInstock = productSelect.prod_stock - product['quantity']
+                Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
 
+                if productSelect.fk_category_id == 9595:
+                    giftcard_code, giftcard_balance, creation_date = generate_giftcode(productSelect.prod_price)
+                    Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=productSelect.prod_price, gift_creationdate=creation_date)
 
-                 
-                     
-                     
-
-                 InvoiceDetails.objects.create(
-                     
+                InvoiceDetails.objects.create(
                     fk_order=invoice,
                     fk_product=productSelect,
                     invdet_quantity=product['quantity'],
                     invdet_unitprice=product['price'],
-                    
                 )
-           
-             elif product['type'] == "service":
-                 serviceSelect = Services.objects.get(serv_id=product['id'])
-                 InvoiceDetails.objects.create(
-                    fk_order=invoice,
-                    fk_service=serviceSelect,
-                    invdet_quantity=product['quantity'],
-                    invdet_unitprice=product['price'],
-                )
-        if serviceSelect.serv_name == "custom":
-                    serviceSelect.serv_name = product['name']
-                    serviceSelect.serv_price = product['price']
-                    serviceSelect.save()
-          
-                
-                
-                    
-                
 
-            
-        
-        if giftcardused != 0:                   
+           
+
+                    
+
+            else:
+                    serviceSelect = Services.objects.get(serv_id=product['id'])
+                    InvoiceDetails.objects.create(
+                        fk_order=invoice,
+                        fk_service=serviceSelect,
+                        invdet_quantity=product['quantity'],
+                        invdet_unitprice=product['price'],
+                        
+                    )
+
+        # Gestion de l'utilisation des cartes-cadeaux et des points
+        if giftcardused != 0:
             giftcard = Giftcards.objects.get(gift_code=giftcardCode)
-            giftcardID = giftcard.giftcard_id
-            giftcard_event = giftcardused
-            GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcard_event, fk_invoice=invoice)
-            giftcardused = 0       
+            GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcardused, fk_invoice=invoice)
+
         if pointsused != 0:
-            Credits.objects.create(fk_user=user, credit_event=pointsused, fk_invoice=invoice)  
-            pointsused = 0
-        Credits.objects.create(fk_user=user, credit_event=pointEarned, fk_invoice=invoice)
-        return JsonResponse({"success": True, "message": "Facture Crée avec succès.", "invoice_id": invoice.invoice_id})
-    
+            Credits.objects.create(fk_user=user, credit_event=pointsused, fk_invoice=invoice)
+        if user.username == 'CAISSE':
+            Credits.objects.create(fk_user=user, credit_event=0, fk_invoice=invoice)
+        else:
+            Credits.objects.create(fk_user=user, credit_event=pointEarned, fk_invoice=invoice)
+
+        
+
+        return JsonResponse({"success": True, "message": "Facture créée avec succès.", "invoice_id": invoice.invoice_id})
+
     except Exception as e:
         return JsonResponse({"success": False, "message": str(e)})
+
 def invoices(request):
     invoices = Invoices.objects.all()
     invoicedetails = InvoiceDetails.objects.all()
@@ -366,10 +354,3 @@ def print_invoice(request, invoice_id):
     return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
 
     
-def view_invoice(request, invoice_id):
-    invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
-    invoicedet = InvoiceDetails.objects.filter(fk_order=invoice.invoice_id)
-    promotions = Promotions.objects.all()
-    related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
-    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
-    return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'invoicedet': invoicedet, 'promotions': promotions}) 

@@ -2,6 +2,8 @@ function resetPage() {
     location.reload();
 }
 
+
+
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
         $.getJSON("/caisse/search_customer/", { term: request.term }, function (data) {
@@ -24,25 +26,37 @@ $('.autocomplete-customer').autocomplete({
     }
 });
 
-$(document).ready(function () {
-    $(".autocomplete-service").autocomplete({
-        source: function (request, response) {
-            $.getJSON("/caisse/search_service/", { term: request.term }, function (data) {
-                response(data);
-            });
-        },
-        minLength: 3,
-        select: function (event, ui) {
-            $("#id_search_service").val(ui.item.label);
-            $('#id_serv_name').val(ui.item.serv_name);
-            $('#id_serv_price').val(ui.item.serv_price);
-            return false;
-        }
-    });
-}
-);
+
 
 $(document).ready(function () {
+    $('#anonymousCustomerCheck').change(function () {
+        if (this.checked) {
+            $('#client-form input, #client-form button, #id_search_customer').not('#anonymousCustomerCheck').attr('disabled', true);
+            
+            $.ajax({
+                url: '/caisse/set_anonymous_customer/',
+                type: 'GET',
+                success: function (data) {
+                    $('#id_first_name').val(data.first_name);
+                    $('#id_last_name').val(data.last_name);
+                    $('#id_email').val(data.email);
+                    $('#id_phone').val(data.phone);
+                  
+                    $('#id_selected_customer_id').val(data.selected_customer_id);
+                },
+                error: function (xhr, errmsg, err) {
+                    alert(xhr.responseJSON.error || 'Erreur lors de la récupération du client anonyme.');
+                }
+            });
+
+            
+ 
+        } else {
+            $('#client-form input, #client-form button').attr('disabled', false);
+            $('#id_search_customer').attr('disabled', false);
+            $('#client-form').find('input[type=text], input[type=number]').val('');
+        }
+    });
     $('.check-balance-btn').click(function (e) {
         e.preventDefault();
 
@@ -227,6 +241,7 @@ $(document).ready(function () {
             // Si "Autre service" est sélectionné, permettre à l'utilisateur de saisir un prix
             priceInput.prop('readonly', false); // Débloquer le champ
             priceInput.val(''); // Effacer le contenu existant
+
             
         } else {
             // Sinon, afficher le prix du service sélectionné et verrouiller le champ
@@ -359,23 +374,15 @@ $(document).ready(function () {
         var selectedServiceId = $('#select_service').val();
         var selectedServiceName = $('#select_service option:selected').text();
         var selectedServicePrice;
+        selectedServicePrice = parseFloat($('#select_service option:selected').data('price'));
     
-        // Gestion de l'option "Autre service"
-        if (selectedServiceId === 'other') {
-            // Permettre à l'utilisateur d'entrer manuellement le nom et le prix du service
-            // Ici, vous pouvez demander à l'utilisateur de saisir le nom du service ou utiliser une valeur par défaut
-            selectedServiceName = prompt("Entrez le nom du service", "Service personnalisé");
+
             
-            selectedServicePrice = parseFloat($('input[name="serv_price"]').val()); // Prix saisi manuellement
-            selectedServiceId = 999 // Générer un ID unique pour le service personnalisé
-        } else {
-            // Services prédéfinis
-            selectedServicePrice = parseFloat($('#select_service option:selected').data('price'));
-        }
+        
     
         // Vérification pour s'assurer que le prix est un nombre valide
         if (!selectedServiceId || isNaN(selectedServicePrice) || selectedServicePrice <= 0) {
-            alert("Veuillez sélectionner un service et/ou entrer un prix valide.");
+            ShowToast('Erreur', 'Veuillez sélectionner un service.', 'bg-danger')
             return; // Arrêter l'exécution si aucun service n'est sélectionné ou si le prix n'est pas valide
         }
     
@@ -384,6 +391,7 @@ $(document).ready(function () {
         if (existingService) {
             existingService.quantity += 1; // Augmenter la quantité si le service existe déjà
         } else {
+            
             // Ajouter le nouveau service au panier
             cartItems.push({
                 id: selectedServiceId,
@@ -552,10 +560,6 @@ $(document).ready(function () {
             giftcardCode: $('#giftcard-code-input').val(),
             pointsRatio: (parseFloat($('#points-ratio').val())) || 0,
             
-           
-        
-
-            
         };
 
     
@@ -592,11 +596,8 @@ $('#print_invoice_confirm').click(function() {
     if (invoiceId) {
         var printURL = '/caisse/print_invoice/' + invoiceId; 
         window.open(printURL, '_blank');
-        location.reload();
-        
+        location.reload(); 
     }
-
-   
     
 });
 

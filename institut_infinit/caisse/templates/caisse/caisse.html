@@ -91,10 +91,14 @@
                     <button type="button" id="use-points-btn" class="btn btn-dark mt-auto">Utiliser</button>
                 </div>
             </div>
+            <div class="form-group">
+              <input type="checkbox" id="anonymousCustomerCheck" name="is_anonymous">
+              <label for="anonymous-checkbox">Client anonyme</label>
+            </div>
 
       
               <div class="text-end mb-2">
-                  <button type="submit" class="btn btn-dark mt-3 mb-4" value="save" name="action">Sauvegarder</button>
+                  <button type="submit" class="btn btn-dark mt-1 mb-4" value="save" name="action">Sauvegarder</button>
               </div>
               <div class="mb-2">
                 <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter un nouveau  client</button>
@@ -245,13 +249,11 @@
             <select class="form-control" name="services" id="select_service">
               <option value="">Sélectionnez un service</option>
               {% for service in services %}
-                {% if service.serv_id ==  999 %}
-                  <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}" hidden></option>
-                {% else %}
+                
                   <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
-                {% endif %}
+                
               {% endfor %}
-              <option value="other">Service personalisé...</option>
+             
             </select>
           </div>
           <div class="col-6">
