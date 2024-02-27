@@ -218,6 +218,7 @@ class Infos(models.Model):
     info_description = models.CharField(max_length=150)
     info_responsable_donnees = models.CharField(max_length=100)
     info_responsable_donnees_courriel = models.CharField(max_length=100)
+    info_websiteurl = models.CharField(max_length=150)
     info_adress = models.CharField(max_length=150)
     info_city = models.CharField(max_length=100)
     info_region = models.CharField(max_length=100)

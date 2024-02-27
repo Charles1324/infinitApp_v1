@@ -9,7 +9,7 @@ from django.utils.html import strip_tags
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
-from django.http import Http404, HttpResponse, JsonResponse
+from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.db.models import Sum, Count
 from .models import *
 from .forms import *
@@ -63,6 +63,12 @@ def exportation_client(request, id):
     email.attach_alternative(html_content, "text/html")  
     email.send(fail_silently=True)
     return HttpResponse(status=204) #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
+
+
+def view_promos_email(request, promo_id):
+    infos = get_object_or_404(Infos, info_id=1)
+    promo = get_object_or_404(Promotions, promo_id=promo_id)
+    return render(request, 'admin/emailcontent/promo-email.html', {'infos':infos, 'promo': promo})
     
 
 # SECTION LOGIN/LOGOUT
@@ -1050,9 +1056,9 @@ def getOnlineOrders(request, area):
 
 
 def getPromotionsImages(request):
-    image_dir = os.path.join(settings.STATIC_ROOT, 'static', 'media', 'img', 'promotions')
+    image_dir = os.path.join(settings.MEDIA_ROOT, 'img', 'promotions')
     files = os.listdir(image_dir)
-    image_urls = [request.build_absolute_uri(os.path.join(settings.STATIC_URL, 'media', 'img', 'promotions', filename)) for filename in files]
+    image_urls = [request.build_absolute_uri(os.path.join(settings.MEDIA_URL, 'img', 'promotions', filename)) for filename in files]
     return JsonResponse({'image_urls': image_urls})
 
 

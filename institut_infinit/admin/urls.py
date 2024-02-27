@@ -83,6 +83,7 @@ urlpatterns = [
     path('promotions/edit/<int:promo_id>/', edit_promotion, name='edit_promotion'),
     path('promotions/perm_remove/<int:promo_id>/', permanent_remove_promo, name='permanent_remove_promo'),
     path('promotions/add/', edit_promotion, name='add_promotion'),
+    path('promotions/sendemail/<int:promo_id>', view_promos_email, name='view_promos_email'),
     # upload employee - peut etre a changer
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
     # rapports
@@ -121,7 +122,7 @@ urlpatterns = [
     path('getOnlineOrders/<str:area>/', getOnlineOrders, name='getOnlineOrders'),
     path('getAchievementsImg/<int:fk_service>/', getAchievementsImg, name='getAchievementsImg'),
     path('getSuppliers/', getSuppliers, name="getSuppliers"),
-    path('getPromotionsImages/', getPromotionsImages, name="getPromotionsImages"),
+    path('getPromotionsImages/', getPromotionsImages),
     #Exportation de donnees pour le client -> courriel
     path('exportationclient/<int:id>/', exportation_client, name='exportation_client'),
 ]

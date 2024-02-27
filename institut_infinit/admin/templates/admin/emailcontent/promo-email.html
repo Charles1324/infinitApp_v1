@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promotion courrante</title>
+    <style>
+        body {
+            font-family: Georgia, Times, 'Times New Roman', serif;
+            font-size: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid black;
+            border-radius: 10px;
+            background-color: white;
+        }
+        .header {
+            background-color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .content {
+            padding: 20px 0;
+            text-align: center;
+            font-size: 18px;
+        }
+        .footer {
+            padding: 10px 0;
+            text-align: center;
+            font-size: 18px;
+        }
+        .bottom-black-line{
+            margin-top: 2rem;
+            border-bottom: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ promo.promo_name }}</h1>
+            <p>{{ promo.promo_datestart|date:"d F Y" }} au {{ promo.promo_dateend|date:"d F Y" }}</p>
+        </div>
+        <div class="content">
+            <img src="http://127.0.0.1:8000/{{ promo.promo_picture }}"  alt="Promo Image" style="width: 600px; height: 450px;">
+            <p>{{ promo.promo_description }}</p>
+            <p class="bottom-black-line"></p>
+        </div>
+        <div class="footer">
+            <h3>{{ infos.info_name }}</h3>
+            <p>{{ infos.info_invoicemsg }}</p>
+            <p>{{ infos.info_websiteurl }} - {{ infos.info_phone }}</p>
+            <a href="{{ infos.info_websiteurl }}" style="color: black;"><p style="text-decoration: underline;">Si vous desirez ne plus recevoir de courriel de promotion vous pouvez aller vous desabonner en cliquant ici</a></p>
+        </div>
+    </div>
+</body>
+</html>

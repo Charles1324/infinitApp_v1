@@ -93,7 +93,7 @@
                 {% endif %} 
                 <tr>
                     <td colspan="3" class="total no-border">Montant a payer: </td>
-                    <td class="text-center">{{ balancedue }}$ ({{ invoice.fk_paymentmethod.paymet_name }})</td>
+                    <td class="text-center">{{ balancedue|floatformat:2 }}$ ({{ invoice.fk_paymentmethod.paymet_name }})</td>
                 </tr>
             </tfoot>
         </table>
