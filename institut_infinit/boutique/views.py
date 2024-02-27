@@ -197,9 +197,9 @@ def register(request):
         if pass1 != pass2:
             messages.error(request, "Le mot de passe saisi ne correspond pas!")
             return redirect('inscription')
-        elif len(pass1) < 10:
-            messages.error(request, "Le mot de passe saisi est trop cours")
-            return redirect('inscription')
+        # elif len(pass1) < 10:
+        #     messages.error(request, "Le mot de passe saisi est trop cours")
+        #     return redirect('inscription')
         
         
         if fname.strip() == "" or lname.strip() == "" or email.strip() == "":
@@ -219,13 +219,17 @@ def register(request):
         to_list = [myuser.email]
         send_mail(subject, message, from_email, to_list, fail_silently=True)
 
+        token = generate_token.make_token(myuser)
+
+        print(token)
+
         current_site = get_current_site(request)
         email_subject = "Confirmation de votre courriel - Institut Infini-T"
         message2 = render_to_string("email_confirmation.html", {
             "name" : myuser.first_name,
             "domain" : current_site.domain,
             "uid" : urlsafe_base64_encode(force_bytes(myuser.pk)),
-            "token" : generate_token.make_token(myuser)
+            "token" : token
         })
 
         send_mail(email_subject, message2, from_email, to_list, fail_silently=True)
@@ -240,11 +244,14 @@ def activate(request, uidb64, token):
         myuser = User.objects.get(pk=uid)
     except (TypeError, ValueError, OverflowError, User.DoesNotExist) as e:
         myuser = None
-
+    
     if myuser is not None and generate_token.check_token(myuser, token):
         myuser.is_active = True
         myuser.save()
 
+        messages.success(request, "Votre compte a été activé avec succès!")
+        return redirect("connexion")
+    elif myuser.is_active == 1:
         messages.success(request, "Votre compte a été activé avec succès!")
         return redirect("connexion")
     else:
@@ -393,7 +400,7 @@ def profil(request):
 
     for facture in factures:
         if facture.invoice_discount != None:
-            facture.invoice_discount = facture.invoice_discount * 100
+            facture.invoice_discount = facture.invoice_discount
 
     if myuser.phone == None:
         myuser.lastminuteoffer = False
@@ -401,7 +408,6 @@ def profil(request):
 
     if request.method == "POST":
         actifAlert = request.POST["actifalert"]
-        print(request.POST["actifalert"])
 
         if actifAlert == "activateAlert":
             if myuser.lastminuteoffer == 1:
