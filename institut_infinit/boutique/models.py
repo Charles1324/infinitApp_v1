@@ -127,6 +127,9 @@ class ServicesReviews(models.Model):
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     review_message = models.CharField(max_length=500)
     review_rating = models.IntegerField()
+    review_date = models.DateTimeField(blank=True, null=True)
+    review_visible = models.IntegerField(blank=True, null=True)
+    review_new = models.IntegerField(blank=True, null=True)
 
     class Meta:
         managed = False
@@ -274,3 +277,17 @@ class Cart(models.Model):
     class Meta:
         managed = False
         db_table = 'cart'
+
+class ProductsReviews(models.Model):
+    review_id = models.AutoField(primary_key=True)
+    fk_product = models.ForeignKey(Products, models.DO_NOTHING, db_column='fk_product')
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    review_date = models.DateTimeField(blank=True, null=True)
+    review_rating = models.IntegerField()
+    review_message = models.CharField(max_length=500)
+    review_visible = models.IntegerField(blank=True, null=True)
+    review_new = models.IntegerField(default=1)
+
+    class Meta:
+        managed = False
+        db_table = 'products_reviews'

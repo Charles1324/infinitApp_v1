@@ -90,6 +90,7 @@ def productInfo(request, productId):
     product = get_object_or_404(Products, prod_id=productId)
     promotions = Promotions.objects.all()
     currentDay = datetime.now()
+    reviews = ProductsReviews.objects.filter(fk_product=productId)
 
     isPromo = False
     newPrice = 0
@@ -109,7 +110,28 @@ def productInfo(request, productId):
     if product.prod_stock == 0:
         inStock = "disabled"
 
-    return render(request, "boutique/produit-info.html", {"product" : product, "newPrice" : newPrice, "isPromo" : isPromo, "inStock" : inStock, "userIsLogin" : userIsLogin})
+    reviewsRating = []
+
+    for review in reviews:
+        ratingFill = []
+        count = 0
+        while count < 5:
+            if count <= review.review_rating:
+                ratingFill.append("-fill")
+            else:
+                ratingFill.append("")
+            count += 1
+        
+        reviewsRating.append({"review" : review, "rating" : ratingFill})
+
+    return render(request, "boutique/produit-info.html", {
+        "product" : product,
+        "newPrice" : newPrice,
+        "isPromo" : isPromo,
+        "inStock" : inStock,
+        "reviewsRating" : reviewsRating,
+        "userIsLogin" : userIsLogin
+        })
 
 def services(request):
     services = Services.objects.all()
@@ -856,3 +878,32 @@ def deleteaccount(request):
 
     logout(request)
     return redirect('boutique-index')
+
+@login_required
+def add_review(request, productId):
+    product = get_object_or_404(Products, prod_id=productId)
+    currentDay = datetime.now()
+
+    if request.method == "POST":
+        rating = request.POST["rating"]
+        message = request.POST["message"]
+
+        userId = request.user.pk
+        myuser = AuthUser.objects.get(id=userId)
+
+        if int(rating) > 5:
+            rating = 5
+        elif int(rating) < 1:
+            rating = 1
+
+        review = ProductsReviews(
+            fk_product = product,
+            fk_user = myuser,
+            review_date = currentDay.date(),
+            review_rating = int(rating),
+            review_message = message
+        )
+
+        review.save()
+
+    return redirect('produit-info', productId)

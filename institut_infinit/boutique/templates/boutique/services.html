@@ -61,7 +61,7 @@
                             <div class="text-start">
                                 <div class="d-flex">
                                     <h5 class="section-heading mb-0 me-2">{{ feedback.fk_user.first_name }} {{ feedback.fk_user.last_name }}</h5>
-                                    <p class="mb-0" style="color: var(--light-gray);">2024-12-12</p>
+                                    <p class="mb-0" style="color: var(--light-gray);">{{ feedback.review_date|date:"d M Y" }}</p>
                                 </div>
                                 <p class="mb-0" style="color: var(--light-gray);">{{ feedback.review_message }}</p>
                             </div>
