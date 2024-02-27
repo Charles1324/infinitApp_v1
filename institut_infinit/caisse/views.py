@@ -376,8 +376,9 @@ def invoices(request):
     promotions = Promotions.objects.all()
     products = Products.objects.all()
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
-@staff_member_required
-def print_invoice(request, invoice_id):
+
+    
+def print_invoice(request, invoice_id):   
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     infos = get_object_or_404(Infos, info_id=1)

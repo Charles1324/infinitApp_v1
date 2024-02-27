@@ -98,7 +98,7 @@ body {
 }
 
 #categorie-list{
-  width: 60%;
+  width: 100%;
   height: 43%;
   max-height: 43%;
 }
@@ -182,6 +182,19 @@ body {
 }
 
 /* CLASS */
+.btnShowPin {
+  height: 101%;
+  margin-top: .5px;
+  margin-left: .5px;
+  width: 20%;
+  position: absolute;
+  top: 60%;
+  right: 0;
+  transform: translate(-0%, -60%);
+  transition: all 0.5s ease-in-out;
+  border-radius: 5px!important;
+}
+
 .tables-empimgsize{
   height: 25rem;
   max-height: 25rem;

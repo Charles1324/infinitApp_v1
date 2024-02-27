@@ -50,7 +50,7 @@ urlpatterns = [
     path('invoices/', invoices, name='admin-invoices'),
     path('invoices/view/<int:invoice_id>/', view_invoice, name='view_invoice'),
     path('invoices/perm_remove/<int:invoice_id>/', permanent_remove_invoice, name='permanent_remove_invoice'),
-    path('invoices/print/<int:invoice_id>/', print_invoice, name='print_invoice'),
+    path('invoices/print/<int:invoice_id>/', print_invoices, name='print_invoices'),
     path('invoices/viewprint/<int:invoice_id>/', view_print_invoice, name='view_print_invoice'),
     path('invoices/update/<int:invoice_id>/<str:sendmail>/', complete_invoice, name='complete_invoice'),
     path('invoices/cancel/<int:invoice_id>/', cancel_invoice, name='cancel_invoice'),
@@ -89,6 +89,7 @@ urlpatterns = [
     path('reports/', reports, name='admin-reports'),
     path('reports/print/sale', print_salereports, name='print_salereports'),
     path('reports/print/cat', print_catreports, name='print_catreports'),
+    path('reports/print/inventory', print_inventory, name='print_inventory'),
     # commandes en ligne
     path('onlineorders/', onlineorders, name='admin-onlineorders'),
     # faq
@@ -120,7 +121,6 @@ urlpatterns = [
     path('getOnlineOrders/<str:area>/', getOnlineOrders, name='getOnlineOrders'),
     path('getAchievementsImg/<int:fk_service>/', getAchievementsImg, name='getAchievementsImg'),
     path('getSuppliers/', getSuppliers, name="getSuppliers"),
-
 
     #Exportation de donnees pour le client -> courriel
     path('exportationclient/<int:id>/', exportation_client, name='exportation_client'),

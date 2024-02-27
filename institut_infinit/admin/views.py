@@ -18,6 +18,7 @@ def is_superuser(user):
 superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)
 
 # SECTION EMAIL
+@staff_member_required
 def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prixtotal, tpstotal, tvqtotal):
     infos = get_object_or_404(Infos, info_id=1)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
@@ -42,6 +43,7 @@ def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prix
 
     return HttpResponse(status=204) #retourne rien!!! <3  -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
 
+@staff_member_required
 def exportation_client(request, id):
     infos = get_object_or_404(Infos, info_id=1)
     client_info = get_object_or_404(AuthUser, id=id)  
@@ -332,30 +334,64 @@ def view_invoice(request, invoice_id):
     return render(request, "admin/view_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'invoicedet': invoicedet, 'promotions': promotions}) 
 
 @superuser_required
-def print_invoice(request, invoice_id):
+def print_invoices(request, invoice_id):
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     infos = get_object_or_404(Infos, info_id=1)
-    credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
+    giftcardtrans = GiftcardsTransactions.objects.filter(fk_invoice=invoice_id)
+    credits = Credits.objects.filter(fk_invoice=invoice_id, credit_event__gte=0)
+    spentcredits = Credits.objects.filter(fk_invoice=invoice_id, credit_event__lte=0)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
-    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
-    sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
     subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
+    giftcardtransvalue = giftcardtrans.first()
+    spentcreditsvalue = spentcredits.first()
+
+    if spentcredits.exists() and giftcardtrans.exists():
+        spentcreditsindollar = spentcreditsvalue.credit_event / 100
+        balancedue = (invoice.invoice_total + spentcreditsindollar) - giftcardtransvalue.giftt_event
+    elif spentcredits.exists() and not giftcardtrans.exists():
+        spentcreditsindollar = spentcreditsvalue.credit_event / 100
+        balancedue = invoice.invoice_total + spentcreditsindollar
+    elif giftcardtrans.exists() and not spentcredits.exists():
+        spentcreditsindollar = 0
+        balancedue = invoice.invoice_total - giftcardtransvalue.giftt_event
+    else:
+        spentcreditsindollar = 0
+        balancedue = invoice.invoice_total
+
     printconfirmation = True
-    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
+    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation, 'spentcreditsindollar': spentcreditsindollar, 'giftcardtransvalue': giftcardtransvalue, 'balancedue': balancedue})
 
 @superuser_required
 def view_print_invoice(request, invoice_id):
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     infos = get_object_or_404(Infos, info_id=1)
-    credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
+    giftcardtrans = GiftcardsTransactions.objects.filter(fk_invoice=invoice_id)
+    credits = Credits.objects.filter(fk_invoice=invoice_id, credit_event__gte=0)
+    spentcredits = Credits.objects.filter(fk_invoice=invoice_id, credit_event__lte=0)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
-    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
-    sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
     subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
+    giftcardtransvalue = giftcardtrans.first()
+    spentcreditsvalue = spentcredits.first()
+
+    if spentcredits.exists() and giftcardtrans.exists():
+        spentcreditsindollar = spentcreditsvalue.credit_event / 100
+        balancedue = (invoice.invoice_total + spentcreditsindollar) - giftcardtransvalue.giftt_event
+    elif spentcredits.exists() and not giftcardtrans.exists():
+        spentcreditsindollar = spentcreditsvalue.credit_event / 100
+        balancedue = invoice.invoice_total + spentcreditsindollar
+    elif giftcardtrans.exists() and not spentcredits.exists():
+        spentcreditsindollar = 0
+        balancedue = invoice.invoice_total - giftcardtransvalue.giftt_event
+    else:
+        spentcreditsindollar = 0
+        balancedue = invoice.invoice_total
+
     printconfirmation = False
-    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
+    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation, 'spentcreditsindollar': spentcreditsindollar, 'giftcardtransvalue': giftcardtransvalue, 'balancedue': balancedue})
 
 @superuser_required
 def permanent_remove_invoice(request, invoice_id):
@@ -819,7 +855,11 @@ def print_catreports(request):
                 for product in products_category:
                     sales_count += InvoiceDetails.objects.filter(fk_product=product,fk_order__invoice_date__range=[datestart, dateend]).count()
                 categories_sales.append({'category': category, 'sales_count': sales_count})
-            return render(request, "admin/printform/print_catreport.html", {'categories_sales': categories_sales,'infos': infos,'catselect': catselect})
+                if 'print' in request.GET:
+                    printconfirmation = True
+                elif 'view' in request.GET:
+                    printconfirmation = False
+            return render(request, "admin/printform/print_catreport.html", {'categories_sales': categories_sales, 'infos': infos, 'catselect': catselect, 'printconfirmation': printconfirmation})
         else:
             categorie = get_object_or_404(ProductsCategories, category_id=catselect)
             categories_sales = []
@@ -834,6 +874,15 @@ def print_catreports(request):
             return render(request, "admin/printform/print_catreport.html", {'products_sales': categories_sales,'infos': infos,'catselect': catselect, 'printconfirmation': printconfirmation})
     return render(request, "admin/printform/print_catreport.html", {'error_message': error_message})
 
+@superuser_required
+def print_inventory(request):
+    products = Products.objects.all().order_by('fk_company')
+    infos = get_object_or_404(Infos, info_id=1)
+    if 'print' in request.GET:
+        printconfirmation = True
+    elif 'view' in request.GET:
+        printconfirmation = False
+    return render(request, "admin/printform/print_inventory.html", {'infos': infos, 'products': products, 'printconfirmation': printconfirmation})
 
 
 # SECTIONS ONLINE ORDERS
@@ -1010,7 +1059,6 @@ def getAchievementsImg(request, fk_service):
 def getOnlineOrders(request, area):
     onlineorders = Invoices.objects.filter(invoice_status=area).values('invoice_id', 'invoice_date', 'fk_user__first_name', 'fk_user__last_name', 'invoice_status', 'invoice_delivery_address', 'invoice_total')
     return JsonResponse({"onlineorders": list(onlineorders)})
-
 
 
 

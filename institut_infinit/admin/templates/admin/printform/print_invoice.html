@@ -20,6 +20,8 @@
         <img id="logo" src="/static/media/img/infos/img_rapport.png" class="logo-rapport" alt="rapport">
     </header>
 
+
+
     <address class="compact-address">
         <h5>{{ infos.info_name }}</h5>
         <p>{{ infos.info_adress }}, {{ infos.info_postal_code }}</p>
@@ -47,7 +49,6 @@
                     <td class="text-center">{{ invoicedetail.invdet_quantity|floatformat:0 }}</td> 
                     <td class="text-center">{{ invoicedetail.invdet_unitprice|floatformat:2 }}$</td>
                     <td class="text-center">{{ invoicedetail.row_total|floatformat:2 }}$</td>
-
                 </tr>
                 {% endfor %}
                 {% for invoicedetail in related_services %}
@@ -71,10 +72,28 @@
                 <tr>
                     <td colspan="3" class="right-align no-border">TVQ ({{infos.info_tvq|floatformat:3 }}%)</td>
                     <td class="text-center">{{ invoice.invoice_tvq|floatformat:2 }}$</td>
-                </tr>
+                </tr>  
+                {% if giftcardtransvalue.giftt_event is not None and spentcreditsindollar != 0 %}
                 <tr>
-                    <td colspan="3" class="total no-border">Total</td>
+                    <td colspan="3" class="right-align no-border">Total</td>
                     <td class="text-center">{{ invoice.invoice_total|floatformat:2 }}$</td>
+                </tr>
+                {% endif %}
+                {% if spentcreditsindollar != 0 %}
+                <tr>
+                    <td colspan="3" class="total no-border">Point utilisée</td>
+                    <td class="text-center">{{ spentcreditsindollar|floatformat:2 }}$</td>
+                </tr>
+                {% endif %} 
+                {% if giftcardtransvalue.giftt_event is not None %}
+                <tr>
+                    <td colspan="3" class="total no-border">Carte Cadeau</td>
+                    <td class="text-center">-{{ giftcardtransvalue.giftt_event|floatformat:2 }}$</td>
+                </tr>
+                {% endif %} 
+                <tr>
+                    <td colspan="3" class="total no-border">Montant a payer: </td>
+                    <td class="text-center">{{ balancedue }}$ ({{ invoice.fk_paymentmethod.paymet_name }})</td>
                 </tr>
             </tfoot>
         </table>
@@ -85,8 +104,6 @@
         <div class="d-flex row col-md-10 ms-5 top-black-line">
             <span>{{ infos.info_invoicemsg }}</span>
             <span>Facture #{{ invoice.invoice_id }} pour {{ invoice.fk_user.first_name }} {{ invoice.fk_user.last_name }} ({{ invoice.fk_user.email }})</span>
-            <span>Aujourd'hui vous avez accumulé {{ credits.credit_event }} points</span>
-            <span>Vous avez un total de {{ sum_credit_events.credit_event__sum }} points en date du {{ now }}</span>
         </span>
         </div>
     </div>

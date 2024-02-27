@@ -130,8 +130,11 @@
                     </ul>
                 </div>
             </div>
-            <a href="{% url 'print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"><button id="btnprintviewinvoice" class="btn btn-info col-md-12 mt-2">Imprimer la facture</button></a>
+
+            <a href="{% url 'print_invoices' invoice_id=invoice.invoice_id %}" target="_blank"><button id="btnprintviewinvoice" class="btn btn-info col-md-12 mt-2">Imprimer la facture</button></a>
             <a href="{% url 'view_print_invoice' invoice_id=invoice.invoice_id %}" target="_blank"><button id="btnprintviewinvoice" class="btn btn-info col-md-12 mt-1">Voir la facture</button></a>
+
+
             {% if invoice.invoice_status == "En attente de ramassage" %}
                 <a href="#" title="Completé la commande # {{ invoice.invoice_id }}?" data-toggle='tooltip' data-bs-toggle="modal" data-bs-target="#confirmationModal"
                 data-id="{{ invoice.invoice_id }}" data-name="commande # {{ invoice.invoice_id }}"data-delete-url="{% url 'complete_invoice' invoice_id=invoice.invoice_id sendmail='false' %}"
