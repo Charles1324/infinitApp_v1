@@ -125,6 +125,4 @@ urlpatterns = [
     #Exportation de donnees pour le client -> courriel
     path('exportationclient/<int:id>/', exportation_client, name='exportation_client'),
 ]
-# Serve media files during development
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+

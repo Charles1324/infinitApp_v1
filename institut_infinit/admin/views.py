@@ -88,11 +88,11 @@ def custom_logout(request):
 
 @staff_member_required
 def homepage(request):
-    os.makedirs(f"static/media/img/pictures/", exist_ok=True)
-    os.makedirs(f"static/media/img/infos/", exist_ok=True)
-    os.makedirs(f"static/media/img/products/", exist_ok=True)
-    os.makedirs(f"static/media/img/promotions/", exist_ok=True)
-    os.makedirs(f"static/media/img/treatments/", exist_ok=True)
+    os.makedirs(f"media/img/pictures/", exist_ok=True)
+    os.makedirs(f"media/img/infos/", exist_ok=True)
+    os.makedirs(f"media/img/products/", exist_ok=True)
+    os.makedirs(f"media/img/promotions/", exist_ok=True)
+    os.makedirs(f"media/img/treatments/", exist_ok=True)
     return render(request, "admin/base.html")
 
 
@@ -102,7 +102,7 @@ def edit_infos(request, info_id=None):
     info = get_object_or_404(Infos, info_id=1)
     if request.method == 'POST':
         form = InfosForm(request.POST or None, request.FILES or None, instance=info)
-        filepath = f'static/media/img/infos/'     
+        filepath = f'media/img/infos/'     
         if request.FILES.get('fileinput_img_menu'): # On verifi si le input field est nul, si oui on fait le changement
             handle_uploaded_files(request.FILES['fileinput_img_menu'], 'img_menu.png', filepath) 
         if request.FILES.get('fileinput_img_favicon'):
@@ -192,7 +192,7 @@ def edit_sitemanagement_homeimages(request):
         if request.FILES.get('fileinput_img_path'):
             random_str = str(uuid.uuid4())
             filename = f'{random_str}_{request.FILES["fileinput_img_path"].name}'
-            filepath = 'static/media/img/acceuil/'
+            filepath = 'media/img/acceuil/'
             handle_uploaded_files(request.FILES['fileinput_img_path'], filename, filepath)
             homeimg = form.save(commit=False)
             homeimg.img_path = f'{filepath}{filename}'
@@ -437,7 +437,7 @@ def employees(request):
 @superuser_required
 def view_employee(request, id):
     # Si le dossier n'existe pas on va le creer
-    user_folder_path = f"static/media/img/pictures/{id}/"
+    user_folder_path = f"media/img/pictures/{id}/"
     os.makedirs(user_folder_path, exist_ok=True)
 
     user = AuthUser.objects.get(pk=id)
@@ -457,14 +457,14 @@ def add_credits(request, id, credit_events):
 @superuser_required
 def edit_employee(request, id):
     # Si le dossier n'existe pas on va le creer
-    user_folder_path = f"static/media/img/pictures/{id}/"
+    user_folder_path = f"media/img/pictures/{id}/"
     os.makedirs(user_folder_path, exist_ok=True)
     user = get_object_or_404(AuthUser, id=id)
     services = Services.objects.all()
     emp_services = ServicesByEmp.objects.filter(fk_user=id) 
     emp_service_ids = [service.fk_service_id for service in emp_services]
     form = EmployeeForm(request.POST or None, instance=user)
-    images_folder = f"static/media/img/pictures/{id}/"      
+    images_folder = f"media/img/pictures/{id}/"      
     user_images = [f for f in os.listdir(images_folder) if os.path.isfile(os.path.join(images_folder, f))] 
     if request.method == 'POST':
         if form.is_valid():
@@ -507,7 +507,7 @@ def remove_employee(request, id):
 
 @superuser_required
 def remove_emp_picture(request, path, id):
-    filepath = f'static/media/img/pictures/{id}/{path}'
+    filepath = f'media/img/pictures/{id}/{path}'
     handle_remove_files(filepath)
     return redirect('edit_employee', id=id)
 
@@ -588,7 +588,7 @@ def add_service_achievements(request, fk_service):
             if 'fileinput_achiev_image' in request.FILES:
                 random_str = str(uuid.uuid4())
                 filename = f'{random_str}_{request.FILES["fileinput_achiev_image"].name}'
-                filepath = 'static/media/img/achievements/'
+                filepath = 'media/img/achievements/'
                 handle_uploaded_files(request.FILES['fileinput_achiev_image'], filename, filepath)
                 achievement.achiev_image = f'{filepath}{filename}'
                 achievement.fk_service_id = fk_service
@@ -770,7 +770,7 @@ def edit_promotion(request, promo_id=None):
         if request.FILES.get('fileinput_promo_picture'):
             random_str = str(uuid.uuid4())
             filename = f'{random_str}_{request.FILES["fileinput_promo_picture"].name}'
-            filepath = 'static/media/img/promotions/'
+            filepath = 'media/img/promotions/'
             if promotion and promotion.promo_picture:
                 handle_remove_files(promotion.promo_picture)
             handle_uploaded_files(request.FILES['fileinput_promo_picture'], filename, filepath)
@@ -917,7 +917,7 @@ def edit_treatment(request, treat_id=None):
         if request.FILES.get('fileinput_treat_image'):
             random_str = str(uuid.uuid4())
             filename = f'{random_str}_{request.FILES["fileinput_treat_image"].name}'
-            filepath = 'static/media/img/treatments/'
+            filepath = 'media/img/treatments/'
             if treatment and treatment.treat_image:
                 handle_remove_files(treatment.treat_image)
             handle_uploaded_files(request.FILES['fileinput_treat_image'], filename, filepath)
