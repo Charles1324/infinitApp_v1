@@ -81,9 +81,18 @@ def check_giftcard_balance(request):
         return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
 
 
+def lock_caisse(request):
+    request.session['is_locked'] = True
+    return JsonResponse({'status': 'locked'})
+
+
+def unlock_caisse(request):
+    request.session['is_locked'] = False
+    return JsonResponse({'status': 'unlocked'})
 
 @staff_member_required
 def caisse(request):
+    is_locked = request.session.get('is_locked', False)
     
     customer = CaisseClientForms()
     service = CaisseServiceForms()

@@ -7,13 +7,31 @@ function returnToAdmin() {
 }
 
 function checkPin() {
-    var pin = document.getElementById('pinInput').value;
-    if(pin == "1234") { // Remplacez "1234" par votre PIN
+    var pin = $('#pinInput').val();
+    var unlockPin = $('#unlock-pin').val();
+    
+    console.log(pin);
+    console.log(unlockPin);
+    
+    
+    if(pin == unlockPin) {
+        localStorage.setItem('isLocked', 'false'); 
       $('#pinlockModal').modal('hide');
     } else {
-      alert("PIN incorrect");
+      ShowToast('Erreur', 'Le code PIN est incorrect.', 'bg-danger');
     }
   }
+  $(document).ready(function() {
+    var isLocked = localStorage.getItem('isLocked') === 'true';
+    if(isLocked) {
+     
+      $('#pinlockModal').modal({
+        backdrop: 'static',
+        keyboard: false
+      });
+      $('#pinlockModal').modal('show');
+    }
+  });
 
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
@@ -110,7 +128,7 @@ $(document).ready(function() {
 
         var usedGift = Math.min(giftBalance, cartTotal);
 
-        // Ajouter la réduction de la carte-cadeau au total des réductions
+        
         totalDiscount += usedGift;
 
         var leftAmount = cartTotal - usedGift;
@@ -120,7 +138,7 @@ $(document).ready(function() {
         $('#giftcard-balance-display').val('$' + remainingGiftBalance.toFixed(2));
 
         $('#gift-balance').text('- ' + '$' + usedGift.toFixed(2));
-        // Mettre à jour le montant total de la réduction
+        
         $('#total-balance').text('(' + totalDiscount.toFixed(2) + '$)');
 
         $('#use-giftcard-btn, .check-balance-btn').prop('disabled', true);
@@ -216,7 +234,7 @@ $(document).ready(function () {
 
             error: function (xhr, errmsg, err) {
                 const tbody = $('table tbody');
-                tbody.empty(); // Vide la table avant d'afficher le message d'erreur
+                tbody.empty(); 
                 tbody.append(
                     `<tr>
                         <td colspan="8" class="text-center h1">Aucun produit trouvé</td>
@@ -248,19 +266,19 @@ function ChangeHeaderArrow(clickedHeader, sortOrder) {
 $(document).ready(function () {
     $('#select_service').change(function() {
         var selected = $(this).find('option:selected');
-        var priceInput = $('input[name="serv_price"]'); // Sélecteur pour votre champ de saisie du prix
+        var priceInput = $('input[name="serv_price"]'); 
 
         if(selected.val() === 'other') {
-            // Si "Autre service" est sélectionné, permettre à l'utilisateur de saisir un prix
-            priceInput.prop('readonly', false); // Débloquer le champ
-            priceInput.val(''); // Effacer le contenu existant
+            
+            priceInput.prop('readonly', false); 
+            priceInput.val(''); 
 
             
         } else {
-            // Sinon, afficher le prix du service sélectionné et verrouiller le champ
-            priceInput.prop('readonly', true); // Bloquer le champ
-            var price = selected.data('price'); // Récupérer le prix depuis l'attribut data-price
-            priceInput.val(price); // Définir le prix comme valeur du champ
+           
+            priceInput.prop('readonly', true); 
+            var price = selected.data('price'); 
+            priceInput.val(price); 
         }
     });
 });
@@ -349,6 +367,7 @@ $(document).ready(function () {
 
     $(document).ready(function() {
         $('#lockButton').click(function() {
+            localStorage.setItem('isLocked', 'true');
           $('#pinlockModal').modal({
             backdrop: 'static',
             keyboard: false
@@ -413,19 +432,19 @@ $(document).ready(function () {
             
         
     
-        // Vérification pour s'assurer que le prix est un nombre valide
+        
         if (!selectedServiceId || isNaN(selectedServicePrice) || selectedServicePrice <= 0) {
             ShowToast('Erreur', 'Veuillez sélectionner un service.', 'bg-danger')
-            return; // Arrêter l'exécution si aucun service n'est sélectionné ou si le prix n'est pas valide
+            return; 
         }
     
-        // Vérifier si le service existe déjà dans le panier
+        
         var existingService = cartItems.find(item => item.id === selectedServiceId);
         if (existingService) {
-            existingService.quantity += 1; // Augmenter la quantité si le service existe déjà
+            existingService.quantity += 1; 
         } else {
             
-            // Ajouter le nouveau service au panier
+            
             cartItems.push({
                 id: selectedServiceId,
                 name: selectedServiceName,
@@ -437,7 +456,7 @@ $(document).ready(function () {
             
         }
     
-        updateCartDisplay(); // Mettre à jour l'affichage du panier
+        updateCartDisplay(); 
     });
     
 
@@ -472,12 +491,12 @@ $(document).ready(function () {
     });
 
     $('#addCustomerModal').on('hidden.bs.modal', function (e) {
-        // Réinitialiser les champs du formulaire en supprimant les valeurs saisies précédemment
+        
         $('#add-customer-form')[0].reset();
     });
-    // Lorsque le bouton avec l'attribut name="newcustomer_btn" est cliqué
+    
     $('button[name="newcustomer_btn"]').click(function () {
-        // Ouvrir la modale avec l'ID "addCustomerModal"
+        
         $('#addCustomerModal').modal('show');
     });
 
@@ -510,26 +529,26 @@ $(document).ready(function () {
         }
 
         var usablePointsValue = Math.floor(pointsBalance / 100);
-        var pointsDiscount = Math.min(usablePointsValue, cartTotal); // S'assurer que la réduction ne dépasse pas le total du panier
+        var pointsDiscount = Math.min(usablePointsValue, cartTotal); 
 
-        // Ajouter la réduction des points au total des réductions
+        
         totalDiscount += pointsDiscount;
 
-        // Calculer le montant restant après la réduction
+        
         var leftCartAmount = cartTotal - pointsDiscount;
 
-        // Calculer le solde restant des points
+        
         var remainingPointsBalance = Math.max(pointsBalance - (pointsDiscount * 100), 0);
 
-        // Mettre à jour le montant total du panier
+        
         $('.cart-total').text('$' + leftCartAmount.toFixed(2));
 
         $('#points-balance').text('- ' + '$' + pointsDiscount.toFixed(2));
 
-        // Mettre à jour le solde restant des points
+        
         $('#id_total_credits').val(remainingPointsBalance);
 
-        // Mettre à jour le montant total de la réduction
+        
         $('#total-balance').text('(' + totalDiscount.toFixed(2) + '$)');
 
         $('#use-points-btn').prop('disabled', true);
@@ -554,11 +573,11 @@ $(document).ready(function () {
         ShowToast('Erreur', 'Veuillez sélectionner un mode de paiement.', 'bg-danger');
         return;
     }
-    // if (parseFloat($('.cart-total').text().replace('$', '')) <= 0) {
+    
 
-    //     ShowToast('Erreur', 'Le montant total de la facture doit être supérieur à 0.', 'bg-danger');
-    //     return;
-    // }
+    
+    
+    
 
         
 
@@ -618,7 +637,7 @@ $(document).ready(function () {
                 $('#paymentConfirmationModal').modal('show');
             },
             error: function(error) {
-                // Gérez les erreurs
+                
                 console.error("Error creating invoice: ", error);
             }
         });

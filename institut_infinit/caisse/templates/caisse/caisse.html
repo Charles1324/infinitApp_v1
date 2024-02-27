@@ -30,8 +30,8 @@
     <div class="col-12  bg-black">
       <div class="header">
         <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px; margin-top: 10px; margin-bottom: 10px;">
-        <button onclick="returnToAdmin()">Retour</button>
-        <button id="lockButton">Verrouiller la Page</button>
+        <button class="ms-5 btn btn-secondary" onclick="returnToAdmin()"><i class="bi bi-arrow-return-left"></i> Retour</button>
+        <button class="ms-1 btn btn-danger" id="lockButton"><i class="bi bi-lock"></i> Verrouiller la caisse</button>
       </div>
     </div>
   </div>
@@ -489,17 +489,23 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="pinlockModalLabel">Déverouillage de la caisse</h5>
-
+        <h2 class="text-danger modal-title" id="pinlockModalLabel">Caisse vérouillé</h5>
       </div>
-      <p>Veuillez entrer le PIN pour déverrouiller:</p>
-      <input type="password" id="pinInput">
-      <button onclick="checkPin()">Valider</button>
-      </div>
-
+      <form id="pinForm" onsubmit="event.preventDefault(); checkPin();">
+        <div class="modal-body">
+          <p>Veuillez entrer le PIN pour déverrouiller :</p>
+          
+          <input type="hidden" id="unlock-pin" name="unlockPin" value="{{ infos.info_pin }}">
+          <input type="password" id="pinInput" name="pin" autocomplete="pin" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
+
 
 </body>
 </html>
