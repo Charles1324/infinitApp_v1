@@ -310,9 +310,12 @@ def create_invoice(request):
             if product['type'] == "product":
                 productSelect = Products.objects.get(prod_id=product['id'])
                 productInstock = productSelect.prod_stock - product['quantity']
+
                 Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
 
                 if productSelect.fk_category_id == 9595:
+
+                  for i in range(product['quantity']):
                     
                                     
                     giftcard_code, giftcard_balance, creation_date = generate_giftcode(productSelect.prod_price)
