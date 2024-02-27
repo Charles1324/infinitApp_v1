@@ -18,7 +18,11 @@ function checkPin() {
         localStorage.setItem('isLocked', 'false'); 
       $('#pinlockModal').modal('hide');
     } else {
-      ShowToast('Erreur', 'Le code PIN est incorrect.', 'bg-danger');
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: 'PIN incorrect. Veuillez réessayer.',
+          });
     }
   }
   $(document).ready(function() {
@@ -106,8 +110,13 @@ $(document).ready(function () {
                 $('check-balance-btn').prop('disabled', true);
             },
             error: function (xhr, errmsg, err) {
+                Swal.fire({
+                    icon: 'question',
+                    title: xhr.responseJSON.error,
+                    text: 'Verifier le code de la carte-cadeau.',
+                  });
 
-                alert(xhr.responseJSON.error || 'Erreur lors de la vérification du solde.');
+             
             }
         });
     });

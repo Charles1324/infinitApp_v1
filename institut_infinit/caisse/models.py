@@ -200,7 +200,7 @@ class Infos(models.Model):
     info_tvq = models.FloatField()
     info_credits_ponderation = models.FloatField()
     info_pin = models.IntegerField()
-    info_websiteurl = models.CharField(max_length=150)
+    # info_websiteurl = models.CharField(max_length=150)
 
     class Meta:
         managed = False
