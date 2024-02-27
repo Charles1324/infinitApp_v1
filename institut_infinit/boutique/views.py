@@ -53,6 +53,9 @@ def index(request):
         if currentDay.date() < promo.promo_dateend and currentDay.date() >= promo.promo_datestart and promo.promo_picture != "":
             promoIsActive.append(promo)
 
+    for img in imgHome:
+        print(img.img_path)
+
     data = {"servicesOnHome" : servicesOnHome, "productsOnHome" : allProducts, "promotions" : promoIsActive, "infos" : infos, "imgAccueil" : imgHome}
     return render(request, "boutique/index.html", data)
 
