@@ -89,6 +89,7 @@ urlpatterns = [
     path('reports/', reports, name='admin-reports'),
     path('reports/print/sale', print_salereports, name='print_salereports'),
     path('reports/print/cat', print_catreports, name='print_catreports'),
+    path('reports/print/inventory', print_inventory, name='print_inventory'),
     # commandes en ligne
     path('onlineorders/', onlineorders, name='admin-onlineorders'),
     # faq

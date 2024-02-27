@@ -176,7 +176,7 @@ function closeNotifRegister(){
 }
 
 function showPassword(){
-    let btn = document.getElementById("btnShowPassword");
+    let btn = document.getElementById("btnShowPin");
     let test = btn.parentElement.parentElement.getElementsByClassName("form-control");
     
     if(btn.children[0].className == "fa-regular fa-eye")
@@ -187,7 +187,7 @@ function showPassword(){
     else
     {
         btn.innerHTML = '<i class="fa-regular fa-eye"></i>';
-        test[0].attributes[0].nodeValue = "password";
+        test[0].attributes[0].nodeValue = "id_info_pin";
     }
     
 }

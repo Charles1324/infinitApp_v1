@@ -239,6 +239,7 @@ class Infos(models.Model):
     info_aboutus = models.TextField(null=True)
     info_slogan = models.TextField(max_length=100, null=True)
     info_credits_ponderation = models.FloatField()
+    info_pin = models.IntegerField()
 
     class Meta:
         managed = False
@@ -307,6 +308,9 @@ class Products(models.Model):
     prod_enddate = models.DateTimeField(blank=True, null=True)
     prod_homepage = models.IntegerField(blank=True, null=True)
     prod_deleted = models.IntegerField(blank=True, null=True)
+
+    def total_price_per_product(self):
+        return self.prod_price * self.prod_stock
 
     class Meta:
         managed = False

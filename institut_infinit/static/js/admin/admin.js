@@ -149,7 +149,22 @@ function cacherSection(section) {
     }
 }
 
+function showPin(){
+    let btn = document.getElementById("btnShowPin");
+    let pininput = btn.parentElement.parentElement.querySelector("input[name='info_pin']");
+    let iconshowpin = document.getElementById("iconshowpin");
+    
+    if (iconshowpin.classList.contains('bi-eye','text-success')){
+        pininput.type = "text"
+        iconshowpin.classList.remove('bi-eye','text-success');
+        iconshowpin.classList.add('bi-eye-slash','text-danger');
+    }else{
+        pininput.type = "password"
+        iconshowpin.classList.remove('bi-eye-slash','text-danger');
+        iconshowpin.classList.add('bi-eye','text-success');
+    }
 
+}
 
 
 
@@ -369,6 +384,8 @@ function productsRowVisibility() {
     //Function qui cache ou affiche la ligne
     function updateRowsVisibility() {
         var productRows = document.querySelectorAll('.producttable-row');
+        let inputProduct = document.getElementById('productSearchBox');
+        inputProduct.value = '';
 
         productRows.forEach(function (row) {
             row.style.display = switchHideProducts.checked && row.classList.contains('table-danger') ? 'none' : 'table-row';

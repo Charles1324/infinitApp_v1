@@ -100,6 +100,17 @@
                             <label for="id_info_credits_ponderation">Remise(%)</label>
                         </div> 
                     </div>
+                    <div class="form-group col-md-6 mt-2">
+                        <h2 class="text-white">PIN caisse</h2>
+                        <p class="bottom-white-line"></p>
+                    </div> 
+                    <div class="form-group col-md-4 d-flex">
+                        <div class="form-floating mb-1 col-12">
+                            {{ form.info_pin }}
+                            <button id="btnShowPin" type="button" class="btn btnShowPin" onclick="showPin()"><i id="iconshowpin" class="bi bi-eye text-success h3"></i></button>
+                            <label for="id_info_pin">PIN - 4 Nombres</label>
+                        </div> 
+                    </div>
                     <button type="submit" id="btnSendModification" class="btn btn-success col-md-8 mt-3 mb-5">Sauvegarder</button>           
                 </div>
                 <div class="col-md-4">
