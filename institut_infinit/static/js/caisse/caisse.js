@@ -151,74 +151,76 @@ $(document).ready(function () {
     });
 });
 
-function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
+    function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
 
-    const catSelectValue = $('select[name="cat_select"]').val();
-    const vendorSelectValue = $('select[name="vendor_select"]').val();
-    const productQuery = $('input[name="product_search"]').val();
+        const catSelectValue = $('select[name="cat_select"]').val();
+        const vendorSelectValue = $('select[name="vendor_select"]').val();
+        const productQuery = $('input[name="product_search"]').val();
 
 
 
-    $.ajax({
+        $.ajax({
 
-        url: filterProductsUrl,
-        data: {
-            'cat_select': catSelectValue,
-            'vendor_select': vendorSelectValue,
-            'product_search': productQuery,
-            'sort_field': sortField,
-            'sort_order': sortOrder
+            url: filterProductsUrl,
+            data: {
+                'cat_select': catSelectValue,
+                'vendor_select': vendorSelectValue,
+                'product_search': productQuery,
+                'sort_field': sortField,
+                'sort_order': sortOrder
+                
+            },
+            dataType: 'json',
+            success: function (response) {
+                console.log(response);
+                const tbody = $('table tbody');
+                tbody.empty();
+
+                response.products.forEach(function (product) {
+                    tbody.append(
+                        `<tr class="align-middle product-row table-light">
+                                <th scope="row" hidden>${product.prod_id}</th>
+                                <th hidden>${product.fk_category}</th>
+                                <td title='${product.prod_name}' class="table-overflow-field">${product.prod_name}</td>
+                                <td>${product.fk_category__cat_name}</td>
+                                <td>${product.fk_company__sup_companyname}</td>
+                                <td>${product.prod_price.toFixed(2)}$</td>
+                                <td>${product.prod_stock}</td>
+                        
+                                <td>
+                                <input type="number" class="form-control quantity-input" value="1" min="1" data-id="${ product.prod_id }"> 
+                            </td>
+                                <td>
+                                <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="${ product.prod_id }" data-name="${ product.prod_name }" data-price="${ product.prod_price }">-</button>
+                                <button class="btn btn-extra-sm btn-success add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}" data-categories="${product.fk_category}" >+</button>
+                            </td>
+
+
+                            </tr>`
+                    );
+                });
+
             
-        },
-        dataType: 'json',
-        success: function (response) {
-            const tbody = $('table tbody');
-            tbody.empty();
+            },
 
-            response.products.forEach(function (product) {
+            error: function (xhr, errmsg, err) {
+                const tbody = $('table tbody');
+                tbody.empty(); // Vide la table avant d'afficher le message d'erreur
                 tbody.append(
-                    `<tr class="align-middle product-row table-light">
-                            <th scope="row" hidden>${product.prod_id}</th>
-                            <td title='${product.prod_name}' class="table-overflow-field">${product.prod_name}</td>
-                            <td>${product.fk_category__cat_name}</td>
-                            <td>${product.fk_company__sup_companyname}</td>
-                            <td>${product.prod_price.toFixed(2)}$</td>
-                            <td>${product.prod_stock}</td>
-                     
-                            <td>
-                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="${ product.prod_id }"> 
-                          </td>
-                            <td>
-                            <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="${ product.prod_id }" data-name="${ product.prod_name }" data-price="${ product.prod_price }">-</button>
-                            <button class="btn btn-extra-sm btn-success add-to-cart" data-id="${ product.prod_id }" data-name="${product.prod_name}" data-price="${product.prod_price}">+</button>
-                          </td>
-
-
-                        </tr>`
+                    `<tr>
+                        <td colspan="8" class="text-center h1">Aucun produit trouvé</td>
+                    </tr>`
                 );
-            });
+            
+            
+            }
+        });
+    }
 
-        
-        },
-
-        error: function (xhr, errmsg, err) {
-            const tbody = $('table tbody');
-            tbody.empty(); // Vide la table avant d'afficher le message d'erreur
-            tbody.append(
-                `<tr>
-                    <td colspan="8" class="text-center h1">Aucun produit trouvé</td>
-                </tr>`
-            );
-           
-         
-        }
-    });
-}
-
-$('select[name="cat_select"], select[name="vendor_select"], input[name="product_search"]').on('change keyup', function () {
-    fetchFilteredProducts();
-}
-);
+    $('select[name="cat_select"], select[name="vendor_select"], input[name="product_search"]').on('change keyup', function () {
+        fetchFilteredProducts();
+    }
+    );
 
 function ChangeHeaderArrow(clickedHeader, sortOrder) {
     $('th[data-sort] i').remove();
@@ -266,6 +268,7 @@ $(document).ready(function () {
                     <span>${item.name}: $${(item.price * item.quantity).toFixed(2)}</span>
                     <input type="number" class="form-control quantity-input" data-index="${index}" value="${item.quantity}" style="width:  60px;">
                     <button class="btn btn-danger btn-extra-sm remove-item" data-index="${index}"><i class="bi bi-trash"></i></button>
+                   
                 </div>
             `);
         });
@@ -279,6 +282,7 @@ $(document).ready(function () {
             $('.cart-tps').text('$0.00');
             $('.cart-tvq').text('$0.00');
             $('.cart-total').text('$0.00');
+            
 
         } else {
             var tps = (parseFloat($('#tps_value').data('value')) /  100) * subtotal;
@@ -341,10 +345,12 @@ $(document).ready(function () {
             var quantityInput = $(`input.quantity-input[data-id='${id}']`);
             var quantity = parseInt(quantityInput.val(), 10);
             var instock = $(this).data('stock');
-            
+            var categories = $(this).data('categories');
+        
+            console.log(categories);
+            console.log(name);
 
 
-            
             var type = "product";
             var productExists = cartItems.find(item => item.id === id);
             if (instock <= 0 || instock < quantity) {
@@ -365,6 +371,8 @@ $(document).ready(function () {
 
         $('#clear-cart').click(function () {
             cartItems = []; 
+
+          
             updateCartDisplay(); 
         });
     });

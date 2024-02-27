@@ -79,10 +79,7 @@ def check_giftcard_balance(request):
     else:
         return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
 
-@staff_member_required
-def giftcards(request):
-    giftcard_code = generate_giftcode()
-    return HttpResponse(giftcard_code)
+
 
 @staff_member_required
 def caisse(request):
@@ -192,7 +189,7 @@ def filter_products(request):
     products_data = list(
         
         products.values('prod_id', 'prod_name', 'fk_category__cat_name', 'fk_company__sup_companyname', 'prod_price',
-                        'prod_stock'))
+                        'prod_stock', 'fk_category'))
 
     return JsonResponse({'products': products_data})
 @staff_member_required

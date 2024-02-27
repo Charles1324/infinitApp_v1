@@ -231,7 +231,7 @@
                               <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
                             <td>
                               <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">-</button>
-                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" >+</button>
+                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category}}" >+</button>
                             </td>
                         </tr>
                     {% endfor %}
