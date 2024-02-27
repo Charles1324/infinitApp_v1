@@ -129,7 +129,7 @@ class ServicesReviews(models.Model):
     review_rating = models.IntegerField()
     review_date = models.DateTimeField(blank=True, null=True)
     review_visible = models.IntegerField(blank=True, null=True)
-    review_new = models.IntegerField(blank=True, null=True)
+    review_new = models.IntegerField(default=1)
 
     class Meta:
         managed = False

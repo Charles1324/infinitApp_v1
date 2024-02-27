@@ -135,8 +135,8 @@ def productInfo(request, productId):
 
 def services(request):
     services = Services.objects.all()
-    feedbacks = ServicesReviews.objects.all()
-    nbPage = len(ServicesReviews.objects.all()) / 3
+    feedbacks = ServicesReviews.objects.filter(review_visible=1)
+    nbPage = len(ServicesReviews.objects.filter(review_visible=1)) / 3
 
     data = {"services" : services, "feedbacks" : feedbacks, "nbPage" : nbPage}
     return render(request, "boutique/services.html", data)
@@ -447,8 +447,6 @@ def profil(request):
                 isService = True
                 servId = factureDetail.fk_service.serv_id
 
-            print(servId)
-            print(isService)
             allFacture.append({"facture" : facture, "factureDetail" : factureDetail, "isService" : isService, "servId" : servId})
 
 
@@ -921,7 +919,6 @@ def add_review(request, productId):
 
 @login_required
 def review_service(request, servId):
-    currentDay = datetime.now()
     service = get_object_or_404(Services, serv_id=servId)
 
     data = {"service" : service}
@@ -933,5 +930,26 @@ def add_review_service(request, servId):
     currentDay = datetime.now()
     service = get_object_or_404(Services, serv_id=servId)
 
+    if request.method == "POST":
+        rating = request.POST["rating"]
+        message = request.POST["message"]
+
+        userId = request.user.pk
+        myuser = AuthUser.objects.get(id=userId)
+
+        if int(rating) > 5:
+            rating = 5
+        elif int(rating) < 1:
+            rating = 1
+
+        review = ServicesReviews(
+            fk_service = service,
+            fk_user = myuser,
+            review_message = message,
+            review_rating = int(rating),
+            review_date = currentDay.date(),
+        )
+
+        review.save()
 
     return redirect('profil')
