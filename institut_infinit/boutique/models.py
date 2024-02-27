@@ -109,9 +109,8 @@ class AuthUser(models.Model):
     city = models.CharField(max_length=50, blank=True, null=True)
     postal_code = models.CharField(max_length=7, blank=True, null=True)
     picture = models.CharField(max_length=250, blank=True, null=True)
-    lastminuteoffer = models.IntegerField()
-    newpromo = models.IntegerField()
-    deleted_user = models.IntegerField(blank=True, null=True)
+    lastminuteoffer = models.IntegerField(default=0)
+    newpromo = models.IntegerField(default=0)
     title = models.CharField(max_length=50, blank=True, null=True)
 
     class Meta:
@@ -124,6 +123,9 @@ class ServicesReviews(models.Model):
     fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
     review_message = models.CharField(max_length=500)
     review_rating = models.IntegerField()
+    review_date = models.DateTimeField(blank=True, null=True)
+    review_visible = models.IntegerField(blank=True, null=True)
+    review_new = models.IntegerField(default=1)
 
     class Meta:
         managed = False
@@ -271,3 +273,17 @@ class Cart(models.Model):
     class Meta:
         managed = False
         db_table = 'cart'
+
+class ProductsReviews(models.Model):
+    review_id = models.AutoField(primary_key=True)
+    fk_product = models.ForeignKey(Products, models.DO_NOTHING, db_column='fk_product')
+    fk_user = models.ForeignKey(AuthUser, models.DO_NOTHING, db_column='fk_user')
+    review_date = models.DateTimeField(blank=True, null=True)
+    review_rating = models.IntegerField()
+    review_message = models.CharField(max_length=500)
+    review_visible = models.IntegerField(blank=True, null=True)
+    review_new = models.IntegerField(default=1)
+
+    class Meta:
+        managed = False
+        db_table = 'products_reviews'

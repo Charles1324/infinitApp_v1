@@ -90,6 +90,7 @@ def productInfo(request, productId):
     product = get_object_or_404(Products, prod_id=productId)
     promotions = Promotions.objects.all()
     currentDay = datetime.now()
+    reviews = ProductsReviews.objects.filter(fk_product=productId)
 
     isPromo = False
     newPrice = 0
@@ -109,14 +110,50 @@ def productInfo(request, productId):
     if product.prod_stock == 0:
         inStock = "disabled"
 
-    return render(request, "boutique/produit-info.html", {"product" : product, "newPrice" : newPrice, "isPromo" : isPromo, "inStock" : inStock, "userIsLogin" : userIsLogin})
+    reviewsRating = []
+
+    for review in reviews:
+        ratingFill = []
+        count = 0
+        while count < 5:
+            if count < review.review_rating:
+                ratingFill.append("-fill")
+            else:
+                ratingFill.append("")
+            count += 1
+        
+        reviewsRating.append({"review" : review, "rating" : ratingFill})
+
+    return render(request, "boutique/produit-info.html", {
+        "product" : product,
+        "newPrice" : newPrice,
+        "isPromo" : isPromo,
+        "inStock" : inStock,
+        "reviewsRating" : reviewsRating,
+        "userIsLogin" : userIsLogin
+        })
 
 def services(request):
     services = Services.objects.all()
-    feedbacks = ServicesReviews.objects.all()
-    nbPage = len(ServicesReviews.objects.all()) / 3
+    feedbacks = ServicesReviews.objects.filter(review_visible=1)
+    nbPage = len(ServicesReviews.objects.filter(review_visible=1)) / 3
 
-    data = {"services" : services, "feedbacks" : feedbacks, "nbPage" : nbPage}
+    feedbacksRating = []
+
+    for feedback in feedbacks:
+        
+        ratingFill = []
+        count = 0
+        while count < 5:
+            if count < feedback.review_rating:
+                ratingFill.append("-fill")
+            else:
+                ratingFill.append("")
+            count += 1
+        
+        feedbacksRating.append({"feedback" : feedback, "rating" : ratingFill})
+
+    data = {"services" : services, "feedbacksRating" : feedbacksRating, "nbPage" : nbPage}
     return render(request, "boutique/services.html", data)
 
 def faq(request):
@@ -398,14 +435,6 @@ def profil(request):
     sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
     factures = Invoices.objects.filter(fk_user=userId)
 
-    for facture in factures:
-        if facture.invoice_discount != None:
-            facture.invoice_discount = facture.invoice_discount
-
-    if myuser.phone == None:
-        myuser.lastminuteoffer = False
-        myuser.save()
-
     if request.method == "POST":
         actifAlert = request.POST["actifalert"]
 
@@ -418,8 +447,21 @@ def profil(request):
                 myuser.lastminuteoffer = True
             myuser.save()
 
+    allFacture = []
 
-    data = {"user" : myuser, "sum_credit" : sum_credit_events, "factures" : factures}
+    for facture in factures:
+        facturesDetails = InvoiceDetails.objects.filter(fk_order=facture.invoice_id)
+        for factureDetail in facturesDetails:
+            isService = False
+            servId = ""
+            if factureDetail.fk_service != None:
+                isService = True
+                servId = factureDetail.fk_service.serv_id
+
+            allFacture.append({"facture" : facture, "factureDetail" : factureDetail, "isService" : isService, "servId" : servId})
+
+
+    data = {"user" : myuser, "sum_credit" : sum_credit_events, "allFactures" : allFacture}
     return render(request, "boutique/profil.html", data)
 
 @login_required
@@ -856,3 +898,69 @@ def deleteaccount(request):
 
     logout(request)
     return redirect('boutique-index')
+
+@login_required
+def add_review(request, productId):
+    product = get_object_or_404(Products, prod_id=productId)
+    currentDay = datetime.now()
+
+    if request.method == "POST":
+        rating = request.POST["rating"]
+        message = request.POST["message"]
+
+        userId = request.user.pk
+        myuser = AuthUser.objects.get(id=userId)
+
+        if int(rating) > 5:
+            rating = 5
+        elif int(rating) < 1:
+            rating = 1
+
+        review = ProductsReviews(
+            fk_product = product,
+            fk_user = myuser,
+            review_date = currentDay.date(),
+            review_rating = int(rating),
+            review_message = message
+        )
+
+        review.save()
+
+    return redirect('produit-info', productId)
+
+@login_required
+def review_service(request, servId):
+    service = get_object_or_404(Services, serv_id=servId)
+
+    data = {"service" : service}
+
+    return render(request, "boutique/service_review.html", data)
+
+@login_required
+def add_review_service(request, servId):
+    currentDay = datetime.now()
+    service = get_object_or_404(Services, serv_id=servId)
+
+    if request.method == "POST":
+        rating = request.POST["rating"]
+        message = request.POST["message"]
+
+        userId = request.user.pk
+        myuser = AuthUser.objects.get(id=userId)
+
+        if int(rating) > 5:
+            rating = 5
+        elif int(rating) < 1:
+            rating = 1
+
+        review = ServicesReviews(
+            fk_service = service,
+            fk_user = myuser,
+            review_message = message,
+            review_rating = int(rating),
+            review_date = currentDay.date(),
+        )
+
+        review.save()
+
+    return redirect('profil')

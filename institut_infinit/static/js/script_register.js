@@ -177,17 +177,17 @@ function closeNotifRegister(){
 
 function showPassword(){
     let btn = document.getElementById("btnShowPin");
-    let test = btn.parentElement.parentElement.getElementsByClassName("form-control");
+    let showHide = btn.parentElement.parentElement.getElementsByClassName("form-control");
     
     if(btn.children[0].className == "fa-regular fa-eye")
     {
         btn.innerHTML = '<i class="fa-regular fa-eye-slash"></i>';
-        test[0].attributes[0].nodeValue = "text";
+        showHide[0].attributes[0].nodeValue = "text";
     }
     else
     {
         btn.innerHTML = '<i class="fa-regular fa-eye"></i>';
-        test[0].attributes[0].nodeValue = "id_info_pin";
+        showHide[0].attributes[0].nodeValue = "id_info_pin";
     }
     
 }
