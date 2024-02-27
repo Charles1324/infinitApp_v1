@@ -34,6 +34,8 @@ urlpatterns = [
     path('finalizepayment/', views.finalizePayment, name='finalizepayment'),
     path('sendinvoice/<int:invoice_id>', views.sendinvoice, name='sendinvoice'),
     path('add_review/<str:productId>', views.add_review, name='add_review'),
+    path('review_service/<str:servId>', views.review_service, name='review_service'),
+    path('add_review_service/<str:servId>', views.add_review_service, name='add_review_service'),
 
     # Autre
     path('activate/<str:uidb64>/<str:token>', views.activate, name='activate'),

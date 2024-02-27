@@ -16,6 +16,8 @@
     })
 </script>
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
 {% endblock %}
 
 {% block content %}
@@ -172,17 +174,24 @@
                                     <th scope="col" style="width: 21%;">Statut</th>
                                     <th scope="col" style="width: 13%;">Escompte ($)</th>
                                     <th scope="col" style="width: 8%;">Total</th>
+                                    <th scope="col" style="width: 8%;"></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <!-- Boucle for pour afficher les achats -->
-                                {% for facture in factures %}
+                                {% for allFacture in allFactures %}
                                     <tr class="table-success align-middle">
-                                        <td title="{{ facture.invoice_id }}" data-toggle="toggletip" class="table-overflow-field"># {{ facture.invoice_id }}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_date|date:'Y-m-d' }}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_status }}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{% if facture.invoice_discount != None%}{{ facture.invoice_discount|floatformat:2 }} ${% else %}0{% endif %}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_total }} $</td>
+                                        <td title="{{ facture.invoice_id }}" data-toggle="toggletip" class="table-overflow-field"># {{ allFacture.facture.invoice_id }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ allFacture.facture.invoice_date|date:'Y-m-d' }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ allFacture.facture.invoice_status }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{% if allFacture.facture.invoice_discount != None%}{{ allFacture.facture.invoice_discount|floatformat:2 }} ${% else %}0{% endif %}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ allFacture.facture.invoice_total }} $</td>
+                                        
+                                        {% if allFacture.isService %}
+                                            <td data-toggle="toggletip" class="table-overflow-field text-center" style="font-size: 20px;"><a href="{% url 'review_service' allFacture.servId %}"><i class="bi bi-chat-dots-fill text-black"></i></a></td>
+                                        {% else %}
+                                            <td data-toggle="toggletip" class="table-overflow-field text-center" style="font-size: 20px;"><i class="bi bi-chat-dots-fill" style="color: gray;"></i></td>
+                                        {% endif %}
                                     </tr>
                                 {% endfor %}
                                 <!-- Fin boucle for -->

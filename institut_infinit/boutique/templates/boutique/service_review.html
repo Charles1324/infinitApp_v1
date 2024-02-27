@@ -1,0 +1,62 @@
+{% extends "boutique/base.html" %}
+{% load static %}
+
+{% block title %}Contact{% endblock %}
+
+{% block ajoutLink %}
+
+<script defer src="{% static 'js/script_register.js' %}"></script>
+
+{% endblock %}
+
+{% block content %}
+<section class="space-top space-extra-bottom" style="height: 83vh;">
+    <div id="errorRegisterDj" class="d-flex justify-content-center">
+        {% for message in messages %}
+        <div class="alert box-alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} mb-0 d-flex align-items-center justify-content-between" role="alert">
+            <div>
+                <strong>Message : </strong> {{ message }}
+            </div>
+            <button type="button" class="close btn btn-{% if message.tags == 'error' %}danger{% else %}success{% endif %}" onclick="closeNotifRegister()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+
+        {% endfor %}
+    </div>
+    <div class="container mt-5 h-100">
+        <div class="d-flex justify-content-center align-items-center h-100">
+            <div class="text-center">
+
+                <h3 style="color: var(--gold-light);">Laissez nous un commentaire sur ce service</h3>
+
+                <form method="post" action="{% url 'add_review_service' service.serv_id %}">
+                    {% csrf_token %}
+        
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <input type="text" class="form-control" id="service" name="service" placeholder="Service" value="{{ service.serv_name }}" required disabled>
+                        <label for="service">Service</label>
+                    </div>
+
+                    <div class="form-floating mb-2 col-md-3 mt-1 w-100" style="min-width: 600px;">
+                        <textarea class="form-control" style="min-height: 150px;" name="message" id="message" cols="30" rows="10" placeholder="Message"></textarea>
+                        <label for="message">Message</label>
+                    </div>
+
+                    <div class="mb-2 text-start">
+                        <label for="rating" class="text-white ms-2">Évalutation : </label>
+                        <input id="rating" name="rating" type="number" value="1" max="5" min="1" class="quantity-input">
+                    </div>
+
+
+                    <div class="mb-2">
+                        <button id="connexion" type="submit" class="btn btnRegisterLogin mt-2">Envoyer</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+        
+    </div>
+</section>
+{% endblock %}

@@ -420,10 +420,6 @@ def profil(request):
     sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
     factures = Invoices.objects.filter(fk_user=userId)
 
-    for facture in factures:
-        if facture.invoice_discount != None:
-            facture.invoice_discount = facture.invoice_discount
-
     if myuser.phone == None:
         myuser.lastminuteoffer = False
         myuser.save()
@@ -440,8 +436,23 @@ def profil(request):
                 myuser.lastminuteoffer = True
             myuser.save()
 
+    allFacture = []
 
-    data = {"user" : myuser, "sum_credit" : sum_credit_events, "factures" : factures}
+    for facture in factures:
+        facturesDetails = InvoiceDetails.objects.filter(fk_order=facture.invoice_id)
+        for factureDetail in facturesDetails:
+            isService = False
+            servId = ""
+            if factureDetail.fk_service != None:
+                isService = True
+                servId = factureDetail.fk_service.serv_id
+
+            print(servId)
+            print(isService)
+            allFacture.append({"facture" : facture, "factureDetail" : factureDetail, "isService" : isService, "servId" : servId})
+
+
+    data = {"user" : myuser, "sum_credit" : sum_credit_events, "allFactures" : allFacture}
     return render(request, "boutique/profil.html", data)
 
 @login_required
@@ -907,3 +918,20 @@ def add_review(request, productId):
         review.save()
 
     return redirect('produit-info', productId)
+
+@login_required
+def review_service(request, servId):
+    currentDay = datetime.now()
+    service = get_object_or_404(Services, serv_id=servId)
+
+    data = {"service" : service}
+
+    return render(request, "boutique/service_review.html", data)
+
+@login_required
+def add_review_service(request, servId):
+    currentDay = datetime.now()
+    service = get_object_or_404(Services, serv_id=servId)
+
+
+    return redirect('profil')
