@@ -76,6 +76,7 @@ def custom_login(request):
             error_message = "Accès non-autorisé"
         else:
             error_message = "Nom d'utilisateur ou mot de passe invalide"
+            
     return render(request, 'registration/login.html', {'error_message': error_message})
 
 def custom_logout(request):
