@@ -18,7 +18,39 @@ from django.db.models import Sum
 from django.utils.html import strip_tags
 from django.core.mail import EmailMultiAlternatives
 
-from datetime import datetime
+from datetime import datetime, timedelta
+
+
+# ----------------------------  TEST  ----------------------------
+
+# from django.db.models.signals import pre_save, post_save
+# from django.dispatch import receiver
+# from django.utils import timezone
+# from django_q.tasks import schedule
+# from .tasks import send_promotion_emails
+
+
+# @receiver(pre_save, sender=Promotions)
+# def cancel_scheduled_email(promotion_id, **kwargs):
+#     schedule.objects.filter(func='boutique.tasks.send_promotion_emails', args=f'[{promotion_id}]').delete()
+
+# @receiver(post_save, sender=Promotions)
+# def scheduled_email(sender, instance, created, **kwargs):
+#     print('1')
+#     if created or (instance.promo_datestart > timezone.now()):
+#         print('2')
+#         maintenant = timezone.now()
+#         diff_seconds = (instance.date_debut - maintenant).total_seconds() if (instance.date_debut - maintenant) > timedelta(0) else 0
+#         schedule(
+#             "boutique.tasks.send_promotion_emails",
+#             instance.id,
+#             delay=max(diff_seconds, 0)
+#         )
+#         print('3')
+
+# ----------------------------------------------------------------
+
+
 
 def index(request):
     infos = get_object_or_404(Infos, info_id=1)

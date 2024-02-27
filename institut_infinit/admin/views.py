@@ -13,6 +13,36 @@ from django.db.models import Sum, Count
 from .models import *
 from .forms import *
 
+
+# ----------------------------  TEST  ----------------------------
+
+from django.db.models.signals import pre_save, post_save
+from django.dispatch import receiver
+from django.utils import timezone
+from django_q.tasks import schedule
+from .tasks import send_promotion_emails
+from datetime import datetime, timedelta
+from django_q.tasks import async_task
+
+
+# @receiver(pre_save, sender=Promotions)
+# def cancel_scheduled_email(promotion_id, **kwargs):
+#     schedule.objects.filter(func='admin.tasks.send_promotion_emails', args=f'[{promotion_id}]').delete()
+
+@receiver(post_save, sender=Promotions)
+def scheduled_email(sender, instance, created, **kwargs):
+    if created or (instance.promo_datestart > timezone.now()):
+        maintenant = datetime.now()
+        diff_seconds = (instance.promo_datestart - maintenant.date()).total_seconds() if (instance.promo_datestart - maintenant.date()) > timedelta(0) else 0
+        async_task(
+            "admin.tasks.send_promotion_emails",
+            instance.promo_id,
+            delay=20,
+            next_run=maintenant.date() + timedelta(minutes=1)
+        )
+
+# ----------------------------------------------------------------
+
 def is_superuser(user):
     return user.is_superuser
 superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)
@@ -341,7 +371,11 @@ def print_invoice(request, invoice_id):
     sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
     subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
     printconfirmation = True
-    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
+    print(sum_credit_events)
+    print(printconfirmation)
+    print(related_services)
+    data = {'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation}
+    return render(request, "admin/printform/print_invoice.html", data)
 
 @superuser_required
 def view_print_invoice(request, invoice_id):
@@ -731,8 +765,8 @@ def toggle_servreview_visibility(request, review_id):
 @superuser_required
 def promotions(request):
     promotions = Promotions.objects.all()
-    now = datetime.date.today()
-    return render(request, "admin/promotions.html", {'promotions': promotions, 'now': now})
+    now = datetime.now()
+    return render(request, "admin/promotions.html", {'promotions': promotions, 'now': now.date()})
 
 @superuser_required
 def edit_promotion(request, promo_id=None):

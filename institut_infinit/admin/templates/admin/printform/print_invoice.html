@@ -91,7 +91,7 @@
         </div>
     </div>
     
-    {% if printconfirmation %}
+    {% if printconfirmation == True %}
         <script src="{% static 'js/admin/admin.js' %}"></script> 
         <script>showPrintConfirmation()</script>
     {% endif %}

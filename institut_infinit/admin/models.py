@@ -467,3 +467,13 @@ class InfosImgAcceuil(models.Model):
     class Meta:
         managed = False
         db_table = 'infos_img_acceuil'
+
+
+class ProductsNotifications(models.Model):
+    fk_product = models.IntegerField()
+    fk_user = models.IntegerField()
+    prodnotif_sentdate = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'products_notifications'

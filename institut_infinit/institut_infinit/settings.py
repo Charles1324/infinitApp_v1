@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_q',
     'boutique',
     'admin',
     'caisse',
@@ -152,3 +153,27 @@ STATIC_ROOT = os.path.join(BASE_DIR)
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 SECURE_CROSS_ORIGIN_OPENER_POLICY='None'
+
+
+Q_CLUSTER = {
+    'name': 'institut_infinit',
+    'workers': 8,
+    'timeout': 60,
+    'broker_class': 'admin.broker.CustomBroker'
+}
+
+Q_CLUSTER = {
+    'name': 'institut_infinit',
+    'workers': 8,
+    'recycle': 500,
+    'timeout': 60,
+    'compress': True,
+    'save_limit': 250,
+    'queue_limit': 500,
+    'cpu_affinity': 1,
+    'label': 'Django Q',
+    'redis': {
+        'host': '127.0.0.1',
+        'port': 6379,
+        'db': 0, }
+}
