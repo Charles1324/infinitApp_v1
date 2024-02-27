@@ -435,10 +435,6 @@ def profil(request):
     sum_credit_events = Credits.objects.filter(fk_user=userId).aggregate(Sum('credit_event'))
     factures = Invoices.objects.filter(fk_user=userId)
 
-    if myuser.phone == None:
-        myuser.lastminuteoffer = False
-        myuser.save()
-
     if request.method == "POST":
         actifAlert = request.POST["actifalert"]
 

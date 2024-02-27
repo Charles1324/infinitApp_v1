@@ -49,7 +49,6 @@ class Services(models.Model):
     serv_name = models.CharField(max_length=20)
     serv_price = models.FloatField()
     serv_description = models.CharField(max_length=141)
-    serv_image = models.CharField(max_length=1500, blank=True, null=True)
     serv_homepage = models.IntegerField(blank=True, null=True)
     serv_visible = models.IntegerField()
 
@@ -109,9 +108,7 @@ class AuthUser(models.Model):
     country = models.CharField(max_length=6)
     city = models.CharField(max_length=50, blank=True, null=True)
     postal_code = models.CharField(max_length=7, blank=True, null=True)
-    contactmode = models.CharField(max_length=15)
     picture = models.CharField(max_length=250, blank=True, null=True)
-    rappelrdv = models.IntegerField(default=0)
     lastminuteoffer = models.IntegerField(default=0)
     newpromo = models.IntegerField(default=0)
     title = models.CharField(max_length=50, blank=True, null=True)
