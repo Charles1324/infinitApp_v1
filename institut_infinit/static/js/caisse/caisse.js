@@ -2,6 +2,10 @@ function resetPage() {
     location.reload();
 }
 
+function returnToAdmin() {
+    window.location.href = '/admin/homepage';
+}
+
 
 
 $('.autocomplete-customer').autocomplete({
@@ -293,6 +297,7 @@ $(document).ready(function () {
             $('.cart-tps').text(`$${tps.toFixed(2)}`);
             $('.cart-tvq').text(`$${tvq.toFixed(2)}`);
             $('.cart-total').text(`$${total.toFixed(2)}`);
+            $('.cart-pretotal').text(`$${total.toFixed(2)}`);
         }
     }
     $(document).on('input', '.quantity-input', function () {
@@ -553,7 +558,7 @@ $(document).ready(function () {
         var giftcardUsed = $('#gift-balance').text().replace('$', '').replace('-', '').trim().replace(' ', '');
         var pointsUsed = $('#points-balance').text().replace('$', '').replace('-', '').trim().replace(' ', '');
         var dataToSend = {
-            cartTotal: $('.cart-total').text().replace('$', ''),
+            cartTotal: $('.cart-pretotal').text().replace('$', ''),
             subtotal: $('.cart-subtotal').text().replace('$', ''),
             userID: parseInt($('#id_selected_customer_id').val()),
             tps: $('.cart-tps').text().replace('$', ''),
@@ -577,6 +582,7 @@ $(document).ready(function () {
             contentType: 'application/json',
             data: JSON.stringify(dataToSend),
             success: function(response) {
+               
       
                 console.log(response.message);
                 $('#invoice_id').val(response.invoice_id);

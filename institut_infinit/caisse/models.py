@@ -56,9 +56,8 @@ class AuthUser(models.Model):
     country = models.CharField(max_length=6)
     city = models.CharField(max_length=50, blank=True, null=True)
     postal_code = models.CharField(max_length=7, blank=True, null=True)
-    contactmode = models.CharField(max_length=15)
     picture = models.CharField(max_length=250, blank=True, null=True)
-    rappelrdv = models.IntegerField()
+
     lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
 
@@ -176,7 +175,7 @@ class GiftcardsTransactions(models.Model):
     giftt_id = models.AutoField(primary_key=True)
     fk_giftcard = models.ForeignKey(Giftcards, models.DO_NOTHING, db_column='fk_giftcard')
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice')
-    giftt_event = models.IntegerField()
+    giftt_event = models.FloatField()
 
     class Meta:
         managed = False
@@ -231,7 +230,7 @@ class Invoices(models.Model):
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()
     invoice_tvq = models.FloatField()    
-    invoice_discount = models.IntegerField(blank=True, null=True)
+    invoice_discount = models.FloatField(blank=True, null=True)
     invoice_status = models.CharField(max_length=23)
     invoice_location = models.CharField(max_length=15)
     fk_paymentmethod = models.ForeignKey('PaymentMethod', models.DO_NOTHING, db_column='fk_paymentmethod')
@@ -315,7 +314,7 @@ class Services(models.Model):
     serv_name = models.CharField(max_length=150)
     serv_price = models.FloatField()
     serv_description = models.CharField(max_length=2500)
-    serv_image = models.CharField(max_length=1500, blank=True, null=True)
+
     serv_visible = models.IntegerField()
 
     class Meta:
