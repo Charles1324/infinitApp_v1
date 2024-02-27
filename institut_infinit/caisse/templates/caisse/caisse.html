@@ -31,6 +31,7 @@
       <div class="header">
         <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px; margin-top: 10px; margin-bottom: 10px;">
         <button onclick="returnToAdmin()">Retour</button>
+        <button id="lockButton">Verrouiller la Page</button>
       </div>
     </div>
   </div>
@@ -480,6 +481,22 @@
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
         <button type="button" class="btn btn-primary" id="print_invoice_confirm" >Oui</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="pinlockModal" tabindex="-1" aria-labelledby="pinlockModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="pinlockModalLabel">Déverouillage de la caisse</h5>
+
+      </div>
+      <p>Veuillez entrer le PIN pour déverrouiller:</p>
+      <input type="password" id="pinInput">
+      <button onclick="checkPin()">Valider</button>
+      </div>
+
     </div>
   </div>
 </div>

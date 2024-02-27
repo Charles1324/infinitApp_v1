@@ -6,7 +6,14 @@ function returnToAdmin() {
     window.location.href = '/admin/homepage';
 }
 
-
+function checkPin() {
+    var pin = document.getElementById('pinInput').value;
+    if(pin == "1234") { // Remplacez "1234" par votre PIN
+      $('#pinlockModal').modal('hide');
+    } else {
+      alert("PIN incorrect");
+    }
+  }
 
 $('.autocomplete-customer').autocomplete({
     source: function (request, response) {
@@ -340,7 +347,20 @@ $(document).ready(function () {
     
     });
 
+    $(document).ready(function() {
+        $('#lockButton').click(function() {
+          $('#pinlockModal').modal({
+            backdrop: 'static',
+            keyboard: false
+          });
+          $('#pinlockModal').modal('show');
+        });
+      });
+
     $(document).ready(function () {
+
+    
+
        
 
         $(document).on('click', '.add-to-cart', function () {
