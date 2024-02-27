@@ -256,6 +256,7 @@ def create_invoice(request):
     try:
 
         giftcard_code = None
+        giftcards_info = []
         # Parse les données JSON reçues
         data = json.loads(request.body)
         
@@ -308,7 +309,13 @@ def create_invoice(request):
                                     
                     giftcard_code, giftcard_balance, creation_date = generate_giftcode(productSelect.prod_price)
                    
-                    Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=giftcard_balance, gift_creationdate=creation_date)
+                    
+
+                    giftcards_info.append({
+                        "giftcard_code": giftcard_code,
+                        "giftcard_balance": giftcard_balance,
+                        "creation_date": creation_date
+                    })
                  
 
                     
@@ -354,8 +361,8 @@ def create_invoice(request):
             
         }
 
-        if giftcard_code:
-            data_to_return["giftcard_code"] = giftcard_code
+        if giftcards_info:
+            data_to_return["giftcards"] = giftcards_info
 
         
         
