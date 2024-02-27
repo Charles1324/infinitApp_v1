@@ -6,6 +6,7 @@
 {% block ajoutLink %}
 <link rel="stylesheet" href="{% static 'css/glide.core.min.css' %}">
 <link rel="stylesheet" href="{% static 'css/glide.theme.min.css' %}">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 {% endblock %}
 
 {% block content %}
@@ -50,7 +51,7 @@
             <ul class="glide__slides">
 
                 <!-- Boucle for pour les feedback -->
-                {% for feedback in feedbacks %}
+                {% for feedbackRating in feedbacksRating %}
 
                     {% if forloop.counter0|divisibleby:3 %}
                         <li class="glide__slide d-flex justify-content-center">
@@ -58,12 +59,22 @@
 
                         <!-- Box feedback 1 -->
                         <div class="col-md-4 d-flex align-items-center feedback-card">
-                            <div class="text-start">
-                                <div class="d-flex">
-                                    <h5 class="section-heading mb-0 me-2">{{ feedback.fk_user.first_name }} {{ feedback.fk_user.last_name }}</h5>
-                                    <p class="mb-0" style="color: var(--light-gray);">{{ feedback.review_date|date:"d M Y" }}</p>
+                            <div class="text-start w-100">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <div class="d-flex">
+                                            <h5 class="section-heading mb-0 me-2">{{ feedbackRating.feedback.fk_user.first_name }} {{ feedbackRating.feedback.fk_user.last_name }}</h5>
+                                            <p class="mb-0" style="color: var(--light-gray);">{{ feedbackRating.feedback.review_date|date:"d M Y" }}</p>
+                                        </div>
+                                        <p class="mb-0">{{ feedbackRating.feedback.fk_service.serv_name }}</p>
+                                    </div>
+                                    <div>
+                                        {% for rating in feedbackRating.rating %}
+                                            <i class="bi bi-star{{ rating }}" style="color: var(--gold-light);"></i>
+                                        {% endfor %}
+                                    </div>
                                 </div>
-                                <p class="mb-0" style="color: var(--light-gray);">{{ feedback.review_message }}</p>
+                                <p class="mb-0" style="color: var(--light-gray);">{{ feedbackRating.feedback.review_message }}</p>
                             </div>
                         </div>
 
@@ -85,7 +96,7 @@
         <div class="glide__bullets" data-glide-el="controls[nav]">
 
             <!-- Boucle for pour le nombre de "bullet" **** IMPORTANT : Le prochain bullet dois avoir un "data-glide-dir" = a 1 ensuit 2 ... -->
-            {% for feedback in feedbacks %}
+            {% for feedback in feedbacksRating %}
 
                 {% if forloop.counter0 < nbPage %}
                     <button class="glide__bullet" data-glide-dir="={{ forloop.counter0 }}"></button>

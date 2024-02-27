@@ -116,7 +116,7 @@ def productInfo(request, productId):
         ratingFill = []
         count = 0
         while count < 5:
-            if count <= review.review_rating:
+            if count < review.review_rating:
                 ratingFill.append("-fill")
             else:
                 ratingFill.append("")
@@ -138,7 +138,22 @@ def services(request):
     feedbacks = ServicesReviews.objects.filter(review_visible=1)
     nbPage = len(ServicesReviews.objects.filter(review_visible=1)) / 3
 
-    data = {"services" : services, "feedbacks" : feedbacks, "nbPage" : nbPage}
+    feedbacksRating = []
+
+    for feedback in feedbacks:
+        
+        ratingFill = []
+        count = 0
+        while count < 5:
+            if count < feedback.review_rating:
+                ratingFill.append("-fill")
+            else:
+                ratingFill.append("")
+            count += 1
+        
+        feedbacksRating.append({"feedback" : feedback, "rating" : ratingFill})
+
+    data = {"services" : services, "feedbacksRating" : feedbacksRating, "nbPage" : nbPage}
     return render(request, "boutique/services.html", data)
 
 def faq(request):
