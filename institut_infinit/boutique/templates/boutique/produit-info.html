@@ -91,27 +91,29 @@
 
         <div class="row d-flex justify-content-center align-items-center">
             {% for reviewRating in reviewsRating %}
-            <div class="col-md-2 review-product-card w-25 mt-2">
-                <div class="text-start w-100 h-100">
-    
-                    <div class="d-flex justify-content-between">
-                        <div class="d-flex">
-                            <h4 class="section-heading mb-0 me-3 text-white fw-normal">{{ reviewRating.review.fk_user.first_name|capfirst }} {{ reviewRating.review.fk_user.last_name|capfirst }}</h4>
-                            <p class="mb-0">{{ reviewRating.review.review_date|date:"d M Y" }}</p>
+                {% if reviewRating.review.review_visible %}
+                    <div class="col-md-2 review-product-card w-25 mt-2">
+                        <div class="text-start w-100 h-100">
+            
+                            <div class="d-flex justify-content-between">
+                                <div class="d-flex">
+                                    <h4 class="section-heading mb-0 me-3 text-white fw-normal">{{ reviewRating.review.fk_user.first_name|capfirst }} {{ reviewRating.review.fk_user.last_name|capfirst }}</h4>
+                                    <p class="mb-0">{{ reviewRating.review.review_date|date:"d M Y" }}</p>
+                                </div>
+            
+                                <div>
+                                    {% for rating in reviewRating.rating %}
+                                        <i class="bi bi-star{{ rating }}" style="color: var(--gold-light);"></i>
+                                    {% endfor %}
+                                </div>
+            
+                            </div>
+                            
+                                <p class="mb-0" style="color: var(--light-gray);">{{ reviewRating.review.review_message }}</p>
+                                
                         </div>
-    
-                        <div>
-                            {% for rating in reviewRating.rating %}
-                                <i class="bi bi-star{{ rating }}" style="color: var(--gold-light);"></i>
-                            {% endfor %}
-                        </div>
-    
                     </div>
-                    
-                        <p class="mb-0" style="color: var(--light-gray);">{{ reviewRating.review.review_message }}</p>
-                        
-                </div>
-            </div>
+                {% endif %}
             {% endfor %}
     
             {% if userIsLogin %}
