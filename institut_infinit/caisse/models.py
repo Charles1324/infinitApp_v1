@@ -58,8 +58,6 @@ class AuthUser(models.Model):
     postal_code = models.CharField(max_length=7, blank=True, null=True)
     contactmode = models.CharField(max_length=15)
     picture = models.CharField(max_length=250, blank=True, null=True)
-    rappelrdv = models.IntegerField()
-    lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
 
     class Meta:
