@@ -95,14 +95,14 @@ class TreatmentsPlans(models.Model):
 class AuthUser(models.Model):
     password = models.CharField(max_length=128)
     last_login = models.DateTimeField(blank=True, null=True)
-    is_superuser = models.IntegerField(default=0)
+    is_superuser = models.IntegerField()
     username = models.CharField(unique=True, max_length=150)
     first_name = models.CharField(max_length=150)
     last_name = models.CharField(max_length=150)
     email = models.CharField(max_length=254, blank=True, null=True)
-    is_staff = models.IntegerField(default=0)
-    is_active = models.IntegerField(default=0)
-    date_joined = models.DateTimeField(auto_now_add=True)
+    is_staff = models.IntegerField()
+    is_active = models.IntegerField()
+    date_joined = models.DateTimeField()
     phone = models.CharField(max_length=12, blank=True, null=True)
     address = models.CharField(max_length=200, blank=True, null=True)
     region = models.CharField(max_length=6)
@@ -110,9 +110,10 @@ class AuthUser(models.Model):
     city = models.CharField(max_length=50, blank=True, null=True)
     postal_code = models.CharField(max_length=7, blank=True, null=True)
     picture = models.CharField(max_length=250, blank=True, null=True)
-    newpromo = models.IntegerField(default=0)
-    title = models.CharField(max_length=50, blank=True, null=True)
+    lastminuteoffer = models.IntegerField()
+    newpromo = models.IntegerField()
     deleted_user = models.IntegerField(blank=True, null=True)
+    title = models.CharField(max_length=50, blank=True, null=True)
 
     class Meta:
         managed = False
