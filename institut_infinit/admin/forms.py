@@ -158,12 +158,11 @@ class PromotionForm(forms.ModelForm):
 class ServiceForm(forms.ModelForm):
     class Meta:
         model = Services
-        fields = ['serv_name', 'serv_price', 'serv_description', 'serv_image']
+        fields = ['serv_name', 'serv_price', 'serv_description']
         widgets = {
             'serv_name': forms.TextInput(attrs={'class': 'form-control'}),
             'serv_price': forms.NumberInput(attrs={'class': 'form-control'}),
-            'serv_description': forms.Textarea(attrs={'class': 'form-control'}),
-            'serv_image': forms.TextInput(attrs={'class': 'form-control', 'rows': '4'}),        
+            'serv_description': forms.Textarea(attrs={'class': 'form-control'}),   
         }
 
 class FAQForm(forms.ModelForm):

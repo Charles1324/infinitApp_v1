@@ -312,11 +312,11 @@ class Promotions(models.Model):
 
 class Services(models.Model):
     serv_id = models.AutoField(primary_key=True)
-    serv_name = models.CharField(max_length=150)
+    serv_name = models.CharField(max_length=20)
     serv_price = models.FloatField()
-    serv_description = models.CharField(max_length=2500)
-    serv_image = models.CharField(max_length=1500, blank=True, null=True)
-    serv_visible = models.IntegerField()
+    serv_description = models.CharField(max_length=141)
+    serv_homepage = models.IntegerField(blank=True, null=True)
+    serv_visible = models.IntegerField(default=1)
 
     class Meta:
         managed = False

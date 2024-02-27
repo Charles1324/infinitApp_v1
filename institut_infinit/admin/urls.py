@@ -121,7 +121,10 @@ urlpatterns = [
     path('getOnlineOrders/<str:area>/', getOnlineOrders, name='getOnlineOrders'),
     path('getAchievementsImg/<int:fk_service>/', getAchievementsImg, name='getAchievementsImg'),
     path('getSuppliers/', getSuppliers, name="getSuppliers"),
-
+    path('getPromotionsImages/', getPromotionsImages, name="getPromotionsImages"),
     #Exportation de donnees pour le client -> courriel
     path('exportationclient/<int:id>/', exportation_client, name='exportation_client'),
 ]
+# Serve media files during development
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

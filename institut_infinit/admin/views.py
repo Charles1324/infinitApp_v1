@@ -1,3 +1,4 @@
+import json
 import os, uuid, datetime
 from django.conf import settings
 from django.contrib import messages
@@ -89,7 +90,6 @@ def custom_logout(request):
 def homepage(request):
     os.makedirs(f"static/media/img/pictures/", exist_ok=True)
     os.makedirs(f"static/media/img/infos/", exist_ok=True)
-    os.makedirs(f"static/media/img/services/", exist_ok=True)
     os.makedirs(f"static/media/img/products/", exist_ok=True)
     os.makedirs(f"static/media/img/promotions/", exist_ok=True)
     os.makedirs(f"static/media/img/treatments/", exist_ok=True)
@@ -569,20 +569,8 @@ def edit_service(request, serv_id=None):
 
     if request.method == 'POST':
         form = ServiceForm(request.POST or None, request.FILES or None, instance=service)
-        if request.FILES.get('fileinput_serv_image'):
-            random_str = str(uuid.uuid4())
-            filename = f'{random_str}_{request.FILES["fileinput_serv_image"].name}'
-            filepath = 'static/media/img/services/'
-            if service and service.serv_image:
-                handle_remove_files(service.serv_image)
-            handle_uploaded_files(request.FILES['fileinput_serv_image'], filename, filepath)
-            service = form.save(commit=False)
-            service.serv_image = f'{filepath}{filename}'
-            service.save()
-            return redirect('admin-products')
-        else:
-            form.save()
-            return redirect('admin-products')
+        form.save()
+        return redirect('admin-products')
     else:
         new_reviewcount = 0
         if reviews is not None: 
@@ -693,8 +681,8 @@ def edit_product(request, prod_id=None):
         if request.FILES.get('fileinput_prod_image'):
             random_str = str(uuid.uuid4())
             filename = f'{random_str}_{request.FILES["fileinput_prod_image"].name}'
-            filepath = 'static/media/img/products/'
-            if product and (product.prod_image != "static/media/img/products/blank_product.png"):
+            filepath = 'media/img/products/'
+            if product and (product.prod_image != "media/img/products/blank_product.png"):
                 handle_remove_files(product.prod_image)
             handle_uploaded_files(request.FILES['fileinput_prod_image'], filename, filepath)
             product = form.save(commit=False)
@@ -1061,6 +1049,11 @@ def getOnlineOrders(request, area):
     return JsonResponse({"onlineorders": list(onlineorders)})
 
 
+def getPromotionsImages(request):
+    image_dir = os.path.join(settings.STATIC_ROOT, 'static', 'media', 'img', 'promotions')
+    files = os.listdir(image_dir)
+    image_urls = [request.build_absolute_uri(os.path.join(settings.STATIC_URL, 'media', 'img', 'promotions', filename)) for filename in files]
+    return JsonResponse({'image_urls': image_urls})
 
 
 
@@ -1100,7 +1093,6 @@ def upload_files(request, id):
             form = FileUploadForm(request.POST, request.FILES)
             if form.is_valid():
                 user_folder_path = f"media/img/pictures/{id}/"
-                user_folder_path = f"static/media/img/pictures/{id}/"
                 file = request.FILES['file1']
                 handle_uploaded_file(file, user_folder_path)
 

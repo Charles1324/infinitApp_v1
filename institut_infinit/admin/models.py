@@ -368,7 +368,6 @@ class Services(models.Model):
     serv_name = models.CharField(max_length=20)
     serv_price = models.FloatField()
     serv_description = models.CharField(max_length=141)
-    serv_image = models.CharField(max_length=1500, blank=True, null=True)
     serv_homepage = models.IntegerField(blank=True, null=True)
     serv_visible = models.IntegerField(default=1)
 
