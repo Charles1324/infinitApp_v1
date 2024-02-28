@@ -83,6 +83,7 @@ class AuthUserUserPermissions(models.Model):
     user = models.ForeignKey(AuthUser, models.DO_NOTHING)
     permission = models.ForeignKey(AuthPermission, models.DO_NOTHING)
 
+
     class Meta:
         managed = False
         db_table = 'auth_user_user_permissions'
@@ -176,7 +177,7 @@ class GiftcardsTransactions(models.Model):
     giftt_id = models.AutoField(primary_key=True)
     fk_giftcard = models.ForeignKey(Giftcards, models.DO_NOTHING, db_column='fk_giftcard')
     fk_invoice = models.ForeignKey('Invoices', models.DO_NOTHING, db_column='fk_invoice')
-    giftt_event = models.IntegerField()
+    giftt_event = models.FloatField()
 
     class Meta:
         managed = False
@@ -200,6 +201,8 @@ class Infos(models.Model):
     info_tps = models.FloatField()
     info_tvq = models.FloatField()
     info_credits_ponderation = models.FloatField()
+    info_pin = models.IntegerField()
+    # info_websiteurl = models.CharField(max_length=150)
 
     class Meta:
         managed = False
@@ -231,7 +234,7 @@ class Invoices(models.Model):
     invoice_total = models.FloatField()
     invoice_tps = models.FloatField()
     invoice_tvq = models.FloatField()    
-    invoice_discount = models.IntegerField(blank=True, null=True)
+    invoice_discount = models.FloatField(blank=True, null=True)
     invoice_status = models.CharField(max_length=23)
     invoice_location = models.CharField(max_length=15)
     fk_paymentmethod = models.ForeignKey('PaymentMethod', models.DO_NOTHING, db_column='fk_paymentmethod')

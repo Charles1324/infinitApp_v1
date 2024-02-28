@@ -20,6 +20,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 
 
 def caisse_login(request):
+    
     error_message = None
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -80,9 +81,18 @@ def check_giftcard_balance(request):
         return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
 
 
+def lock_caisse(request):
+    request.session['is_locked'] = True
+    return JsonResponse({'status': 'locked'})
+
+
+def unlock_caisse(request):
+    request.session['is_locked'] = False
+    return JsonResponse({'status': 'unlocked'})
 
 @staff_member_required
 def caisse(request):
+    is_locked = request.session.get('is_locked', False)
     
     customer = CaisseClientForms()
     service = CaisseServiceForms()
@@ -278,6 +288,7 @@ def create_invoice(request):
         pointEarned = int(subtotal * pointsRatio)
         giftcardCode = data['giftcardCode']
 
+
         
     
 
@@ -299,9 +310,13 @@ def create_invoice(request):
             if product['type'] == "product":
                 productSelect = Products.objects.get(prod_id=product['id'])
                 productInstock = productSelect.prod_stock - product['quantity']
+
                 Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
 
                 if productSelect.fk_category_id == 9595:
+                 
+
+                  for i in range(product['quantity']):
                     
                                     
                     giftcard_code, giftcard_balance, creation_date = generate_giftcode(productSelect.prod_price)
@@ -343,6 +358,7 @@ def create_invoice(request):
         if giftcardused != 0:
             giftcard = Giftcards.objects.get(gift_code=giftcardCode)
             GiftcardsTransactions.objects.create(fk_giftcard=giftcard, giftt_event=giftcardused, fk_invoice=invoice)
+            print("Valeur de giftcardused:", giftcardused)
 
         if pointsused != 0:
             Credits.objects.create(fk_user=user, credit_event=pointsused, fk_invoice=invoice)
@@ -361,6 +377,9 @@ def create_invoice(request):
         if giftcards_info:
             data_to_return["giftcards"] = giftcards_info
 
+        else:
+            data_to_return["giftcards"] = []  
+
         
         
         return JsonResponse(data_to_return)
@@ -378,16 +397,31 @@ def invoices(request):
     return render(request, "admin/invoices.html", {'invoices': invoices, 'invoicedetails' : invoicedetails, 'authuser' : authuser, 'paymentmethod' : paymentmethod, 'promotions' : promotions, 'products' : products})
 
     
-def print_invoice(request, invoice_id):   
+def print_invoice(request, invoice_id):
     now = datetime.date.today()
     invoice = get_object_or_404(Invoices, invoice_id=invoice_id)
     infos = get_object_or_404(Infos, info_id=1)
-    credits = get_object_or_404(Credits, fk_invoice=invoice_id, credit_event__gte=0)
+    giftcardtrans = GiftcardsTransactions.objects.filter(fk_invoice=invoice_id)
+    credits = Credits.objects.filter(fk_invoice=invoice_id, credit_event__gte=0)
+    spentcredits = Credits.objects.filter(fk_invoice=invoice_id, credit_event__lte=0)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)
-    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)   
-    sum_credit_events = Credits.objects.filter(fk_user=invoice.fk_user).aggregate(Sum('credit_event'))
+    related_services = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_service__isnull=False)
     subtotal = invoice.invoice_total - (invoice.invoice_tps + invoice.invoice_tvq)
-    printconfirmation = True
-    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'sum_credit_events': sum_credit_events, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation})
+    giftcardtransvalue = giftcardtrans.first()
+    spentcreditsvalue = spentcredits.first()
 
-    
+    if spentcredits.exists() and giftcardtrans.exists():
+        spentcreditsindollar = spentcreditsvalue.credit_event / 100
+        balancedue = (invoice.invoice_total + spentcreditsindollar) - giftcardtransvalue.giftt_event
+    elif spentcredits.exists() and not giftcardtrans.exists():
+        spentcreditsindollar = spentcreditsvalue.credit_event / 100
+        balancedue = invoice.invoice_total + spentcreditsindollar
+    elif giftcardtrans.exists() and not spentcredits.exists():
+        spentcreditsindollar = 0
+        balancedue = invoice.invoice_total - giftcardtransvalue.giftt_event
+    else:
+        spentcreditsindollar = 0
+        balancedue = invoice.invoice_total
+
+    printconfirmation = True
+    return render(request, "admin/printform/print_invoice.html",{'invoice': invoice,'related_products': related_products, 'related_services': related_services, 'infos': infos, 'now': now, 'credits': credits, 'subtotal': subtotal, 'printconfirmation': printconfirmation, 'spentcreditsindollar': spentcreditsindollar, 'giftcardtransvalue': giftcardtransvalue, 'balancedue': balancedue})

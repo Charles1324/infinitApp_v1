@@ -14,6 +14,15 @@
 </script>
 
 <script src="https://unpkg.com/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js
+"></script>
+<link href="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
+" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 
 
@@ -25,17 +34,22 @@
 <body>
 
 
-<div class="container-fluid bg-lightgrey h-100 w-100">
-  <div class="row">
-    <div class="col-12  bg-black">
-      <div class="header">
-        <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px; margin-top: 10px; margin-bottom: 10px;">
-      
+  <div class="container-fluid bg-lightgrey">
+    <div class="row bg-black">
+      <div class="col-12 d-flex align-items-center justify-content-start py-2">
+        <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px;">
+        <button class="ms-5 btn btn-secondary" onclick="returnToAdmin()">
+          <i class="bi bi-arrow-return-left"></i> Retour
+        </button>
+        <button class="ms-3 btn btn-danger" id="lockButton">
+          <i class="bi bi-lock"></i> Verrouiller la caisse
+        </button>
       </div>
     </div>
   </div>
+  
 
-  <div class="row mt-3">
+  <div class="row mt-3 mx-2 bg-lightgrey">
     
     <div class="col-3">
       <div class="title">Infos client</div>
@@ -103,18 +117,9 @@
               <div class="mb-2">
                 <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter un nouveau  client</button>
             </div>
-          
-        
-             
-             
 
             </form>
         
-              
-              <!-- Bouton -->
-    
-    
-          
 
         
         <!-- Séparateur -->
@@ -165,22 +170,22 @@
     
 
           
-    <div class="col-7">
-      <div class="title">Infos produits</div>
-        <input type="text" class="search-bar form-control mb-2" placeholder="Recherche..." name="product_search">
-      
-        <!-- Select box côte à côte -->
-        <div class="row mb-2">
-          <div class="col-6">
-            <select class="form-control" name="cat_select">
-              <option value="">Tout les catégories</option>
+  <div class="col-7">
+    <div class="title">Infos produits</div>
+      <input type="text" class="search-bar form-control mb-2 mt-1" placeholder="Recherche..." name="product_search">
+    
+      <!-- Select box côte à côte -->
+      <div class="row mb-2">
+        <div class="col-md-6 mb-3">
+          <select class="form-select" name="cat_select">
+            <option value="">Tout les catégories</option>
              {% for productscategory in productscategories %}
               <option value="{{ productscategory.category_id }}">{{ productscategory.cat_name }}</option>
               {% endfor %}
             </select>
           </div>
-          <div class="col-6">
-            <select class="form-control" name="vendor_select">
+          <div class="col-md-6 mb-3">
+            <select class="form-select" name="vendor_select">
               <option value="">Tout les fournisseurs</option>
               {% for productssupplier in productssuppliers %}
               <option value="{{ productssupplier.sup_id }}">{{ productssupplier.sup_companyname }}</option>
@@ -189,86 +194,67 @@
           </div>
         </div>
         
-        <div class="tables-productsize table-scroll" >
-            <table class="table table-sm">
-                <thead class="thead-static table-dark">
-                    <tr>
-                      
-                        <th scope="col" style="width: 1%;" hidden>ID
-                          <i></i></th>
-                        <th class="cursor-pointer prod_name-table" scope="col" style="width: 8%;" data-sort="prod_name" data-sort-order="desc">Nom
-                        <i class="bi bi-arrow-down"></i></th>
-                        <th class="cursor-pointer categ-table" scope="col" style="width: 4%;" data-sort="fk_category__cat_name" data-sort-order="desc">Catégorie
-                          <i></i></th>
-                        <th class="cursor-pointer supplier-table" scope="col" style="width: 6%;" data-sort="fk_company__sup_companyname" data-sort-order="desc">Fournisseur
-                          <i></i></th>
-                        <th class="cursor-pointer price-table" scope="col" style="width: 2%;" data-sort="prod_price" data-sort-order="desc">Prix
-                          <i></i></th>
-                        <th class="cursor-pointer stock-table" scope="col" style="width: 0.6%;">Inventaire
-                          <i></i></th>
-                          <th scope="col" style="width: 0.6%;">Quantité
-                          <i></i></th>
+        <div class="table-responsive" style="height: 60vh; border:1px solid black">
+          <table class="table table-sm table-hover mb-0"  >
+            <thead class=" thead-static table-dark">
 
-                        <th scope="col" style="width: 1%;">Actions
-                          <i></i></th>
-
-                    
-
-                        
-                        
-                    </tr>
-                </thead>
-                <tbody>
+              <tr>
+                <th scope="col" hidden>ID</th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="prod_name">Nom<i class="bi bi-arrow-down" style="width: 25%;"></i></th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="fk_category__cat_name" style="width: 20%;">Catégorie</th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="fk_company__sup_companyname" style="width: 20%;">Fournisseur</th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="prod_price" style="width: 10%;">Prix</th>
+                <th scope="col" class="text-center" style="width: 10%;">Inventaire</th>
+                <th scope="col" class="text-center" style="width: 15%;" >Quantité</th>
+                
+              </tr>
+            </thead>
+            <tbody class="table-light">
                     {% for product in products %}
-                        <tr class="align-middle product-row table-light">
-                            <th scope="row" hidden>{{ product.prod_id }}</th>
-                            <td title='{{ product.prod_name }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_name }}</td>
-                            <td>{{ product.fk_category.cat_name }}</td>
-                            <td>{{ product.fk_company.sup_companyname }}</td>                          
-                            <td>{{ product.prod_price|floatformat:2 }}$</td>
-                            <td>{{ product.prod_stock }}</td>
-                            <td>
-                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
-                            <td>
-                              <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">-</button>
-                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category}}" >+</button>
-                            </td>
-                        </tr>
+                    <tr class="align-middle product-row">
+                      <th scope="row" hidden>{{ product.prod_id }}</th>
+                      <td class="text-start ps-3"  data-toggle="toggletip">{{ product.prod_name }}</td>
+                      <td class="text-center">{{ product.fk_category.cat_name }}</td>
+                      <td class="text-center">{{ product.fk_company.sup_companyname }}</td>
+                      <td class="text-center">{{ product.prod_price|floatformat:2 }}$</td>
+                      <td class="text-center">{{ product.prod_stock }}</td>
+                      <td>
+                          <div class="input-group input-group-sm px-3">
+                              <button class="btn btn-danger reduce-quantity btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" style="opacity: 0.85;">-</button>
+                              <input type="text"  id="producttable-qty" class="form-control quantity-input text-center" value="1" min="1" data-id="{{ product.prod_id }}">
+                              <button class="btn btn-success add-to-cart btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category}}" style="opacity: 0.85;">+</button>
+                          </div>
+                      </td>
+                    </tr>
                     {% endfor %}
                 </tbody>
-            
             </table>          
         </div>
 
         
         <!-- Services et Prix côte à côte -->
         <div class="row">
-          <div class="title mb-2">Infos service</div>
-          <div class="col-6">
-            
-            <select class="form-control" name="services" id="select_service">
+          <div class="col-12 mb-1">
+            <h5 class="title">Infos service</h5>
+          </div>
+          <div class="col-md-5 mb-3"> 
+            <select class="form-select" name="services" id="select_service">
               <option value="">Sélectionnez un service</option>
               {% for service in services %}
-                
-                  <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
-                
+                <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
               {% endfor %}
-             
             </select>
           </div>
-          <div class="col-6">
-            
+          <div class="col-md-5"> 
             <input type="text" class="form-control" name="serv_price" placeholder="Prix" readonly>
-
-
+          </div>
+          <div class="col-md-2 d-flex align-items-center justify-content-begin"> <!-- New column for the button -->
+            <button type="button" class="btn btn-dark mb-4" id="add-service-btn">Ajouter le service</button>
           </div>
         </div>
-        
-        <!-- Bouton Ajouter aligné à droite -->
-        <div class="text-end mt-2">
-          <button type="button" class="btn btn-dark ph-1" id="add-service-btn">Ajouter</button>
-        </div>
       </div>
+        
+        
 
 
       
@@ -276,124 +262,103 @@
       <div class="col-2">
         <!-- Première section : 60% de la hauteur -->
         
-        <div class="card mb-2 bg-dark text-light overflow-auto" style="height:  45vh;">
-          <div class="card-body">
-              <div class="d-flex align-items-center">
-                  <h5 class="card-title me-5 mb-0">Panier</h5>
-                  <span class="btn btn-danger btn-sm py-0 px-1" id="clear-cart"><i class="bi bi-cart-x"></i>  Vider le panier</span>
+  <!-- Cart Section with updated cart item layout -->
+  <div class="card mb-2 shadow-sm bg-dark text-light" style="height: 45vh;">
+    <div class="card-header bg-secondary bg-opacity-10">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">Panier</h5>
+        <button class="btn btn-outline-danger btn-sm" id="clear-cart"><i class="bi bi-cart-x"></i> Vider le panier</button>
+      </div>
+     
+    </div>
+    <hr class="my-0">
               
                   
-              </div>
-              <hr class="my-1">
-              <div class="cart-items">
-                <p class="text-center">Votre panier est vide</p>
-              </div>
-          </div>
+              
+    <div class="card-body overflow-auto">
+      <div class="cart-items">
+       
+        
+
+       
+        <p class="text-muted text-center">Votre panier est vide</p>
       </div>
+    </div>
+  </div>
       
 
         
     
         
         <!-- Deuxième section : 20% de la hauteur -->
-        <div class="card mb-2 bg-dark text-light" style="height: 22vh;">
+        <div class="card mb-2 shadow bg-dark text-light" style="height: 22vh;">
           <div class="card-body">
-              <div class="d-flex justify-content-between mb-1">
-                  <span>Sous-total</span>
-                  <span class="cart-subtotal">$0.00</span>
+            <input type="hidden" id="total-balance" value="0">
+            <div class="d-flex justify-content-between mb-1 text-light">
+              <span>Sous-total</span>
+              <span class="cart-subtotal">$0.00</span>
+            </div>
+        
+            <div class="d-flex justify-content-between mb-1 fs-7 text-light">
+              <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
+              <span class="cart-tps">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1 fs-7 text-light">
+              <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
+              <span class="cart-tvq">$0.00</span>
+            </div>
+        
+            <div class="d-flex justify-content-between mb-1 text-light">
+              <span>Total</span>
+              <span class="cart-pretotal">$0.00</span>
+            </div>
+        
+            <div class="card bg-dark">
+              <div class="d-flex flex-column">
+                <div class="d-flex justify-content-between text-light fs-7 text-light">
+                  <span>Carte cadeau :</span>
+                  <span id="gift-balance">$0.00</span>
+                </div>
+        
+                <div class="d-flex justify-content-between text-light fs-7 text-light">
+                  <span>Points :</span>
+                  <span id="points-balance">$0.00</span>
+                </div>
               </div>
- 
-              <div class="d-flex justify-content-between mb-1 fs-7">
-                  <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
-                  <span class="cart-tps">$0.00</span>
-              </div>
-              <div class="d-flex justify-content-between mb-1 fs-7">
-                  <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
-                  <span class="cart-tvq">$0.00</span>
-              </div>
-
-              <div class="d-flex justify-content-between mb-1">
-                  <span>Total</span>
-                  <span class="cart-pretotal">$0.00</span>
-                  <input type="hidden" id="points-ratio" value="{{ infos.info_credits_ponderation }}">
-              </div>
-              
-<div class="card bg-dark">
-  
-    <div class="d-flex flex-column">
-    
-      <div class="d-flex justify-content-between">
-   
-        <span id="total-balance" class="d-none"></span>
-
-      </div>
-
-      <div >
-
-        <div class="d-flex justify-content-between text-light fs-7">
-          <span>Carte cadeau :</span>
-          <span id="gift-balance">$0.00</span>
-        </div>
-
-        <div class="d-flex justify-content-between text-light fs-7 ">
-           <span>Points :</span>
-           <span id="points-balance">$0.00</span> 
+            </div>
+        
+            <hr class="my-1" style="border-color: #555;"> 
+        
+            <div class="d-flex justify-content-between text-light">
+              <span><strong>Montant à payé :</strong></span>
+              <span><strong class="cart-total">$0.00</strong></span>
+            </div>
+          </div>
         </div>
         
-
-      </div>
-      
-
-    </div>
-  </div>
-              
-              
-              
-              
-
-
-
-
-
-
-                  
-            <hr class="my-1">
-    
-              <div class="d-flex justify-content-between">
-                  <span><strong>Montant à payé : </strong></span>
-                  <span><strong class="cart-total">$0.00</strong></span>
-              </div>
-
-              <!-- Condition pour afficher la réduction uniquement si elle n'est pas de zéro -->
-             
-     
-              
-          </div>
-          
-        </div>
           
    
       
         
         <!-- Troisième section : 15% de la hauteur -->
-        <div class="card bg-dark text-light mb-1 " style="height: 10vh;">
-          <div class="card-body mx-2">
-              <h6 class="card-title">Payé par :</h6>
-              <select id="payment-method" class="fs-6 " name="payment_method" aria-label="Méthode de paiement">
-                  <option value="">Choisir une option</option>
-                  <option value="1">Argent</option>
-                  <option value="2">Débit</option>
-                  <option value="3">Mastercard</option>
-                  <option value="4">Visa</option>
-                  <option value="5">American Express</option>
-                  <option value="6">Chèque</option>
-              </select>
+        <div class="card bg-dark text-light mb-3" style="height: 10vh;">
+          <div class="card-body">
+            <h6 class="card-title">Payé par :</h6>
+            <select id="payment-method" class="form-select form-select-sm" name="payment_method">
+              <option value="">Choisir une option</option>
+              <option value="1">Argent</option>
+              <option value="2">Débit</option>
+              <option value="3">Mastercard</option>
+              <option value="4">Visa</option>
+              <option value="5">American Express</option>
+              <option value="6">Chèque</option>
+            </select>
           </div>
-      </div>
+        </div>
       <div class="row justify-content-around">
    
-        <button id="reset-btn" type="button" class="btn btn-lg btn-warning mt-4   col-5">Réinitialiser</button>
-        <button id="pay-btn" type="button" class="btn btn-lg btn-dark mt-4 px-5 col-5 ">Payer</button>
+        <button id="reset-btn" type="button" class="btn btn-lg btn-warning col-5">Réinitialiser</button>
+        <button id="pay-btn" type="button" class="btn btn-lg btn-dark col-5 ">Payer</button>
     
 
       
@@ -492,6 +457,28 @@
     </div>
   </div>
 </div>
+
+<div class="modal fade" id="pinlockModal" tabindex="-1" aria-labelledby="pinlockModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="text-danger modal-title" id="pinlockModalLabel">Caisse vérouillé</h5>
+      </div>
+      <form id="pinForm" onsubmit="event.preventDefault(); checkPin();">
+        <div class="modal-body">
+          <p>Veuillez entrer le PIN pour déverrouiller :</p>
+          
+          <input type="hidden" id="unlock-pin" name="unlockPin" value="{{ infos.info_pin }}">
+          <input type="password" id="pinInput" name="pin" autocomplete="pin" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 
 </body>
 </html>
