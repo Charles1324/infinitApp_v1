@@ -34,18 +34,22 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
 <body>
 
 
-<div class="container-fluid bg-lightgrey h-100 w-100">
-  <div class="row">
-    <div class="col-12  bg-black">
-      <div class="header">
-        <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px; margin-top: 10px; margin-bottom: 10px;">
-        <button class="ms-5 btn btn-secondary" onclick="returnToAdmin()"><i class="bi bi-arrow-return-left"></i> Retour</button>
-        <button class="ms-1 btn btn-danger" id="lockButton"><i class="bi bi-lock"></i> Verrouiller la caisse</button>
+  <div class="container-fluid bg-lightgrey">
+    <div class="row bg-black">
+      <div class="col-12 d-flex align-items-center justify-content-start py-2">
+        <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px;">
+        <button class="ms-5 btn btn-secondary" onclick="returnToAdmin()">
+          <i class="bi bi-arrow-return-left"></i> Retour
+        </button>
+        <button class="ms-3 btn btn-danger" id="lockButton">
+          <i class="bi bi-lock"></i> Verrouiller la caisse
+        </button>
       </div>
     </div>
   </div>
+  
 
-  <div class="row mt-3">
+  <div class="row mt-3 mx-2 bg-lightgrey">
     
     <div class="col-3">
       <div class="title">Infos client</div>
