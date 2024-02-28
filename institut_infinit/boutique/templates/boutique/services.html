@@ -63,7 +63,7 @@
                                 <div class="d-flex justify-content-between">
                                     <div>
                                         <div class="d-flex">
-                                            <h5 class="section-heading mb-0 me-2">{{ feedbackRating.feedback.fk_user.first_name }} {{ feedbackRating.feedback.fk_user.last_name }}</h5>
+                                            <h5 class="section-heading mb-0 me-2">{{ feedbackRating.feedback.fk_user.first_name|capfirst }} {{ feedbackRating.feedback.fk_user.last_name|capfirst }}</h5>
                                             <p class="mb-0" style="color: var(--light-gray);">{{ feedbackRating.feedback.review_date|date:"d M Y" }}</p>
                                         </div>
                                         <p class="mb-0">{{ feedbackRating.feedback.fk_service.serv_name }}</p>
