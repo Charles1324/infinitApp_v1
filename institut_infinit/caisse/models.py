@@ -50,16 +50,17 @@ class AuthUser(models.Model):
     is_staff = models.IntegerField()
     is_active = models.IntegerField()
     date_joined = models.DateTimeField()
-    phone = models.CharField(max_length=15, blank=True, null=True)
+    phone = models.CharField(max_length=12, blank=True, null=True)
     address = models.CharField(max_length=200, blank=True, null=True)
     region = models.CharField(max_length=6)
     country = models.CharField(max_length=6)
     city = models.CharField(max_length=50, blank=True, null=True)
     postal_code = models.CharField(max_length=7, blank=True, null=True)
     picture = models.CharField(max_length=250, blank=True, null=True)
-
     lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
+    deleted_user = models.IntegerField(blank=True, null=True)
+    title = models.CharField(max_length=50, blank=True, null=True)
 
     class Meta:
         managed = False
@@ -313,11 +314,11 @@ class Promotions(models.Model):
 
 class Services(models.Model):
     serv_id = models.AutoField(primary_key=True)
-    serv_name = models.CharField(max_length=150)
+    serv_name = models.CharField(max_length=20)
     serv_price = models.FloatField()
-    serv_description = models.CharField(max_length=2500)
-
-    serv_visible = models.IntegerField()
+    serv_description = models.CharField(max_length=141)
+    serv_homepage = models.IntegerField(blank=True, null=True)
+    serv_visible = models.IntegerField(default=1)
 
     class Meta:
         managed = False

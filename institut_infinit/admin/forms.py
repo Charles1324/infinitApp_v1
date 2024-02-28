@@ -6,13 +6,14 @@ from django.contrib.auth.forms import PasswordChangeForm
 class InfosForm(forms.ModelForm):
     class Meta:
         model = Infos
-        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq', 'info_invoicemsg', 'info_numerocommerce', 'info_slogan', 'info_responsable_donnees', 'info_responsable_donnees_courriel', 'info_credits_ponderation', 'info_pin']
+        fields = ['info_name', 'info_description', 'info_adress', 'info_city', 'info_region', 'info_country', 'info_postal_code', 'info_phone', 'info_img_menu', 'info_img_favicon', 'info_img_rapport', 'info_tps', 'info_tvq', 'info_invoicemsg', 'info_numerocommerce', 'info_slogan', 'info_responsable_donnees', 'info_responsable_donnees_courriel', 'info_credits_ponderation', 'info_pin', 'info_websiteurl']
         widgets = {
             'info_name': forms.TextInput(attrs={'class': 'form-control' }),
             'info_description': forms.TextInput(attrs={'class': 'form-control'}),
             'info_adress': forms.TextInput(attrs={'class': 'form-control'}),
             'info_responsable_donnees': forms.TextInput(attrs={'class': 'form-control'}),
             'info_responsable_donnees_courriel': forms.EmailInput(attrs={'class': 'form-control'}),
+            'info_websiteurl': forms.TextInput(attrs={'class': 'form-control'}),
             'info_city': forms.TextInput(attrs={'class': 'form-control'}),
             'info_region': forms.TextInput(attrs={'class': 'form-control'}),
             'info_country': forms.TextInput(attrs={'class': 'form-control'}),
@@ -158,12 +159,11 @@ class PromotionForm(forms.ModelForm):
 class ServiceForm(forms.ModelForm):
     class Meta:
         model = Services
-        fields = ['serv_name', 'serv_price', 'serv_description', 'serv_image']
+        fields = ['serv_name', 'serv_price', 'serv_description']
         widgets = {
             'serv_name': forms.TextInput(attrs={'class': 'form-control'}),
             'serv_price': forms.NumberInput(attrs={'class': 'form-control'}),
-            'serv_description': forms.Textarea(attrs={'class': 'form-control'}),
-            'serv_image': forms.TextInput(attrs={'class': 'form-control', 'rows': '4'}),        
+            'serv_description': forms.Textarea(attrs={'class': 'form-control'}),   
         }
 
 class FAQForm(forms.ModelForm):

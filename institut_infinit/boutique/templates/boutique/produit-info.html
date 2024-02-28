@@ -5,7 +5,8 @@
 
 {% block ajoutLink %}
 
-<script defer src="{% static 'js/script_register.js' %}"></script>
+<script defer src="{% static 'js/script_rating.js' %}"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
 {% endblock %}
 
@@ -27,14 +28,12 @@
     </div>
     <div class="container">
 
-        <div class="row d-flex justify-content-center align-items-center" style="min-height: 55vh;">
+        <div class="row d-flex justify-content-center align-items-center mb-3" style="min-height: 55vh;">
 
             <div style="background-image:url('/{{ product.prod_image }}'); background-position: center; background-repeat: no-repeat; background-size: cover;" class="info-img-product"></div>
 
-
-
             <div class="col-md-2 product-card-info w-25">
-                <div class="text-start w-100 h-100">
+                <div class="text-start w-100 h-100 mb-5">
 
                     <h4 class="section-heading mb-0 me-2 text-white fw-normal">{{ product.prod_name }}</h4>
                     <div class="d-flex">
@@ -89,6 +88,68 @@
             </div>
 
         </div>
+
+        <div class="row d-flex justify-content-center align-items-center">
+            {% for reviewRating in reviewsRating %}
+                {% if reviewRating.review.review_visible %}
+                    <div class="col-md-2 review-product-card w-25 mt-2">
+                        <div class="text-start w-100 h-100">
+            
+                            <div class="d-flex justify-content-between">
+                                <div class="d-flex">
+                                    <h4 class="section-heading mb-0 me-3 text-white fw-normal">{{ reviewRating.review.fk_user.first_name|capfirst }} {{ reviewRating.review.fk_user.last_name|capfirst }}</h4>
+                                    <p class="mb-0">{{ reviewRating.review.review_date|date:"d M Y" }}</p>
+                                </div>
+            
+                                <div>
+                                    {% for rating in reviewRating.rating %}
+                                        <i class="bi bi-star{{ rating }}" style="color: var(--gold-light);"></i>
+                                    {% endfor %}
+                                </div>
+            
+                            </div>
+                            
+                                <p class="mb-0" style="color: var(--light-gray);">{{ reviewRating.review.review_message }}</p>
+                                
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+    
+            {% if userIsLogin %}
+            <div class="col-md-2 review-product-card w-25 mt-3">
+                <div class="text-start w-100 h-100">
+    
+                    <h4 class="section-heading mb-0 me-2 text-white fw-normal">Laissez nous votre avis</h4>
+    
+                    <div class="d-flex justify-content-between mt-2">
+                        <!-- **** Ce "form" dois être grisé lorsque le produit est Out Of Stock -->
+                        <form method="post" action="{% url 'add_review' product.prod_id %}">
+                            {% csrf_token %}
+
+                            <div id="ratingStar" class="mb-2 text-start">
+                                <i id="1" class="mx-1 bi bi-star-fill" style="color: var(--gold-light);"></i>
+                                <i id="2" class="bi bi-star" style="color: var(--gold-light);"></i>
+                                <i id="3" class="mx-1 bi bi-star" style="color: var(--gold-light);"></i>
+                                <i id="4" class="bi bi-star" style="color: var(--gold-light);"></i>
+                                <i id="5" class="mx-1 bi bi-star" style="color: var(--gold-light);"></i>
+                            </div>
+                            
+                            <input id="rating" name="rating" type="number" value="1" max="5" min="1" class="d-none">
+
+                            <textarea class="form-control" name="message" id="message" cols="100" rows="3" maxlength="500" style="resize: none;" placeholder="Message" required></textarea>
+                            
+                            <div class="d-flex justify-content-center">
+                                <button type="submit" class="btn btnRegisterLogin mt-2 text-right">Envoyer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+
     </div>
 </section>
 

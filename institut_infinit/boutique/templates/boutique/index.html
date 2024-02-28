@@ -13,7 +13,7 @@
     <header class="masthead h-100vh"> <!-- style="background-image:url('{% static 'img/header-bg.jpg' %}');" -->
         <div class="container-fluid d-flex justify-content-center align-items-center p-0" style="height: 100%;">
             <div class="glide">
-                <div class="glide__track" {% if promotions %}data-glide-el="track"{% endif %}>
+                <div class="glide__track" data-glide-el="track">
         
                     <ul class="glide__slides m-0">
         
@@ -24,10 +24,10 @@
                                 <li class="glide__slide d-flex justify-content-center">
 
                                     <!-- Image Accueil de base -->
-                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ img.img_path }}'); display: flex; align-items: center;">
+                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('{{ img.img_path }}'); display: flex; align-items: center;">
                                         <div class="container ">
                                             <div class="intro-text text-center">
-                                                <div class="dark-bg" style="width: 40rem; margin: auto;">
+                                                <div class="dark-bg" style="width: 40rem; margin: auto; border-radius: 5px;">
                                                     <div class="intro-heading text-uppercase mb-2" style="font-size: 62px;"><span>{{ infos.info_name }}</span></div>
                                                     <div class="mb-4">
                                                         <span style="font-weight: 600;">{{ infos.info_slogan }}</span>
@@ -45,7 +45,7 @@
                                 <li class="glide__slide">
 
                                     <!-- Image Accueil de base -->
-                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ img.img_path }}');">
+                                    <div class="w-100 h-100vh image_carousel_header" style="background-image:url('{{ img.img_path }}');">
 
                                     </div>
 
@@ -61,7 +61,7 @@
                             <li class="glide__slide">
     
                                 <!-- Image promotion accueil -->
-                                <div class="w-100 h-100vh image_carousel_header" style="background-image:url('/{{ promo.promo_picture }}');">
+                                <div class="w-100 h-100vh image_carousel_header" style="background-image:url('{{ promo.promo_picture }}');">
 
                                 </div>
     
@@ -73,12 +73,12 @@
                     </ul>
                 </div>
                 
-                {% if promotions %}
-                    <div class="glide__arrows" data-glide-el="controls">
-                        <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
-                        <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
-                    </div>
-                {% endif %}
+
+                <div class="glide__arrows" data-glide-el="controls">
+                    <button class="glide__arrow glide__arrow--left" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir="<"><i class="fa-solid fa-chevron-left" style="color: #ffffff;"></i></button>
+                    <button class="glide__arrow glide__arrow--right" style="background-color: var(--background-card-product); border-radius: 50%; border: none;" data-glide-dir=">"><i class="fa-solid fa-chevron-right" style="color: #ffffff;"></i></button>
+                </div>
+
 
             </div>
         </div>

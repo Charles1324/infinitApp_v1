@@ -41,6 +41,10 @@
                         <label for="id_info_description">Courriel du responsable des données/Propriétaire</label>
                     </div>
                     <div class="form-floating mb-1 col-md-8">
+                        {{ form.info_websiteurl }}
+                        <label for="id_info_websiteurl">Adresse web</label>
+                    </div>
+                    <div class="form-floating mb-1 col-md-8">
                         {{ form.info_adress }}
                         <label for="id_info_adress">Adresse de la compagnie</label>
                     </div>
@@ -117,7 +121,7 @@
                     <div class="form-group col-md-12">            
                         <label class="text-white">Logo: ( .png/.jpg )</label>
                         <div class="input-group mb-3">
-                            <img src="/static/media/img/infos/img_menu.png" class="infos-preview-image" alt="principal">
+                            <img src="/media/img/infos/img_menu.png" class="infos-preview-image" alt="principal">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">
                                     <input type="file" class="form-control rounded" name="fileinput_img_menu" id="fileinput_info_img_menu" value="{{ infos.info_img_menu }}" accept="image/*">
@@ -127,7 +131,7 @@
                         
                         <label class="text-white">Icone: ( .ico )</label>
                         <div class="input-group mb-3">
-                            <img src="/static/media/img/infos/img_favicon.ico" class="infos-preview-image" alt="favicon">
+                            <img src="/media/img/infos/img_favicon.ico" class="infos-preview-image" alt="favicon">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">
                                     <input type="file" class="form-control rounded" name="fileinput_img_favicon" id="fileinput_info_img_favicon" value="{{ info_img_favicon }}" accept="image/x-icon">
@@ -137,7 +141,7 @@
                         
                         <label class="text-white">Rapports/Factures: ( .png/.jpg )</label>
                         <div class="input-group mb-3">
-                            <img src="/static/media/img/infos/img_rapport.png" class="infos-preview-image" alt="rapport">
+                            <img src="/media/img/infos/img_rapport.png" class="infos-preview-image" alt="rapport">
                             <div class="d-flex flex-column align-items-start">
                                 <div class="mt-auto">                    
                                     <input type="file" class="form-control rounded" name="fileinput_img_rapport" id="fileinput_info_img_rapport" value="{{ info_img_rapport }}" accept="image/*">

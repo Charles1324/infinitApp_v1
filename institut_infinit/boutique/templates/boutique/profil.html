@@ -16,6 +16,8 @@
     })
 </script>
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
 {% endblock %}
 
 {% block content %}
@@ -38,7 +40,7 @@
     
         <div class="d-flex justify-content-center">
 
-            <div id="sidebar-profil" class="pt-0 row" style="max-height: 50px;">
+            <div id="sidebar-profil" class="pt-0 row mb-5" style="max-height: 50px;">
 
                 <div class="bg-profil">
                     <!-- Nom complet -->
@@ -142,20 +144,17 @@
 
                 <div class="bg-profil mt-4">
                     <div class="profil-margin">
-                        <h6 class="m-0 me-2 mb-1">Recevoir une alerte quand une place est disponible.</h6>
-            
-                        <form method="post">
+                        <h6 class="m-0 me-2 mb-1">Recevoir des alerts de promotions par courriel.</h6>
+
+                        <form method="post" action="{% url 'profil' %}" autocomplete="off">
                             {% csrf_token %}
                             <div>
-                                <input type="text" id="actifalert" name="actifalert" class="d-none" value="activateAlert">
+                                <input type="text" id="promoalert" name="promoalert" class="d-none" value="promotionAlert">
 
-                                <button type="submit" class="btn btn-{% if user.lastminuteoffer == 0 %}light{% else %}warning{% endif %} text-black mt-1 w-100"  {% if user.phone == None %}disabled{% endif %}>{% if user.lastminuteoffer == 0 %}Activé maintenant{% else %}Désactivé maintenant{% endif %}</button>
+                                <button type="submit" class="btn btn-{% if user.newpromo == 0 %}light{% else %}warning{% endif %} text-black mt-1 w-100" >{% if user.newpromo == 0 %}Activé maintenant{% else %}Désactivé maintenant{% endif %}</button>
                             </div>
                         </form>
 
-                        {% if user.phone == None %}
-                            <p class="m-0" style="line-height: 1.25; font-size: 15px;">Vous devez ajouter votre numéro de téléphone pour activé cette option.</p>
-                        {% endif %}
                     </div>
                 </div>
             </div>
@@ -165,27 +164,34 @@
 
                 
                 <div id="categorie-list">
-                    <h2 style="color: var(--white-color);">Historique d'achat</h2>
+                    <h2 style="color: var(--white-color);">Historique</h2>
                     <div class="tables-size">
-                        <table class="table" style="min-width: 700px;">
+                        <table class="table" style="min-width: 775px;">
                             <thead class="thead-static table-light">
                                 <tr>
-                                    <th scope="col" style="width: 7%;"># Facture</th>
-                                    <th scope="col" style="width: 10%;">Date</th>
-                                    <th scope="col" style="width: 21%;">Statut</th>
+                                    <th scope="col" style="width: 10%;"># Facture</th>
+                                    <th scope="col" style="width: 12%;">Date</th>
+                                    <th scope="col" style="width: 25%;">Statut</th>
                                     <th scope="col" style="width: 13%;">Escompte ($)</th>
                                     <th scope="col" style="width: 8%;">Total</th>
+                                    <th scope="col" style="width: 8%;"></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <!-- Boucle for pour afficher les achats -->
-                                {% for facture in factures %}
+                                {% for allFacture in allFactures %}
                                     <tr class="table-success align-middle">
-                                        <td title="{{ facture.invoice_id }}" data-toggle="toggletip" class="table-overflow-field"># {{ facture.invoice_id }}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_date|date:'Y-m-d' }}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_status }}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{% if facture.invoice_discount != None%}{{ facture.invoice_discount|floatformat:2 }} ${% else %}0{% endif %}</td>
-                                        <td data-toggle="toggletip" class="table-overflow-field">{{ facture.invoice_total }} $</td>
+                                        <td title="{{ facture.invoice_id }}" data-toggle="toggletip" class="table-overflow-field"># {{ allFacture.facture.invoice_id }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ allFacture.facture.invoice_date|date:'Y-m-d' }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ allFacture.facture.invoice_status }}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{% if allFacture.facture.invoice_discount != None%}{{ allFacture.facture.invoice_discount|floatformat:2 }} ${% else %}0{% endif %}</td>
+                                        <td data-toggle="toggletip" class="table-overflow-field">{{ allFacture.facture.invoice_total }} $</td>
+                                        
+                                        {% if allFacture.isService %}
+                                            <td data-toggle="toggletip" class="table-overflow-field text-center" style="font-size: 20px;"><a href="{% url 'review_service' allFacture.servId %}"><i class="bi bi-chat-dots-fill text-black"></i></a></td>
+                                        {% else %}
+                                            <td data-toggle="toggletip" class="table-overflow-field text-center" style="font-size: 20px;"><i class="bi bi-chat-dots-fill" style="color: gray;"></i></td>
+                                        {% endif %}
                                     </tr>
                                 {% endfor %}
                                 <!-- Fin boucle for -->

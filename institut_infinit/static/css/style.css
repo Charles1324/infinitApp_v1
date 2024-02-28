@@ -311,6 +311,7 @@ option:checked{
 
 .card-size{
   width: 284px!important;
+  min-height: 357px;
   margin-top: 24px!important;
 }
 
@@ -359,6 +360,13 @@ option:checked{
   padding: 16px;
 }
 
+.review-product-card{
+  min-width: 750px;
+  background-color: var(--background-card-product);
+  border-radius: 5px;
+  padding: 16px;
+}
+
 .btn-info-produit{
   background-color: var(--white-color)!important;
   transition: all 0.3s ease-in-out!important;
@@ -393,6 +401,7 @@ option:checked{
   padding: 12px;
   border-radius: 5px;
   max-width: 260px!important;
+  min-height: 357px;
 }
 
 .image_carousel_header{

@@ -64,9 +64,7 @@ class AuthUser(models.Model):
     country = models.CharField(max_length=6)
     city = models.CharField(max_length=50, blank=True, null=True)
     postal_code = models.CharField(max_length=7, blank=True, null=True)
-    contactmode = models.CharField(max_length=15)
     picture = models.CharField(max_length=250, blank=True, null=True)
-    rappelrdv = models.IntegerField()
     lastminuteoffer = models.IntegerField()
     newpromo = models.IntegerField()
     deleted_user = models.IntegerField(blank=True, null=True)
@@ -220,6 +218,7 @@ class Infos(models.Model):
     info_description = models.CharField(max_length=150)
     info_responsable_donnees = models.CharField(max_length=100)
     info_responsable_donnees_courriel = models.CharField(max_length=100)
+    info_websiteurl = models.CharField(max_length=150)
     info_adress = models.CharField(max_length=150)
     info_city = models.CharField(max_length=100)
     info_region = models.CharField(max_length=100)
@@ -359,6 +358,7 @@ class Promotions(models.Model):
     promo_dateend = models.DateField()
     promo_picture = models.CharField(max_length=1500)
     promo_homepage = models.IntegerField(blank=True, null=True)
+    promo_emailsent = models.IntegerField(default=None)
 
     class Meta:
         managed = False
@@ -370,7 +370,6 @@ class Services(models.Model):
     serv_name = models.CharField(max_length=20)
     serv_price = models.FloatField()
     serv_description = models.CharField(max_length=141)
-    serv_image = models.CharField(max_length=1500, blank=True, null=True)
     serv_homepage = models.IntegerField(blank=True, null=True)
     serv_visible = models.IntegerField(default=1)
 

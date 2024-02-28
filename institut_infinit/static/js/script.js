@@ -10,9 +10,27 @@ document.getElementById("price_filter_enter").addEventListener("beforeinput", fu
     }
 });
 
-// Filtre pour les catégorie
+
 document.addEventListener('DOMContentLoaded', function ()
 {
+    // Recherche de produits dans la page admin/products
+    let productSearchBox = document.getElementById('productSearchBox');
+
+    if (productSearchBox) {
+        productSearchBox.addEventListener('input', function () {
+            let searchQuery = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#products a');
+            console.log(searchQuery)
+            rows.forEach(function (row) {
+                let productName = row.getAttribute("data-name").toLowerCase();
+                let match = productName.includes(searchQuery);
+                row.style.display = match ? '' : 'none';
+                console.log(row + match)
+            });
+        });
+    }
+
+    // Filtre pour les catégorie
     let categoryCheckboxes = document.querySelectorAll("#cat_filter input[type='checkbox']");
     let supplierCheckboxes = document.querySelectorAll("#sup_filter input[type='checkbox']");
     let avalaibleCheckboxes = document.querySelectorAll("#avlb_filter input[type='checkbox']");
@@ -25,6 +43,7 @@ document.addEventListener('DOMContentLoaded', function ()
     let initialProducts = Array.from(document.getElementById("products").children);
 
 
+    
     // Événements de changement pour les catégories
     categoryCheckboxes.forEach(function (checkbox)
     {
@@ -233,4 +252,5 @@ document.addEventListener('DOMContentLoaded', function ()
         return selectedCheckbox;
     }
 });
+
 
