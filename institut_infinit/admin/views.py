@@ -83,8 +83,10 @@ def send_promos_emails(request, promo_id):
         email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
         email.attach_alternative(html_content, "text/html")
         email.send(fail_silently=True)
+        promo.promo_emailsent = 1
+        promo.save()
 
-    return HttpResponse(status=204)
+    return redirect('admin-promotions')
 
 
 

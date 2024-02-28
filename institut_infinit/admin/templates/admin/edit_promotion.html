@@ -71,7 +71,7 @@
                             </div>
 
                             <span class="text-white">{% if form.promo_datestart.field.required %}(obligatoire){% endif %}</span>    
-                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_promo_picture" id="fileinput_promo_picture" value="{{ promotion.promo_picture }}" accept="image/png" ></input>
+                            <input type="file" class="form-control rounded mb-5 mt-1" name="fileinput_promo_picture" id="fileinput_promo_picture" value="{{ promotion.promo_picture }}" accept="image/*" ></input>
                             <button type="submit" class="btn btn-success mt-1">{% if promotion.promo_id is not None %}Enregistrer les modifications{% else %}Ajouter la promotion{% endif %}</button>
                             <a href="{% url 'admin-promotions' %}" class="btn btn-primary mt-1">Retour en arrière</a>
                         </div>
