@@ -83,7 +83,7 @@ urlpatterns = [
     path('promotions/edit/<int:promo_id>/', edit_promotion, name='edit_promotion'),
     path('promotions/perm_remove/<int:promo_id>/', permanent_remove_promo, name='permanent_remove_promo'),
     path('promotions/add/', edit_promotion, name='add_promotion'),
-    path('promotions/sendemail/<int:promo_id>', view_promos_email, name='view_promos_email'),
+    path('promotions/sendemail/<int:promo_id>', send_promos_emails, name='send_promos_emails'),
     # upload employee - peut etre a changer
     path('upload_files/<int:id>/', upload_files, name='upload_files'),
     # rapports

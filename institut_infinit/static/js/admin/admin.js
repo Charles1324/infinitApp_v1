@@ -102,7 +102,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 
-
 function cacherSection(section) {
     let titre = document.getElementById('titre-pageproduit');
     

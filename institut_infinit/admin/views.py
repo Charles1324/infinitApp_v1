@@ -2,9 +2,10 @@ import json
 import os, uuid, datetime
 from django.conf import settings
 from django.contrib import messages
-from django.core.mail import send_mail
-from django.core.mail import EmailMultiAlternatives
+from django.core.mail import send_mail, send_mass_mail, EmailMultiAlternatives
 from django.template.loader import render_to_string
+from datetime import timedelta
+from django.utils import timezone
 from django.utils.html import strip_tags
 from django.shortcuts import render, redirect, reverse, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
@@ -64,15 +65,37 @@ def exportation_client(request, id):
     email.send(fail_silently=True)
     return HttpResponse(status=204) #retourne rien!!! <3 -- A verifier ici on pourrait renvoyer une confirmation dans sur la page pour afficher que le email a bien ete envoyer
 
-
-def view_promos_email(request, promo_id):
+@staff_member_required
+def send_promos_emails(request, promo_id):
     infos = get_object_or_404(Infos, info_id=1)
     promo = get_object_or_404(Promotions, promo_id=promo_id)
-    return render(request, 'admin/emailcontent/promo-email.html', {'infos':infos, 'promo': promo})
-    
+    subject = "Une nouvelle promotion, pour vous!"
+    from_email = settings.EMAIL_HOST_USER
+    users_with_new_promo = AuthUser.objects.filter(newpromo=1)
+
+    for user in users_with_new_promo:
+        to_email = [user.email]
+
+        html_content = render_to_string('admin/emailcontent/promo-email.html', {
+            'promo': promo,
+            'infos': infos,
+        })
+
+        email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)
+        email.attach_alternative(html_content, "text/html")
+        email.send(fail_silently=True)
+        promo.promo_emailsent = 1
+        promo.save()
+
+    return redirect('admin-promotions')
+
+
 
 # SECTION LOGIN/LOGOUT
 def custom_login(request):
+    if request.user.is_authenticated and request.user.is_staff:
+        return redirect('admin-homepage')
+
     error_message = None
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -94,12 +117,30 @@ def custom_logout(request):
 
 @staff_member_required
 def homepage(request):
+    today = timezone.now()
+    services = Services.objects.all()
+    seven_days_ago = today - timedelta(days=7)
+    users = AuthUser.objects.all()
+    userspas7days = AuthUser.objects.filter(date_joined__gte=seven_days_ago).count()
+    employees = users.filter(is_staff=1).count()
+    invoices = Invoices.objects.all()
+    invoicesonline = invoices.filter(invoice_status='En Boutique').count()
+    invoiceeonsite = invoices.filter(invoice_status='En ligne').count()
+    mostusedpaymentmethod = Invoices.objects.values('fk_paymentmethod__paymet_name').annotate(total_count=Count('fk_paymentmethod')).order_by('-total_count').first()
+    hours = [str(hour) for hour in range(24)]
+    minutes = [str(minute).zfill(2) for minute in range(60)]
+    # creation des dossiers, pour eviter des problemes de routage
+    os.makedirs(f"media/img/acceuil/", exist_ok=True)
+    os.makedirs(f"media/img/achievements/", exist_ok=True)
     os.makedirs(f"media/img/pictures/", exist_ok=True)
     os.makedirs(f"media/img/infos/", exist_ok=True)
     os.makedirs(f"media/img/products/", exist_ok=True)
     os.makedirs(f"media/img/promotions/", exist_ok=True)
     os.makedirs(f"media/img/treatments/", exist_ok=True)
-    return render(request, "admin/base.html")
+    return render(request, "admin/homepage.html", 
+                  {'users': users, 'userspas7days': userspas7days, 'employees': employees, 'invoices': invoices, 'invoicesonline': invoicesonline, 'invoiceeonsite': invoiceeonsite, 'mostusedpaymentmethod': mostusedpaymentmethod,
+                   'services': services, 'hours': hours, 'minutes': minutes
+                })
 
 
 #SECTION INFOS
