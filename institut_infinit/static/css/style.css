@@ -311,6 +311,7 @@ option:checked{
 
 .card-size{
   width: 284px!important;
+  min-height: 357px;
   margin-top: 24px!important;
 }
 
@@ -400,6 +401,7 @@ option:checked{
   padding: 12px;
   border-radius: 5px;
   max-width: 260px!important;
+  min-height: 357px;
 }
 
 .image_carousel_header{

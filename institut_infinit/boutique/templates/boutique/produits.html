@@ -194,10 +194,12 @@ Product Area
                                         <!--  -->
 
                                         <!-- Condition pour vérifier si le produit est en stock ou non -->
-                                        {% if product.product.prod_stock > 0 %}
-                                            <span class="product-tag-InStock">En stock</span>
-                                        {% else %}
-                                            <span class="product-tag-OutOfStock">En Rupture</span>
+                                        {% if product.product.fk_category.category_id != 9595 %}
+                                            {% if product.product.prod_stock > 0 %}
+                                                <span class="product-tag-InStock">En stock</span>
+                                            {% else %}
+                                                <span class="product-tag-OutOfStock">En Rupture</span>
+                                            {% endif %}
                                         {% endif %}
                                     </div>
                                 </div>
