@@ -5,7 +5,7 @@
   }
 
   .bg-lightgrey {
-    background-color: #dfdcdc;
+    background-color: #eeecec;
   }
 
   html, body {
@@ -18,10 +18,11 @@
   }
 
   .title {
-    font-size: 1.5em;
+    font-size: 1.75em;
     font-weight: bold;
     text-decoration: underline;
     text-align: center;
+    font-family: Noto serif;
   }
   
   .cursor-pointer {
@@ -35,11 +36,7 @@
   line-height: 0.5rem; 
   border-radius: 0.2rem; 
 }
-.form-control.quantity-input {
-  width: 3.8rem;
-  height: 1.5rem;
-  padding: 0.3rem 0.8rem;
-}
+
 .fs-7 {
   font-size: 0.75rem; 
 }
@@ -54,15 +51,8 @@ table-layout: fixed;
 
 
 
-.form-select-sm {
-  background-color: #333;
-  color: #fff;
-  border-color: #666;
-}
-.form-select-sm:hover, .form-select-sm:focus {
-  border-color: #aaa;
-  background-color: #444;
-}
+
+
 
 
 .btn-warning, .btn-dark {
@@ -74,6 +64,59 @@ table-layout: fixed;
 .btn-warning:focus, .btn-dark:focus {
   box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
 }
+.table-dark {
+  background-color: #343a40; 
+  color: #ffffff;
+}
+
+
+
+
+
+
+.cursor-pointer:hover {
+  color: #ccc;
+  text-decoration: underline;
+}
+
+.btn-extra-sm:hover {
+  transform: scale(1.15); 
+}
+
+#producttable-qty {
+  width: 5px; 
+  height: auto;
+}
+
+.table-lightgrey {
+  background-color: #d6d6d6; 
+  color: #000000;
+  border: #000000;
+}
+.thead-static {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+.table-light {
+  background-color: #f8f9fa; 
+  color: #000000;
+  border: #000000;
+}
+
+.btn-qty:hover {
+  transform: scale(1.15); 
+  
+}
+
+
+
+
+
+
+
+
+
 
 
 

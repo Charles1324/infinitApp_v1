@@ -20,6 +20,9 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js
 <link href="
 https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
 " rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 
 
@@ -163,22 +166,22 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
     
 
           
-    <div class="col-7">
-      <div class="title">Infos produits</div>
-        <input type="text" class="search-bar form-control mb-2" placeholder="Recherche..." name="product_search">
-      
-        <!-- Select box côte à côte -->
-        <div class="row mb-2">
-          <div class="col-6">
-            <select class="form-control" name="cat_select">
-              <option value="">Tout les catégories</option>
+  <div class="col-7">
+    <div class="title">Infos produits</div>
+      <input type="text" class="search-bar form-control mb-2 mt-1" placeholder="Recherche..." name="product_search">
+    
+      <!-- Select box côte à côte -->
+      <div class="row mb-2">
+        <div class="col-md-6 mb-3">
+          <select class="form-select" name="cat_select">
+            <option value="">Tout les catégories</option>
              {% for productscategory in productscategories %}
               <option value="{{ productscategory.category_id }}">{{ productscategory.cat_name }}</option>
               {% endfor %}
             </select>
           </div>
-          <div class="col-6">
-            <select class="form-control" name="vendor_select">
+          <div class="col-md-6 mb-3">
+            <select class="form-select" name="vendor_select">
               <option value="">Tout les fournisseurs</option>
               {% for productssupplier in productssuppliers %}
               <option value="{{ productssupplier.sup_id }}">{{ productssupplier.sup_companyname }}</option>
@@ -187,86 +190,67 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
           </div>
         </div>
         
-        <div class="tables-productsize table-scroll" >
-            <table class="table table-sm">
-                <thead class="thead-static table-dark">
-                    <tr>
-                      
-                        <th scope="col" style="width: 1%;" hidden>ID
-                          <i></i></th>
-                        <th class="cursor-pointer prod_name-table" scope="col" style="width: 8%;" data-sort="prod_name" data-sort-order="desc">Nom
-                        <i class="bi bi-arrow-down"></i></th>
-                        <th class="cursor-pointer categ-table" scope="col" style="width: 4%;" data-sort="fk_category__cat_name" data-sort-order="desc">Catégorie
-                          <i></i></th>
-                        <th class="cursor-pointer supplier-table" scope="col" style="width: 6%;" data-sort="fk_company__sup_companyname" data-sort-order="desc">Fournisseur
-                          <i></i></th>
-                        <th class="cursor-pointer price-table" scope="col" style="width: 2%;" data-sort="prod_price" data-sort-order="desc">Prix
-                          <i></i></th>
-                        <th class="cursor-pointer stock-table" scope="col" style="width: 0.6%;">Inventaire
-                          <i></i></th>
-                          <th scope="col" style="width: 0.6%;">Quantité
-                          <i></i></th>
+        <div class="table-responsive" style="height: 60vh; border:1px solid black">
+          <table class="table table-sm table-hover mb-0"  >
+            <thead class=" thead-static table-dark">
 
-                        <th scope="col" style="width: 1%;">Actions
-                          <i></i></th>
-
-                    
-
-                        
-                        
-                    </tr>
-                </thead>
-                <tbody>
+              <tr>
+                <th scope="col" hidden>ID</th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="prod_name">Nom<i class="bi bi-arrow-down" style="width: 25%;"></i></th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="fk_category__cat_name" style="width: 20%;">Catégorie</th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="fk_company__sup_companyname" style="width: 20%;">Fournisseur</th>
+                <th class="cursor-pointer text-center" scope="col" data-sort="prod_price" style="width: 10%;">Prix</th>
+                <th scope="col" class="text-center" style="width: 10%;">Inventaire</th>
+                <th scope="col" class="text-center" style="width: 15%;" >Quantité</th>
+                
+              </tr>
+            </thead>
+            <tbody class="table-light">
                     {% for product in products %}
-                        <tr class="align-middle product-row table-light">
-                            <th scope="row" hidden>{{ product.prod_id }}</th>
-                            <td title='{{ product.prod_name }}' data-toggle='toggletip' class="table-overflow-field">{{ product.prod_name }}</td>
-                            <td>{{ product.fk_category.cat_name }}</td>
-                            <td>{{ product.fk_company.sup_companyname }}</td>                          
-                            <td>{{ product.prod_price|floatformat:2 }}$</td>
-                            <td>{{ product.prod_stock }}</td>
-                            <td>
-                              <input type="number" class="form-control quantity-input" value="1" min="1" data-id="{{ product.prod_id }}"> 
-                            <td>
-                              <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}">-</button>
-                              <button class="btn btn-extra-sm btn-success add-to-cart" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category}}" >+</button>
-                            </td>
-                        </tr>
+                    <tr class="align-middle product-row">
+                      <th scope="row" hidden>{{ product.prod_id }}</th>
+                      <td class="text-start ps-3"  data-toggle="toggletip">{{ product.prod_name }}</td>
+                      <td class="text-center">{{ product.fk_category.cat_name }}</td>
+                      <td class="text-center">{{ product.fk_company.sup_companyname }}</td>
+                      <td class="text-center">{{ product.prod_price|floatformat:2 }}$</td>
+                      <td class="text-center">{{ product.prod_stock }}</td>
+                      <td>
+                          <div class="input-group input-group-sm px-3">
+                              <button class="btn btn-danger reduce-quantity btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" style="opacity: 0.85;">-</button>
+                              <input type="text"  id="producttable-qty" class="form-control quantity-input text-center" value="1" min="1" data-id="{{ product.prod_id }}">
+                              <button class="btn btn-success add-to-cart btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category}}" style="opacity: 0.85;">+</button>
+                          </div>
+                      </td>
+                    </tr>
                     {% endfor %}
                 </tbody>
-            
             </table>          
         </div>
 
         
         <!-- Services et Prix côte à côte -->
         <div class="row">
-          <div class="title mb-2">Infos service</div>
-          <div class="col-6">
-            
-            <select class="form-control" name="services" id="select_service">
+          <div class="col-12 mb-1">
+            <h5 class="title">Infos service</h5>
+          </div>
+          <div class="col-md-5 mb-3"> 
+            <select class="form-select" name="services" id="select_service">
               <option value="">Sélectionnez un service</option>
               {% for service in services %}
-                
-                  <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
-                
+                <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
               {% endfor %}
-             
             </select>
           </div>
-          <div class="col-6">
-            
+          <div class="col-md-5"> 
             <input type="text" class="form-control" name="serv_price" placeholder="Prix" readonly>
-
-
+          </div>
+          <div class="col-md-2 d-flex align-items-center justify-content-begin"> <!-- New column for the button -->
+            <button type="button" class="btn btn-dark mb-4" id="add-service-btn">Ajouter le service</button>
           </div>
         </div>
-        
-        <!-- Bouton Ajouter aligné à droite -->
-        <div class="text-end mt-2">
-          <button type="button" class="btn btn-dark ph-1" id="add-service-btn">Ajouter</button>
-        </div>
       </div>
+        
+        
 
 
       
@@ -305,6 +289,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
         <!-- Deuxième section : 20% de la hauteur -->
         <div class="card mb-2 shadow bg-dark text-light" style="height: 22vh;">
           <div class="card-body">
+            <input type="hidden" id="total-balance" value="0">
             <div class="d-flex justify-content-between mb-1 text-light">
               <span>Sous-total</span>
               <span class="cart-subtotal">$0.00</span>

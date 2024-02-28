@@ -10,8 +10,7 @@ function checkPin() {
     var pin = $('#pinInput').val();
     var unlockPin = $('#unlock-pin').val();
 
-    console.log(pin);
-    console.log(unlockPin);
+
 
 
     if (pin == unlockPin) {
@@ -210,7 +209,7 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
         },
         dataType: 'json',
         success: function (response) {
-            console.log(response);
+           
             const tbody = $('table tbody');
             tbody.empty();
 
@@ -219,22 +218,19 @@ function fetchFilteredProducts(sortField = '', sortOrder = 'asc') {
                     `<tr class="align-middle product-row table-light">
                                 <th scope="row" hidden>${product.prod_id}</th>
                                 <th hidden>${product.fk_category}</th>
-                                <td title='${product.prod_name}' class="table-overflow-field">${product.prod_name}</td>
-                                <td>${product.fk_category__cat_name}</td>
-                                <td>${product.fk_company__sup_companyname}</td>
-                                <td>${product.prod_price.toFixed(2)}$</td>
-                                <td>${product.prod_stock}</td>
-                        
+                                <td class="text-start ps-3"  data-toggle="toggletip">${ product.prod_name }</td>
+                                <td class="text-center">${ product.fk_category__cat_name }</td>
+                                <td class="text-center">${ product.fk_company__sup_companyname }</td>
+                                <td class="text-center">${ product.prod_price.toFixed(2) }$</td>
+                                <td class="text-center">${ product.prod_stock }</td>
                                 <td>
-                                <input type="number" class="form-control quantity-input" value="1" min="1" data-id="${product.prod_id}"> 
-                            </td>
-                                <td>
-                                <button class="btn btn-extra-sm btn-danger reduce-quantity" data-id="${product.prod_id}" data-name="${product.prod_name}" data-price="${product.prod_price}">-</button>
-                                <button class="btn btn-extra-sm btn-success add-to-cart" data-id="${product.prod_id}" data-name="${product.prod_name}" data-price="${product.prod_price}" data-categories="${product.fk_category}" >+</button>
-                            </td>
-
-
-                            </tr>`
+                                    <div class="input-group input-group-sm px-3">
+                                        <button class="btn btn-danger reduce-quantity btn-qty" type="button" data-id="${ product.prod_id }" data-name="${ product.prod_name }" data-price="${ product.prod_price }" style="opacity: 0.85;">-</button>
+                                        <input type="text"  id="producttable-qty" class="form-control quantity-input text-center" value="1" min="1" data-id="${ product.prod_id }">
+                                        <button class="btn btn-success add-to-cart btn-qty" type="button" data-id="${ product.prod_id }" data-name="${ product.prod_name }" data-price="${ product.prod_price }" data-stock="${product.prod_stock}" data-categories="${product.fk_category}" style="opacity: 0.85;">+</button>
+                                    </div>
+                                </td>
+                              </tr>`
                 );
             });
 
@@ -331,6 +327,7 @@ $(document).ready(function () {
             $('.cart-tps').text('$0.00');
             $('.cart-tvq').text('$0.00');
             $('.cart-total').text('$0.00');
+            $('.cart-pretotal').text('$0.00');
 
 
         } else {
@@ -411,8 +408,7 @@ $(document).ready(function () {
             var instock = $(this).data('stock');
             var categories = $(this).data('categories');
 
-            console.log(categories);
-            console.log(name);
+        
 
 
             var type = "product";
@@ -643,8 +639,8 @@ $(document).ready(function () {
             success: function (response) {
 
 
-                console.log(response.message);
-                console.log(response["giftcards"]);
+               
+                
 
 
                 $('#invoice_id').val(response.invoice_id);

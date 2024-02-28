@@ -314,6 +314,7 @@ def create_invoice(request):
                 Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
 
                 if productSelect.fk_category_id == 9595:
+                 
 
                   for i in range(product['quantity']):
                     
@@ -375,6 +376,9 @@ def create_invoice(request):
 
         if giftcards_info:
             data_to_return["giftcards"] = giftcards_info
+
+        else:
+            data_to_return["giftcards"] = []  
 
         
         
