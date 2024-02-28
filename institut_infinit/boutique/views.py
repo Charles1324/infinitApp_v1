@@ -439,16 +439,32 @@ def profil(request):
     factures = Invoices.objects.filter(fk_user=userId)
 
     if request.method == "POST":
-        actifAlert = request.POST["actifalert"]
 
-        if actifAlert == "activateAlert":
-            if myuser.lastminuteoffer == 1:
-                messages.success(request, "Alerte a été désactivé.")
-                myuser.lastminuteoffer = False
-            else:
-                messages.success(request, "L'alerte a été activé avec succès.")
-                myuser.lastminuteoffer = True
-            myuser.save()
+        if "actifalert" in request.POST:
+            actifAlert = request.POST["actifalert"]
+
+            if actifAlert == "activateAlert":
+                if myuser.lastminuteoffer == 1:
+                    messages.success(request, "Alerte a été désactivé.")
+                    myuser.lastminuteoffer = False
+                else:
+                    messages.success(request, "L'alerte a été activé avec succès.")
+                    myuser.lastminuteoffer = True
+                myuser.save()
+
+        if "promoalert" in request.POST:
+            promoAlert = request.POST["promoalert"]
+
+            if promoAlert == "promotionAlert":
+                if myuser.newpromo == 1:
+                    messages.success(request, "Les alertes de promotion ont été désactivé.")
+                    myuser.newpromo = False
+                else:
+                    messages.success(request, "Les alertes de promotion ont été activé avec succès.")
+                    myuser.newpromo = True
+                myuser.save()
+
+        return redirect("profil")
 
     allFacture = []
 

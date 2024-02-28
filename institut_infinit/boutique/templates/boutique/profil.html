@@ -40,7 +40,7 @@
     
         <div class="d-flex justify-content-center">
 
-            <div id="sidebar-profil" class="pt-0 row" style="max-height: 50px;">
+            <div id="sidebar-profil" class="pt-0 row mb-5" style="max-height: 50px;">
 
                 <div class="bg-profil">
                     <!-- Nom complet -->
@@ -146,12 +146,27 @@
                     <div class="profil-margin">
                         <h6 class="m-0 me-2 mb-1">Recevoir une alerte par courriel quand une place est disponible.</h6>
             
-                        <form method="post">
+                        <form method="post" action="{% url 'profil' %}" autocomplete="off">
                             {% csrf_token %}
                             <div>
                                 <input type="text" id="actifalert" name="actifalert" class="d-none" value="activateAlert">
 
                                 <button type="submit" class="btn btn-{% if user.lastminuteoffer == 0 %}light{% else %}warning{% endif %} text-black mt-1 w-100" >{% if user.lastminuteoffer == 0 %}Activé maintenant{% else %}Désactivé maintenant{% endif %}</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+                <div class="bg-profil mt-4">
+                    <div class="profil-margin">
+                        <h6 class="m-0 me-2 mb-1">Recevoir des alerts de promotions par courriel.</h6>
+
+                        <form method="post" action="{% url 'profil' %}" autocomplete="off">
+                            {% csrf_token %}
+                            <div>
+                                <input type="text" id="promoalert" name="promoalert" class="d-none" value="promotionAlert">
+
+                                <button type="submit" class="btn btn-{% if user.newpromo == 0 %}light{% else %}warning{% endif %} text-black mt-1 w-100" >{% if user.newpromo == 0 %}Activé maintenant{% else %}Désactivé maintenant{% endif %}</button>
                             </div>
                         </form>
 
