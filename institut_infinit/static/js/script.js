@@ -16,15 +16,16 @@ document.addEventListener('DOMContentLoaded', function ()
     // Recherche de produits dans la page admin/products
     let productSearchBox = document.getElementById('productSearchBox');
 
-    console.log(productSearchBox)
     if (productSearchBox) {
         productSearchBox.addEventListener('input', function () {
             let searchQuery = this.value.toLowerCase();
             let rows = document.querySelectorAll('#products a');
+            console.log(searchQuery)
             rows.forEach(function (row) {
-                let productName = row.getAttribute("data-name");
+                let productName = row.getAttribute("data-name").toLowerCase();
                 let match = productName.includes(searchQuery);
                 row.style.display = match ? '' : 'none';
+                console.log(row + match)
             });
         });
     }
