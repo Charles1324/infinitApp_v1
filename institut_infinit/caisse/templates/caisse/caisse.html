@@ -274,124 +274,102 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
       <div class="col-2">
         <!-- Première section : 60% de la hauteur -->
         
-        <div class="card mb-2 bg-dark text-light overflow-auto" style="height:  45vh;">
-          <div class="card-body">
-              <div class="d-flex align-items-center">
-                  <h5 class="card-title me-5 mb-0">Panier</h5>
-                  <span class="btn btn-danger btn-sm py-0 px-1" id="clear-cart"><i class="bi bi-cart-x"></i>  Vider le panier</span>
+  <!-- Cart Section with updated cart item layout -->
+  <div class="card mb-2 shadow-sm bg-dark text-light" style="height: 45vh;">
+    <div class="card-header bg-secondary bg-opacity-10">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">Panier</h5>
+        <button class="btn btn-outline-danger btn-sm" id="clear-cart"><i class="bi bi-cart-x"></i> Vider le panier</button>
+      </div>
+     
+    </div>
+    <hr class="my-0">
               
                   
-              </div>
-              <hr class="my-1">
-              <div class="cart-items">
-                <p class="text-center">Votre panier est vide</p>
-              </div>
-          </div>
+              
+    <div class="card-body overflow-auto">
+      <div class="cart-items">
+       
+        
+
+       
+        <p class="text-muted text-center">Votre panier est vide</p>
       </div>
+    </div>
+  </div>
       
 
         
     
         
         <!-- Deuxième section : 20% de la hauteur -->
-        <div class="card mb-2 bg-dark text-light" style="height: 22vh;">
+        <div class="card mb-2 shadow bg-dark text-light" style="height: 22vh;">
           <div class="card-body">
-              <div class="d-flex justify-content-between mb-1">
-                  <span>Sous-total</span>
-                  <span class="cart-subtotal">$0.00</span>
+            <div class="d-flex justify-content-between mb-1 text-light">
+              <span>Sous-total</span>
+              <span class="cart-subtotal">$0.00</span>
+            </div>
+        
+            <div class="d-flex justify-content-between mb-1 fs-7 text-light">
+              <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
+              <span class="cart-tps">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1 fs-7 text-light">
+              <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
+              <span class="cart-tvq">$0.00</span>
+            </div>
+        
+            <div class="d-flex justify-content-between mb-1 text-light">
+              <span>Total</span>
+              <span class="cart-pretotal">$0.00</span>
+            </div>
+        
+            <div class="card bg-dark">
+              <div class="d-flex flex-column">
+                <div class="d-flex justify-content-between text-light fs-7 text-light">
+                  <span>Carte cadeau :</span>
+                  <span id="gift-balance">$0.00</span>
+                </div>
+        
+                <div class="d-flex justify-content-between text-light fs-7 text-light">
+                  <span>Points :</span>
+                  <span id="points-balance">$0.00</span>
+                </div>
               </div>
- 
-              <div class="d-flex justify-content-between mb-1 fs-7">
-                  <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
-                  <span class="cart-tps">$0.00</span>
-              </div>
-              <div class="d-flex justify-content-between mb-1 fs-7">
-                  <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
-                  <span class="cart-tvq">$0.00</span>
-              </div>
-
-              <div class="d-flex justify-content-between mb-1">
-                  <span>Total</span>
-                  <span class="cart-pretotal">$0.00</span>
-                  <input type="hidden" id="points-ratio" value="{{ infos.info_credits_ponderation }}">
-              </div>
-              
-<div class="card bg-dark">
-  
-    <div class="d-flex flex-column">
-    
-      <div class="d-flex justify-content-between">
-   
-        <span id="total-balance" class="d-none"></span>
-
-      </div>
-
-      <div >
-
-        <div class="d-flex justify-content-between text-light fs-7">
-          <span>Carte cadeau :</span>
-          <span id="gift-balance">$0.00</span>
-        </div>
-
-        <div class="d-flex justify-content-between text-light fs-7 ">
-           <span>Points :</span>
-           <span id="points-balance">$0.00</span> 
+            </div>
+        
+            <hr class="my-1" style="border-color: #555;"> 
+        
+            <div class="d-flex justify-content-between text-light">
+              <span><strong>Montant à payé :</strong></span>
+              <span><strong class="cart-total">$0.00</strong></span>
+            </div>
+          </div>
         </div>
         
-
-      </div>
-      
-
-    </div>
-  </div>
-              
-              
-              
-              
-
-
-
-
-
-
-                  
-            <hr class="my-1">
-    
-              <div class="d-flex justify-content-between">
-                  <span><strong>Montant à payé : </strong></span>
-                  <span><strong class="cart-total">$0.00</strong></span>
-              </div>
-
-              <!-- Condition pour afficher la réduction uniquement si elle n'est pas de zéro -->
-             
-     
-              
-          </div>
-          
-        </div>
           
    
       
         
         <!-- Troisième section : 15% de la hauteur -->
-        <div class="card bg-dark text-light mb-1 " style="height: 10vh;">
-          <div class="card-body mx-2">
-              <h6 class="card-title">Payé par :</h6>
-              <select id="payment-method" class="fs-6 " name="payment_method" aria-label="Méthode de paiement">
-                  <option value="">Choisir une option</option>
-                  <option value="1">Argent</option>
-                  <option value="2">Débit</option>
-                  <option value="3">Mastercard</option>
-                  <option value="4">Visa</option>
-                  <option value="5">American Express</option>
-                  <option value="6">Chèque</option>
-              </select>
+        <div class="card bg-dark text-light mb-3" style="height: 10vh;">
+          <div class="card-body">
+            <h6 class="card-title">Payé par :</h6>
+            <select id="payment-method" class="form-select form-select-sm" name="payment_method">
+              <option value="">Choisir une option</option>
+              <option value="1">Argent</option>
+              <option value="2">Débit</option>
+              <option value="3">Mastercard</option>
+              <option value="4">Visa</option>
+              <option value="5">American Express</option>
+              <option value="6">Chèque</option>
+            </select>
           </div>
-      </div>
+        </div>
       <div class="row justify-content-around">
    
-        <button id="reset-btn" type="button" class="btn btn-lg btn-warning mt-4   col-5">Réinitialiser</button>
-        <button id="pay-btn" type="button" class="btn btn-lg btn-dark mt-4 px-5 col-5 ">Payer</button>
+        <button id="reset-btn" type="button" class="btn btn-lg btn-warning col-5">Réinitialiser</button>
+        <button id="pay-btn" type="button" class="btn btn-lg btn-dark col-5 ">Payer</button>
     
 
       

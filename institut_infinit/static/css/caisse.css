@@ -48,6 +48,35 @@
 table-layout: fixed;
 }
 
+.text-gray {
+  color: #9ca5ad;
+}
+
+
+
+.form-select-sm {
+  background-color: #333;
+  color: #fff;
+  border-color: #666;
+}
+.form-select-sm:hover, .form-select-sm:focus {
+  border-color: #aaa;
+  background-color: #444;
+}
+
+
+.btn-warning, .btn-dark {
+  transition: all 0.3s ease;
+}
+.btn-warning:hover, .btn-dark:hover {
+  transform: scale(1.05);
+}
+.btn-warning:focus, .btn-dark:focus {
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+}
+
+
+
 
 
 

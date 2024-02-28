@@ -302,17 +302,28 @@ $(document).ready(function () {
         cartItems.forEach(function (item, index) {
             subtotal += item.price * item.quantity;
             $('.cart-items').append(`
-                <div class="d-flex justify-content-between align-items-center">
-                    <span>${item.name}: $${(item.price * item.quantity).toFixed(2)}</span>
-                    <input type="number" class="form-control quantity-input" data-index="${index}" value="${item.quantity}" style="width:  60px;">
-                    <button class="btn btn-danger btn-extra-sm remove-item" data-index="${index}"><i class="bi bi-trash"></i></button>
-                   
-                </div>
+
+            <div class="mb-2">
+            <div><strong>${item.name}</strong></div>
+            <div class="d-flex justify-content-between align-items-center text-muted">
+              <div class="quantity-price-controller d-flex align-items-center">
+              
+                <span class="mx-1 text-gray"  text-align: center;">${item.quantity} x $${item.price.toFixed(2)}</span>
+              </div>
+           
+              <span>$${(item.price * item.quantity).toFixed(2)}</span>
+            
+              <button class="btn btn-outline-danger btn-sm remove-item">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+          
             `);
         });
 
         if (cartItems.length === 0) {
-            $('.cart-items').append('<p class="text-center">Votre panier est vide</p>');
+            $('.cart-items').append('<p class="text-muted text-center">Votre panier est vide</p>');
             $('#gift-balance').text('0.00$');
             $('#points-balance').text('0.00$');
             $('#total-balance').text('0.00$');
