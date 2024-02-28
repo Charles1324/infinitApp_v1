@@ -31,10 +31,10 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
   
 
 
-<body>
+<body class="bg-lightgrey">
 
 
-  <div class="container-fluid bg-lightgrey">
+  <div class="container-fluid ">
     <div class="row bg-black">
       <div class="col-12 d-flex align-items-center justify-content-start py-2">
         <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px;">
@@ -323,6 +323,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
                 <div class="d-flex justify-content-between text-light fs-7 text-light">
                   <span>Points :</span>
                   <span id="points-balance">$0.00</span>
+                  <input type="hidden" id="points-ratio" value="{{ infos.info_credits_ponderation }}">
                 </div>
               </div>
             </div>

@@ -407,23 +407,31 @@ $(document).ready(function () {
             var quantity = parseInt(quantityInput.val(), 10);
             var instock = $(this).data('stock');
             var categories = $(this).data('categories');
+            console.log(instock);
 
         
 
 
             var type = "product";
             var productExists = cartItems.find(item => item.id === id);
+           
             if (instock <= 0 || instock < quantity) {
-                ShowToast('Erreur', 'Le produit est en rupture de stock ou en quantité inférieur a celle demandé.', 'bg-danger');
+                ShowToast('Erreur', 'Quantité demandée dépasse le stock disponible.', 'bg-danger');
                 return;
             }
 
             if (productExists) {
+            
+               
                 productExists.quantity += quantity;
+                instock -= quantity;
             } else {
                 cartItems.push({ id: id, name: name, price: price, quantity: quantity, type: type });
+                instock -= quantity;
             }
             quantityInput.val(1);
+            $(this).data('stock', instock);
+        
 
 
             updateCartDisplay();
@@ -510,6 +518,8 @@ $(document).ready(function () {
 
         $('#add-customer-form')[0].reset();
     });
+
+
 
     $('button[name="newcustomer_btn"]').click(function () {
 
@@ -680,8 +690,11 @@ $(document).ready(function () {
                 console.error("Error creating invoice: ", error);
             }
         });
+        
         $('#paymentConfirmationModal').modal('hide');
+       
         $('#printInvoiceModal').modal('show');
+        
 
 
     });
