@@ -108,6 +108,16 @@ table-layout: fixed;
   transform: scale(1.15); 
   
 }
+.toast {
+  background-color: #1a1a1a;
+  color: #fff;
+}
+ 
+.toast-header {
+  background-color: #0dcaf0;
+  color: black;
+}
+
 
 
 

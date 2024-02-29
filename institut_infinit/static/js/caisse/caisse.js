@@ -697,7 +697,7 @@ $(document).ready(function () {
                     var giftcardsDetails = response["giftcards"].map(function(giftcard, index) {
                         
                         
-                        return "Carte cadeau #" + (index + 1) + " - Valeur: $" + giftcard.giftcard_balance + ", Code: " + giftcard.giftcard_code;
+                        return "Carte cadeau #" + (index + 1) + " - Valeur: $" + giftcard.giftcard_balance.toFixed(2) + ", Code: " + giftcard.giftcard_code;
                     }).join("<br>"); 
                 
                     Swal.fire({
