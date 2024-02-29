@@ -289,11 +289,6 @@ def create_invoice(request):
         giftcardCode = data['giftcardCode']
         
 
-
-        
-    
-
-
         # Création de la facture
         invoice = Invoices.objects.create(
             fk_user=user,
