@@ -41,6 +41,7 @@
           <!-- Sections Administration rapports, employes, comptes, promos, produits, etc -->
           <ul class="nav flex-column ">
             <a href="/caisse/caisse"><li class="nav-item"><i class="bi bi-credit-card-2-back"></i>Aller a la caisse</li></a>
+            <a href="{% url 'admin-homepage' %}"><li class="nav-item"><i class="bi bi-house"></i>Acceuil</li></a>
             {% if user.is_superuser %}
               <a href="{% url 'admin-aboutus' %}"><li class="nav-item"><i class="bi bi-body-text"></i></i>A propos</li></a>
             {% endif %} 
@@ -51,7 +52,7 @@
               <a href="{% url 'admin-users' %}"><li class="nav-item"><i class="bi bi-people"></i>Utilisateurs</li></a>
               <a href="{% url 'admin-employee' %}"><li class="nav-item"><i class="bi bi-person-vcard"></i>Employés</li></a>
               <a href="{% url 'admin-faqs' %}"><li class="nav-item"><i class="bi bi-question-circle"></i>FAQ</li></a>
-              <a href="{% url 'admin-sitemanagementhome' %}"><li class="nav-item"><i class="bi bi-house-gear"></i>Gestion de l'accueil</li></a>
+              <a href="{% url 'admin-sitemanagementhome' %}"><li class="nav-item"><i class="bi bi-images"></i>Gestion de l'accueil</li></a>
               <a href="{% url 'admin-infos' %}"><li class="nav-item"><i class="bi bi-info-circle"></i>Info Compagnie</li></a>
               <a href="{% url 'admin-invoices' %}"><li class="nav-item"><i class="bi bi-currency-exchange"></i>Factures</li></a>
               <a href="{% url 'admin-suppliers' %}"><li class="nav-item"><i class="bi bi-boxes"></i>Fournisseurs</li></a>
