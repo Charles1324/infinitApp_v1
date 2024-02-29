@@ -47,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function ()
         }
         else
         {
-            selectEmployees.value = "none";
             selectEmployees.disabled = true;
         }
     }

@@ -287,3 +287,13 @@ class ProductsReviews(models.Model):
     class Meta:
         managed = False
         db_table = 'products_reviews'
+
+class Giftcards(models.Model):
+    giftcard_id = models.AutoField(primary_key=True)
+    gift_code = models.CharField(max_length=450)
+    gift_initial_value = models.FloatField()
+    gift_creationdate = models.DateTimeField()
+
+    class Meta:
+        managed = False
+        db_table = 'giftcards'
