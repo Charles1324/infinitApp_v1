@@ -449,7 +449,7 @@ def permanent_remove_invoice(request, invoice_id):
 # SECTION ACCOUNTS
 @superuser_required
 def users(request):
-    users = AuthUser.objects.filter(deleted_user=None)
+    users = AuthUser.objects.filter()
     invoices = Invoices.objects.filter(fk_user__in=users)
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
 
