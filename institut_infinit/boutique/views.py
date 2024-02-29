@@ -1,6 +1,9 @@
+import random
+import string
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse
+
 from .models import *
 from .forms import *
 
@@ -18,7 +21,7 @@ from django.db.models import Sum
 from django.utils.html import strip_tags
 from django.core.mail import EmailMultiAlternatives
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 def index(request):
     infos = get_object_or_404(Infos, info_id=1)
@@ -601,10 +604,14 @@ def panier(request):
         productPriceQty = productUnitePrice * product.cart_quantity
         subTotal += productPriceQty
 
-        tps = subTotal * tpsP
-        tvq = subTotal * tvqP
 
-        total = subTotal + tps + tvq
+        if product.fk_product.fk_category.category_id != 9595:
+            tps = subTotal * tpsP
+            tvq = subTotal * tvqP
+
+            total = subTotal + tps + tvq
+        else:
+            total = subTotal
 
 
     allEmployees = []
@@ -692,13 +699,14 @@ def confirmation_commande(request):
             productPriceQty = productUnitePrice * product.cart_quantity
             subTotal += productPriceQty
 
-            tps = subTotal * tpsP
-            tvq = subTotal * tvqP
 
-            total = subTotal + tps + tvq
+            if product.fk_product.fk_category.category_id != 9595:
+                tps = subTotal * tpsP
+                tvq = subTotal * tvqP
 
-            if isShipping:
-                total += shippingPrice
+                total = subTotal + tps + tvq
+            else:
+                total = subTotal
 
         data = {
             "isShipping" : isShipping,
@@ -802,6 +810,18 @@ def finalizePayment(request):
 
     return redirect("boutique-index")
 
+def generate_giftcode(giftcard_balance):
+    charset = string.ascii_uppercase + string.digits[1:]
+    giftcard_code = ''.join(random.choice(charset) for _ in range(6))
+    creation_date = datetime.now()
+
+    while Giftcards.objects.filter(gift_code=giftcard_code).exists():
+        giftcard_code = ''.join(random.choice(charset) for _ in range(6))
+    giftcard = Giftcards.objects.create(gift_code=giftcard_code, gift_initial_value=giftcard_balance,
+                                            gift_creationdate=creation_date)
+       
+    return giftcard_code, giftcard_balance, creation_date
+
 @login_required
 def sendinvoice(request, invoice_id):
     now = datetime.now()
@@ -822,6 +842,16 @@ def sendinvoice(request, invoice_id):
     from_email = settings.EMAIL_HOST_USER
     to_email = [client_info.email]
 
+    giftcard_code = ""
+    giftcard_balance = ""
+    creation_date = ""
+    isGiftcard = False
+
+    for product in related_products:
+        if product.fk_product.fk_category.category_id == 9595:
+            isGiftcard = True
+            giftcard_code, giftcard_balance, creation_date = generate_giftcode(product.invdet_unitprice)
+
  
     html_content = render_to_string('print_invoice.html', {
         "invoice": invoice,
@@ -831,7 +861,11 @@ def sendinvoice(request, invoice_id):
         "credits" : credits,
         'sum_credit_events': sum_credit_events,
         'now': now,
-        "subtotal": subtotal 
+        "subtotal": subtotal,
+        "isGiftcard": isGiftcard,
+        "giftcard_code": giftcard_code,
+        "giftcard_balance": giftcard_balance,
+        "creation_date": creation_date
     })
  
     email = EmailMultiAlternatives(subject, strip_tags(html_content), from_email, to_email)

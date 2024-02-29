@@ -103,7 +103,7 @@
                         <tr >
                             <th scope="row" >{{ invoicedetail.fk_service.serv_name }}</td> 
                             <td class="text-center">{{ invoicedetail.invdet_quantity|floatformat:0 }}</td> 
-                            <td class="text-center">{{ invoicedetail.invdet_unitprice }}$</td>
+                            <td class="text-center">{{ invoicedetail.invdet_unitprice|floatformat:2 }}$</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -134,10 +134,20 @@
                 </table>
             </div>
         </div>
+
+        {% if isGiftcard %}
+            <div>
+                <h3 class="mb-0">Carte Cadeau</h3>
+                <p class="mb-0 mt-0">Voici les informations de votre carte cadeau.</p>
+                <p class="mb-0 mt-0">Code : {{ giftcard_code }}</p>
+                <p class="mb-0 mt-0">Balance : {{ giftcard_balance|floatformat:2 }}</p>
+                <p class="mt-0">Date de création : {{ creation_date }}</p>
+            </div>
+        {% endif %}
         
         <div id="footer">
             <div class="text-center">
-                <p class="mb-0 mt-0">{{ infos.info_invoicemsg }}</p>
+                <p class="mb-0">{{ infos.info_invoicemsg }}</p>
                 <p class="mb-0 mt-0">Facture #{{ invoice.invoice_id }} pour {{ invoice.fk_user.first_name|capfirst }} {{ invoice.fk_user.last_name|capfirst }} ({{ invoice.fk_user.email }})</p>
                 <p class="mb-0 mt-0">Aujourd'hui vous avez accumulé {{ credits.credit_event }} points</p>
                 <p class="mb-0 mt-0">Vous avez un total de {{ sum_credit_events.credit_event__sum }} points en date du {{ now }}</p>
