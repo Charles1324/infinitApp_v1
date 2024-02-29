@@ -15,6 +15,7 @@ from django.db.models import Sum, Count
 from .models import *
 from .forms import *
 
+
 def is_superuser(user):
     return user.is_superuser
 superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)

@@ -6,13 +6,11 @@
 
 {% block title %}Caisse{% endblock %}
 {% block content %}
+
+<!-- Appel de la feuille de style  et des scripts -->
 <script type="text/javascript">
   var filterProductsUrl = "{% url 'filter_products' %}";
-
-
-
 </script>
-
 <script src="https://unpkg.com/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="
 https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js
@@ -22,483 +20,450 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
 " rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link
+  href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
+  rel="stylesheet">
 
+<body class="bg-lightgrey"></body>
 
-
-
-
-  
-
-
-<body class="bg-lightgrey">
-
-
-  <div class="container-fluid ">
-    <div class="row bg-black">
-      <div class="col-12 d-flex align-items-center justify-content-start py-2">
-        <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid" style="height: 66px; width: 66px; margin-left: 10px;">
-        <button class="ms-5 btn btn-secondary" onclick="returnToAdmin()">
-          <i class="bi bi-arrow-return-left"></i> Retour
-        </button>
-        <button class="ms-3 btn btn-danger" id="lockButton">
-          <i class="bi bi-lock"></i> Verrouiller la caisse
-        </button>
-      </div>
-    </div>
-  </div>
-  
-
-  <div class="row mt-3 mx-2 bg-lightgrey">
-    
-    <div class="col-3">
-      <div class="title">Infos client</div>
-        <!-- Barre de recherche -->
-        <div class="form-group">
-          <input type="text" name="search_customer" id="id_search_customer"
-          class="autocomplete-customer form-control my-1" placeholder="nom,prénom,e-mail ou # téléphone...">
-        </div>
-
-
-      
-        
-        <!-- Form 1 avec les champs spécifiés -->
-       
-        <div class="form">
-          <form id="client-form" method="POST" action="">
-              {% csrf_token %}
-           
-              <input type="hidden" name="selected_customer_id" id="id_selected_customer_id" value="{{ selected_customer_id }}">
-           
-
-      
-              <div class="row">
-                  <div class="col-12">
-                      <label for="id_email">E-mail:</label>
-                      {{ customer.email}}
-                  </div>
-              </div>
-              <div class="row">
-                  <div class="col-6">
-                      <label for="id_first_name">Prénom:</label>
-                      {{ customer.first_name }}             
-                  </div>
-                  <div class="col-6">
-                      <label for="id_last_name">Nom:</label>
-                      {{ customer.last_name }}   
-                  </div>
-              </div>
-              <div class="row">
-                <div class="col-6">
-                    <label for="id_phone"># de téléphone</label>
-                    {{ customer.phone }}   
-                </div>
-                <div class="col-6 d-flex justify-content-between align-items-center">
-                    <div>
-                      <label  >Points:</label>
-                      <input type="text" id="id_total_credits" class="form-control" readonly>
-
-
-                     
-                    </div>
-                    
-                    <button type="button" id="use-points-btn" class="btn btn-dark mt-auto">Utiliser</button>
-                </div>
-            </div>
-            <div class="form-group">
-              <input type="checkbox" id="anonymousCustomerCheck" name="is_anonymous">
-              <label for="anonymousCustomerCheck">Client anonyme</label>
-            </div>
-
-      
-              <div class="text-end mb-2">
-                  <button type="submit" class="btn btn-dark mt-1 mb-4" value="save" name="action">Sauvegarder</button>
-              </div>
-              <div class="mb-2">
-                <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter un nouveau  client</button>
-            </div>
-
-            </form>
-        
-
-        
-        <!-- Séparateur -->
-        <hr>
-        <div class="title mt-5">Infos carte-cadeau</div>
-        <div class="form">
-          <form action="{% url 'check_giftcard_balance' %}" method="post">
-            {% csrf_token %}
-              <!-- Checkbox -->
-              <div class="d-flex justify-content-around mt-4">
-                <div class="form-check d-flex">
-                  <input class="form-check-input" type="checkbox" id="giftcard_checkbox">
-                  <label class="form-check-label" for="giftcard_checkbox">
-                    Utiliser une carte-cadeaux?
-                  </label>
-                </div>
-              </div>
-              
-              
-              
-              <!-- Ligne 2 : # Carte-Cadeau -->
-              <div class="form-group mt-2">
-                <input type="text" id="giftcard-code-input" class="form-control my-1" placeholder="# Carte-Cadeau" name="giftcard_code" value="{{ giftcard_code }}">
-              </div>
-              
-              <!-- Ligne 3 : Montant Disponible et Bouton à gauche -->
-     
-              
-              <div class="row">
-                <div class="col-8">
-                  <input type="text" id="giftcard-balance-display" class="form-control my-1" placeholder="Montant Disponible" name="montantDisponible" >
-
-                </div>
-                <div class="col-4">
-                  <button type="button" class="btn btn-dark" id="use-giftcard-btn">Utiliser</button>
-                </div>
-              </div>
-             {% comment %} <div id="paypal-button-container"></div> {% endcomment %}
-              
-              <!-- Ligne 4 : Autre Bouton -->
-              <div class="text-center">
-                <button type="button" class="btn btn-dark mt-4 check-balance-btn">Vérifier le solde</button>
-              </div>
-            </form>
-          </div>
-        </div>
-  </div>
-    
-
-          
-  <div class="col-7">
-    <div class="title">Infos produits</div>
-      <input type="text" class="search-bar form-control mb-2 mt-1" placeholder="Recherche..." name="product_search">
-    
-      <!-- Select box côte à côte -->
-      <div class="row mb-2">
-        <div class="col-md-6 mb-3">
-          <select class="form-select" name="cat_select">
-            <option value="">Tout les catégories</option>
-             {% for productscategory in productscategories %}
-              <option value="{{ productscategory.category_id }}">{{ productscategory.cat_name }}</option>
-              {% endfor %}
-            </select>
-          </div>
-          <div class="col-md-6 mb-3">
-            <select class="form-select" name="vendor_select">
-              <option value="">Tout les fournisseurs</option>
-              {% for productssupplier in productssuppliers %}
-              <option value="{{ productssupplier.sup_id }}">{{ productssupplier.sup_companyname }}</option>
-              {% endfor %}
-            </select>
-          </div>
-        </div>
-        
-        <div class="table-responsive" style="height: 60vh; border:1px solid black">
-          <table class="table table-sm table-hover mb-0"  >
-            <thead class=" thead-static table-dark">
-
-              <tr>
-                <th scope="col" hidden>ID</th>
-                <th class="cursor-pointer text-center" scope="col" data-sort="prod_name">Nom<i class="bi bi-arrow-down" style="width: 25%;"></i></th>
-                <th class="cursor-pointer text-center" scope="col" data-sort="fk_category__cat_name" style="width: 20%;">Catégorie</th>
-                <th class="cursor-pointer text-center" scope="col" data-sort="fk_company__sup_companyname" style="width: 20%;">Fournisseur</th>
-                <th class="cursor-pointer text-center" scope="col" data-sort="prod_price" style="width: 10%;">Prix</th>
-                <th scope="col" class="text-center" style="width: 10%;">Inventaire</th>
-                <th scope="col" class="text-center" style="width: 15%;" >Quantité</th>
-                
-              </tr>
-            </thead>
-            <tbody class="table-light">
-                    {% for product in products %}
-                    <tr class="align-middle product-row">
-                      <th scope="row" hidden>{{ product.prod_id }}</th>
-                      <td class="text-start ps-3"  data-toggle="toggletip">{{ product.prod_name }}</td>
-                      <td class="text-center">{{ product.fk_category.cat_name }}</td>
-                      <td class="text-center">{{ product.fk_company.sup_companyname }}</td>
-                      <td class="text-center">{{ product.prod_price|floatformat:2 }}$</td>
-                      <td class="text-center">{{ product.prod_stock }}</td>
-                      <td>
-                          <div class="input-group input-group-sm px-3">
-                              <button class="btn btn-danger reduce-quantity btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" style="opacity: 0.85;">-</button>
-                              <input type="text"  id="producttable-qty" class="form-control quantity-input text-center" value="1" min="1" data-id="{{ product.prod_id }}">
-                              <button class="btn btn-success add-to-cart btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category.category_id}}" style="opacity: 0.85;">+</button>
-                          </div>
-                      </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>          
-        </div>
-
-        
-        <!-- Services et Prix côte à côte -->
-        <div class="row">
-          <div class="col-12 mb-1">
-            <h5 class="title">Infos service</h5>
-          </div>
-          <div class="col-md-5 mb-3"> 
-            <select class="form-select" name="services" id="select_service">
-              <option value="">Sélectionnez un service</option>
-              {% for service in services %}
-                <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
-              {% endfor %}
-            </select>
-          </div>
-          <div class="col-md-5"> 
-            <input type="text" class="form-control" name="serv_price" placeholder="Prix" readonly>
-          </div>
-          <div class="col-md-2 d-flex align-items-center justify-content-begin"> <!-- New column for the button -->
-            <button type="button" class="btn btn-dark mb-4" id="add-service-btn">Ajouter le service</button>
-          </div>
-        </div>
-      </div>
-        
-        
-
-
-      
-      
-      <div class="col-2">
-        <!-- Première section : 60% de la hauteur -->
-        
-  <!-- Cart Section with updated cart item layout -->
-  <div class="card mb-2 shadow-sm bg-dark text-light" style="height: 45vh;">
-    <div class="card-header bg-secondary bg-opacity-10">
-      <div class="d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0">Panier</h5>
-        <button class="btn btn-outline-danger btn-sm" id="clear-cart"><i class="bi bi-cart-x"></i> Vider le panier</button>
-      </div>
-     
-    </div>
-    <hr class="my-0">
-              
-                  
-              
-    <div class="card-body overflow-auto">
-      <div class="cart-items">
-       
-        
-
-       
-        <p class="text-muted text-center">Votre panier est vide</p>
-      </div>
-    </div>
-  </div>
-      
-
-        
-    
-        
-        <!-- Deuxième section : 20% de la hauteur -->
-        <div class="card mb-2 shadow bg-dark text-light" style="height: 22vh;">
-          <div class="card-body">
-            <input type="hidden" id="total-balance" value="0">
-            <div class="d-flex justify-content-between mb-1 text-light">
-              <span>Sous-total</span>
-              <input type="hidden" id="notax-total" value="0">
-              <span class="cart-subtotal">$0.00</span>
-            </div>
-        
-            <div class="d-flex justify-content-between mb-1 fs-7 text-light">
-              <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
-              <span class="cart-tps">$0.00</span>
-            </div>
-            <div class="d-flex justify-content-between mb-1 fs-7 text-light">
-              <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
-              <span class="cart-tvq">$0.00</span>
-            </div>
-        
-            <div class="d-flex justify-content-between mb-1 text-light">
-              <span>Total</span>
-              <span class="cart-pretotal">$0.00</span>
-            </div>
-        
-            <div class="card bg-dark">
-              <div class="d-flex flex-column">
-                <div class="d-flex justify-content-between text-light fs-7 text-light">
-                  <span>Carte cadeau :</span>
-                  <span id="gift-balance">$0.00</span>
-                </div>
-        
-                <div class="d-flex justify-content-between text-light fs-7 text-light">
-                  <span>Points :</span>
-                  <span id="points-balance">$0.00</span>
-                  <input type="hidden" id="points-ratio" value="{{ infos.info_credits_ponderation }}">
-                </div>
-              </div>
-            </div>
-        
-            <hr class="my-1" style="border-color: #555;"> 
-        
-            <div class="d-flex justify-content-between text-light">
-              <span><strong>Montant à payé :</strong></span>
-              <span><strong class="cart-total">$0.00</strong></span>
-            </div>
-          </div>
-        </div>
-        
-          
-   
-      
-        
-        <!-- Troisième section : 15% de la hauteur -->
-        <div class="card bg-dark text-light mb-3" style="height: 10vh;">
-          <div class="card-body">
-            <h6 class="card-title">Payé par :</h6>
-            <select id="payment-method" class="form-select form-select-sm" name="payment_method">
-              <option value="">Choisir une option</option>
-              <option value="1">Argent</option>
-              <option value="2">Débit</option>
-              <option value="3">Mastercard</option>
-              <option value="4">Visa</option>
-              <option value="5">American Express</option>
-              <option value="6">Chèque</option>
-            </select>
-          </div>
-        </div>
-      <div class="row justify-content-around">
-   
-        <button id="reset-btn" type="button" class="btn btn-lg btn-warning col-5">Réinitialiser</button>
-        <button id="pay-btn" type="button" class="btn btn-lg btn-dark col-5 ">Payer</button>
-    
-
-      
-      </div>
-      
-
-
-
- 
-
-
-
-<!-- Modale pour ajouter un nouveau client -->
-<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerModalLabel" aria-hidden="true">
-<div class="modal-dialog">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h5 class="modal-title" id="addCustomerModalLabel">Ajouter un nouveau client</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
- 
+<!-- Topbar avec le logo et les boutons de retour a l'admin et de verrouillage de la caisse -->
+<div class="container-fluid ">
+  <div class="row bg-black">
+    <div class="col-12 d-flex align-items-center justify-content-start py-2">
+      <img src="{% static 'img/logo.png' %}" alt="logo" class="img-fluid"
+        style="height: 66px; width: 66px; margin-left: 10px;">
+      <button class="ms-5 btn btn-secondary" onclick="returnToAdmin()">
+        <i class="bi bi-arrow-return-left"></i> Retour
+      </button>
+      <button class="ms-3 btn btn-danger" id="lockButton">
+        <i class="bi bi-lock"></i> Verrouiller la caisse
       </button>
     </div>
-    <div class="modal-body">
-      <form id="add-customer-form">
-     
-        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
-        <div class="form-group">
-          <label for="first-name">Prénom {% if customer.first_name.field.required %}(obligatoire){% endif %}</label>
-          <input type="text" class="form-control" id="first-name" name="first_name" required>
+  </div>
+</div>
+
+
+<div class="row mt-3 mx-2 bg-lightgrey">
+  <div class="col-3">
+    <div class="title">Infos client</div>
+
+    <!-- Barre de recherche  de client -->
+    <div class="form-group">
+      <input type="text" name="search_customer" id="id_search_customer" class="autocomplete-customer form-control my-1"
+        placeholder="nom,prénom,e-mail ou # téléphone...">
+    </div>
+
+    <!-- Form infos client  pour les infos du client (nom, prénom, email, # téléphone) -->
+    <div class="form">
+      <form id="client-form" method="POST" action="">
+        {% csrf_token %}
+        <input type="hidden" name="selected_customer_id" id="id_selected_customer_id"
+          value="{{ selected_customer_id }}">
+        <div class="row">
+          <div class="col-12">
+            <label for="id_email">E-mail:</label>
+            {{ customer.email}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <label for="id_first_name">Prénom:</label>
+            {{ customer.first_name }}
+          </div>
+          <div class="col-6">
+            <label for="id_last_name">Nom:</label>
+            {{ customer.last_name }}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <label for="id_phone"># de téléphone</label>
+            {{ customer.phone }}
+          </div>
+
+          <!--Champs pour afficher les points du client ainsi que le bouton pour les utiliser si le client n'est pas anonyme et que la quantité de points est sufiisante -->
+          <div class="col-6 d-flex justify-content-between align-items-center">
+            <div>
+              <label>Points:</label>
+              <input type="text" id="id_total_credits" class="form-control" readonly>
+            </div>
+            <button type="button" id="use-points-btn" class="btn btn-dark mt-auto">Utiliser</button>
+          </div>
+
+          <!--Checkbox pour rendre le client anonyme  lorsque coché , utiliser quand le client sur place ne veut pas donner ses infos personnelles ou n'a pas de compte -->
         </div>
         <div class="form-group">
-          <label for="last-name">Nom {% if customer.last_name.field.required %}(obligatoire){% endif %}</label>
-          <input type="text" class="form-control" id="last-name" name="last_name" required>
+          <input type="checkbox" id="anonymousCustomerCheck" name="is_anonymous">
+          <label for="anonymousCustomerCheck">Client anonyme</label>
         </div>
-        <div class="form-group">
-          <label for="email">Email {% if customer.email.field.required %}(obligatoire){% endif %}</label>
-          <input type="email" class="form-control" id="email" name="email">
+
+        <!--Boutons pour sauvegarder les infos du client et pour ajouter un nouveau client -->
+        <div class="text-end mb-2">
+          <button type="submit" class="btn btn-dark mt-1 mb-4" value="save" name="action">Sauvegarder</button>
         </div>
-        <div class="form-group">
-          <label for="phone">Numéro de téléphone (obligatoire)</label>
-          <input type="text" class="form-control" id="phone" name="phone" required>
+        <div class="mb-2">
+          <button type="button" class="btn btn-dark w-100" name="newcustomer_btn">Ajouter un nouveau client</button>
         </div>
       </form>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-      <button type="button" class="btn btn-primary" id="save-new-customer">Sauvegarder</button>
-      
+
+      <!-- Section pour afficher le sole disponible sur la carte cadeau du client en recherchant avec le code de la carte cadeau 
+        si le solde est supérieur a 0, le bouton pour utiliser la carte cadeau est activé, la case utilisée doit être cochée pour verifier le solde -->
+      <hr>
+      <div class="title mt-5">Infos carte-cadeau</div>
+      <div class="form">
+        <form action="{% url 'check_giftcard_balance' %}" method="post">
+          {% csrf_token %}
+          <!-- Checkbox -->
+          <div class="d-flex justify-content-around mt-4">
+            <!-- case a cocher pour verifier la carte cadeau -->
+            <div class="form-check d-flex">
+              <input class="form-check-input" type="checkbox" id="giftcard_checkbox">
+              <label class="form-check-label" for="giftcard_checkbox">
+                Utiliser une carte-cadeaux?
+              </label>
+            </div>
+          </div>
+          <!-- Input pour entrer le code de la carte cadeau  et le bouton pour utiliser la carte cadeau  ainsi que le montant disponible sur la carte cadeau -->
+          <div class="form-group mt-2">
+            <input type="text" id="giftcard-code-input" class="form-control my-1" placeholder="# Carte-Cadeau"
+              name="giftcard_code" value="{{ giftcard_code }}">
+          </div>
+          <div class="row">
+            <div class="col-8">
+              <input type="text" id="giftcard-balance-display" class="form-control my-1"
+                placeholder="Montant Disponible" name="montantDisponible">
+
+            </div>
+            <div class="col-4">
+              <button type="button" class="btn btn-dark" id="use-giftcard-btn">Utiliser</button>
+            </div>
+          </div>
+          <div class="text-center">
+            <button type="button" class="btn btn-dark mt-4 check-balance-btn">Vérifier le solde</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
-</div>
-</div>
 
+  <!-- Section pour afficher les produits et les services disponibles avec la barre de recherche pour les produits et les select box pour les catégories et les fournisseurs -->
+  <div class="col-7">
+    <div class="title">Infos produits</div>
+    <input type="text" class="search-bar form-control mb-2 mt-1" placeholder="Recherche..." name="product_search">
 
-
-<!-- Modale de confirmation de paiement -->
-<div class="modal fade" id="paymentConfirmationModal" tabindex="-1" aria-labelledby="paymentConfirmationModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="paymentConfirmationModalLabel">Confirmation de paiement</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-     
-        </button>
+    <!-- Select box pour les catégories et les fournisseurs -->
+    <div class="row mb-2">
+      <div class="col-md-6 mb-3">
+        <select class="form-select" name="cat_select">
+          <option value="">Tout les catégories</option>
+          {% for productscategory in productscategories %}
+          <option value="{{ productscategory.category_id }}">{{ productscategory.cat_name }}</option>
+          {% endfor %}
+        </select>
       </div>
-      <div class="modal-body">
-        Le paiement s'est-il bien effectué ?
+      <div class="col-md-6 mb-3">
+        <select class="form-select" name="vendor_select">
+          <option value="">Tout les fournisseurs</option>
+          {% for productssupplier in productssuppliers %}
+          <option value="{{ productssupplier.sup_id }}">{{ productssupplier.sup_companyname }}</option>
+          {% endfor %}
+        </select>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
-        <button type="button" class="btn btn-primary" id="confirm-payment">Oui</button>
+    </div>
+
+    <!-- Tableau pour afficher les produits disponibles avec les boutons pour ajouter ou retirer des quantités -->
+    <div class="table-responsive" style="height: 60vh; border:1px solid black">
+      <table class="table table-sm table-hover mb-0">
+        <thead class=" thead-static table-dark">
+          <tr>
+            <th scope="col" hidden>ID</th>
+            <th class="cursor-pointer text-center" scope="col" data-sort="prod_name">Nom<i class="bi bi-arrow-down"
+                style="width: 25%;"></i></th>
+            <th class="cursor-pointer text-center" scope="col" data-sort="fk_category__cat_name" style="width: 20%;">
+              Catégorie</th>
+            <th class="cursor-pointer text-center" scope="col" data-sort="fk_company__sup_companyname"
+              style="width: 20%;">Fournisseur</th>
+            <th class="cursor-pointer text-center" scope="col" data-sort="prod_price" style="width: 10%;">Prix</th>
+            <th scope="col" class="text-center" style="width: 10%;">Inventaire</th>
+            <th scope="col" class="text-center" style="width: 15%;">Quantité</th>
+          </tr>
+        </thead>
+        <tbody class="table-light">
+          {% for product in products %}
+          <tr class="align-middle product-row">
+            <th scope="row" hidden>{{ product.prod_id }}</th>
+            <td class="text-start ps-3" data-toggle="toggletip">{{ product.prod_name }}</td>
+            <td class="text-center">{{ product.fk_category.cat_name }}</td>
+            <td class="text-center">{{ product.fk_company.sup_companyname }}</td>
+            <td class="text-center">{{ product.prod_price|floatformat:2 }}$</td>
+            <td class="text-center">{{ product.prod_stock }}</td>
+            <td>
+              <div class="input-group input-group-sm px-3">
+                <button class="btn btn-danger reduce-quantity btn-qty" type="button" data-id="{{ product.prod_id }}"
+                  data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}"
+                  style="opacity: 0.85;">-</button>
+                <input type="text" id="producttable-qty" class="form-control quantity-input text-center" value="1"
+                  min="1" data-id="{{ product.prod_id }}">
+                <button class="btn btn-success add-to-cart btn-qty" type="button" data-id="{{ product.prod_id }}"
+                  data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}"
+                  data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category.category_id}}"
+                  style="opacity: 0.85;">+</button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- Section pour afficher les services disponibles avec un select box et afficher le prix du service dans un champs readonly -->
+    <div class="row">
+      <div class="col-12 mb-1">
+        <h5 class="title">Infos service</h5>
+      </div>
+      <div class="col-md-5 mb-3">
+        <select class="form-select" name="services" id="select_service">
+          <option value="">Sélectionnez un service</option>
+          {% for service in services %}
+          <option value="{{ service.serv_id }}" data-price="{{ service.serv_price|floatformat:2 }}">{{ service.serv_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-5">
+        <input type="text" class="form-control" name="serv_price" placeholder="Prix" readonly>
+      </div>
+      <!-- Bouton pour ajouter le service au panier -->
+      <div class="col-md-2 d-flex align-items-center justify-content-begin">
+        <button type="button" class="btn btn-dark mb-4" id="add-service-btn">Ajouter le service</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- Modale d'impression de facture -->
-<div class="modal fade" id="printInvoiceModal" tabindex="-1" aria-labelledby="printInvoiceModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="printInvoiceModalLabel">Impression de facture</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+  <div class="col-2">
+    <!--Section pour afficher le panier avec les produits et les services ajoutés avec les boutons pour retirer des quantités et pour supprimer les produits et les services -->
+    <div class="card mb-2 shadow-sm bg-dark text-light" style="height: 45vh;">
+      <div class="card-header bg-secondary bg-opacity-10">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">Panier</h5>
+          <!-- Bouton pour vider le panier -->
+          <button class="btn btn-outline-danger btn-sm" id="clear-cart"><i class="bi bi-cart-x"></i> Vider le
+            panier</button>
+        </div>
+      </div>
+      <hr class="my-0">
+      <!--par défaut le panier affiche un message si il est vide -->
+      <div class="card-body overflow-auto">
+        <div class="cart-items">
+          <p class="text-muted text-center">Votre panier est vide</p>
+        </div>
+      </div>
+    </div>
+
+    <!--Section pour afficher le total du panier avec le sous-total, les taxes, le total, le montant disponible sur la carte cadeau et les points du client -->
+    <div class="card mb-2 shadow bg-dark text-light" style="height: 22vh;">
+      <div class="card-body">
+        <input type="hidden" id="total-balance" value="0">
+
+        <div class="d-flex justify-content-between mb-1 text-light">
+          <span>Sous-total</span>
+          <input type="hidden" id="notax-total" value="0">
+          <span class="cart-subtotal">$0.00</span>
+        </div>
+        <!-- Les taxes sont calculées en fonction des valeurs de la base de données -->
+        <div class="d-flex justify-content-between mb-1 fs-7 text-light">
+          <span id="tps_value" data-value="{{ infos.info_tps }}">TPS ({{ infos.info_tps|floatformat:2 }}%)</span>
+          <span class="cart-tps">$0.00</span>
+        </div>
+        <div class="d-flex justify-content-between mb-1 fs-7 text-light">
+          <span id="tvq_value" data-value="{{ infos.info_tvq }}">TVQ ({{ infos.info_tvq|floatformat:2 }}%)</span>
+          <span class="cart-tvq">$0.00</span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-1 text-light">
+          <span>Total</span>
+          <span class="cart-pretotal">$0.00</span>
+        </div>
+        <!-- la réduction appliqué par l'utilisation de la carte cadeau ou de points est affichée ici -->
+        <div class="card bg-dark">
+          <div class="d-flex flex-column">
+            <div class="d-flex justify-content-between text-light fs-7 text-light">
+              <span>Carte cadeau :</span>
+              <span id="gift-balance">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between text-light fs-7 text-light">
+              <span>Points :</span>
+              <span id="points-balance">$0.00</span>
+              <input type="hidden" id="points-ratio" value="{{ infos.info_credits_ponderation }}">
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-1" style="border-color: #555;">
+         
+        <!-- Le montant à payé est affiché ici par défaut il est a 0 -->
+        <div class="d-flex justify-content-between text-light">
+          <span><strong>Montant à payé :</strong></span>
+          <span><strong class="cart-total">$0.00</strong></span>
+        </div>
+      </div>
+    </div>
     
-        </button>
-      </div>
-      <div class="modal-body">
-        Souhaitez-vous afficher la facture afin de pouvoir l'imprimer ou non ?
-      </div>
-      
-      <input type="hidden" id="invoice_id">
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
-        <button type="button" class="btn btn-primary" id="print_invoice_confirm" >Oui</button>
+    <!--Section pour la sélection de la méthode de paiement  --> 
+    <div class="card bg-dark text-light mb-3" style="height: 10vh;">
+      <div class="card-body">
+        <h6 class="card-title">Payé par :</h6>
+        <select id="payment-method" class="form-select form-select-sm" name="payment_method">
+          <option value="">Choisir une option</option>
+          <option value="1">Argent</option>
+          <option value="2">Débit</option>
+          <option value="3">Mastercard</option>
+          <option value="4">Visa</option>
+          <option value="5">American Express</option>
+          <option value="6">Chèque</option>
+        </select>
       </div>
     </div>
-  </div>
-</div>
 
-<div class="modal fade" id="pinlockModal" tabindex="-1" aria-labelledby="pinlockModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="text-danger modal-title" id="pinlockModalLabel">Caisse vérouillé</h5>
-      </div>
-      <form id="pinForm" onsubmit="event.preventDefault(); checkPin();">
-        <div class="modal-body">
-          <p>Veuillez entrer le PIN pour déverrouiller :</p>
-          
-          <input type="hidden" id="unlock-pin" name="unlockPin" value="{{ infos.info_pin }}">
-          <input type="password" id="pinInput" name="pin" autocomplete="pin" required>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="ms-5 btn btn-secondary" onclick="returnToAdmin()">
-            <i class="bi bi-arrow-return-left"></i> Retour
-          </button>
-          <button type="submit" class="btn btn-primary">Valider</button>
-        </div>
-      </form>
+    <!--Boutons pour réinitialiser le panier et pour payer -->
+    <div class="row justify-content-around">
+      <button id="reset-btn" type="button" class="btn btn-lg btn-warning col-5">Réinitialiser</button>
+      <button id="pay-btn" type="button" class="btn btn-lg btn-dark col-5 ">Payer</button>
     </div>
-  </div>
-</div>
+
+    <!---------------------------------------- Modales ---------------------------------------->
 
 
-</body>
-</html>
-{% endblock %}
+    <!-- Modale pour ajouter un nouveau client -->
+    <div class="modal fade" id="addCustomerModal" tabindex="-1" aria-labelledby="addCustomerModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addCustomerModalLabel">Ajouter un nouveau client</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="add-customer-form">
+              <!--Inclusion du token csrf pour la sécurité -->
+              <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+              <div class="form-group">
+                <label for="first-name">Prénom {% if customer.first_name.field.required %}(obligatoire){% endif %}</label>
+                <input type="text" class="form-control" id="first-name" name="first_name" required>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Nom {% if customer.last_name.field.required %}(obligatoire){% endif %}</label>
+                <input type="text" class="form-control" id="last-name" name="last_name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email {% if customer.email.field.required %}(obligatoire){% endif %}</label>
+                <input type="email" class="form-control" id="email" name="email">
+              </div>
+              <div class="form-group">
+                <label for="phone">Numéro de téléphone (obligatoire)</label>
+                <input type="text" class="form-control" id="phone" name="phone" required>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <!--Boutons pour fermer la modale ou pour sauvegarder et ajouter le nouveau client a la base de données -->
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            <button type="button" class="btn btn-primary" id="save-new-customer">Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-      
-      
-      
-      
-      
 
 
-        
+    <!-- Modale de confirmation de paiement -->
+    <div class="modal fade" id="paymentConfirmationModal" tabindex="-1" aria-labelledby="paymentConfirmationModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="paymentConfirmationModalLabel">Confirmation de paiement</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+            </button>
+          </div>
+          <!-- Demande une confirmation pour le paiement  si le paiement est confirmé, on créer une facture et on ouvre la modale pour l'imprimer sinon on ferme la modale -->
+          <div class="modal-body">
+            Le paiement s'est-il bien effectué ?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
+            <button type="button" class="btn btn-primary" id="confirm-payment">Oui</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Modale d'impression de facture -->
+    <div class="modal fade" id="printInvoiceModal" tabindex="-1" aria-labelledby="printInvoiceModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="printInvoiceModalLabel">Impression de facture</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+            </button>
+          </div>
+          <!-- Demande une confirmation pour l'impression de la facture  si l'impression est confirmée, on ouvre le dialogue d'impression sinon on ferme la modale -->
+          <div class="modal-body">
+            Souhaitez-vous afficher la facture afin de pouvoir l'imprimer ou non ?
+          </div>
+          <input type="hidden" id="invoice_id">
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non</button>
+            <button type="button" class="btn btn-primary" id="print_invoice_confirm">Oui</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
+    <!-- Modale pour le verrouillage de la caisse -->
+
+    <div class="modal fade" id="pinlockModal" tabindex="-1" aria-labelledby="pinlockModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="text-danger modal-title" id="pinlockModalLabel">Caisse vérouillé</h2>
+          </div>
+          <form id="pinForm" onsubmit="event.preventDefault(); checkPin();">
+            <!-- Demande le pin pour verrouiller la caisse , on stocke le pin dans un input hidden pour le vérifier -->
+            <div class="modal-body">
+              <p>Veuillez entrer le PIN pour déverrouiller :</p>
+              <input type="hidden" id="unlock-pin" name="unlockPin" value="{{ infos.info_pin }}">
+              <input type="password" id="pinInput" name="pin" autocomplete="pin" required>
+            </div>
+            <!-- Boutons pour fermer la modale ou pour valider le pin et le verifier -->
+            <div class="modal-footer">
+              <button type="button" class="ms-5 btn btn-secondary" onclick="returnToAdmin()">
+                <i class="bi bi-arrow-return-left"></i> Retour
+              </button>
+              <button type="submit" class="btn btn-primary">Valider</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    </body>
+
+    </html>
+    
+    {% endblock %}
+
+
+
+
+
+
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
