@@ -476,6 +476,8 @@ def profil(request):
             if factureDetail.fk_service != None:
                 isService = True
                 servId = factureDetail.fk_service.serv_id
+            
+            break
 
         allFacture.append({"facture" : facture, "isService" : isService, "servId" : servId})
 
