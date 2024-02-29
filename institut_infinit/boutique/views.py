@@ -477,7 +477,7 @@ def profil(request):
                 isService = True
                 servId = factureDetail.fk_service.serv_id
 
-            allFacture.append({"facture" : facture, "factureDetail" : factureDetail, "isService" : isService, "servId" : servId})
+        allFacture.append({"facture" : facture, "isService" : isService, "servId" : servId})
 
 
     data = {"user" : myuser, "sum_credit" : sum_credit_events, "allFactures" : allFacture}
