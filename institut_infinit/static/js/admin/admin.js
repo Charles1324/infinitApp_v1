@@ -1261,7 +1261,7 @@ function refreshManagementTable(area) {
                         var urlToggleSupplierVisibility = "/admin/suppliers/toggle_supplier_visibility/" + suppliers.sup_id +"/"
                         var urlSupplierPlanEdit = "/admin/suppliers/edit/" + suppliers.sup_id +"/" 
                         
-                        if (suppliers.sup_id != 9595)
+                        if (suppliers.sup_id != 9595){
                         var row = "<tr class='" + rowClass + " align-middle product-row text-black'>" +
                             "<th scope='row' hidden>" + suppliers.sup_id + "</th>" +
                             "<td title='" + suppliers.sup_companyname + "' data-toggle='toggletip' class='table-overflow-field'>" + suppliers.sup_companyname + "</td>" +
@@ -1286,6 +1286,7 @@ function refreshManagementTable(area) {
                             "</tr>";     
                         $("#displaysuppliers tbody").append(row);
                         count++;
+                        }            
                     }
                 },
                 error: function(xhr, status, error) {
