@@ -287,7 +287,7 @@ def create_invoice(request):
         pointsRatio = data['pointsRatio']
         pointEarned = int(subtotal * pointsRatio)
         giftcardCode = data['giftcardCode']
-        print(pointsRatio)
+        
 
 
         
@@ -315,6 +315,7 @@ def create_invoice(request):
                 Products.objects.filter(prod_id=product['id']).update(prod_stock=productInstock)
 
                 if productSelect.fk_category_id == 9595:
+                 
                  
 
                   for i in range(product['quantity']):

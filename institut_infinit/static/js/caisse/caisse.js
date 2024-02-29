@@ -63,6 +63,7 @@ $('.autocomplete-customer').autocomplete({
 $(document).ready(function () {
     $('#anonymousCustomerCheck').change(function () {
         if (this.checked) {
+            $('#id_search_customer').val('Client inconnu');
             $('#client-form input, #client-form button, #id_search_customer').not('#anonymousCustomerCheck').attr('disabled', true);
 
             $.ajax({
@@ -293,10 +294,14 @@ $(document).ready(function () {
 
     function updateCartDisplay() {
         var subtotal = 0;
+        var noTaxableTotal = 0;
         $('.cart-items').empty();
 
         cartItems.forEach(function (item, index) {
             subtotal += item.price * item.quantity;
+            if (item.taxable === false) {
+                noTaxableTotal += item.price * item.quantity;
+            }
             $('.cart-items').append(`
 
             <div class="mb-2">
@@ -314,8 +319,9 @@ $(document).ready(function () {
               </button>
             </div>
           </div>
-          
+                    
             `);
+            
         });
 
         if (cartItems.length === 0) {
@@ -328,11 +334,13 @@ $(document).ready(function () {
             $('.cart-tvq').text('$0.00');
             $('.cart-total').text('$0.00');
             $('.cart-pretotal').text('$0.00');
+            
 
 
         } else {
-            var tps = (parseFloat($('#tps_value').data('value')) / 100) * subtotal;
-            var tvq = (parseFloat($('#tvq_value').data('value')) / 100) * subtotal;
+            var taxableSubtotal = subtotal - noTaxableTotal;
+            var tps = (parseFloat($('#tps_value').data('value')) / 100) * taxableSubtotal;
+            var tvq = (parseFloat($('#tvq_value').data('value')) / 100) * taxableSubtotal;
             var total = subtotal + tps + tvq;
 
             $('.cart-subtotal').text(`$${subtotal.toFixed(2)}`);
@@ -340,6 +348,7 @@ $(document).ready(function () {
             $('.cart-tvq').text(`$${tvq.toFixed(2)}`);
             $('.cart-total').text(`$${total.toFixed(2)}`);
             $('.cart-pretotal').text(`$${total.toFixed(2)}`);
+
         }
     }
     $(document).on('input', '.quantity-input', function () {
@@ -355,7 +364,9 @@ $(document).ready(function () {
 
     $(document).on('click', '.remove-item', function () {
         var indexToRemove = $(this).data('index');
+        
         cartItems.splice(indexToRemove, 1);
+        console.log(noTaxableTotal);
         updateCartDisplay();
     });
     $(document).on('click', '.reduce-quantity', function () {
@@ -394,6 +405,7 @@ $(document).ready(function () {
     });
 
     $(document).ready(function () {
+        var noTaxableTotal = 0;
 
 
 
@@ -407,30 +419,50 @@ $(document).ready(function () {
             var quantity = parseInt(quantityInput.val(), 10);
             var instock = $(this).data('stock');
             var categories = $(this).data('categories');
-            console.log(instock);
-
-        
-
-
             var type = "product";
             var productExists = cartItems.find(item => item.id === id);
+            
+
+         
+            
+            
+        
+      
+          
+        
+            
            
             if (instock <= 0 || instock < quantity) {
                 ShowToast('Erreur', 'Quantité demandée dépasse le stock disponible.', 'bg-danger');
                 return;
             }
-
+           
+            
             if (productExists) {
             
                
                 productExists.quantity += quantity;
                 instock -= quantity;
+                
             } else {
-                cartItems.push({ id: id, name: name, price: price, quantity: quantity, type: type });
+                cartItems.push({
+                     id: id,
+                     name: name, 
+                     price: price, 
+                     quantity: quantity, 
+                     type: type ,
+                     taxable: (categories !== 9595)
+                    
+                    });
                 instock -= quantity;
             }
             quantityInput.val(1);
             $(this).data('stock', instock);
+
+         
+            
+            
+          
         
 
 
@@ -475,6 +507,7 @@ $(document).ready(function () {
                 price: selectedServicePrice,
                 quantity: 1,
                 type: "service",
+             
 
             });
 
@@ -517,6 +550,10 @@ $(document).ready(function () {
     $('#addCustomerModal').on('hidden.bs.modal', function (e) {
 
         $('#add-customer-form')[0].reset();
+    });
+
+    $('#printInvoiceModal').on('hidden.bs.modal', function (e) {
+        location.reload();
     });
 
 

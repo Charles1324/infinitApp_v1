@@ -222,7 +222,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
                           <div class="input-group input-group-sm px-3">
                               <button class="btn btn-danger reduce-quantity btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" style="opacity: 0.85;">-</button>
                               <input type="text"  id="producttable-qty" class="form-control quantity-input text-center" value="1" min="1" data-id="{{ product.prod_id }}">
-                              <button class="btn btn-success add-to-cart btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category}}" style="opacity: 0.85;">+</button>
+                              <button class="btn btn-success add-to-cart btn-qty" type="button" data-id="{{ product.prod_id }}" data-name="{{ product.prod_name }}" data-price="{{ product.prod_price }}" data-stock="{{product.prod_stock}}" data-categories="{{product.fk_category.category_id}}" style="opacity: 0.85;">+</button>
                           </div>
                       </td>
                     </tr>
@@ -296,6 +296,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
             <input type="hidden" id="total-balance" value="0">
             <div class="d-flex justify-content-between mb-1 text-light">
               <span>Sous-total</span>
+              <input type="hidden" id="notax-total" value="0">
               <span class="cart-subtotal">$0.00</span>
             </div>
         
@@ -473,6 +474,9 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css
           <input type="password" id="pinInput" name="pin" autocomplete="pin" required>
         </div>
         <div class="modal-footer">
+          <button type="button" class="ms-5 btn btn-secondary" onclick="returnToAdmin()">
+            <i class="bi bi-arrow-return-left"></i> Retour
+          </button>
           <button type="submit" class="btn btn-primary">Valider</button>
         </div>
       </form>
