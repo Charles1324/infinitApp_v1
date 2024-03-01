@@ -847,10 +847,16 @@ def sendinvoice(request, invoice_id):
     creation_date = ""
     isGiftcard = False
 
+    giftCards = []
+
     for product in related_products:
         if product.fk_product.fk_category.category_id == 9595:
             isGiftcard = True
-            giftcard_code, giftcard_balance, creation_date = generate_giftcode(product.invdet_unitprice)
+            count = 0
+            while count < product.invdet_quantity:
+                giftcard_code, giftcard_balance, creation_date = generate_giftcode(product.invdet_unitprice)
+                giftCards.append({"giftcard_code" : giftcard_code, "giftcard_balance" : giftcard_balance, "creation_date" : creation_date})
+                count += 1
 
  
     html_content = render_to_string('print_invoice.html', {
@@ -863,8 +869,7 @@ def sendinvoice(request, invoice_id):
         'now': now,
         "subtotal": subtotal,
         "isGiftcard": isGiftcard,
-        "giftcard_code": giftcard_code,
-        "giftcard_balance": giftcard_balance,
+        "allGiftCards": giftCards,
         "creation_date": creation_date
     })
  

@@ -136,13 +136,17 @@
         </div>
 
         {% if isGiftcard %}
-            <div>
-                <h3 class="mb-0">Carte Cadeau</h3>
-                <p class="mb-0 mt-0">Voici les informations de votre carte cadeau.</p>
-                <p class="mb-0 mt-0">Code : {{ giftcard_code }}</p>
-                <p class="mb-0 mt-0">Balance : {{ giftcard_balance|floatformat:2 }}</p>
-                <p class="mt-0">Date de création : {{ creation_date }}</p>
-            </div>
+        <div>
+            <h3 class="mb-0">Carte Cadeau</h3>
+            <p class="mb-0 mt-0">Voici les informations de votre carte cadeau.</p>
+                {% for giftCard in allGiftCards%}
+                        <p class="mb-0 mt-0">--------------------------------------</p>
+                        <p class="mb-0 mt-0">Code : {{ giftCard.giftcard_code }}</p>
+                        <p class="mb-0 mt-0">Balance : {{ giftCard.giftcard_balance|floatformat:2 }}</p>
+                        <p class="mb-0 mt-0">Date de création : {{ giftCard.creation_date }}</p>
+                        <p class="mb-0 mt-0">--------------------------------------</p>
+                {% endfor %}
+        </div>
         {% endif %}
         
         <div id="footer">
