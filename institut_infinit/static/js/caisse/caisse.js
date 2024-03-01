@@ -100,18 +100,21 @@ function updateCartDisplay() {
 
 
 	} else {
-		let taxableSubtotal = subtotal - noTaxableTotal;
-		let tps = (parseFloat($("#tps_value").data("value")) / 100) * taxableSubtotal;
-		let tvq = (parseFloat($("#tvq_value").data("value")) / 100) * taxableSubtotal;
-		let total = subtotal + tps + tvq;
-
-		$(".cart-subtotal").text(`$${subtotal.toFixed(2)}`);
-		$(".cart-tps").text(`$${tps.toFixed(2)}`);
-		$(".cart-tvq").text(`$${tvq.toFixed(2)}`);
-		$(".cart-total").text(`$${total.toFixed(2)}`);
-		$(".cart-pretotal").text(`$${total.toFixed(2)}`);
-
-	}
+        let taxableSubtotal = subtotal - noTaxableTotal;
+        let tps = (parseFloat($("#tps_value").data("value")) / 100) * taxableSubtotal;
+        let tvq = (parseFloat($("#tvq_value").data("value")) / 100) * taxableSubtotal;
+        let totalDiscount = parseFloat(document.getElementById("total-balance").textContent.replace("(", "").replace(")", "")) || 0;
+        let pretotal = subtotal + tps + tvq ;
+        let total = subtotal + tps + tvq - totalDiscount ;
+   
+ 
+        $(".cart-subtotal").text(`$${subtotal.toFixed(2)}`);
+        $(".cart-tps").text(`$${tps.toFixed(2)}`);
+        $(".cart-tvq").text(`$${tvq.toFixed(2)}`);
+        $(".cart-total").text(`$${total.toFixed(2)}`);
+        $(".cart-pretotal").text(`$${pretotal.toFixed(2)}`);
+ 
+    }
 }
 //-----------------End Cart Functions----------------
 

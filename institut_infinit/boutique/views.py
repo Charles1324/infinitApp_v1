@@ -573,8 +573,9 @@ def changepw(request):
             
             request.user.set_password(nouveauPw1)
             request.user.save()
+
             messages.success(request, "Le mot de passe a été modifier avec succès.")
-            return render(request, "boutique/profil.html", {"user" : user})
+            return redirect("connexion")
         else:
             messages.error(request, "L'ancien mot de passe entrer n'est pas valide!")
             return redirect("changepw")
