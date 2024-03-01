@@ -21,7 +21,6 @@ def is_superuser(user):
 superuser_required = user_passes_test(is_superuser, login_url='/admin/homepage', redirect_field_name=None)
 
 # SECTION EMAIL
-@staff_member_required
 def email_shipping(customer_email, invoice_id, invoice_date, customer_name, prixtotal, tpstotal, tvqtotal):
     infos = get_object_or_404(Infos, info_id=1)
     related_products = InvoiceDetails.objects.filter(fk_order=invoice_id, fk_product__isnull=False)

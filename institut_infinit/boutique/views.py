@@ -21,7 +21,7 @@ from django.db.models import Sum
 from django.utils.html import strip_tags
 from django.core.mail import EmailMultiAlternatives
 
-from datetime import datetime, timezone
+from datetime import datetime
 
 def index(request):
     infos = get_object_or_404(Infos, info_id=1)
