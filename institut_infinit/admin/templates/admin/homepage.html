@@ -1,7 +1,7 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block title %}Votre Centre De Gestion{% endblock %}
+{% block title %}Votre centre de gestion{% endblock %}
 
 {% block content %}
 <h1 class="ms-5"></h1>
@@ -18,7 +18,7 @@
                 <div class="p-3 bg-dark">Nombre de factures: {{ invoices.count }}</div>
                 <div class="p-3 bg-dark">Nombre de factures en boutique: {{ invoicesonline }}</div>
                 <div class="p-3 bg-dark">Nombre de factures en ligne: {{ invoiceeonsite }}</div>
-                <div class="p-3 bg-dark">Mode de paiement préféré: {{ mostusedpaymentmethod }}</div>
+                <div class="p-3 bg-dark">Mode de paiement préféré: {{ mostusedpaymentmethod.fk_paymentmethod__paymet_name }}</div>
             </div>
       </div>
       <div class="bottom-white-line col-12 mt-3"></div>

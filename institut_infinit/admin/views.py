@@ -125,8 +125,8 @@ def homepage(request):
     userspas7days = AuthUser.objects.filter(date_joined__gte=seven_days_ago).count()
     employees = users.filter(is_staff=1).count()
     invoices = Invoices.objects.all()
-    invoicesonline = invoices.filter(invoice_status='En Boutique').count()
-    invoiceeonsite = invoices.filter(invoice_status='En ligne').count()
+    invoicesonline = invoices.filter(invoice_location='En Boutique').count()
+    invoiceeonsite = invoices.filter(invoice_location='En ligne').count()
     mostusedpaymentmethod = Invoices.objects.values('fk_paymentmethod__paymet_name').annotate(total_count=Count('fk_paymentmethod')).order_by('-total_count').first()
     hours = [str(hour) for hour in range(24)]
     minutes = [str(minute).zfill(2) for minute in range(60)]
@@ -450,7 +450,7 @@ def permanent_remove_invoice(request, invoice_id):
 # SECTION ACCOUNTS
 @superuser_required
 def users(request):
-    users = AuthUser.objects.filter(deleted_user=None)
+    users = AuthUser.objects.filter()
     invoices = Invoices.objects.filter(fk_user__in=users)
     return render(request, "admin/users.html", {'users': users, 'invoices': invoices})
 

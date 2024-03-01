@@ -59,7 +59,7 @@
                                     </div>
                                 </div>
 
-                                <h4 class="text-white price_prod_cart" style="width: 10%;">{{ product.cart_unitprice }} $</h4>
+                                <h4 class="text-white price_prod_cart" style="width: 10%;">{{ product.cart_unitprice|floatformat:2 }} $</h4>
                             </div>
         
                         {% endfor %}
@@ -71,9 +71,12 @@
                                 <input class="form-check-input" type="checkbox" id="recommandation" name="recommandation" value="yes">
                             </div>
                             <select class="form-select" style="width: 30%;" name="employee_name" id="employee_name" disabled>
-                                <option value="none" selected>...</option>
                                 {% for employee in employees %}
-                                    <option value="{{ employee.first_name }} {{ employee.last_name }}">{{ employee.first_name }} {{ employee.last_name }}</option>
+                                    {% if forloop.counter0 == 0 %}
+                                        <option value="{{ employee.first_name }} {{ employee.last_name }}" selected>{{ employee.first_name }} {{ employee.last_name }}</option>
+                                    {% else %}
+                                        <option value="{{ employee.first_name }} {{ employee.last_name }}">{{ employee.first_name }} {{ employee.last_name }}</option>
+                                    {% endif %}
                                 {% endfor %}
                             </select>
                         </div>

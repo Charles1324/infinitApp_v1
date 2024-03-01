@@ -29,7 +29,7 @@
                         <th scope="col" style="width: 3%;">Total</th>
                         <th scope="col" style="width: 2%;">TPS</th>
                         <th scope="col" style="width: 2%;">TVQ</th>
-                        <th scope="col" style="width: 2%;">Rabais($)</th>
+                        <th scope="col" style="width: 2%;">PTS/CC</th>
                         <th scope="col" style="width: 10%;">État</th>
                         <th scope="col" style="width: 6%;">Effectué</th>
                         <th scope="col" style="width: 9%;">Mode de paiement</th>
@@ -60,7 +60,7 @@
                             <td>{{ invoice.invoice_tvq|floatformat:2 }}$</td>                           
 
                             {% if invoice.invoice_discount > 1 %}
-                                <td>{{ invoice.invoice_discount }}$</td>
+                                <td>{{ invoice.invoice_discount|floatformat:2 }}$</td>
                             {% else %}
                                 <td> </td>
                             {% endif %}

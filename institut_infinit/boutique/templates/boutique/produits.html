@@ -164,55 +164,58 @@ Product Area
         </div>
 
         
-        <div id="products" class="row gy-40">
+        <div class="ms-3 pt-4">
             
-            <input type="text" class="form-control mt-4" style="width: 98%; margin-left: 12px;" id="productSearchBox" placeholder="Rechercher...">
+            <input type="text" class="form-control ms-auto" style="width: 80%; margin-left: 12px;" id="productSearchBox" placeholder="Rechercher...">
 
-            <!-- Boucle pour afficher tout les produits -->
-            {% for product in allProducts %}
-
-                {% if product.product.prod_deleted != 1 %}
-
-                    {% if product.product.prod_visible != 0 %}
-
-                        <a data-stock="{% if product.product.prod_stock > 0 %}inStock{% else %}outOfStock{% endif %}" data-name="{{ product.product.prod_name }}" data-price="{% if product.isPromo %}{{ product.newPrice|floatformat:2 }}{% else %}{{ product.product.prod_price }}{% endif %}" data-category="{{ product.product.fk_category.cat_name }}" data-supplier="{{ product.product.fk_company.sup_companyname }}" class="col-xl-3 col-lg-4 col-sm-6 card-size" href="/produits/{{ product.product.prod_id }}">
-                            <div class="th-product product-grid card-product">
-
-                                <div class="product-img" style="background-image:url('/{{ product.product.prod_image }}'); background-position: center; background-repeat: no-repeat; background-size: cover;"></div>
-
-                                <div class="product-content">
-                                    <h3 title="{{ product.product.prod_name }}" data-toggle="toggletip" class="product-title text-white text-truncate m-0">{{ product.product.prod_name }}</h3>
-                                    <p class="m-0">{{ product.product.fk_company.sup_companyname }}</p>
-                                    <div class="product-tag-price">
-
-                                        <!-- Exemple pour rabais -->
-                                        {% if product.isPromo %}
-                                            <span class="price">{{ product.newPrice|floatformat:2 }} $ <del>{{ product.product.prod_price|floatformat:2 }} $</del></span>
-                                        {% else %}
-                                            <span class="price">{{ product.product.prod_price|floatformat:2 }} $</span>
-                                        {% endif %}
-
-                                        <!--  -->
-
-                                        <!-- Condition pour vérifier si le produit est en stock ou non -->
-                                        {% if product.product.fk_category.category_id != 9595 %}
-                                            {% if product.product.prod_stock > 0 %}
-                                                <span class="product-tag-InStock">En stock</span>
+            <div id="products" class="row gy-40" style="--bs-gutter-y: 0; margin-right: 0; margin-left: 0;">
+                <!-- Boucle pour afficher tout les produits -->
+                {% for product in allProducts %}
+    
+                    {% if product.product.prod_deleted != 1 %}
+    
+                        {% if product.product.prod_visible != 0 %}
+    
+                            <a data-stock="{% if product.product.prod_stock > 0 %}inStock{% else %}outOfStock{% endif %}" data-name="{{ product.product.prod_name }}" data-price="{% if product.isPromo %}{{ product.newPrice|floatformat:2 }}{% else %}{{ product.product.prod_price }}{% endif %}" data-category="{{ product.product.fk_category.cat_name }}" data-supplier="{{ product.product.fk_company.sup_companyname }}" class="col-xl-3 col-lg-4 col-sm-6 card-size" href="/produits/{{ product.product.prod_id }}">
+                                <div class="th-product product-grid card-product">
+    
+                                    <div class="product-img" style="background-image:url('/{{ product.product.prod_image }}'); background-position: center; background-repeat: no-repeat; background-size: cover;"></div>
+    
+                                    <div class="product-content">
+                                        <h3 title="{{ product.product.prod_name }}" data-toggle="toggletip" class="product-title text-white text-truncate m-0">{{ product.product.prod_name }}</h3>
+                                        <p class="m-0">{{ product.product.fk_company.sup_companyname }}</p>
+                                        <div class="product-tag-price">
+    
+                                            <!-- Exemple pour rabais -->
+                                            {% if product.isPromo %}
+                                                <span class="price">{{ product.newPrice|floatformat:2 }} $ <del>{{ product.product.prod_price|floatformat:2 }} $</del></span>
                                             {% else %}
-                                                <span class="product-tag-OutOfStock">En Rupture</span>
+                                                <span class="price">{{ product.product.prod_price|floatformat:2 }} $</span>
                                             {% endif %}
-                                        {% endif %}
+    
+                                            <!--  -->
+    
+                                            <!-- Condition pour vérifier si le produit est en stock ou non -->
+                                            {% if product.product.fk_category.category_id != 9595 %}
+                                                {% if product.product.prod_stock > 0 %}
+                                                    <span class="product-tag-InStock">En stock</span>
+                                                {% else %}
+                                                    <span class="product-tag-OutOfStock">En Rupture</span>
+                                                {% endif %}
+                                            {% endif %}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </a>
-
+                            </a>
+    
+                        {% endif %}
+    
                     {% endif %}
+    
+                {% endfor %}
+                <!-- Fin boucle pour afficher tout les produits -->
+            </div>
 
-                {% endif %}
-
-            {% endfor %}
-            <!-- Fin boucle pour afficher tout les produits -->
 
         </div>
     </div>
